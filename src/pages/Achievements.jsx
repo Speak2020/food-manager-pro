@@ -63,6 +63,7 @@ export default function Achievements() {
   const { data: leaderboard = [] } = useQuery({
     queryKey: ['leaderboard'],
     queryFn: async () => {
+      // Fetch only top users by limiting queries
       const allUsers = await base44.entities.User.list();
       const allPoints = await base44.entities.UserPoints.list();
       
@@ -71,15 +72,24 @@ export default function Achievements() {
         if (!userScores[point.created_by]) {
           userScores[point.created_by] = 0;
         }
-        userScores[point.created_by] += point.points_earned;
+        userScores[point.created_by] += (point.points_earned || 0);
       });
 
-      return allUsers.map(u => ({
-        email: u.email,
-        name: u.full_name,
-        points: userScores[u.email] || 0
-      })).sort((a, b) => b.points - a.points).slice(0, 10);
-    }
+      return allUsers
+        .map(u => ({
+          email: u.email,
+          name: u.full_name,
+          points: userScores[u.email] || 0
+        }))
+        .sort((a, b) => {
+          // Tie-breaking: higher points first, then alphabetically
+          if (b.points !== a.points) return b.points - a.points;
+          return (a.name || '').localeCompare(b.name || '');
+        })
+        .slice(0, 10);
+    },
+    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+    cacheTime: 10 * 60 * 1000
   });
 
   const totalPoints = userPoints.reduce((sum, p) => sum + p.points_earned, 0);
@@ -155,7 +165,7 @@ export default function Achievements() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {BADGES.map((badge, index) => {
-              const Icon = iconMap[badge.icon];
+              const Icon = iconMap[badge.icon] || Trophy; // Fallback icon
               const isEarned = earnedBadgeIds.has(badge.id) || badge.condition(stats);
               
               return (

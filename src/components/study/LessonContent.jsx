@@ -5,29 +5,32 @@ import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { POINTS } from '@/components/gamification/pointsConfig';
+import { awardPointsSafely } from '@/components/gamification/pointsService';
 
 export default function LessonContent({ topic, isCompleted, onComplete }) {
   const [showContent, setShowContent] = useState(true);
   const [showPoints, setShowPoints] = useState(false);
+  const [isAwarding, setIsAwarding] = useState(false);
   const queryClient = useQueryClient();
 
-  const awardPointsMutation = useMutation({
-    mutationFn: (data) => base44.entities.UserPoints.create(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['userPoints'] });
-      setShowPoints(true);
-      setTimeout(() => setShowPoints(false), 3000);
-    }
-  });
-
   const handleComplete = async () => {
+    if (isAwarding) return; // Prevent double-click
+    
     if (!isCompleted) {
-      await awardPointsMutation.mutateAsync({
-        action_type: 'lesson_complete',
-        points_earned: POINTS.LESSON_COMPLETE,
-        related_id: topic.id
-      });
+      setIsAwarding(true);
+      try {
+        const result = await awardPointsSafely('lesson_complete', topic.id);
+        
+        if (result.success) {
+          queryClient.invalidateQueries({ queryKey: ['userPoints'] });
+          setShowPoints(true);
+          setTimeout(() => setShowPoints(false), 3000);
+        }
+      } catch (e) {
+        console.error('Failed to award points:', e);
+      } finally {
+        setIsAwarding(false);
+      }
     }
     onComplete(topic.id);
   };
@@ -83,10 +86,11 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
                 )}
                 <Button 
                   onClick={handleComplete}
-                  className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
+                  disabled={isAwarding}
+                  className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Check className="w-4 h-4 mr-2" />
-                  Mark as Complete
+                  {isAwarding ? 'Saving...' : 'Mark as Complete'}
                 </Button>
               </div>
             )}

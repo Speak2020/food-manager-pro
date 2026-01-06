@@ -2,25 +2,16 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Check, X, ChevronLeft, ChevronRight, Shuffle, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
-import { POINTS } from '@/components/gamification/pointsConfig';
+import { useQueryClient } from '@tanstack/react-query';
+import { awardPointsSafely } from '@/components/gamification/pointsService';
 
 export default function FlashcardDeck({ cards, category, onMastered }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [shuffledCards, setShuffledCards] = useState(cards);
   const [showPoints, setShowPoints] = useState(false);
+  const [isAwarding, setIsAwarding] = useState(false);
   const queryClient = useQueryClient();
-
-  const awardPointsMutation = useMutation({
-    mutationFn: (data) => base44.entities.UserPoints.create(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['userPoints'] });
-      setShowPoints(true);
-      setTimeout(() => setShowPoints(false), 3000);
-    }
-  });
 
   const currentCard = shuffledCards[currentIndex];
 
@@ -46,13 +37,24 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
   };
 
   const handleMastered = async (mastered) => {
+    if (isAwarding) return;
+    
     if (mastered && onMastered) {
-      await awardPointsMutation.mutateAsync({
-        action_type: 'flashcard_mastered',
-        points_earned: POINTS.FLASHCARD_MASTERED,
-        related_id: currentCard.id
-      });
-      onMastered(currentCard.id, mastered);
+      setIsAwarding(true);
+      try {
+        const result = await awardPointsSafely('flashcard_mastered', currentCard.id);
+        
+        if (result.success) {
+          queryClient.invalidateQueries({ queryKey: ['userPoints'] });
+          setShowPoints(true);
+          setTimeout(() => setShowPoints(false), 3000);
+        }
+        onMastered(currentCard.id, mastered);
+      } catch (e) {
+        console.error('Failed to award points:', e);
+      } finally {
+        setIsAwarding(false);
+      }
     } else if (onMastered) {
       onMastered(currentCard.id, mastered);
     }

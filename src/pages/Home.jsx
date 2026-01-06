@@ -4,8 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import PointsDisplay from '@/components/gamification/PointsDisplay';
 
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
@@ -56,6 +57,11 @@ export default function Home() {
     queryFn: () => base44.entities.FlashcardProgress.list()
   });
 
+  const { data: userPoints = [] } = useQuery({
+    queryKey: ['userPoints'],
+    queryFn: () => base44.entities.UserPoints.list()
+  });
+
   // Calculate overall progress
   const totalLessons = curriculumData.reduce((acc, week) => acc + week.topics.length, 0);
   const completedLessons = studyProgress.filter(p => p.completed).length;
@@ -86,6 +92,8 @@ export default function Home() {
   const bestScore = quizScores.length > 0 
     ? Math.max(...quizScores.map(s => s.score))
     : null;
+
+  const totalPoints = userPoints.reduce((sum, p) => sum + p.points_earned, 0);
 
   const stats = {
     lessonsCompleted: completedLessons,
@@ -125,12 +133,15 @@ export default function Home() {
           </div>
           
           <div className="flex items-center gap-2 flex-wrap">
-            <Link to={createPageUrl('PracticeExams')}>
-              <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
-                <BookOpen className="w-4 h-4 mr-2" />
-                Practice Exams
-              </Button>
-            </Link>
+                  <Link to={createPageUrl('Achievements')}>
+                    <PointsDisplay points={totalPoints} />
+                  </Link>
+                  <Link to={createPageUrl('PracticeExams')}>
+                    <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                      <BookOpen className="w-4 h-4 mr-2" />
+                      Practice Exams
+                    </Button>
+                  </Link>
             <Link to={createPageUrl('CrisisMode')}>
               <Button className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                 <AlertTriangle className="w-4 h-4 mr-2" />

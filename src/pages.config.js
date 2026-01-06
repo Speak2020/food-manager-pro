@@ -10,6 +10,7 @@ import CrisisMode from './pages/CrisisMode';
 import SanitationStation from './pages/SanitationStation';
 import Landing from './pages/Landing';
 import PracticeExams from './pages/PracticeExams';
+import Achievements from './pages/Achievements';
 
 
 export const PAGES = {
@@ -25,6 +26,7 @@ export const PAGES = {
     "SanitationStation": SanitationStation,
     "Landing": Landing,
     "PracticeExams": PracticeExams,
+    "Achievements": Achievements,
 }
 
 export const pagesConfig = {

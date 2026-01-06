@@ -1,11 +1,36 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, BookOpen, ChevronRight } from 'lucide-react';
+import { Check, BookOpen, ChevronRight, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { POINTS } from '@/components/gamification/pointsConfig';
 
 export default function LessonContent({ topic, isCompleted, onComplete }) {
   const [showContent, setShowContent] = useState(true);
+  const [showPoints, setShowPoints] = useState(false);
+  const queryClient = useQueryClient();
+
+  const awardPointsMutation = useMutation({
+    mutationFn: (data) => base44.entities.UserPoints.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['userPoints'] });
+      setShowPoints(true);
+      setTimeout(() => setShowPoints(false), 3000);
+    }
+  });
+
+  const handleComplete = async () => {
+    if (!isCompleted) {
+      await awardPointsMutation.mutateAsync({
+        action_type: 'lesson_complete',
+        points_earned: POINTS.LESSON_COMPLETE,
+        related_id: topic.id
+      });
+    }
+    onComplete(topic.id);
+  };
 
   return (
     <motion.div
@@ -46,8 +71,18 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
 
             {!isCompleted && (
               <div className="mt-6 pt-4 border-t border-slate-100">
+                {showPoints && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mb-3 flex items-center justify-center gap-2 bg-amber-400 border-2 border-black px-4 py-2"
+                  >
+                    <Zap className="w-4 h-4" />
+                    <span className="font-bold">+{POINTS.LESSON_COMPLETE} points!</span>
+                  </motion.div>
+                )}
                 <Button 
-                  onClick={() => onComplete(topic.id)}
+                  onClick={handleComplete}
                   className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
                 >
                   <Check className="w-4 h-4 mr-2" />

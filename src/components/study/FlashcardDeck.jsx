@@ -1,12 +1,26 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Check, X, ChevronLeft, ChevronRight, Shuffle } from 'lucide-react';
+import { RotateCcw, Check, X, ChevronLeft, ChevronRight, Shuffle, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { POINTS } from '@/components/gamification/pointsConfig';
 
 export default function FlashcardDeck({ cards, category, onMastered }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [shuffledCards, setShuffledCards] = useState(cards);
+  const [showPoints, setShowPoints] = useState(false);
+  const queryClient = useQueryClient();
+
+  const awardPointsMutation = useMutation({
+    mutationFn: (data) => base44.entities.UserPoints.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['userPoints'] });
+      setShowPoints(true);
+      setTimeout(() => setShowPoints(false), 3000);
+    }
+  });
 
   const currentCard = shuffledCards[currentIndex];
 
@@ -31,8 +45,15 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
     setIsFlipped(false);
   };
 
-  const handleMastered = (mastered) => {
-    if (onMastered) {
+  const handleMastered = async (mastered) => {
+    if (mastered && onMastered) {
+      await awardPointsMutation.mutateAsync({
+        action_type: 'flashcard_mastered',
+        points_earned: POINTS.FLASHCARD_MASTERED,
+        related_id: currentCard.id
+      });
+      onMastered(currentCard.id, mastered);
+    } else if (onMastered) {
       onMastered(currentCard.id, mastered);
     }
     handleNext();
@@ -47,6 +68,17 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
 
   return (
     <div className="flex flex-col items-center">
+      {showPoints && (
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-4 flex items-center gap-2 bg-amber-400 border-2 border-black px-4 py-2"
+        >
+          <Zap className="w-5 h-5" />
+          <span className="font-bold">+{POINTS.FLASHCARD_MASTERED} points!</span>
+        </motion.div>
+      )}
+      
       {/* Progress indicator */}
       <div className="flex items-center gap-2 mb-6">
         {shuffledCards.map((_, idx) => (

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { POINTS } from '@/components/gamification/pointsConfig';
 import { 
   Clock, AlertTriangle, CheckCircle, XCircle, 
   ChevronRight, ChevronLeft, Trophy
@@ -61,6 +62,15 @@ export default function ExamSession({ questions, examType, domain, onComplete })
       time_taken_seconds: timeTaken,
       passed
     });
+
+    // Award points if passed
+    if (passed) {
+      await base44.entities.UserPoints.create({
+        action_type: 'exam_passed',
+        points_earned: POINTS.EXAM_PASSED,
+        related_id: `exam_${Date.now()}`
+      });
+    }
 
     setShowResults(true);
 

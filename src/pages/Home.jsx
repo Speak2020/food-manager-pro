@@ -155,6 +155,12 @@ export default function Home() {
                   <Link to={createPageUrl('Achievements')}>
                     <PointsDisplay points={totalPoints} />
                   </Link>
+                  <Link to={createPageUrl('AIAssistant')}>
+                    <Button className="bg-purple-500 hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                      <Zap className="w-4 h-4 mr-2" />
+                      AI Assistant
+                    </Button>
+                  </Link>
                   <Link to={createPageUrl('PracticeExams')}>
                     <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                       <BookOpen className="w-4 h-4 mr-2" />

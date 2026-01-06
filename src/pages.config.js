@@ -11,6 +11,7 @@ import StaffHealth from './pages/StaffHealth';
 import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import WeekDetail from './pages/WeekDetail';
+import AIAssistant from './pages/AIAssistant';
 import __Layout from './Layout.jsx';
 
 
@@ -28,6 +29,7 @@ export const PAGES = {
     "TCSTracker": TCSTracker,
     "TempChecker": TempChecker,
     "WeekDetail": WeekDetail,
+    "AIAssistant": AIAssistant,
 }
 
 export const pagesConfig = {

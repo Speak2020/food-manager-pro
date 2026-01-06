@@ -1,0 +1,394 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { 
+  ArrowLeft, Sparkles, BookOpen, Brain, TrendingDown,
+  Loader2, Copy, Check
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { curriculumData } from '@/components/curriculum/curriculumData';
+import ReactMarkdown from 'react-markdown';
+
+export default function AIAssistant() {
+  const [activeMode, setActiveMode] = useState('notes');
+  const [input, setInput] = useState('');
+  const [output, setOutput] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const { data: quizScores = [] } = useQuery({
+    queryKey: ['quizScores'],
+    queryFn: () => base44.entities.QuizScore.list()
+  });
+
+  const { data: practiceExams = [] } = useQuery({
+    queryKey: ['practiceExams'],
+    queryFn: () => base44.entities.PracticeExam.list()
+  });
+
+  const { data: studyProgress = [] } = useQuery({
+    queryKey: ['studyProgress'],
+    queryFn: () => base44.entities.StudyProgress.list()
+  });
+
+  const getWeakTopics = () => {
+    const weekScores = {};
+    quizScores.forEach(q => {
+      if (!weekScores[q.week_number] || weekScores[q.week_number] > q.score) {
+        weekScores[q.week_number] = q.score;
+      }
+    });
+
+    const weakWeeks = Object.entries(weekScores)
+      .filter(([_, score]) => score < 75)
+      .map(([week]) => parseInt(week));
+
+    return weakWeeks.map(weekNum => {
+      const week = curriculumData.find(w => w.week === weekNum);
+      return week ? { week: weekNum, title: week.title } : null;
+    }).filter(Boolean);
+  };
+
+  const generateStudyNotes = async () => {
+    if (!input.trim()) return;
+    
+    setIsGenerating(true);
+    setOutput('');
+    
+    try {
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `You are a ServSafe Manager Certification study assistant. Create comprehensive, well-organized study notes from this lesson content. Format with clear headings, bullet points, and key takeaways.
+
+Lesson Content:
+${input}
+
+Create study notes that:
+- Highlight the most critical information
+- Use clear formatting with headers and bullets
+- Include key terms and definitions
+- Add memory aids where helpful
+- End with 3-5 key takeaways`,
+        add_context_from_internet: false
+      });
+      
+      setOutput(result);
+    } catch (e) {
+      setOutput('Error generating notes. Please try again.');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const summarizeConcept = async () => {
+    if (!input.trim()) return;
+    
+    setIsGenerating(true);
+    setOutput('');
+    
+    try {
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `You are a ServSafe Manager Certification study assistant. Summarize this food safety concept in a clear, concise way that's easy to remember for the exam.
+
+Concept:
+${input}
+
+Provide:
+- A 2-3 sentence summary
+- Why it matters for food safety
+- A simple memory trick or acronym if applicable
+- Related exam topics`,
+        add_context_from_internet: false
+      });
+      
+      setOutput(result);
+    } catch (e) {
+      setOutput('Error generating summary. Please try again.');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const generatePersonalizedFlashcards = async () => {
+    const weakTopics = getWeakTopics();
+    
+    if (weakTopics.length === 0) {
+      setOutput('Great job! No weak areas detected. You\'re performing well across all topics!');
+      return;
+    }
+
+    setIsGenerating(true);
+    setOutput('');
+    
+    try {
+      const topicsText = weakTopics.map(t => `Week ${t.week}: ${t.title}`).join('\n');
+      
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `You are a ServSafe Manager Certification study assistant. Based on the user's weak performance in these topics, generate 10 targeted flashcards to help them improve.
+
+Weak Topics:
+${topicsText}
+
+For each flashcard, provide:
+- Front: A clear question or term
+- Back: A concise, accurate answer with key details
+
+Format each as:
+**Q: [Question]**
+A: [Answer]
+
+Focus on the most critical exam-relevant information for these topics.`,
+        add_context_from_internet: false
+      });
+      
+      setOutput(result);
+    } catch (e) {
+      setOutput('Error generating flashcards. Please try again.');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(output);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-sky-100">
+      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-6xl mx-auto px-4 py-4">
+          <Link 
+            to={createPageUrl('Home')}
+            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Dashboard
+          </Link>
+          
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <Sparkles className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-slate-800">AI Study Assistant</h1>
+              <p className="text-sm text-slate-500">Personalized study materials powered by AI</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        <Tabs value={activeMode} onValueChange={setActiveMode}>
+          <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <TabsTrigger 
+              value="notes" 
+              className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
+            >
+              <BookOpen className="w-4 h-4 mr-2" />
+              Study Notes
+            </TabsTrigger>
+            <TabsTrigger 
+              value="summarize" 
+              className="data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold"
+            >
+              <Brain className="w-4 h-4 mr-2" />
+              Summarize
+            </TabsTrigger>
+            <TabsTrigger 
+              value="flashcards" 
+              className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
+            >
+              <TrendingDown className="w-4 h-4 mr-2" />
+              Weak Topics
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="notes">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <h2 className="font-bold text-lg mb-4">Paste Lesson Content</h2>
+                <Textarea
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Paste any lesson content here, and I'll create organized study notes for you..."
+                  className="min-h-[300px] border-2 border-black mb-4"
+                />
+                <Button
+                  onClick={generateStudyNotes}
+                  disabled={isGenerating || !input.trim()}
+                  className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
+                >
+                  {isGenerating ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Generate Study Notes
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-bold text-lg">Your Study Notes</h2>
+                  {output && (
+                    <Button
+                      onClick={handleCopy}
+                      size="sm"
+                      variant="outline"
+                      className="border-2 border-black"
+                    >
+                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    </Button>
+                  )}
+                </div>
+                <div className="min-h-[300px] max-h-[500px] overflow-y-auto prose prose-sm max-w-none">
+                  {isGenerating ? (
+                    <div className="flex items-center justify-center h-[300px]">
+                      <Loader2 className="w-8 h-8 animate-spin text-[#5B21B6]" />
+                    </div>
+                  ) : output ? (
+                    <ReactMarkdown>{output}</ReactMarkdown>
+                  ) : (
+                    <p className="text-slate-400 italic">Your generated notes will appear here...</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="summarize">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <h2 className="font-bold text-lg mb-4">Enter Food Safety Concept</h2>
+                <Textarea
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Enter a food safety concept or topic you want summarized (e.g., 'Two-stage cooling process', 'Big 6 pathogens', 'HACCP principles')..."
+                  className="min-h-[200px] border-2 border-black mb-4"
+                />
+                <Button
+                  onClick={summarizeConcept}
+                  disabled={isGenerating || !input.trim()}
+                  className="w-full bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
+                >
+                  {isGenerating ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Summarizing...
+                    </>
+                  ) : (
+                    <>
+                      <Brain className="w-4 h-4 mr-2" />
+                      Summarize Concept
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-bold text-lg">Summary</h2>
+                  {output && (
+                    <Button
+                      onClick={handleCopy}
+                      size="sm"
+                      variant="outline"
+                      className="border-2 border-black"
+                    >
+                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    </Button>
+                  )}
+                </div>
+                <div className="min-h-[200px] max-h-[500px] overflow-y-auto prose prose-sm max-w-none">
+                  {isGenerating ? (
+                    <div className="flex items-center justify-center h-[200px]">
+                      <Loader2 className="w-8 h-8 animate-spin text-sky-400" />
+                    </div>
+                  ) : output ? (
+                    <ReactMarkdown>{output}</ReactMarkdown>
+                  ) : (
+                    <p className="text-slate-400 italic">Your summary will appear here...</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="flashcards">
+            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-6">
+              <h2 className="font-bold text-lg mb-4">Personalized Flashcards</h2>
+              <p className="text-slate-600 mb-6">
+                Based on your quiz scores and practice exams, I'll generate custom flashcards for topics where you need more practice.
+              </p>
+              
+              {getWeakTopics().length > 0 && (
+                <div className="mb-6 p-4 bg-amber-50 border-2 border-amber-300">
+                  <h3 className="font-bold mb-2">Areas for Improvement:</h3>
+                  <ul className="list-disc list-inside space-y-1">
+                    {getWeakTopics().map(topic => (
+                      <li key={topic.week} className="text-sm">
+                        Week {topic.week}: {topic.title}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <Button
+                onClick={generatePersonalizedFlashcards}
+                disabled={isGenerating}
+                className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
+              >
+                {isGenerating ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Generating Flashcards...
+                  </>
+                ) : (
+                  <>
+                    <TrendingDown className="w-4 h-4 mr-2" />
+                    Generate Personalized Flashcards
+                  </>
+                )}
+              </Button>
+            </div>
+
+            {output && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-bold text-lg">Your Custom Flashcards</h2>
+                  <Button
+                    onClick={handleCopy}
+                    size="sm"
+                    variant="outline"
+                    className="border-2 border-black"
+                  >
+                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  </Button>
+                </div>
+                <div className="prose prose-sm max-w-none">
+                  <ReactMarkdown>{output}</ReactMarkdown>
+                </div>
+              </motion.div>
+            )}
+          </TabsContent>
+        </Tabs>
+      </main>
+    </div>
+  );
+}

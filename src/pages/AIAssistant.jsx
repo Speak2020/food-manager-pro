@@ -5,7 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
-  ArrowLeft, Sparkles, BookOpen, Brain, TrendingDown,
+  ArrowLeft, Sparkles, BookOpen, Brain, TrendingDown, MessageCircle,
   Loader2, Copy, Check
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -13,9 +13,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { curriculumData } from '@/components/curriculum/curriculumData';
 import ReactMarkdown from 'react-markdown';
+import ChatInterface from '@/components/chat/ChatInterface';
 
 export default function AIAssistant() {
-  const [activeMode, setActiveMode] = useState('notes');
+  const [activeMode, setActiveMode] = useState('chat');
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
@@ -187,6 +188,13 @@ Focus on the most critical exam-relevant information for these topics.`,
         <Tabs value={activeMode} onValueChange={setActiveMode}>
           <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <TabsTrigger 
+              value="chat" 
+              className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
+            >
+              <MessageCircle className="w-4 h-4 mr-2" />
+              Study Buddy
+            </TabsTrigger>
+            <TabsTrigger 
               value="notes" 
               className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
             >
@@ -208,6 +216,10 @@ Focus on the most critical exam-relevant information for these topics.`,
               Weak Topics
             </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="chat">
+            <ChatInterface agentName="study_buddy" />
+          </TabsContent>
 
           <TabsContent value="notes">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

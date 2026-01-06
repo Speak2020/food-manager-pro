@@ -361,17 +361,17 @@ export default function Landing() {
                 ))}
               </div>
             </div>
-            </div>
-            </div>
-            </section>
+          </div>
+        </div>
+      </section>
 
-            {/* Visual Tools Showcase */}
-            <section className="bg-gradient-to-br from-sky-100 to-purple-100 border-b-4 border-black py-16">
-            <div className="max-w-7xl mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-12">
+      {/* Visual Tools Showcase */}
+      <section className="bg-gradient-to-br from-sky-100 to-purple-100 border-b-4 border-black py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-12">
             Real Kitchen, Real Tools
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <img 
                 src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80"
@@ -405,38 +405,37 @@ export default function Landing() {
                 <p className="text-sm text-slate-600">Study alongside aspiring managers from around the world</p>
               </div>
             </div>
-            </div>
-            </div>
-            </section>
+          </div>
+        </div>
+      </section>
 
-            {/* Features Details */}
-            <section className="bg-white border-y-4 border-black py-16">
-            <div className="max-w-7xl mx-auto px-4">
-            <div className="bg-sky-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-              <div className="space-y-6">
-                <div className="bg-white border-2 border-black p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Clock className="w-5 h-5 text-[#5B21B6]" />
-                    <p className="font-bold">5-Week Curriculum</p>
-                  </div>
-                  <p className="text-sm text-slate-600">Structured study plan from basics to certification</p>
+      {/* Features Details */}
+      <section className="bg-white border-y-4 border-black py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="bg-sky-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <div className="space-y-6">
+              <div className="bg-white border-2 border-black p-4">
+                <div className="flex items-center gap-3 mb-2">
+                  <Clock className="w-5 h-5 text-[#5B21B6]" />
+                  <p className="font-bold">5-Week Curriculum</p>
                 </div>
-                
-                <div className="bg-white border-2 border-black p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Brain className="w-5 h-5 text-[#5B21B6]" />
-                    <p className="font-bold">Interactive Quizzes</p>
-                  </div>
-                  <p className="text-sm text-slate-600">Test your knowledge before the real exam</p>
+                <p className="text-sm text-slate-600">Structured study plan from basics to certification</p>
+              </div>
+              
+              <div className="bg-white border-2 border-black p-4">
+                <div className="flex items-center gap-3 mb-2">
+                  <Brain className="w-5 h-5 text-[#5B21B6]" />
+                  <p className="font-bold">Interactive Quizzes</p>
                 </div>
-                
-                <div className="bg-white border-2 border-black p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Wifi className="w-5 h-5 text-[#5B21B6]" />
-                    <p className="font-bold">Offline Access</p>
-                  </div>
-                  <p className="text-sm text-slate-600">All guides work without internet connection</p>
+                <p className="text-sm text-slate-600">Test your knowledge before the real exam</p>
+              </div>
+              
+              <div className="bg-white border-2 border-black p-4">
+                <div className="flex items-center gap-3 mb-2">
+                  <Wifi className="w-5 h-5 text-[#5B21B6]" />
+                  <p className="font-bold">Offline Access</p>
                 </div>
+                <p className="text-sm text-slate-600">All guides work without internet connection</p>
               </div>
             </div>
           </div>

@@ -8,6 +8,7 @@ import {
   ArrowLeft, Trophy, Award, Star, Target, Shield,
   BookOpen, Brain, Lightbulb, CheckCircle, Wifi, Zap, Medal
 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
 import BadgeNotification from '@/components/gamification/BadgeNotification';

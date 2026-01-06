@@ -1,3 +1,4 @@
+import AIAssistant from './pages/AIAssistant';
 import Achievements from './pages/Achievements';
 import CrisisMode from './pages/CrisisMode';
 import Flashcards from './pages/Flashcards';
@@ -11,11 +12,11 @@ import StaffHealth from './pages/StaffHealth';
 import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import WeekDetail from './pages/WeekDetail';
-import AIAssistant from './pages/AIAssistant';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
+    "AIAssistant": AIAssistant,
     "Achievements": Achievements,
     "CrisisMode": CrisisMode,
     "Flashcards": Flashcards,
@@ -29,7 +30,6 @@ export const PAGES = {
     "TCSTracker": TCSTracker,
     "TempChecker": TempChecker,
     "WeekDetail": WeekDetail,
-    "AIAssistant": AIAssistant,
 }
 
 export const pagesConfig = {

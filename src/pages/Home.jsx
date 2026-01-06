@@ -101,35 +101,6 @@ export default function Home() {
     queryFn: () => base44.entities.UserBadge.list()
   });
 
-  const { data: leaderboard = [] } = useQuery({
-    queryKey: ['leaderboard-preview'],
-    queryFn: async () => {
-      const allUsers = await base44.entities.User.list();
-      const allPoints = await base44.entities.UserPoints.list();
-      
-      const userScores = {};
-      allPoints.forEach(point => {
-        if (!userScores[point.created_by]) {
-          userScores[point.created_by] = 0;
-        }
-        userScores[point.created_by] += (point.points_earned || 0);
-      });
-
-      return allUsers
-        .map(u => ({
-          email: u.email,
-          name: u.full_name,
-          points: userScores[u.email] || 0
-        }))
-        .sort((a, b) => {
-          if (b.points !== a.points) return b.points - a.points;
-          return (a.name || '').localeCompare(b.name || '');
-        })
-        .slice(0, 5);
-    },
-    staleTime: 5 * 60 * 1000
-  });
-
   const { data: earnedBadges = [] } = useQuery({
     queryKey: ['userBadges'],
     queryFn: () => base44.entities.UserBadge.list()

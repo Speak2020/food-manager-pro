@@ -39,10 +39,10 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
   };
 
   const categoryColors = {
-    pathogens: "from-red-500 to-rose-600",
-    temperatures: "from-orange-500 to-amber-600",
-    procedures: "from-blue-500 to-cyan-600",
-    definitions: "from-purple-500 to-indigo-600"
+    pathogens: "bg-[#5B21B6]",
+    temperatures: "bg-sky-400",
+    procedures: "bg-sky-400",
+    definitions: "bg-[#5B21B6]"
   };
 
   return (
@@ -72,7 +72,7 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
         >
           {/* Front */}
           <div 
-            className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${categoryColors[category]} p-6 flex flex-col items-center justify-center text-white shadow-xl backface-hidden`}
+            className={`absolute inset-0 ${categoryColors[category]} ${category === 'temperatures' || category === 'procedures' ? 'text-black' : 'text-white'} p-6 flex flex-col items-center justify-center border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] backface-hidden`}
             style={{ backfaceVisibility: 'hidden' }}
           >
             <p className="text-xs uppercase tracking-wider mb-4 opacity-70">{category}</p>
@@ -82,7 +82,7 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
 
           {/* Back */}
           <div 
-            className="absolute inset-0 rounded-2xl bg-white p-6 flex flex-col items-center justify-center shadow-xl border-2 border-slate-200"
+            className="absolute inset-0 bg-white p-6 flex flex-col items-center justify-center border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             <p className="text-slate-600 text-center leading-relaxed">{currentCard?.back}</p>
@@ -97,8 +97,7 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
         </Button>
         
         <Button 
-          variant="outline" 
-          className="text-red-500 border-red-200 hover:bg-red-50"
+          className="bg-white text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
           onClick={() => handleMastered(false)}
         >
           <X className="w-4 h-4 mr-2" />
@@ -106,7 +105,7 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
         </Button>
         
         <Button 
-          className="bg-green-500 hover:bg-green-600"
+          className="bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
           onClick={() => handleMastered(true)}
         >
           <Check className="w-4 h-4 mr-2" />

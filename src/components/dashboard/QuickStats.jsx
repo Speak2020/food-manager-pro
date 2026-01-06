@@ -33,10 +33,10 @@ export default function QuickStats({ stats }) {
   ];
 
   const colorMap = {
-    teal: "bg-teal-100 text-teal-600",
-    purple: "bg-purple-100 text-purple-600",
-    amber: "bg-amber-100 text-amber-600",
-    blue: "bg-blue-100 text-blue-600"
+    teal: "bg-[#5B21B6] text-white",
+    purple: "bg-[#5B21B6] text-white",
+    amber: "bg-sky-400 text-black",
+    blue: "bg-sky-400 text-black"
   };
 
   return (
@@ -47,9 +47,9 @@ export default function QuickStats({ stats }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.1 }}
-          className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100"
+          className="bg-white border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
         >
-          <div className={`w-10 h-10 rounded-xl ${colorMap[item.color]} flex items-center justify-center mb-3`}>
+          <div className={`w-10 h-10 ${colorMap[item.color]} border-2 border-black flex items-center justify-center mb-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]`}>
             <item.icon className="w-5 h-5" />
           </div>
           <div className="text-2xl font-bold text-slate-800">

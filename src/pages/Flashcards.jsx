@@ -22,10 +22,10 @@ const categories = [
 ];
 
 const colorStyles = {
-  red: { bg: 'bg-red-100', text: 'text-red-600', border: 'border-red-200' },
-  orange: { bg: 'bg-orange-100', text: 'text-orange-600', border: 'border-orange-200' },
-  blue: { bg: 'bg-blue-100', text: 'text-blue-600', border: 'border-blue-200' },
-  purple: { bg: 'bg-purple-100', text: 'text-purple-600', border: 'border-purple-200' }
+  red: { bg: 'bg-[#5B21B6]', text: 'text-white', border: 'border-black border-4' },
+  orange: { bg: 'bg-sky-400', text: 'text-black', border: 'border-black border-4' },
+  blue: { bg: 'bg-sky-400', text: 'text-black', border: 'border-black border-4' },
+  purple: { bg: 'bg-[#5B21B6]', text: 'text-white', border: 'border-black border-4' }
 };
 
 export default function Flashcards() {
@@ -112,8 +112,8 @@ export default function Flashcards() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50">
-      <header className="bg-white border-b border-slate-100">
+    <div className="min-h-screen bg-sky-100">
+      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <Link 
             to={createPageUrl('Home')}
@@ -124,7 +124,7 @@ export default function Flashcards() {
           </Link>
           
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
+            <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <Brain className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -150,22 +150,22 @@ export default function Flashcards() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`p-6 rounded-2xl border-2 ${style.border} ${style.bg} text-left hover:shadow-lg transition-all hover:scale-[1.02]`}
+                className={`p-6 ${style.border} ${style.bg} text-left hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
               >
                 <div className="flex items-start justify-between mb-4">
-                  <div className={`w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm`}>
-                    <category.icon className={`w-6 h-6 ${style.text}`} />
+                  <div className={`w-12 h-12 bg-white flex items-center justify-center border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]`}>
+                    <category.icon className={`w-6 h-6 text-black`} />
                   </div>
                   {progress === 100 && (
-                    <Badge className="bg-green-500 text-white">
+                    <Badge className="bg-sky-400 text-black border-2 border-black font-bold">
                       <CheckCircle className="w-3 h-3 mr-1" />
                       Mastered
                     </Badge>
                   )}
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-800 mb-1">{category.name}</h3>
-                <p className="text-sm text-slate-500 mb-4">{cards.length} cards</p>
+                <h3 className={`text-lg font-bold mb-1 ${style.text}`}>{category.name}</h3>
+                <p className={`text-sm mb-4 ${style.text}`}>{cards.length} cards</p>
 
                 <div className="flex items-center justify-between">
                   <div className="text-sm">
@@ -189,12 +189,12 @@ export default function Flashcards() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="mt-8 p-6 bg-white rounded-2xl shadow-sm border border-slate-100"
+          className="mt-8 p-6 bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
         >
           <h3 className="font-bold text-slate-800 mb-4">Overall Progress</h3>
           <div className="flex items-center gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">
+              <div className="text-3xl font-bold text-[#5B21B6]">
                 {flashcardProgress.filter(p => p.mastered).length}
               </div>
               <div className="text-sm text-slate-500">Cards Mastered</div>
@@ -206,7 +206,7 @@ export default function Flashcards() {
               <div className="text-sm text-slate-500">Total Cards</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-amber-600">
+              <div className="text-3xl font-bold text-sky-600">
                 {flashcardProgress.reduce((sum, p) => sum + (p.times_reviewed || 0), 0)}
               </div>
               <div className="text-sm text-slate-500">Total Reviews</div>

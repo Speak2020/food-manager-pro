@@ -83,12 +83,12 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-teal-50">
+    <div className="min-h-screen bg-sky-100">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-sm border-b border-slate-100 sticky top-0 z-50">
+      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <ChefHat className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -99,13 +99,13 @@ export default function Home() {
           
           <div className="flex items-center gap-3">
             <Link to={createPageUrl('Flashcards')}>
-              <Button variant="ghost" size="sm">
+              <Button className="bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                 <Brain className="w-4 h-4 mr-2" />
                 Flashcards
               </Button>
             </Link>
             <Link to={createPageUrl('Resources')}>
-              <Button variant="ghost" size="sm">
+              <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                 <Lightbulb className="w-4 h-4 mr-2" />
                 Resources
               </Button>
@@ -121,9 +121,9 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <div className="bg-gradient-to-r from-teal-600 to-emerald-600 rounded-3xl p-6 md:p-8 text-white relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full transform translate-x-20 -translate-y-20" />
-            <div className="absolute bottom-0 left-0 w-40 h-40 bg-white/10 rounded-full transform -translate-x-10 translate-y-10" />
+          <div className="bg-[#5B21B6] border-4 border-black p-6 md:p-8 text-white relative overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-sky-400/20 transform translate-x-20 -translate-y-20" />
+            <div className="absolute bottom-0 left-0 w-40 h-40 bg-sky-400/20 transform -translate-x-10 translate-y-10" />
             
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-6">
               <ProgressRing progress={overallProgress} size={140} strokeWidth={10} color="teal" />
@@ -141,7 +141,7 @@ export default function Home() {
                 </p>
                 
                 <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)}>
-                  <Button className="bg-white text-teal-600 hover:bg-teal-50">
+                  <Button className="bg-sky-400 text-black hover:bg-sky-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold">
                     {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
@@ -168,8 +168,8 @@ export default function Home() {
           transition={{ delay: 0.2 }}
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">
-              <GraduationCap className="w-5 h-5 text-slate-600" />
+            <div className="w-10 h-10 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <GraduationCap className="w-5 h-5 text-black" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-slate-800">Weekly Modules</h2>
@@ -204,20 +204,20 @@ export default function Home() {
           className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           <Link to={createPageUrl('Flashcards')}>
-            <div className="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl p-6 text-white hover:shadow-lg transition-all hover:scale-[1.02]">
+            <div className="bg-[#5B21B6] border-4 border-black p-6 text-white hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <Brain className="w-10 h-10 mb-3" />
               <h3 className="text-xl font-bold mb-1">Practice Flashcards</h3>
-              <p className="text-purple-100 text-sm">
+              <p className="text-white/80 text-sm">
                 {totalCards} cards across 4 categories
               </p>
             </div>
           </Link>
           
           <Link to={createPageUrl('Resources')}>
-            <div className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-6 text-white hover:shadow-lg transition-all hover:scale-[1.02]">
+            <div className="bg-sky-400 border-4 border-black p-6 text-black hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <Lightbulb className="w-10 h-10 mb-3" />
               <h3 className="text-xl font-bold mb-1">Study Resources</h3>
-              <p className="text-amber-100 text-sm">
+              <p className="text-black/70 text-sm">
                 Infographics, checklists, and quick references
               </p>
             </div>

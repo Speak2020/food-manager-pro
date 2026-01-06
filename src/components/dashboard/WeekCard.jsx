@@ -15,39 +15,39 @@ const iconMap = {
 
 const colorStyles = {
   teal: {
-    bg: "bg-teal-50",
-    border: "border-teal-200",
-    icon: "bg-teal-500",
-    text: "text-teal-700",
-    badge: "bg-teal-100 text-teal-700"
+    bg: "bg-white",
+    border: "border-black border-4",
+    icon: "bg-[#5B21B6]",
+    text: "text-[#5B21B6]",
+    badge: "bg-[#5B21B6] text-white border-2 border-black"
   },
   blue: {
-    bg: "bg-blue-50",
-    border: "border-blue-200",
-    icon: "bg-blue-500",
-    text: "text-blue-700",
-    badge: "bg-blue-100 text-blue-700"
+    bg: "bg-white",
+    border: "border-black border-4",
+    icon: "bg-sky-400",
+    text: "text-sky-600",
+    badge: "bg-sky-400 text-black border-2 border-black"
   },
   green: {
-    bg: "bg-emerald-50",
-    border: "border-emerald-200",
-    icon: "bg-emerald-500",
-    text: "text-emerald-700",
-    badge: "bg-emerald-100 text-emerald-700"
+    bg: "bg-white",
+    border: "border-black border-4",
+    icon: "bg-[#5B21B6]",
+    text: "text-[#5B21B6]",
+    badge: "bg-[#5B21B6] text-white border-2 border-black"
   },
   orange: {
-    bg: "bg-amber-50",
-    border: "border-amber-200",
-    icon: "bg-amber-500",
-    text: "text-amber-700",
-    badge: "bg-amber-100 text-amber-700"
+    bg: "bg-white",
+    border: "border-black border-4",
+    icon: "bg-sky-400",
+    text: "text-sky-600",
+    badge: "bg-sky-400 text-black border-2 border-black"
   },
   purple: {
-    bg: "bg-purple-50",
-    border: "border-purple-200",
-    icon: "bg-purple-500",
-    text: "text-purple-700",
-    badge: "bg-purple-100 text-purple-700"
+    bg: "bg-white",
+    border: "border-black border-4",
+    icon: "bg-[#5B21B6]",
+    text: "text-[#5B21B6]",
+    badge: "bg-[#5B21B6] text-white border-2 border-black"
   }
 };
 
@@ -66,9 +66,9 @@ export default function WeekCard({ week, progress, isUnlocked = true, index }) {
         to={isUnlocked ? createPageUrl(`WeekDetail?week=${week.week}`) : "#"}
         className={`block ${!isUnlocked && 'cursor-not-allowed'}`}
       >
-        <div className={`p-5 rounded-2xl border-2 transition-all duration-300 ${styles.bg} ${styles.border} ${isUnlocked ? 'hover:shadow-lg hover:scale-[1.02]' : 'opacity-60'}`}>
+        <div className={`p-5 transition-all duration-300 ${styles.bg} ${styles.border} ${isUnlocked ? 'hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' : 'opacity-60'}`}>
           <div className="flex items-start gap-4">
-            <div className={`w-12 h-12 rounded-xl ${styles.icon} flex items-center justify-center shadow-lg`}>
+            <div className={`w-12 h-12 ${styles.icon} flex items-center justify-center border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]`}>
               {isComplete ? (
                 <CheckCircle className="w-6 h-6 text-white" />
               ) : !isUnlocked ? (
@@ -101,9 +101,9 @@ export default function WeekCard({ week, progress, isUnlocked = true, index }) {
                   <span className="text-xs text-slate-500">Progress</span>
                   <span className={`text-xs font-medium ${styles.text}`}>{Math.round(progress)}%</span>
                 </div>
-                <div className="h-2 bg-white rounded-full overflow-hidden">
+                <div className="h-2 bg-gray-200 border border-black overflow-hidden">
                   <motion.div
-                    className={`h-full ${styles.icon}`}
+                    className={`h-full ${styles.icon} border-r border-black`}
                     initial={{ width: 0 }}
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 0.8, delay: index * 0.1 + 0.3 }}

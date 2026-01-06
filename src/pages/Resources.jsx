@@ -121,8 +121,8 @@ export default function Resources() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-amber-50">
-      <header className="bg-white border-b border-slate-100">
+    <div className="min-h-screen bg-sky-100">
+      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <Link 
             to={createPageUrl('Home')}
@@ -133,7 +133,7 @@ export default function Resources() {
           </Link>
           
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+            <div className="w-12 h-12 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <Lightbulb className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -161,11 +161,11 @@ export default function Resources() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                   onClick={() => setSelectedInfographic(info.id)}
-                  className="p-6 bg-white rounded-2xl border border-slate-200 text-left hover:shadow-lg transition-all hover:scale-[1.02]"
+                  className="p-6 bg-white border-4 border-black text-left hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                      <info.icon className="w-6 h-6 text-amber-600" />
+                    <div className="w-12 h-12 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                      <info.icon className="w-6 h-6 text-black" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-slate-800">{info.name}</h3>
@@ -185,9 +185,9 @@ export default function Resources() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden"
+                  className="bg-white border-4 border-black overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 >
-                  <div className="bg-slate-800 text-white px-4 py-3">
+                  <div className="bg-[#5B21B6] text-white px-4 py-3 border-b-4 border-black">
                     <h3 className="font-semibold">{section.title}</h3>
                   </div>
                   <div className="p-4">
@@ -211,10 +211,10 @@ export default function Resources() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl border border-slate-200 p-6"
+                className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <FileText className="w-6 h-6 text-teal-600" />
+                  <FileText className="w-6 h-6 text-[#5B21B6]" />
                   <h3 className="font-semibold text-slate-800">Manager's Daily Checklist</h3>
                 </div>
                 <div className="space-y-2 text-sm">
@@ -243,7 +243,7 @@ export default function Resources() {
                 className="bg-white rounded-2xl border border-slate-200 p-6"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <FileText className="w-6 h-6 text-blue-600" />
+                  <FileText className="w-6 h-6 text-sky-500" />
                   <h3 className="font-semibold text-slate-800">Staff Hygiene Checklist</h3>
                 </div>
                 <div className="space-y-2 text-sm">

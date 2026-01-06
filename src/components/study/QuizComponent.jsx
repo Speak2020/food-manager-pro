@@ -58,8 +58,8 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
         animate={{ opacity: 1, scale: 1 }}
         className="text-center py-8"
       >
-        <div className={`w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center ${passed ? 'bg-green-100' : 'bg-amber-100'}`}>
-          <Trophy className={`w-10 h-10 ${passed ? 'text-green-600' : 'text-amber-600'}`} />
+        <div className={`w-20 h-20 mx-auto mb-6 flex items-center justify-center border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${passed ? 'bg-sky-400' : 'bg-white'}`}>
+          <Trophy className={`w-10 h-10 ${passed ? 'text-black' : 'text-gray-600'}`} />
         </div>
         
         <h2 className="text-2xl font-bold text-slate-800 mb-2">
@@ -70,7 +70,7 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
           You scored {finalScore}% ({answers.filter(a => a).length}/{questions.length} correct)
         </p>
 
-        <div className={`inline-block px-4 py-2 rounded-full text-sm font-medium mb-6 ${passed ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
+        <div className={`inline-block px-4 py-2 text-sm font-bold mb-6 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${passed ? 'bg-sky-400 text-black' : 'bg-white text-black'}`}>
           {passed ? 'Passing Score: 70%+ ✓' : 'Need 70% to pass'}
         </div>
 
@@ -109,16 +109,16 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
 
           <div className="space-y-3">
             {question?.options.map((option, index) => {
-              let bgColor = 'bg-white hover:bg-slate-50 border-slate-200';
+              let bgColor = 'bg-white hover:bg-gray-50 border-black border-4';
               
               if (showResult) {
                 if (index === question.correct) {
-                  bgColor = 'bg-green-50 border-green-500';
+                  bgColor = 'bg-sky-400 border-black border-4';
                 } else if (index === selectedAnswer && !isCorrect) {
-                  bgColor = 'bg-red-50 border-red-500';
+                  bgColor = 'bg-white border-black border-4';
                 }
               } else if (selectedAnswer === index) {
-                bgColor = 'bg-slate-100 border-slate-400';
+                bgColor = 'bg-gray-100 border-black border-4';
               }
 
               return (
@@ -126,7 +126,7 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
                   key={index}
                   onClick={() => handleSelect(index)}
                   disabled={showResult}
-                  className={`w-full p-4 rounded-xl border-2 text-left transition-all ${bgColor} ${!showResult && 'cursor-pointer'}`}
+                  className={`w-full p-4 text-left transition-all ${bgColor} ${!showResult && 'cursor-pointer'} shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]`}
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
@@ -150,9 +150,9 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`mt-4 p-4 rounded-xl ${isCorrect ? 'bg-green-50 border border-green-200' : 'bg-amber-50 border border-amber-200'}`}
+              className={`mt-4 p-4 border-4 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] ${isCorrect ? 'bg-sky-400' : 'bg-white'}`}
             >
-              <p className={`text-sm ${isCorrect ? 'text-green-700' : 'text-amber-700'}`}>
+              <p className={`text-sm font-medium ${isCorrect ? 'text-black' : 'text-gray-800'}`}>
                 {question.explanation}
               </p>
             </motion.div>
@@ -165,7 +165,7 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
               animate={{ opacity: 1 }}
               className="mt-6 flex justify-end"
             >
-              <Button onClick={handleNext} className="bg-slate-800 hover:bg-slate-700">
+              <Button onClick={handleNext} className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold">
                 {currentQuestion < questions.length - 1 ? 'Next Question' : 'See Results'}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>

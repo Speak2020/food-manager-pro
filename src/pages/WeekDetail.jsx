@@ -103,17 +103,17 @@ export default function WeekDetail() {
   }
 
   const colorStyles = {
-    teal: "from-teal-500 to-teal-600",
-    blue: "from-blue-500 to-blue-600",
-    green: "from-emerald-500 to-emerald-600",
-    orange: "from-amber-500 to-amber-600",
-    purple: "from-purple-500 to-purple-600"
+    teal: "bg-[#5B21B6]",
+    blue: "bg-sky-400",
+    green: "bg-[#5B21B6]",
+    orange: "bg-sky-400",
+    purple: "bg-[#5B21B6]"
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+    <div className="min-h-screen bg-sky-100">
       {/* Header */}
-      <header className={`bg-gradient-to-r ${colorStyles[weekData.color]} text-white`}>
+      <header className={`${colorStyles[weekData.color]} text-${weekData.color === 'blue' || weekData.color === 'orange' ? 'black' : 'white'} border-b-4 border-black`}>
         <div className="max-w-4xl mx-auto px-4 py-6">
           <Link 
             to={createPageUrl('Home')}
@@ -140,12 +140,12 @@ export default function WeekDetail() {
 
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="w-full justify-start mb-6 bg-white p-1 rounded-xl shadow-sm">
-            <TabsTrigger value="lessons" className="flex items-center gap-2">
+          <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <TabsTrigger value="lessons" className="flex items-center gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">
               <BookOpen className="w-4 h-4" />
               Lessons
             </TabsTrigger>
-            <TabsTrigger value="quiz" className="flex items-center gap-2">
+            <TabsTrigger value="quiz" className="flex items-center gap-2 data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold">
               <ClipboardList className="w-4 h-4" />
               Quiz
               {bestQuizScore !== null && (
@@ -154,7 +154,7 @@ export default function WeekDetail() {
                 </span>
               )}
             </TabsTrigger>
-            <TabsTrigger value="infographic" className="flex items-center gap-2">
+            <TabsTrigger value="infographic" className="flex items-center gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">
               <Image className="w-4 h-4" />
               Infographic
             </TabsTrigger>
@@ -187,7 +187,7 @@ export default function WeekDetail() {
                 <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-3" />
                 <h3 className="text-lg font-bold text-green-800 mb-2">All Lessons Complete!</h3>
                 <p className="text-green-600 mb-4">Ready to test your knowledge?</p>
-                <Button onClick={() => setActiveTab('quiz')} className="bg-green-600 hover:bg-green-700">
+                <Button onClick={() => setActiveTab('quiz')} className="bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold">
                   <PlayCircle className="w-4 h-4 mr-2" />
                   Take the Quiz
                 </Button>
@@ -196,7 +196,7 @@ export default function WeekDetail() {
           </TabsContent>
 
           <TabsContent value="quiz">
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <QuizComponent
                 questions={weekData.quizQuestions}
                 weekNumber={weekNum}
@@ -232,7 +232,7 @@ export default function WeekDetail() {
           
           {weekNum < 5 && (
             <Link to={createPageUrl(`WeekDetail?week=${weekNum + 1}`)}>
-              <Button className={`bg-gradient-to-r ${colorStyles[weekData.color]}`}>
+              <Button className={`${colorStyles[weekData.color]} ${weekData.color === 'blue' || weekData.color === 'orange' ? 'text-black' : 'text-white'} border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold`}>
                 Week {weekNum + 1}
                 <ChevronRight className="w-4 h-4 ml-2" />
               </Button>

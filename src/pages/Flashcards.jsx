@@ -39,15 +39,16 @@ export default function Flashcards() {
 
   const updateProgressMutation = useMutation({
     mutationFn: async ({ cardId, mastered }) => {
+      const { createWithOfflineSupport, updateWithOfflineSupport } = await import('@/components/utils/offlineSync');
       const existing = flashcardProgress.find(p => p.card_id === cardId);
       if (existing) {
-        return base44.entities.FlashcardProgress.update(existing.id, {
+        return updateWithOfflineSupport('FlashcardProgress', existing.id, {
           mastered,
           times_reviewed: (existing.times_reviewed || 0) + 1,
           last_reviewed: new Date().toISOString()
         });
       } else {
-        return base44.entities.FlashcardProgress.create({
+        return createWithOfflineSupport('FlashcardProgress', {
           card_id: cardId,
           category: selectedCategory,
           mastered,

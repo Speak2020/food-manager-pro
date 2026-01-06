@@ -30,7 +30,10 @@ export default function TCSTracker() {
   });
 
   const createItemMutation = useMutation({
-    mutationFn: (data) => base44.entities.TCSFood.create(data),
+    mutationFn: async (data) => {
+      const { createWithOfflineSupport } = await import('@/components/utils/offlineSync');
+      return createWithOfflineSupport('TCSFood', data);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tcsItems'] });
       setShowForm(false);
@@ -44,7 +47,14 @@ export default function TCSTracker() {
   });
 
   const deleteItemMutation = useMutation({
-    mutationFn: (id) => base44.entities.TCSFood.delete(id),
+    mutationFn: async (id) => {
+      const { queueMutation } = await import('@/components/utils/offlineSync');
+      if (!navigator.onLine) {
+        queueMutation('TCSFood', 'delete', { id });
+        return { id };
+      }
+      return base44.entities.TCSFood.delete(id);
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['tcsItems'] })
   });
 

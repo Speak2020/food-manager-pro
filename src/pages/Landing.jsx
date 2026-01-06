@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
   ChefHat, Shield, Brain, Clock, Wifi, CheckCircle, 
-  ThermometerSun, Users, Award, ArrowRight, LogIn
+  ThermometerSun, Users, Award, ArrowRight, LogIn, Trophy, Target, Zap, ClipboardList
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -39,34 +39,34 @@ export default function Landing() {
 
   const benefits = [
     {
-      icon: Shield,
-      title: 'Pass Your ServSafe Exam',
-      description: 'Comprehensive 5-week curriculum covering all essential food safety topics with proven study methods.'
+      icon: Brain,
+      title: 'Study Smarter, Not Harder',
+      description: 'Interactive flashcards, spaced repetition, and gamification turn boring memorization into an engaging experience.'
     },
     {
-      icon: Brain,
-      title: 'Smart Study Tools',
-      description: 'Interactive flashcards, quizzes, and visual infographics designed for quick retention and recall.'
+      icon: ClipboardList,
+      title: '40-Question Practice Exams',
+      description: 'Timed mock tests with instant feedback. Know exactly where you stand before exam day.'
     },
     {
       icon: ThermometerSun,
-      title: 'Real-Time Safety Tools',
-      description: 'Temperature checker, smart fridge organizer, and TCS tracker to keep your kitchen compliant daily.'
+      title: 'Daily Kitchen Tools',
+      description: 'Instant temperature validation, smart cooler organization, and TCS tracking for real-world compliance.'
+    },
+    {
+      icon: Trophy,
+      title: 'Earn Points & Badges',
+      description: 'Turn studying into a game. Compete on leaderboards, unlock achievements, and stay motivated.'
     },
     {
       icon: Wifi,
-      title: 'Works Offline',
-      description: 'Access all safety guides and critical information even without internet—perfect for basement kitchens.'
+      title: 'Study Anywhere',
+      description: 'All content cached offline. Study on the bus, in the basement, or wherever you have downtime.'
     },
     {
-      icon: Users,
-      title: 'Staff Health & Crisis Management',
-      description: 'Decision trees and checklists to handle employee illness and foodborne outbreak scenarios confidently.'
-    },
-    {
-      icon: Award,
-      title: 'Built for Managers',
-      description: 'Created by food safety professionals for real-world restaurant operations and underserved communities.'
+      icon: Shield,
+      title: 'Crisis Ready',
+      description: 'Decision trees for staff illness, outbreak protocols, and emergency checklists when seconds matter.'
     }
   ];
 
@@ -123,18 +123,32 @@ export default function Landing() {
             className="text-center"
           >
             <div className="inline-block mb-6 px-4 py-2 bg-sky-400 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-              <p className="font-bold text-black">Pass Your Exam • Run a Safer Kitchen</p>
+              <p className="font-bold text-black">5-Week Certification Prep • 100% Free to Start</p>
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Master Food Safety.<br />
-              Protect Your Community.
+              Pass ServSafe Manager.<br />
+              Get Certified in 5 Weeks.
             </h1>
             
-            <p className="text-xl text-teal-100 mb-10 max-w-2xl mx-auto">
-              Complete ServSafe training with interactive tools designed for real kitchens. 
-              Study offline, pass your exam, and keep your operation compliant—even in challenging environments.
+            <p className="text-xl text-teal-100 mb-8 max-w-2xl mx-auto">
+              The only study app with gamification, timed practice exams, and real-time kitchen safety tools. Works offline. No equipment needed.
             </p>
+            
+            <div className="flex items-center justify-center gap-6 mb-10 text-white">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-sky-400" />
+                <span>40+ Practice Questions</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-sky-400" />
+                <span>Works Offline</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-sky-400" />
+                <span>Gamified Learning</span>
+              </div>
+            </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
@@ -169,10 +183,10 @@ export default function Landing() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
-            Everything You Need to Succeed
+            Why Managers Choose This Over Free Resources
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Built specifically for food service managers in underserved communities—no fancy equipment or reliable internet required.
+            Free PDFs are boring. We gamify learning, give instant feedback, and provide tools you'll use every single day after certification.
           </p>
         </motion.div>
 
@@ -198,16 +212,93 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Social Proof */}
+      <section className="bg-white border-y-4 border-black py-12">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              <div className="text-4xl font-bold text-[#5B21B6] mb-2">40+</div>
+              <p className="text-slate-600">Practice Questions</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              <div className="text-4xl font-bold text-[#5B21B6] mb-2">10</div>
+              <p className="text-slate-600">Achievement Badges</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+            >
+              <div className="text-4xl font-bold text-[#5B21B6] mb-2">100%</div>
+              <p className="text-slate-600">Works Offline</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+            >
+              <div className="text-4xl font-bold text-[#5B21B6] mb-2">Free</div>
+              <p className="text-slate-600">To Get Started</p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="bg-sky-100 border-b-4 border-black py-16">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">
+            Traditional Study vs. This App
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Old Way */}
+            <div className="bg-white border-4 border-black p-6 opacity-60">
+              <h3 className="text-xl font-bold mb-4 text-slate-800">❌ Free PDFs & Textbooks</h3>
+              <ul className="space-y-2 text-slate-600">
+                <li>• Boring walls of text</li>
+                <li>• No progress tracking</li>
+                <li>• No practice exams</li>
+                <li>• Requires internet to access</li>
+                <li>• No daily operational tools</li>
+                <li>• Easy to procrastinate</li>
+              </ul>
+            </div>
+
+            {/* New Way */}
+            <div className="bg-[#5B21B6] border-4 border-black p-6 text-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-xl font-bold mb-4">✅ This Training App</h3>
+              <ul className="space-y-2">
+                <li>• Interactive flashcards & games</li>
+                <li>• Points, badges, leaderboards</li>
+                <li>• Timed 40-question mock exams</li>
+                <li>• Works 100% offline</li>
+                <li>• Daily kitchen safety tools</li>
+                <li>• Engaging & hard to quit</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features List */}
       <section className="bg-white border-y-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
-                Practical Tools for Daily Operations
+                Tools You'll Actually Use After Certification
               </h2>
               <p className="text-lg text-slate-600 mb-8">
-                Beyond studying—get instant answers to real kitchen situations. Check temperatures, organize your cooler, track food dates, and respond to health emergencies.
+                Most apps stop at studying. We give you daily operational tools that keep you compliant long after you pass the exam.
               </p>
               
               <div className="space-y-3">
@@ -268,10 +359,10 @@ export default function Landing() {
             transition={{ delay: 0.8 }}
           >
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-              Ready to Become a Certified Manager?
+              Start Your Certification Journey Today
             </h2>
             <p className="text-xl text-teal-100 mb-10">
-              Join managers who are making their communities safer, one meal at a time.
+              Free to start. No credit card required. Pass your exam in 5 weeks or study at your own pace.
             </p>
             
             <Button 

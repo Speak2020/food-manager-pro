@@ -11,6 +11,7 @@ import SanitationStation from './pages/SanitationStation';
 import Landing from './pages/Landing';
 import PracticeExams from './pages/PracticeExams';
 import Achievements from './pages/Achievements';
+import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
@@ -32,4 +33,5 @@ export const PAGES = {
 export const pagesConfig = {
     mainPage: "Home",
     Pages: PAGES,
+    Layout: __Layout,
 };

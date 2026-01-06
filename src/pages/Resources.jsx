@@ -228,8 +228,8 @@ export default function Resources() {
                     "Verify sanitizer concentrations",
                     "Inspect for signs of pests"
                   ].map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-3 p-2 bg-slate-50 rounded-lg">
-                      <div className="w-5 h-5 rounded border-2 border-slate-300" />
+                    <div key={idx} className="flex items-center gap-3 p-2 bg-gray-50 border-2 border-gray-300">
+                      <div className="w-5 h-5 border-2 border-black" />
                       <span className="text-slate-700">{item}</span>
                     </div>
                   ))}
@@ -256,8 +256,8 @@ export default function Resources() {
                     "Hands washed before starting",
                     "No eating/drinking in prep areas"
                   ].map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-3 p-2 bg-slate-50 rounded-lg">
-                      <div className="w-5 h-5 rounded border-2 border-slate-300" />
+                    <div key={idx} className="flex items-center gap-3 p-2 bg-gray-50 border-2 border-gray-300">
+                      <div className="w-5 h-5 border-2 border-black" />
                       <span className="text-slate-700">{item}</span>
                     </div>
                   ))}

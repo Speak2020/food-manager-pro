@@ -7,15 +7,15 @@ export default function ProgressRing({ progress, size = 120, strokeWidth = 8, co
   const offset = circumference - (progress / 100) * circumference;
 
   const colorMap = {
-    teal: "#0D9488",
-    blue: "#3B82F6",
-    green: "#22C55E",
-    orange: "#F59E0B",
-    purple: "#8B5CF6"
+    teal: "#5B21B6",
+    blue: "#38BDF8",
+    green: "#5B21B6",
+    orange: "#38BDF8",
+    purple: "#5B21B6"
   };
 
   return (
-    <div className="relative" style={{ width: size, height: size }}>
+    <div className="relative border-4 border-black" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="transform -rotate-90">
         <circle
           cx={size / 2}
@@ -23,7 +23,7 @@ export default function ProgressRing({ progress, size = 120, strokeWidth = 8, co
           r={radius}
           stroke="#E5E7EB"
           strokeWidth={strokeWidth}
-          fill="none"
+          fill="white"
         />
         <motion.circle
           cx={size / 2}

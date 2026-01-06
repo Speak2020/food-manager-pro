@@ -288,22 +288,35 @@ export default function Home() {
         </motion.div>
         </main>
 
-        {/* Logout Button */}
-        <div className="fixed bottom-4 left-4 z-50">
-        <Button
-          onClick={handleLogout}
-          variant="outline"
-          className="bg-white hover:bg-gray-100 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
-          size="sm"
-        >
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold">
-              {user?.full_name?.[0] || 'U'}
+        {/* Footer with Branding */}
+        <footer className="bg-white border-t-4 border-black py-4 mt-12">
+          <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                alt="Speak Life Learning Academy"
+                className="h-8 w-auto"
+              />
+              <p className="text-sm text-slate-600">
+                Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
+              </p>
             </div>
-            <span className="max-w-[120px] truncate">{user?.full_name || 'User'}</span>
+
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+              size="sm"
+            >
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold">
+                  {user?.full_name?.[0] || 'U'}
+                </div>
+                <span className="max-w-[120px] truncate">{user?.full_name || 'User'}</span>
+              </div>
+            </Button>
           </div>
-        </Button>
-        </div>
+        </footer>
         </div>
         );
         }

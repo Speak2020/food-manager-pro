@@ -288,10 +288,21 @@ export default function Landing() {
 
       {/* Footer */}
       <footer className="bg-white border-t-4 border-black py-8">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-slate-600">
-            © 2026 ServSafe Manager Training App • Built for food safety professionals
-          </p>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex items-center gap-3">
+              <p className="text-slate-600 font-medium">Made possible by</p>
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                alt="Speak Life Learning Academy"
+                className="h-12 w-auto"
+              />
+              <p className="text-slate-800 font-bold">Speak Life Learning Academy</p>
+            </div>
+            <p className="text-slate-600 text-sm">
+              © 2026 ServSafe Manager Training App • Built for food safety professionals
+            </p>
+          </div>
         </div>
       </footer>
     </div>

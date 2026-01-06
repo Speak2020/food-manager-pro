@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 import ProgressRing from '@/components/dashboard/ProgressRing';
@@ -98,6 +98,12 @@ export default function Home() {
           </div>
           
           <div className="flex items-center gap-3">
+            <Link to={createPageUrl('TempChecker')}>
+              <Button className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <ThermometerSun className="w-4 h-4 mr-2" />
+                Temp Checker
+              </Button>
+            </Link>
             <Link to={createPageUrl('Flashcards')}>
               <Button className="bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                 <Brain className="w-4 h-4 mr-2" />

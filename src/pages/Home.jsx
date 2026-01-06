@@ -28,9 +28,13 @@ export default function Home() {
     fetchUser();
     
     // Cache critical safety data for offline use
-    import('@/utils/offlineStorage').then(({ cacheAllSafetyData }) => {
-      cacheAllSafetyData(curriculumData, flashcards);
-    });
+    try {
+      localStorage.setItem('servsafe_curriculum', JSON.stringify(curriculumData));
+      localStorage.setItem('servsafe_flashcards', JSON.stringify(flashcards));
+      localStorage.setItem('servsafe_last_sync', new Date().toISOString());
+    } catch (e) {
+      console.error('Failed to cache offline data:', e);
+    }
   }, []);
 
   const { data: studyProgress = [] } = useQuery({

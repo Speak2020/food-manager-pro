@@ -1,0 +1,131 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { RotateCcw, Check, X, ChevronLeft, ChevronRight, Shuffle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+export default function FlashcardDeck({ cards, category, onMastered }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [shuffledCards, setShuffledCards] = useState(cards);
+
+  const currentCard = shuffledCards[currentIndex];
+
+  const handleNext = () => {
+    setIsFlipped(false);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev + 1) % shuffledCards.length);
+    }, 200);
+  };
+
+  const handlePrev = () => {
+    setIsFlipped(false);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev - 1 + shuffledCards.length) % shuffledCards.length);
+    }, 200);
+  };
+
+  const handleShuffle = () => {
+    const shuffled = [...shuffledCards].sort(() => Math.random() - 0.5);
+    setShuffledCards(shuffled);
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  };
+
+  const handleMastered = (mastered) => {
+    if (onMastered) {
+      onMastered(currentCard.id, mastered);
+    }
+    handleNext();
+  };
+
+  const categoryColors = {
+    pathogens: "from-red-500 to-rose-600",
+    temperatures: "from-orange-500 to-amber-600",
+    procedures: "from-blue-500 to-cyan-600",
+    definitions: "from-purple-500 to-indigo-600"
+  };
+
+  return (
+    <div className="flex flex-col items-center">
+      {/* Progress indicator */}
+      <div className="flex items-center gap-2 mb-6">
+        {shuffledCards.map((_, idx) => (
+          <div
+            key={idx}
+            className={`w-2 h-2 rounded-full transition-all ${
+              idx === currentIndex ? 'w-6 bg-slate-800' : 'bg-slate-300'
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* Card */}
+      <div 
+        className="relative w-full max-w-md h-64 cursor-pointer perspective-1000"
+        onClick={() => setIsFlipped(!isFlipped)}
+      >
+        <motion.div
+          className="w-full h-full relative preserve-3d"
+          animate={{ rotateY: isFlipped ? 180 : 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          {/* Front */}
+          <div 
+            className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${categoryColors[category]} p-6 flex flex-col items-center justify-center text-white shadow-xl backface-hidden`}
+            style={{ backfaceVisibility: 'hidden' }}
+          >
+            <p className="text-xs uppercase tracking-wider mb-4 opacity-70">{category}</p>
+            <h3 className="text-2xl font-bold text-center">{currentCard?.front}</h3>
+            <p className="text-sm mt-4 opacity-70">Tap to flip</p>
+          </div>
+
+          {/* Back */}
+          <div 
+            className="absolute inset-0 rounded-2xl bg-white p-6 flex flex-col items-center justify-center shadow-xl border-2 border-slate-200"
+            style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+          >
+            <p className="text-slate-600 text-center leading-relaxed">{currentCard?.back}</p>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Controls */}
+      <div className="flex items-center gap-3 mt-6">
+        <Button variant="outline" size="icon" onClick={handlePrev}>
+          <ChevronLeft className="w-5 h-5" />
+        </Button>
+        
+        <Button 
+          variant="outline" 
+          className="text-red-500 border-red-200 hover:bg-red-50"
+          onClick={() => handleMastered(false)}
+        >
+          <X className="w-4 h-4 mr-2" />
+          Still Learning
+        </Button>
+        
+        <Button 
+          className="bg-green-500 hover:bg-green-600"
+          onClick={() => handleMastered(true)}
+        >
+          <Check className="w-4 h-4 mr-2" />
+          Got It!
+        </Button>
+        
+        <Button variant="outline" size="icon" onClick={handleNext}>
+          <ChevronRight className="w-5 h-5" />
+        </Button>
+      </div>
+
+      <Button variant="ghost" className="mt-4" onClick={handleShuffle}>
+        <Shuffle className="w-4 h-4 mr-2" />
+        Shuffle Deck
+      </Button>
+
+      <p className="text-sm text-slate-500 mt-2">
+        Card {currentIndex + 1} of {shuffledCards.length}
+      </p>
+    </div>
+  );
+}

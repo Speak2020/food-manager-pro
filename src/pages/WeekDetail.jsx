@@ -1,0 +1,245 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { 
+  ArrowLeft, BookOpen, ClipboardList, Image, 
+  ChevronRight, CheckCircle, PlayCircle
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+import LessonContent from '@/components/study/LessonContent';
+import QuizComponent from '@/components/study/QuizComponent';
+import { curriculumData } from '@/components/curriculum/curriculumData';
+
+// Infographics
+import TemperatureDangerZone from '@/components/infographics/TemperatureDangerZone';
+import FridgePyramid from '@/components/infographics/FridgePyramid';
+import HandwashingSteps from '@/components/infographics/HandwashingSteps';
+import SinkSteps from '@/components/infographics/SinkSteps';
+import OutbreakCost from '@/components/infographics/OutbreakCost';
+
+const infographicMap = {
+  'temperature-danger-zone': TemperatureDangerZone,
+  'fridge-pyramid': FridgePyramid,
+  'handwashing': HandwashingSteps,
+  'sink-steps': SinkSteps,
+  'outbreak-cost': OutbreakCost
+};
+
+export default function WeekDetail() {
+  const queryClient = useQueryClient();
+  const urlParams = new URLSearchParams(window.location.search);
+  const weekNum = parseInt(urlParams.get('week')) || 1;
+  
+  const weekData = curriculumData.find(w => w.week === weekNum);
+  const [activeTab, setActiveTab] = useState('lessons');
+
+  const { data: studyProgress = [] } = useQuery({
+    queryKey: ['studyProgress'],
+    queryFn: () => base44.entities.StudyProgress.list()
+  });
+
+  const { data: quizScores = [] } = useQuery({
+    queryKey: ['quizScores'],
+    queryFn: () => base44.entities.QuizScore.list()
+  });
+
+  const createProgressMutation = useMutation({
+    mutationFn: (data) => base44.entities.StudyProgress.create(data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['studyProgress'] })
+  });
+
+  const createQuizScoreMutation = useMutation({
+    mutationFn: (data) => base44.entities.QuizScore.create(data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['quizScores'] })
+  });
+
+  const isLessonCompleted = (lessonId) => {
+    return studyProgress.some(p => p.lesson_id === lessonId && p.completed);
+  };
+
+  const handleLessonComplete = async (lessonId) => {
+    if (!isLessonCompleted(lessonId)) {
+      await createProgressMutation.mutateAsync({
+        week_number: weekNum,
+        lesson_id: lessonId,
+        completed: true,
+        completion_date: new Date().toISOString()
+      });
+    }
+  };
+
+  const handleQuizComplete = async (quizData) => {
+    await createQuizScoreMutation.mutateAsync({
+      week_number: quizData.weekNumber,
+      quiz_type: 'weekly',
+      score: quizData.score,
+      total_questions: quizData.totalQuestions,
+      correct_answers: quizData.correctAnswers
+    });
+  };
+
+  const completedCount = weekData?.topics.filter(t => isLessonCompleted(t.id)).length || 0;
+  const totalCount = weekData?.topics.length || 0;
+  const progress = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
+
+  const weekQuizScores = quizScores.filter(s => s.week_number === weekNum);
+  const bestQuizScore = weekQuizScores.length > 0 
+    ? Math.max(...weekQuizScores.map(s => s.score))
+    : null;
+
+  const InfographicComponent = infographicMap[weekData?.infographic?.type];
+
+  if (!weekData) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Week not found</p>
+      </div>
+    );
+  }
+
+  const colorStyles = {
+    teal: "from-teal-500 to-teal-600",
+    blue: "from-blue-500 to-blue-600",
+    green: "from-emerald-500 to-emerald-600",
+    orange: "from-amber-500 to-amber-600",
+    purple: "from-purple-500 to-purple-600"
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      {/* Header */}
+      <header className={`bg-gradient-to-r ${colorStyles[weekData.color]} text-white`}>
+        <div className="max-w-4xl mx-auto px-4 py-6">
+          <Link 
+            to={createPageUrl('Home')}
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Dashboard
+          </Link>
+          
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="text-sm font-medium text-white/70 mb-1">Week {weekData.week}</div>
+              <h1 className="text-2xl md:text-3xl font-bold mb-2">{weekData.title}</h1>
+              <p className="text-white/80">{weekData.goal}</p>
+            </div>
+            
+            <div className="text-right">
+              <div className="text-3xl font-bold">{Math.round(progress)}%</div>
+              <div className="text-sm text-white/70">{completedCount}/{totalCount} lessons</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="w-full justify-start mb-6 bg-white p-1 rounded-xl shadow-sm">
+            <TabsTrigger value="lessons" className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4" />
+              Lessons
+            </TabsTrigger>
+            <TabsTrigger value="quiz" className="flex items-center gap-2">
+              <ClipboardList className="w-4 h-4" />
+              Quiz
+              {bestQuizScore !== null && (
+                <span className="ml-1 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                  Best: {bestQuizScore}%
+                </span>
+              )}
+            </TabsTrigger>
+            <TabsTrigger value="infographic" className="flex items-center gap-2">
+              <Image className="w-4 h-4" />
+              Infographic
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="lessons">
+            <div className="space-y-4">
+              {weekData.topics.map((topic, index) => (
+                <motion.div
+                  key={topic.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <LessonContent
+                    topic={topic}
+                    isCompleted={isLessonCompleted(topic.id)}
+                    onComplete={handleLessonComplete}
+                  />
+                </motion.div>
+              ))}
+            </div>
+
+            {progress === 100 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-6 p-6 bg-green-50 rounded-2xl border border-green-200 text-center"
+              >
+                <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-3" />
+                <h3 className="text-lg font-bold text-green-800 mb-2">All Lessons Complete!</h3>
+                <p className="text-green-600 mb-4">Ready to test your knowledge?</p>
+                <Button onClick={() => setActiveTab('quiz')} className="bg-green-600 hover:bg-green-700">
+                  <PlayCircle className="w-4 h-4 mr-2" />
+                  Take the Quiz
+                </Button>
+              </motion.div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="quiz">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+              <QuizComponent
+                questions={weekData.quizQuestions}
+                weekNumber={weekNum}
+                onComplete={handleQuizComplete}
+              />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="infographic">
+            {InfographicComponent ? (
+              <InfographicComponent />
+            ) : (
+              <div className="bg-white rounded-2xl p-8 text-center">
+                <Image className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                <p className="text-slate-500">Infographic coming soon</p>
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+
+        {/* Navigation */}
+        <div className="mt-8 flex justify-between">
+          {weekNum > 1 && (
+            <Link to={createPageUrl(`WeekDetail?week=${weekNum - 1}`)}>
+              <Button variant="outline">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Week {weekNum - 1}
+              </Button>
+            </Link>
+          )}
+          
+          <div className="flex-1" />
+          
+          {weekNum < 5 && (
+            <Link to={createPageUrl(`WeekDetail?week=${weekNum + 1}`)}>
+              <Button className={`bg-gradient-to-r ${colorStyles[weekData.color]}`}>
+                Week {weekNum + 1}
+                <ChevronRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}

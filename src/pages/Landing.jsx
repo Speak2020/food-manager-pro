@@ -115,7 +115,14 @@ export default function Landing() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#5B21B6] border-b-4 border-black">
-        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+        <div className="absolute inset-0 opacity-20">
+          <img 
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&q=80" 
+            alt="Professional chef"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#5B21B6] via-[#5B21B6]/90 to-[#5B21B6]/70" />
         <div className="max-w-7xl mx-auto px-4 py-20 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -252,6 +259,35 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Success Story Section */}
+      <section className="relative bg-white border-b-4 border-black py-16 overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <img 
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=80" 
+            alt="Success"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="max-w-4xl mx-auto px-4 relative z-10">
+          <div className="bg-gradient-to-r from-[#5B21B6] to-purple-600 border-4 border-black p-8 text-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <img 
+                src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80"
+                alt="Restaurant kitchen"
+                className="w-48 h-48 object-cover border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              />
+              <div>
+                <h3 className="text-2xl font-bold mb-4">From Zero to Certified Manager</h3>
+                <p className="text-teal-100 mb-4">
+                  "I went from nervous line cook to certified manager in 5 weeks. The practice exams and daily tools gave me confidence I never had before. Now I'm running my own kitchen."
+                </p>
+                <p className="font-bold">— Maria Rodriguez, Kitchen Manager</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Comparison Section */}
       <section className="bg-sky-100 border-b-4 border-black py-16">
         <div className="max-w-4xl mx-auto px-4">
@@ -293,7 +329,14 @@ export default function Landing() {
       <section className="bg-white border-y-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="order-2 lg:order-1">
+              <img 
+                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80"
+                alt="Professional chef in kitchen"
+                className="w-full h-96 object-cover border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+              />
+            </div>
+            <div className="order-1 lg:order-2">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
                 Tools You'll Actually Use After Certification
               </h2>
@@ -318,7 +361,57 @@ export default function Landing() {
                 ))}
               </div>
             </div>
+            </div>
+            </div>
+            </section>
 
+            {/* Visual Tools Showcase */}
+            <section className="bg-gradient-to-br from-sky-100 to-purple-100 border-b-4 border-black py-16">
+            <div className="max-w-7xl mx-auto px-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-12">
+            Real Kitchen, Real Tools
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <img 
+                src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80"
+                alt="Commercial kitchen"
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-4">
+                <h3 className="font-bold text-lg mb-2">Professional Environment</h3>
+                <p className="text-sm text-slate-600">Train with real-world scenarios from actual restaurant kitchens</p>
+              </div>
+            </div>
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <img 
+                src="https://images.unsplash.com/photo-1606787366850-de6ba86b9412?w=600&q=80"
+                alt="Food safety"
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-4">
+                <h3 className="font-bold text-lg mb-2">Safety First</h3>
+                <p className="text-sm text-slate-600">Master temperature control, sanitation, and hazard prevention</p>
+              </div>
+            </div>
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <img 
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80"
+                alt="Team success"
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-4">
+                <h3 className="font-bold text-lg mb-2">Join Thousands</h3>
+                <p className="text-sm text-slate-600">Study alongside aspiring managers from around the world</p>
+              </div>
+            </div>
+            </div>
+            </div>
+            </section>
+
+            {/* Features Details */}
+            <section className="bg-white border-y-4 border-black py-16">
+            <div className="max-w-7xl mx-auto px-4">
             <div className="bg-sky-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
               <div className="space-y-6">
                 <div className="bg-white border-2 border-black p-4">

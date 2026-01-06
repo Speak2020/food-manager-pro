@@ -233,8 +233,14 @@ export default function Home() {
           className="mb-8"
         >
           <div className="bg-[#5B21B6] border-4 border-black p-6 md:p-8 text-white relative overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-sky-400/20 transform translate-x-20 -translate-y-20" />
-            <div className="absolute bottom-0 left-0 w-40 h-40 bg-sky-400/20 transform -translate-x-10 translate-y-10" />
+            <div className="absolute inset-0 opacity-10">
+              <img 
+                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80" 
+                alt="Chef"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#5B21B6] via-[#5B21B6]/95 to-[#5B21B6]/80" />
             
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-6">
               <ProgressRing progress={overallProgress} size={140} strokeWidth={10} color="teal" />
@@ -315,22 +321,40 @@ export default function Home() {
           className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           <Link to={createPageUrl('Flashcards')}>
-            <div className="bg-[#5B21B6] border-4 border-black p-6 text-white hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <Brain className="w-10 h-10 mb-3" />
-              <h3 className="text-xl font-bold mb-1">Practice Flashcards</h3>
-              <p className="text-white/80 text-sm">
-                {totalCards} cards across 4 categories
-              </p>
+            <div className="relative bg-[#5B21B6] border-4 border-black p-6 text-white hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity">
+                <img 
+                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80" 
+                  alt="Study"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="relative z-10">
+                <Brain className="w-10 h-10 mb-3" />
+                <h3 className="text-xl font-bold mb-1">Practice Flashcards</h3>
+                <p className="text-white/80 text-sm">
+                  {totalCards} cards across 4 categories
+                </p>
+              </div>
             </div>
           </Link>
-          
+
           <Link to={createPageUrl('Resources')}>
-            <div className="bg-sky-400 border-4 border-black p-6 text-black hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <Lightbulb className="w-10 h-10 mb-3" />
-              <h3 className="text-xl font-bold mb-1">Study Resources</h3>
-              <p className="text-black/70 text-sm">
-                Infographics, checklists, and quick references
-              </p>
+            <div className="relative bg-sky-400 border-4 border-black p-6 text-black hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity">
+                <img 
+                  src="https://images.unsplash.com/photo-1606787366850-de6ba86b9412?w=800&q=80" 
+                  alt="Resources"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="relative z-10">
+                <Lightbulb className="w-10 h-10 mb-3" />
+                <h3 className="text-xl font-bold mb-1">Study Resources</h3>
+                <p className="text-black/70 text-sm">
+                  Infographics, checklists, and quick references
+                </p>
+              </div>
             </div>
           </Link>
         </motion.div>

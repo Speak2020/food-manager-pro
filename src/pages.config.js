@@ -5,6 +5,7 @@ import Resources from './pages/Resources';
 import TempChecker from './pages/TempChecker';
 import SmartFridge from './pages/SmartFridge';
 import StaffHealth from './pages/StaffHealth';
+import TCSTracker from './pages/TCSTracker';
 
 
 export const PAGES = {
@@ -15,6 +16,7 @@ export const PAGES = {
     "TempChecker": TempChecker,
     "SmartFridge": SmartFridge,
     "StaffHealth": StaffHealth,
+    "TCSTracker": TCSTracker,
 }
 
 export const pagesConfig = {

@@ -1,0 +1,374 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { format, addDays, differenceInDays, parseISO, isAfter, isBefore } from 'date-fns';
+import { 
+  ArrowLeft, Calendar, AlertTriangle, Clock, 
+  Plus, Trash2, CheckCircle, XCircle
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+export default function TCSTracker() {
+  const queryClient = useQueryClient();
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({
+    item_name: '',
+    prep_date: format(new Date(), 'yyyy-MM-dd'),
+    storage_location: '',
+    category: 'prepared'
+  });
+
+  const { data: tcsItems = [] } = useQuery({
+    queryKey: ['tcsItems'],
+    queryFn: () => base44.entities.TCSFood.list('-prep_date')
+  });
+
+  const createItemMutation = useMutation({
+    mutationFn: (data) => base44.entities.TCSFood.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['tcsItems'] });
+      setShowForm(false);
+      setFormData({
+        item_name: '',
+        prep_date: format(new Date(), 'yyyy-MM-dd'),
+        storage_location: '',
+        category: 'prepared'
+      });
+    }
+  });
+
+  const deleteItemMutation = useMutation({
+    mutationFn: (id) => base44.entities.TCSFood.delete(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['tcsItems'] })
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const prepDate = parseISO(formData.prep_date);
+    const discardDate = addDays(prepDate, 7);
+    
+    createItemMutation.mutate({
+      ...formData,
+      discard_date: format(discardDate, 'yyyy-MM-dd')
+    });
+  };
+
+  const getItemStatus = (discardDate) => {
+    const today = new Date();
+    const discard = parseISO(discardDate);
+    const daysRemaining = differenceInDays(discard, today);
+
+    if (daysRemaining < 0) {
+      return { 
+        status: 'DISCARD', 
+        color: 'bg-red-500', 
+        textColor: 'text-white',
+        icon: XCircle,
+        message: 'EXPIRED - Discard immediately!'
+      };
+    } else if (daysRemaining === 0) {
+      return { 
+        status: 'TODAY', 
+        color: 'bg-orange-500', 
+        textColor: 'text-white',
+        icon: AlertTriangle,
+        message: 'Last day to use or discard'
+      };
+    } else if (daysRemaining <= 2) {
+      return { 
+        status: 'WARNING', 
+        color: 'bg-amber-400', 
+        textColor: 'text-black',
+        icon: Clock,
+        message: `${daysRemaining} day${daysRemaining > 1 ? 's' : ''} remaining`
+      };
+    } else {
+      return { 
+        status: 'SAFE', 
+        color: 'bg-sky-400', 
+        textColor: 'text-black',
+        icon: CheckCircle,
+        message: `${daysRemaining} days remaining`
+      };
+    }
+  };
+
+  const expiredItems = tcsItems.filter(item => {
+    const status = getItemStatus(item.discard_date);
+    return status.status === 'DISCARD';
+  });
+
+  const warningItems = tcsItems.filter(item => {
+    const status = getItemStatus(item.discard_date);
+    return status.status === 'WARNING' || status.status === 'TODAY';
+  });
+
+  return (
+    <div className="min-h-screen bg-sky-100">
+      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-4xl mx-auto px-4 py-4">
+          <Link 
+            to={createPageUrl('Home')}
+            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Dashboard
+          </Link>
+          
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <Calendar className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-slate-800">TCS Food Tracker</h1>
+                <p className="text-sm text-slate-500">7-Day Rule Date Mark Calculator</p>
+              </div>
+            </div>
+            
+            <Button 
+              onClick={() => setShowForm(!showForm)}
+              className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Add Item
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        {/* Critical Alerts */}
+        {expiredItems.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-6 bg-red-500 border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <XCircle className="w-6 h-6 text-black" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-xl font-bold text-white mb-2">⚠️ DISCARD ALERT</h3>
+                <p className="text-white mb-3">
+                  {expiredItems.length} item{expiredItems.length > 1 ? 's have' : ' has'} exceeded the 7-day limit and must be discarded immediately!
+                </p>
+                <div className="space-y-2">
+                  {expiredItems.map(item => (
+                    <div key={item.id} className="bg-white border-2 border-black p-3 flex items-center justify-between">
+                      <span className="font-bold text-black">{item.item_name}</span>
+                      <Button
+                        size="sm"
+                        onClick={() => deleteItemMutation.mutate(item.id)}
+                        className="bg-black hover:bg-gray-800 text-white border-2 border-white font-bold"
+                      >
+                        <Trash2 className="w-3 h-3 mr-2" />
+                        Discard
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Warning Items */}
+        {warningItems.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-6 bg-amber-400 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <Clock className="w-6 h-6 text-black" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold text-black mb-2">⏰ Expiring Soon</h3>
+                <p className="text-black">
+                  {warningItems.length} item{warningItems.length > 1 ? 's are' : ' is'} expiring within 2 days. Use or discard soon!
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Add Item Form */}
+        <AnimatePresence>
+          {showForm && (
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="mb-6 bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+            >
+              <h3 className="font-bold text-lg mb-4">Add TCS Food Item</h3>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <Label className="font-bold">Item Name</Label>
+                  <Input
+                    value={formData.item_name}
+                    onChange={(e) => setFormData({...formData, item_name: e.target.value})}
+                    placeholder="e.g., Potato Salad"
+                    className="mt-2 border-2 border-black"
+                    required
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label className="font-bold">Prep/Opened Date</Label>
+                    <Input
+                      type="date"
+                      value={formData.prep_date}
+                      onChange={(e) => setFormData({...formData, prep_date: e.target.value})}
+                      className="mt-2 border-2 border-black"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label className="font-bold">Discard Date</Label>
+                    <Input
+                      type="text"
+                      value={format(addDays(parseISO(formData.prep_date), 7), 'MMM dd, yyyy')}
+                      disabled
+                      className="mt-2 border-2 border-black bg-gray-100"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <Label className="font-bold">Category</Label>
+                  <Select value={formData.category} onValueChange={(val) => setFormData({...formData, category: val})}>
+                    <SelectTrigger className="mt-2 border-2 border-black">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="prepared">Prepared in-house</SelectItem>
+                      <SelectItem value="opened">Opened package</SelectItem>
+                      <SelectItem value="cooked">Cooked food</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="font-bold">Storage Location</Label>
+                  <Input
+                    value={formData.storage_location}
+                    onChange={(e) => setFormData({...formData, storage_location: e.target.value})}
+                    placeholder="e.g., Walk-in cooler, Shelf 2"
+                    className="mt-2 border-2 border-black"
+                  />
+                </div>
+
+                <div className="flex gap-3">
+                  <Button 
+                    type="submit"
+                    className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+                  >
+                    Add Item
+                  </Button>
+                  <Button 
+                    type="button"
+                    onClick={() => setShowForm(false)}
+                    variant="outline"
+                    className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Items List */}
+        <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <h3 className="font-bold text-lg mb-4">Current TCS Food Items</h3>
+          
+          {tcsItems.length === 0 ? (
+            <div className="text-center py-12 text-slate-500">
+              <Calendar className="w-12 h-12 mx-auto mb-3 text-slate-300" />
+              <p>No TCS food items tracked yet.</p>
+              <p className="text-sm">Click "Add Item" to start tracking.</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {tcsItems.map(item => {
+                const status = getItemStatus(item.discard_date);
+                const StatusIcon = status.icon;
+                
+                return (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`${status.color} border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-start gap-4 flex-1">
+                        <div className="w-10 h-10 bg-white border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                          <StatusIcon className="w-5 h-5 text-black" />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className={`font-bold text-lg ${status.textColor}`}>{item.item_name}</h4>
+                          <div className={`text-sm ${status.textColor} mt-1 space-y-1`}>
+                            <p>Prepped: {format(parseISO(item.prep_date), 'MMM dd, yyyy')}</p>
+                            <p>Discard: {format(parseISO(item.discard_date), 'MMM dd, yyyy')}</p>
+                            {item.storage_location && <p>Location: {item.storage_location}</p>}
+                          </div>
+                          <div className={`mt-2 font-bold ${status.textColor}`}>
+                            {status.message}
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button
+                        size="sm"
+                        onClick={() => deleteItemMutation.mutate(item.id)}
+                        className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                      >
+                        <Trash2 className="w-3 h-3 mr-2" />
+                        Remove
+                      </Button>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Info Box */}
+        <div className="mt-8 bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <h3 className="font-bold text-lg mb-3">The 7-Day Rule</h3>
+          <p className="text-slate-700 mb-3">
+            Ready-to-eat TCS food prepared in-house can be stored for a maximum of 7 days at 41°F or lower.
+          </p>
+          <div className="space-y-2">
+            <div className="flex items-start gap-2">
+              <span className="font-bold text-[#5B21B6]">•</span>
+              <p className="text-sm text-slate-600">Day 1 = Day the food was prepared or opened</p>
+            </div>
+            <div className="flex items-start gap-2">
+              <span className="font-bold text-[#5B21B6]">•</span>
+              <p className="text-sm text-slate-600">Day 7 = Last day the food can be served or sold</p>
+            </div>
+            <div className="flex items-start gap-2">
+              <span className="font-bold text-[#5B21B6]">•</span>
+              <p className="text-sm text-slate-600">After Day 7 = Food MUST be discarded</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

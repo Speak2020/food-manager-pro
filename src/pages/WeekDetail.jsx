@@ -49,12 +49,18 @@ export default function WeekDetail() {
   });
 
   const createProgressMutation = useMutation({
-    mutationFn: (data) => base44.entities.StudyProgress.create(data),
+    mutationFn: async (data) => {
+      const { createWithOfflineSupport } = await import('@/components/utils/offlineSync');
+      return createWithOfflineSupport('StudyProgress', data);
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['studyProgress'] })
   });
 
   const createQuizScoreMutation = useMutation({
-    mutationFn: (data) => base44.entities.QuizScore.create(data),
+    mutationFn: async (data) => {
+      const { createWithOfflineSupport } = await import('@/components/utils/offlineSync');
+      return createWithOfflineSupport('QuizScore', data);
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['quizScores'] })
   });
 

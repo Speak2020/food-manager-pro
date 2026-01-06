@@ -19,7 +19,10 @@ export default function ExamSession({ questions, examType, domain, onComplete })
   const [examStartTime] = useState(Date.now());
 
   const saveExamMutation = useMutation({
-    mutationFn: (data) => base44.entities.PracticeExam.create(data),
+    mutationFn: async (data) => {
+      const { createWithOfflineSupport } = await import('@/components/utils/offlineSync');
+      return createWithOfflineSupport('PracticeExam', data);
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['practiceExams'] })
   });
 

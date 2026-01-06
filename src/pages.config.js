@@ -1,33 +1,33 @@
+import Achievements from './pages/Achievements';
+import CrisisMode from './pages/CrisisMode';
 import Flashcards from './pages/Flashcards';
 import Home from './pages/Home';
+import Landing from './pages/Landing';
+import PracticeExams from './pages/PracticeExams';
 import Resources from './pages/Resources';
+import SanitationStation from './pages/SanitationStation';
 import SmartFridge from './pages/SmartFridge';
 import StaffHealth from './pages/StaffHealth';
 import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import WeekDetail from './pages/WeekDetail';
-import CrisisMode from './pages/CrisisMode';
-import SanitationStation from './pages/SanitationStation';
-import Landing from './pages/Landing';
-import PracticeExams from './pages/PracticeExams';
-import Achievements from './pages/Achievements';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
+    "Achievements": Achievements,
+    "CrisisMode": CrisisMode,
     "Flashcards": Flashcards,
     "Home": Home,
+    "Landing": Landing,
+    "PracticeExams": PracticeExams,
     "Resources": Resources,
+    "SanitationStation": SanitationStation,
     "SmartFridge": SmartFridge,
     "StaffHealth": StaffHealth,
     "TCSTracker": TCSTracker,
     "TempChecker": TempChecker,
     "WeekDetail": WeekDetail,
-    "CrisisMode": CrisisMode,
-    "SanitationStation": SanitationStation,
-    "Landing": Landing,
-    "PracticeExams": PracticeExams,
-    "Achievements": Achievements,
 }
 
 export const pagesConfig = {

@@ -32,14 +32,33 @@ export default function Home() {
     };
     fetchUser();
     
-    // Cache critical safety data for offline use
-    try {
-      localStorage.setItem('servsafe_curriculum', JSON.stringify(curriculumData));
-      localStorage.setItem('servsafe_flashcards', JSON.stringify(flashcards));
-      localStorage.setItem('servsafe_last_sync', new Date().toISOString());
-    } catch (e) {
-      console.error('Failed to cache offline data:', e);
-    }
+    // Cache critical data for offline use
+    const cacheOfflineData = async () => {
+      try {
+        localStorage.setItem('servsafe_curriculum', JSON.stringify(curriculumData));
+        localStorage.setItem('servsafe_flashcards', JSON.stringify(flashcards));
+        localStorage.setItem('servsafe_last_sync', new Date().toISOString());
+        
+        // Cache user progress data
+        if (navigator.onLine) {
+          const [progress, quizzes, flashcardProg, exams] = await Promise.all([
+            base44.entities.StudyProgress.list(),
+            base44.entities.QuizScore.list(),
+            base44.entities.FlashcardProgress.list(),
+            base44.entities.PracticeExam.list()
+          ]);
+          
+          localStorage.setItem('servsafe_study_progress', JSON.stringify(progress));
+          localStorage.setItem('servsafe_quiz_scores', JSON.stringify(quizzes));
+          localStorage.setItem('servsafe_flashcard_progress', JSON.stringify(flashcardProg));
+          localStorage.setItem('servsafe_practice_exams', JSON.stringify(exams));
+        }
+      } catch (e) {
+        console.error('Failed to cache offline data:', e);
+      }
+    };
+    
+    cacheOfflineData();
   }, []);
 
   const { data: studyProgress = [] } = useQuery({

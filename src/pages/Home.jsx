@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 
@@ -91,6 +91,45 @@ export default function Home() {
     queryFn: () => base44.entities.UserPoints.list()
   });
 
+  const { data: practiceExams = [] } = useQuery({
+    queryKey: ['practiceExams'],
+    queryFn: () => base44.entities.PracticeExam.list()
+  });
+
+  const { data: earnedBadges = [] } = useQuery({
+    queryKey: ['userBadges'],
+    queryFn: () => base44.entities.UserBadge.list()
+  });
+
+  const { data: leaderboard = [] } = useQuery({
+    queryKey: ['leaderboard-preview'],
+    queryFn: async () => {
+      const allUsers = await base44.entities.User.list();
+      const allPoints = await base44.entities.UserPoints.list();
+      
+      const userScores = {};
+      allPoints.forEach(point => {
+        if (!userScores[point.created_by]) {
+          userScores[point.created_by] = 0;
+        }
+        userScores[point.created_by] += (point.points_earned || 0);
+      });
+
+      return allUsers
+        .map(u => ({
+          email: u.email,
+          name: u.full_name,
+          points: userScores[u.email] || 0
+        }))
+        .sort((a, b) => {
+          if (b.points !== a.points) return b.points - a.points;
+          return (a.name || '').localeCompare(b.name || '');
+        })
+        .slice(0, 5);
+    },
+    staleTime: 5 * 60 * 1000
+  });
+
   const { data: earnedBadges = [] } = useQuery({
     queryKey: ['userBadges'],
     queryFn: () => base44.entities.UserBadge.list()
@@ -164,27 +203,14 @@ export default function Home() {
   const iconMap = {
     BookOpen, Trophy, Award, Brain, Lightbulb, Zap
   };
-  
-  const earnedBadgeIds = new Set(earnedBadges.map(b => b.badge_id));
-  
+
   const stats = {
     lessonsCompleted: completedLessons,
     totalLessons,
     cardsMastered: masteredCards,
     totalCards,
     bestScore,
-    currentWeek: getCurrentWeek(),
-    weeksCompleted: [1, 2, 3, 4, 5].filter(week => {
-      const weekLessons = studyProgress.filter(p => p.week_number === week);
-      return weekLessons.length >= 3 && weekLessons.every(l => l.completed);
-    }).length,
-    bestQuizScore: quizScores.length > 0 ? Math.max(...quizScores.map(s => s.score)) : 0,
-    examsPassed: practiceExams.filter(e => e.passed).length,
-    perfectScores: [...quizScores, ...practiceExams].filter(s => s.score === 100).length,
-    totalPoints,
-    currentStreak,
-    longestStreak,
-    offlineUses: 0
+    currentWeek: getCurrentWeek()
   };
 
   const handleLogout = () => {

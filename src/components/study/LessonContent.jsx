@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Check, BookOpen, ChevronRight, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
-import { useQueryClient } from '@tantml:react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { awardPointsSafely } from '@/components/gamification/pointsService';
 import { createWithOfflineSupport } from '@/components/utils/offlineSync';
 import { recordStudyActivity } from '@/components/gamification/streakService';

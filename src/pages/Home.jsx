@@ -125,6 +125,12 @@ export default function Home() {
           </div>
           
           <div className="flex items-center gap-2 flex-wrap">
+            <Link to={createPageUrl('PracticeExams')}>
+              <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <BookOpen className="w-4 h-4 mr-2" />
+                Practice Exams
+              </Button>
+            </Link>
             <Link to={createPageUrl('CrisisMode')}>
               <Button className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                 <AlertTriangle className="w-4 h-4 mr-2" />

@@ -9,6 +9,7 @@ import WeekDetail from './pages/WeekDetail';
 import CrisisMode from './pages/CrisisMode';
 import SanitationStation from './pages/SanitationStation';
 import Landing from './pages/Landing';
+import PracticeExams from './pages/PracticeExams';
 
 
 export const PAGES = {
@@ -23,6 +24,7 @@ export const PAGES = {
     "CrisisMode": CrisisMode,
     "SanitationStation": SanitationStation,
     "Landing": Landing,
+    "PracticeExams": PracticeExams,
 }
 
 export const pagesConfig = {

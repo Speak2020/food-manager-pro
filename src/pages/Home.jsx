@@ -101,11 +101,6 @@ export default function Home() {
     queryFn: () => base44.entities.UserBadge.list()
   });
 
-  const { data: earnedBadges = [] } = useQuery({
-    queryKey: ['userBadges'],
-    queryFn: () => base44.entities.UserBadge.list()
-  });
-
   const { data: leaderboard = [] } = useQuery({
     queryKey: ['leaderboard-preview'],
     queryFn: async () => {

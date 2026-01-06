@@ -13,16 +13,26 @@ import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
 import OfflineIndicator from '@/components/OfflineIndicator';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
+import { BADGES } from '@/components/gamification/pointsConfig';
+import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
 
 export default function Home() {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [longestStreak, setLongestStreak] = useState(0);
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
         const userData = await base44.auth.me();
         setUser(userData);
+        
+        // Fetch streaks
+        const streak = await calculateCurrentStreak();
+        const longest = await getLongestStreak();
+        setCurrentStreak(streak);
+        setLongestStreak(longest);
       } catch (e) {
         // Redirect to landing if not authenticated
         window.location.href = createPageUrl('Landing');
@@ -81,6 +91,40 @@ export default function Home() {
     queryFn: () => base44.entities.UserPoints.list()
   });
 
+  const { data: earnedBadges = [] } = useQuery({
+    queryKey: ['userBadges'],
+    queryFn: () => base44.entities.UserBadge.list()
+  });
+
+  const { data: leaderboard = [] } = useQuery({
+    queryKey: ['leaderboard-preview'],
+    queryFn: async () => {
+      const allUsers = await base44.entities.User.list();
+      const allPoints = await base44.entities.UserPoints.list();
+      
+      const userScores = {};
+      allPoints.forEach(point => {
+        if (!userScores[point.created_by]) {
+          userScores[point.created_by] = 0;
+        }
+        userScores[point.created_by] += (point.points_earned || 0);
+      });
+
+      return allUsers
+        .map(u => ({
+          email: u.email,
+          name: u.full_name,
+          points: userScores[u.email] || 0
+        }))
+        .sort((a, b) => {
+          if (b.points !== a.points) return b.points - a.points;
+          return (a.name || '').localeCompare(b.name || '');
+        })
+        .slice(0, 5);
+    },
+    staleTime: 5 * 60 * 1000
+  });
+
   // Calculate overall progress
   const totalLessons = curriculumData.reduce((acc, week) => acc + week.topics.length, 0);
   const completedLessons = studyProgress.filter(p => p.completed).length;
@@ -113,14 +157,34 @@ export default function Home() {
     : null;
 
   const totalPoints = userPoints.reduce((sum, p) => sum + p.points_earned, 0);
-
+  const recentBadges = earnedBadges
+    .sort((a, b) => new Date(b.created_date) - new Date(a.created_date))
+    .slice(0, 3);
+  
+  const iconMap = {
+    BookOpen, Trophy, Award, Brain, Lightbulb, Zap
+  };
+  
+  const earnedBadgeIds = new Set(earnedBadges.map(b => b.badge_id));
+  
   const stats = {
     lessonsCompleted: completedLessons,
     totalLessons,
     cardsMastered: masteredCards,
     totalCards,
     bestScore,
-    currentWeek: getCurrentWeek()
+    currentWeek: getCurrentWeek(),
+    weeksCompleted: [1, 2, 3, 4, 5].filter(week => {
+      const weekLessons = studyProgress.filter(p => p.week_number === week);
+      return weekLessons.length >= 3 && weekLessons.every(l => l.completed);
+    }).length,
+    bestQuizScore: quizScores.length > 0 ? Math.max(...quizScores.map(s => s.score)) : 0,
+    examsPassed: practiceExams.filter(e => e.passed).length,
+    perfectScores: [...quizScores, ...practiceExams].filter(s => s.score === 100).length,
+    totalPoints,
+    currentStreak,
+    longestStreak,
+    offlineUses: 0
   };
 
   const handleLogout = () => {
@@ -276,6 +340,107 @@ export default function Home() {
           className="mb-8"
         >
           <QuickStats stats={stats} />
+        </motion.div>
+
+        {/* Gamification Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
+        >
+          {/* Streak Widget */}
+          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center justify-between mb-3">
+              <Flame className="w-8 h-8 text-white" />
+              <div className="text-right">
+                <div className="text-3xl font-bold text-white">{currentStreak}</div>
+                <div className="text-xs text-white/80">day streak</div>
+              </div>
+            </div>
+            <p className="text-sm text-white/90 mb-2">
+              {currentStreak === 0 
+                ? "Start your streak today!" 
+                : currentStreak >= longestStreak
+                ? "🔥 New record! Keep it up!"
+                : `Best: ${longestStreak} days`}
+            </p>
+            <div className="text-xs text-white/70">
+              Study daily to maintain your streak
+            </div>
+          </div>
+
+          {/* Recent Badges */}
+          <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center gap-2 mb-3">
+              <Medal className="w-5 h-5 text-[#5B21B6]" />
+              <h3 className="font-bold text-slate-800">Recent Badges</h3>
+            </div>
+            {recentBadges.length > 0 ? (
+              <div className="space-y-2">
+                {recentBadges.map(badge => {
+                  const badgeConfig = BADGES.find(b => b.id === badge.badge_id);
+                  const Icon = badgeConfig ? iconMap[badgeConfig.icon] || Award : Award;
+                  return (
+                    <div key={badge.id} className="flex items-center gap-2 p-2 bg-amber-50 border-2 border-amber-200">
+                      <div className="w-8 h-8 bg-amber-400 border-2 border-black flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-black" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-slate-800 truncate">{badge.badge_name}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-sm text-slate-500">Complete lessons to earn badges!</p>
+            )}
+            <Link to={createPageUrl('Achievements')}>
+              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+                View All ({earnedBadges.length})
+              </Button>
+            </Link>
+          </div>
+
+          {/* Mini Leaderboard */}
+          <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center gap-2 mb-3">
+              <Crown className="w-5 h-5 text-amber-500" />
+              <h3 className="font-bold text-slate-800">Leaderboard</h3>
+            </div>
+            <div className="space-y-2">
+              {leaderboard.slice(0, 3).map((entry, idx) => {
+                const isCurrentUser = entry.email === user?.email;
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
+                return (
+                  <div 
+                    key={entry.email} 
+                    className={`flex items-center justify-between p-2 border-2 ${
+                      isCurrentUser ? 'border-[#5B21B6] bg-purple-50' : 'border-slate-200 bg-slate-50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 flex-1 min-w-0">
+                      <span className="text-sm">{medal}</span>
+                      <p className={`text-xs font-bold truncate ${isCurrentUser ? 'text-[#5B21B6]' : 'text-slate-800'}`}>
+                        {entry.name || 'Anonymous'}
+                        {isCurrentUser && ' (You)'}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Zap className="w-3 h-3 text-amber-500" />
+                      <span className="text-xs font-bold">{entry.points}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <Link to={createPageUrl('Achievements')}>
+              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+                Full Rankings
+              </Button>
+            </Link>
+          </div>
         </motion.div>
 
         {/* Weekly Modules */}

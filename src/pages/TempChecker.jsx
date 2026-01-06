@@ -12,14 +12,123 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-import { 
-  checkDangerZone, 
-  validateCookingTemp, 
-  validateColdHolding,
-  validateHotHolding,
-  validateCooling,
-  TEMP_LIMITS 
-} from '@/components/utils/foodSafety';
+// Temperature Safety Functions
+const DANGER_ZONE = { MIN: 41, MAX: 135 };
+const TEMP_LIMITS = {
+  POULTRY: { temp: 165, time: 1, label: "Poultry, Stuffing, Reheated Foods" },
+  GROUND_MEAT: { temp: 155, time: 17, label: "Ground Meats" },
+  SEAFOOD: { temp: 145, time: 15, label: "Seafood" },
+  WHOLE_CUTS: { temp: 145, time: 15, label: "Whole Cuts (Beef, Pork, Lamb)" },
+  HOT_HOLDING: { temp: 135, label: "Hot Holding" },
+  COLD_HOLDING: { temp: 41, label: "Cold Holding" },
+  REHEATING: { temp: 165, time: 120, label: "Reheating (within 2 hours)" }
+};
+
+const checkDangerZone = (temperature) => {
+  if (temperature >= DANGER_ZONE.MIN && temperature <= DANGER_ZONE.MAX) {
+    return {
+      isDangerous: true,
+      status: 'HAZARDOUS',
+      message: `⚠️ DANGER ZONE: ${temperature}°F is within the Temperature Danger Zone (${DANGER_ZONE.MIN}°F - ${DANGER_ZONE.MAX}°F). Bacteria multiply rapidly in this range.`,
+      zone: 'danger',
+      recommendation: 'Food should not remain in this temperature range for more than 4 hours total.'
+    };
+  } else if (temperature < DANGER_ZONE.MIN) {
+    return {
+      isDangerous: false,
+      status: 'SAFE - COLD',
+      message: `✓ SAFE: ${temperature}°F is below the Danger Zone. Suitable for cold storage.`,
+      zone: 'cold_safe',
+      recommendation: 'Maintain cold TCS foods at 41°F or lower.'
+    };
+  } else {
+    return {
+      isDangerous: false,
+      status: 'SAFE - HOT',
+      message: `✓ SAFE: ${temperature}°F is above the Danger Zone. Suitable for hot holding.`,
+      zone: 'hot_safe',
+      recommendation: 'Maintain hot TCS foods at 135°F or higher.'
+    };
+  }
+};
+
+const validateCookingTemp = (foodType, temperature) => {
+  const limits = {
+    poultry: TEMP_LIMITS.POULTRY,
+    ground_meat: TEMP_LIMITS.GROUND_MEAT,
+    seafood: TEMP_LIMITS.SEAFOOD,
+    whole_cuts: TEMP_LIMITS.WHOLE_CUTS,
+    reheated: TEMP_LIMITS.REHEATING
+  };
+
+  const limit = limits[foodType];
+  if (!limit) return { isValid: false, status: 'UNKNOWN', message: 'Unknown food type.' };
+
+  const isSafe = temperature >= limit.temp;
+  return {
+    isValid: isSafe,
+    status: isSafe ? 'SAFE' : 'UNSAFE',
+    message: isSafe 
+      ? `✓ SAFE: ${temperature}°F meets the minimum requirement of ${limit.temp}°F for ${limit.label}.`
+      : `✗ UNSAFE: ${temperature}°F is below the required ${limit.temp}°F for ${limit.label}. Continue cooking.`,
+    requiredTemp: limit.temp,
+    difference: temperature - limit.temp,
+    foodCategory: limit.label
+  };
+};
+
+const validateColdHolding = (temperature) => {
+  const isSafe = temperature <= TEMP_LIMITS.COLD_HOLDING.temp;
+  return {
+    isValid: isSafe,
+    status: isSafe ? 'SAFE' : 'UNSAFE',
+    message: isSafe
+      ? `✓ SAFE: ${temperature}°F is at or below the maximum ${TEMP_LIMITS.COLD_HOLDING.temp}°F for cold holding.`
+      : `✗ UNSAFE: ${temperature}°F exceeds the maximum ${TEMP_LIMITS.COLD_HOLDING.temp}°F for cold holding. Food is in the Danger Zone.`,
+    maxTemp: TEMP_LIMITS.COLD_HOLDING.temp,
+    difference: TEMP_LIMITS.COLD_HOLDING.temp - temperature
+  };
+};
+
+const validateHotHolding = (temperature) => {
+  const isSafe = temperature >= TEMP_LIMITS.HOT_HOLDING.temp;
+  return {
+    isValid: isSafe,
+    status: isSafe ? 'SAFE' : 'UNSAFE',
+    message: isSafe
+      ? `✓ SAFE: ${temperature}°F meets the minimum ${TEMP_LIMITS.HOT_HOLDING.temp}°F for hot holding.`
+      : `✗ UNSAFE: ${temperature}°F is below the required ${TEMP_LIMITS.HOT_HOLDING.temp}°F for hot holding. Food is in the Danger Zone.`,
+    minTemp: TEMP_LIMITS.HOT_HOLDING.temp,
+    difference: temperature - TEMP_LIMITS.HOT_HOLDING.temp
+  };
+};
+
+const validateCooling = (coolingData) => {
+  const { stage1Time, stage1StartTemp, stage1EndTemp, stage2Time, stage2EndTemp } = coolingData;
+  const stage1Valid = stage1StartTemp === 135 && stage1EndTemp <= 70 && stage1Time <= 120;
+  const stage2Valid = stage1EndTemp <= 70 && stage2EndTemp <= 41 && stage2Time <= 240;
+  const totalTime = stage1Time + stage2Time;
+  
+  return {
+    isValid: stage1Valid && stage2Valid,
+    stage1: {
+      isValid: stage1Valid,
+      message: stage1Valid
+        ? `✓ Stage 1 Complete: Cooled from ${stage1StartTemp}°F to ${stage1EndTemp}°F in ${stage1Time} minutes (≤2 hours required)`
+        : `✗ Stage 1 Failed: Must cool from 135°F to 70°F within 2 hours. Current: ${stage1Time} minutes.`
+    },
+    stage2: {
+      isValid: stage2Valid,
+      message: stage2Valid
+        ? `✓ Stage 2 Complete: Cooled from ${stage1EndTemp}°F to ${stage2EndTemp}°F in ${stage2Time} minutes (≤4 hours required)`
+        : `✗ Stage 2 Failed: Must cool from 70°F to 41°F within 4 hours. Current: ${stage2Time} minutes.`
+    },
+    totalTime,
+    overallMessage: (stage1Valid && stage2Valid)
+      ? `✓ SAFE: Cooling process completed successfully in ${totalTime} minutes (≤6 hours total).`
+      : `✗ UNSAFE: Cooling process failed. Food must be discarded.`
+  };
+};
 
 export default function TempChecker() {
   const [dangerZoneTemp, setDangerZoneTemp] = useState('');

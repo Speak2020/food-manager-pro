@@ -7,6 +7,7 @@ import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import WeekDetail from './pages/WeekDetail';
 import CrisisMode from './pages/CrisisMode';
+import SanitationStation from './pages/SanitationStation';
 
 
 export const PAGES = {
@@ -19,6 +20,7 @@ export const PAGES = {
     "TempChecker": TempChecker,
     "WeekDetail": WeekDetail,
     "CrisisMode": CrisisMode,
+    "SanitationStation": SanitationStation,
 }
 
 export const pagesConfig = {

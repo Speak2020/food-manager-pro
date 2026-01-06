@@ -9,20 +9,33 @@ import {
   BookOpen, Brain, Lightbulb, CheckCircle, Wifi, Zap, Medal
 } from 'lucide-react';
 import { BADGES } from '@/components/gamification/pointsConfig';
+import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
+import BadgeNotification from '@/components/gamification/BadgeNotification';
+import { AnimatePresence } from 'framer-motion';
 
 const iconMap = {
   BookOpen, Trophy, Award, Brain, Lightbulb, Target, 
-  CheckCircle, Star, Wifi, Shield
+  CheckCircle, Star, Wifi, Shield, Zap
 };
 
 export default function Achievements() {
   const [user, setUser] = useState(null);
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [longestStreak, setLongestStreak] = useState(0);
+  const [newBadge, setNewBadge] = useState(null);
+  const [viewMode, setViewMode] = useState('global'); // 'global' or 'friends'
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
         const userData = await base44.auth.me();
         setUser(userData);
+        
+        // Fetch streaks
+        const streak = await calculateCurrentStreak();
+        const longest = await getLongestStreak();
+        setCurrentStreak(streak);
+        setLongestStreak(longest);
       } catch (e) {
         window.location.href = createPageUrl('Landing');
       }
@@ -60,10 +73,14 @@ export default function Achievements() {
     queryFn: () => base44.entities.PracticeExam.list()
   });
 
+  const { data: userFriends = [] } = useQuery({
+    queryKey: ['userFriends'],
+    queryFn: () => base44.entities.UserFriend.list()
+  });
+
   const { data: leaderboard = [] } = useQuery({
-    queryKey: ['leaderboard'],
+    queryKey: ['leaderboard', viewMode],
     queryFn: async () => {
-      // Fetch only top users by limiting queries
       const allUsers = await base44.entities.User.list();
       const allPoints = await base44.entities.UserPoints.list();
       
@@ -75,26 +92,37 @@ export default function Achievements() {
         userScores[point.created_by] += (point.points_earned || 0);
       });
 
-      return allUsers
+      let filteredUsers = allUsers;
+      
+      // Filter by friends if in friends mode
+      if (viewMode === 'friends') {
+        const friendEmails = userFriends
+          .filter(f => f.status === 'accepted')
+          .map(f => f.friend_email);
+        friendEmails.push(user?.email); // Include current user
+        filteredUsers = allUsers.filter(u => friendEmails.includes(u.email));
+      }
+
+      return filteredUsers
         .map(u => ({
           email: u.email,
           name: u.full_name,
           points: userScores[u.email] || 0
         }))
         .sort((a, b) => {
-          // Tie-breaking: higher points first, then alphabetically
           if (b.points !== a.points) return b.points - a.points;
           return (a.name || '').localeCompare(b.name || '');
         })
         .slice(0, 10);
     },
-    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+    staleTime: 5 * 60 * 1000,
     cacheTime: 10 * 60 * 1000
   });
 
   const totalPoints = userPoints.reduce((sum, p) => sum + p.points_earned, 0);
   const completedLessons = studyProgress.filter(p => p.completed).length;
   const masteredCards = flashcardProgress.filter(p => p.mastered).length;
+  const totalCards = 40; // Total flashcards available
   const weeksCompleted = [1, 2, 3, 4, 5].filter(week => {
     const weekLessons = studyProgress.filter(p => p.week_number === week);
     return weekLessons.length >= 3 && weekLessons.every(l => l.completed);
@@ -106,18 +134,42 @@ export default function Achievements() {
   const stats = {
     lessonsCompleted: completedLessons,
     cardsMastered: masteredCards,
+    totalCards,
     weeksCompleted,
     bestQuizScore,
     examsPassed,
     perfectScores,
     totalPoints,
-    offlineUses: 0 // Would track this separately
+    currentStreak,
+    longestStreak,
+    offlineUses: 0
   };
+
+  // Check for newly earned badges
+  useEffect(() => {
+    BADGES.forEach(badge => {
+      const isEarned = badge.condition(stats);
+      const alreadyHas = earnedBadgeIds.has(badge.id);
+      
+      if (isEarned && !alreadyHas) {
+        setNewBadge(badge);
+        setTimeout(() => setNewBadge(null), 5000);
+      }
+    });
+  }, [stats, earnedBadgeIds]);
 
   const earnedBadgeIds = new Set(earnedBadges.map(b => b.badge_id));
 
   return (
     <div className="min-h-screen bg-sky-100">
+      <AnimatePresence>
+        {newBadge && (
+          <BadgeNotification 
+            badge={newBadge} 
+            onClose={() => setNewBadge(null)} 
+          />
+        )}
+      </AnimatePresence>
       <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4">
           <Link 
@@ -200,9 +252,37 @@ export default function Achievements() {
           transition={{ delay: 0.2 }}
           className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
         >
-          <div className="flex items-center gap-3 mb-6">
-            <Trophy className="w-6 h-6 text-amber-500" />
-            <h2 className="text-2xl font-bold text-slate-800">Leaderboard</h2>
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <Trophy className="w-6 h-6 text-amber-500" />
+              <h2 className="text-2xl font-bold text-slate-800">Leaderboard</h2>
+            </div>
+            <div className="flex gap-2">
+              <Button
+                onClick={() => setViewMode('global')}
+                variant={viewMode === 'global' ? 'default' : 'outline'}
+                size="sm"
+                className={`border-2 border-black font-bold ${
+                  viewMode === 'global' 
+                    ? 'bg-[#5B21B6] text-white' 
+                    : 'bg-white'
+                }`}
+              >
+                Global
+              </Button>
+              <Button
+                onClick={() => setViewMode('friends')}
+                variant={viewMode === 'friends' ? 'default' : 'outline'}
+                size="sm"
+                className={`border-2 border-black font-bold ${
+                  viewMode === 'friends' 
+                    ? 'bg-[#5B21B6] text-white' 
+                    : 'bg-white'
+                }`}
+              >
+                Friends
+              </Button>
+            </div>
           </div>
 
           <div className="space-y-2">
@@ -273,6 +353,25 @@ export default function Achievements() {
             <div className="p-4 bg-sky-100 border-2 border-black text-center">
               <p className="text-2xl font-bold text-[#5B21B6]">{weeksCompleted}</p>
               <p className="text-sm">Weeks Done</p>
+            </div>
+            <div className="p-4 bg-amber-100 border-2 border-black text-center">
+              <p className="text-2xl font-bold text-amber-600 flex items-center justify-center gap-1">
+                <Zap className="w-6 h-6" />
+                {currentStreak}
+              </p>
+              <p className="text-sm">Day Streak</p>
+            </div>
+            <div className="p-4 bg-amber-100 border-2 border-black text-center">
+              <p className="text-2xl font-bold text-amber-600">{longestStreak}</p>
+              <p className="text-sm">Longest Streak</p>
+            </div>
+            <div className="p-4 bg-purple-100 border-2 border-black text-center">
+              <p className="text-2xl font-bold text-purple-600">{totalPoints}</p>
+              <p className="text-sm">Total Points</p>
+            </div>
+            <div className="p-4 bg-purple-100 border-2 border-black text-center">
+              <p className="text-2xl font-bold text-purple-600">{earnedBadges.length}</p>
+              <p className="text-sm">Badges Earned</p>
             </div>
           </div>
         </motion.div>

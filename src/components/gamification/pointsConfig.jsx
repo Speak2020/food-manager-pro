@@ -4,7 +4,10 @@ export const POINTS = {
   FLASHCARD_MASTERED: 5,
   QUIZ_PASSED: 25,
   EXAM_PASSED: 100,
-  WEEK_COMPLETE: 50
+  WEEK_COMPLETE: 50,
+  DAILY_STREAK: 5,
+  WEEK_STREAK: 25,
+  MONTH_STREAK: 100
 };
 
 // Badge definitions
@@ -78,5 +81,47 @@ export const BADGES = [
     description: 'Earn 500 total points',
     icon: 'Shield',
     condition: (stats) => stats.totalPoints >= 500
+  },
+  {
+    id: 'streak_3',
+    name: '3-Day Streak',
+    description: 'Study for 3 consecutive days',
+    icon: 'Zap',
+    condition: (stats) => stats.currentStreak >= 3
+  },
+  {
+    id: 'streak_7',
+    name: 'Week Streak',
+    description: 'Study for 7 consecutive days',
+    icon: 'Zap',
+    condition: (stats) => stats.currentStreak >= 7
+  },
+  {
+    id: 'streak_30',
+    name: 'Month Streak',
+    description: 'Study for 30 consecutive days',
+    icon: 'Zap',
+    condition: (stats) => stats.currentStreak >= 30
+  },
+  {
+    id: 'all_flashcards',
+    name: 'Full Deck Master',
+    description: 'Master all flashcards',
+    icon: 'Brain',
+    condition: (stats) => stats.cardsMastered >= stats.totalCards && stats.totalCards > 0
+  },
+  {
+    id: 'exam_master',
+    name: 'Exam Master',
+    description: 'Pass 5 practice exams',
+    icon: 'Award',
+    condition: (stats) => stats.examsPassed >= 5
+  },
+  {
+    id: 'consistent_learner',
+    name: 'Consistent Learner',
+    description: 'Complete 25 lessons',
+    icon: 'BookOpen',
+    condition: (stats) => stats.lessonsCompleted >= 25
   }
 ];

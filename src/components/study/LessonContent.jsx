@@ -3,9 +3,10 @@ import { motion } from 'framer-motion';
 import { Check, BookOpen, ChevronRight, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tantml:react-query';
 import { awardPointsSafely } from '@/components/gamification/pointsService';
 import { createWithOfflineSupport } from '@/components/utils/offlineSync';
+import { recordStudyActivity } from '@/components/gamification/streakService';
 
 export default function LessonContent({ topic, isCompleted, onComplete }) {
   const [showContent, setShowContent] = useState(true);
@@ -14,7 +15,7 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
   const queryClient = useQueryClient();
 
   const handleComplete = async () => {
-    if (isAwarding) return; // Prevent double-click
+    if (isAwarding) return;
     
     if (!isCompleted) {
       setIsAwarding(true);
@@ -26,6 +27,9 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
           setShowPoints(true);
           setTimeout(() => setShowPoints(false), 3000);
         }
+        
+        // Record study activity for streak
+        await recordStudyActivity();
       } catch (e) {
         console.error('Failed to award points:', e);
       } finally {

@@ -8,6 +8,7 @@ import TempChecker from './pages/TempChecker';
 import WeekDetail from './pages/WeekDetail';
 import CrisisMode from './pages/CrisisMode';
 import SanitationStation from './pages/SanitationStation';
+import Landing from './pages/Landing';
 
 
 export const PAGES = {
@@ -21,6 +22,7 @@ export const PAGES = {
     "WeekDetail": WeekDetail,
     "CrisisMode": CrisisMode,
     "SanitationStation": SanitationStation,
+    "Landing": Landing,
 }
 
 export const pagesConfig = {

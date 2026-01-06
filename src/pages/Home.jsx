@@ -15,6 +15,7 @@ import { curriculumData, flashcards } from '@/components/curriculum/curriculumDa
 
 export default function Home() {
   const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -22,7 +23,10 @@ export default function Home() {
         const userData = await base44.auth.me();
         setUser(userData);
       } catch (e) {
-        // User not logged in
+        // Redirect to landing if not authenticated
+        window.location.href = createPageUrl('Landing');
+      } finally {
+        setIsLoading(false);
       }
     };
     fetchUser();
@@ -91,6 +95,18 @@ export default function Home() {
     bestScore,
     currentWeek: getCurrentWeek()
   };
+
+  const handleLogout = () => {
+    base44.auth.logout(createPageUrl('Landing'));
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-sky-100">
@@ -270,7 +286,24 @@ export default function Home() {
             </div>
           </Link>
         </motion.div>
-      </main>
-    </div>
-  );
-}
+        </main>
+
+        {/* Logout Button */}
+        <div className="fixed bottom-4 left-4 z-50">
+        <Button
+          onClick={handleLogout}
+          variant="outline"
+          className="bg-white hover:bg-gray-100 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+          size="sm"
+        >
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold">
+              {user?.full_name?.[0] || 'U'}
+            </div>
+            <span className="max-w-[120px] truncate">{user?.full_name || 'User'}</span>
+          </div>
+        </Button>
+        </div>
+        </div>
+        );
+        }

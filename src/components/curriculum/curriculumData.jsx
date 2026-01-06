@@ -1,0 +1,358 @@
+export const curriculumData = [
+  {
+    week: 1,
+    title: "Foundations & The 'Why' of Food Safety",
+    goal: "Understand the real-world impact of foodborne illness and the manager's role in prevention.",
+    icon: "Shield",
+    color: "teal",
+    topics: [
+      {
+        id: "w1-pathogens",
+        title: "The Big 6 Pathogens",
+        description: "Focusing on Salmonella Typhi, Shigella, and E. coli",
+        content: `The "Big 6" pathogens are responsible for most severe foodborne illnesses:\n\n1. **Salmonella Typhi** - Found in ready-to-eat foods, beverages. Prevention: Exclude infected workers.\n\n2. **Shigella spp.** - Spread through fecal-oral route. Prevention: Proper handwashing.\n\n3. **E. coli O157:H7** - Found in undercooked ground beef. Prevention: Cook to 155°F.\n\n4. **Norovirus** - Most common cause of foodborne illness. Prevention: No bare-hand contact with ready-to-eat foods.\n\n5. **Hepatitis A** - Spread through contaminated water/food. Prevention: Exclude infected workers.\n\n6. **Nontyphoidal Salmonella** - Found in poultry, eggs. Prevention: Cook to proper temperatures.`
+      },
+      {
+        id: "w1-highrisk",
+        title: "High-Risk Populations",
+        description: "Why children, elderly, and immunocompromised are most at risk",
+        content: `Highly Susceptible Populations (HSP) include:\n\n• **Children under 5** - Immune systems not fully developed\n• **Elderly (65+)** - Weakened immune response\n• **Pregnant women** - Compromised immunity\n• **Immunocompromised** - Those on chemotherapy, HIV/AIDS patients\n\nFacilities serving these populations (hospitals, nursing homes, daycares) have stricter requirements and should NEVER serve:\n- Raw or undercooked eggs, meat, fish\n- Unpasteurized dairy or juice\n- Raw sprouts`
+      },
+      {
+        id: "w1-manager",
+        title: "Managerial Responsibility",
+        description: "Establishing a culture where food safety is non-negotiable",
+        content: `As a Food Service Manager, you are responsible for:\n\n**Active Managerial Control:**\n• Training staff on food safety procedures\n• Monitoring critical control points\n• Taking corrective actions when needed\n• Leading by example\n\n**Creating Food Safety Culture:**\n• Making safety expectations clear from day one\n• Providing ongoing training and feedback\n• Rewarding compliance, correcting violations\n• Documenting all food safety activities\n\n**The Cost of Failure:**\n• Lawsuits averaging $75,000+ per outbreak\n• Loss of business reputation\n• Potential criminal charges\n• Business closure`
+      }
+    ],
+    infographic: {
+      title: "The Cost of a Sick Customer",
+      type: "outbreak-cost"
+    },
+    quizQuestions: [
+      {
+        question: "Which pathogen is the most common cause of foodborne illness?",
+        options: ["Salmonella Typhi", "Norovirus", "E. coli", "Hepatitis A"],
+        correct: 1,
+        explanation: "Norovirus causes more foodborne illness than any other pathogen."
+      },
+      {
+        question: "At what temperature must ground beef be cooked to kill E. coli?",
+        options: ["145°F", "155°F", "165°F", "135°F"],
+        correct: 1,
+        explanation: "Ground beef must reach 155°F for 17 seconds to kill E. coli O157:H7."
+      },
+      {
+        question: "Which population is NOT considered highly susceptible?",
+        options: ["Children under 5", "Healthy adults ages 20-40", "Pregnant women", "Elderly over 65"],
+        correct: 1,
+        explanation: "Healthy adults have stronger immune systems and are not considered highly susceptible."
+      },
+      {
+        question: "What is 'Active Managerial Control'?",
+        options: ["Hiring more staff", "Proactively preventing food safety hazards", "Increasing food prices", "Reducing portion sizes"],
+        correct: 1,
+        explanation: "Active Managerial Control means taking proactive steps to prevent foodborne illness."
+      },
+      {
+        question: "Which of the Big 6 pathogens is spread through the fecal-oral route?",
+        options: ["E. coli", "Shigella", "Norovirus", "All of the above"],
+        correct: 3,
+        explanation: "All Big 6 pathogens can be spread through the fecal-oral route, emphasizing the importance of handwashing."
+      }
+    ]
+  },
+  {
+    week: 2,
+    title: "Personal Hygiene & The Safe Food Handler",
+    goal: "Mastering the first line of defense—the staff.",
+    icon: "Hand",
+    color: "blue",
+    topics: [
+      {
+        id: "w2-handwashing",
+        title: "Handwashing Protocols",
+        description: "The exact 20-second process and when it must happen",
+        content: `**The 20-Second Handwashing Process:**\n\n1. Wet hands with warm running water (at least 100°F)\n2. Apply soap\n3. Scrub hands and arms vigorously for 10-15 seconds\n4. Clean under fingernails and between fingers\n5. Rinse thoroughly under running water\n6. Dry hands with single-use paper towel or air dryer\n\n**When to Wash Hands:**\n• Before starting work\n• After using the restroom\n• After touching raw meat, poultry, fish\n• After touching your face, hair, or body\n• After sneezing, coughing, or using tissue\n• After eating, drinking, or smoking\n• After handling chemicals\n• After taking out garbage\n• After handling money\n• Before putting on gloves`
+      },
+      {
+        id: "w2-health",
+        title: "Staff Health Policies",
+        description: "When to 'Restrict' vs. 'Exclude' an employee",
+        content: `**EXCLUDE from work entirely if employee has:**\n• Jaundice (yellowing of skin/eyes)\n• Vomiting or diarrhea\n• Diagnosed with Big 6 illness\n• Sore throat with fever (if serving HSP)\n\n**RESTRICT from working with food if employee has:**\n• Sore throat with fever (general operations)\n• Infected wound that cannot be covered\n• Persistent sneezing, coughing, runny nose\n\n**Reporting Requirements:**\nEmployees MUST report to management if they:\n• Have any Big 6 illness symptoms\n• Are diagnosed with a foodborne illness\n• Have been exposed to a foodborne illness\n• Have an infected cut or wound`
+      },
+      {
+        id: "w2-grooming",
+        title: "Grooming Standards",
+        description: "Correct dress codes, hair restraints, and jewelry policies",
+        content: `**Hair Restraints:**\n• Hair nets, caps, or other approved hair covers\n• Beard restraints for facial hair\n• Keep hair clean and secured\n\n**Clothing:**\n• Clean uniform or apron\n• No street clothes in food prep areas\n• Closed-toe, non-slip shoes\n• Apron removed before using restroom\n\n**Jewelry Policy:**\n• Remove watches, bracelets, rings (except plain wedding band)\n• No earrings, necklaces in food prep areas\n• Medical alert bracelets may be worn if covered\n\n**Personal Behaviors to Avoid:**\n• Eating or drinking in prep areas\n• Chewing gum or tobacco\n• Touching face, hair, or body\n• Wiping hands on apron`
+      }
+    ],
+    infographic: {
+      title: "The 20-Second Scrub",
+      type: "handwashing"
+    },
+    quizQuestions: [
+      {
+        question: "How long should you scrub your hands when washing?",
+        options: ["5 seconds", "10-15 seconds", "30 seconds", "1 minute"],
+        correct: 1,
+        explanation: "Scrub hands vigorously for at least 10-15 seconds."
+      },
+      {
+        question: "An employee has jaundice. What action should the manager take?",
+        options: ["Restrict them to non-food tasks", "Exclude them from work", "Let them work with gloves", "Send them to the doctor after shift"],
+        correct: 1,
+        explanation: "Jaundice (symptom of Hepatitis A) requires immediate exclusion from work."
+      },
+      {
+        question: "Which jewelry is allowed in a food prep area?",
+        options: ["Watch", "Plain wedding band", "Dangling earrings", "Bracelet"],
+        correct: 1,
+        explanation: "Only a plain wedding band is permitted in food preparation areas."
+      },
+      {
+        question: "What is the minimum water temperature for handwashing?",
+        options: ["80°F", "90°F", "100°F", "110°F"],
+        correct: 2,
+        explanation: "Water should be at least 100°F (38°C) for effective handwashing."
+      },
+      {
+        question: "When should you wash hands BEFORE and AFTER?",
+        options: ["Handling raw meat", "Using the restroom", "Taking out garbage", "All of the above"],
+        correct: 3,
+        explanation: "All these activities require handwashing both before and after."
+      }
+    ]
+  },
+  {
+    week: 3,
+    title: "Flow of Food: Purchasing to Storage",
+    goal: "Ensuring safety starts at the back door.",
+    icon: "Truck",
+    color: "green",
+    topics: [
+      {
+        id: "w3-receiving",
+        title: "Receiving Criteria",
+        description: "Temperature standards and rejecting damaged goods",
+        content: `**Temperature Requirements at Receiving:**\n\n• **Cold TCS Foods:** 41°F (5°C) or lower\n• **Frozen Foods:** Solid, no signs of thawing\n• **Hot TCS Foods:** 135°F (57°C) or higher\n• **Live Shellfish:** Air temp 45°F, internal 50°F\n\n**Reject Deliveries If:**\n• Temperature is in the danger zone (41°F-135°F)\n• Packaging is damaged, torn, or leaking\n• Cans are dented, swollen, or rusted\n• Food has unusual color, texture, or odor\n• Use-by dates have passed\n• Frozen food shows ice crystals (refrozen)\n• Raw meat/poultry color is off\n• Shellfish tags are missing\n\n**Best Practices:**\n• Inspect deliveries immediately\n• Use calibrated thermometers\n• Document temperatures on receiving log\n• Store items promptly after inspection`
+      },
+      {
+        id: "w3-storage",
+        title: "Storage Hierarchy",
+        description: "Organizing the walk-in cooler to prevent cross-contamination",
+        content: `**The Fridge Pyramid (Top to Bottom):**\n\n1. **TOP SHELF:** Ready-to-eat foods (salads, cooked foods, deli items)\n2. **SECOND SHELF:** Seafood (cooking temp: 145°F)\n3. **THIRD SHELF:** Whole cuts of beef/pork (cooking temp: 145°F)\n4. **FOURTH SHELF:** Ground meat (cooking temp: 155°F)\n5. **BOTTOM SHELF:** Poultry (cooking temp: 165°F)\n\n**Why This Order?**\nFoods are stored based on required cooking temperature. Higher cooking temps go lower because if juices drip, the food below will be cooked to a higher temperature anyway.\n\n**Additional Storage Rules:**\n• Keep food 6 inches off the floor\n• Store raw foods below and away from ready-to-eat\n• Never overload refrigerator (blocks airflow)\n• Store food in airtight containers\n• Cover all food items`
+      },
+      {
+        id: "w3-labeling",
+        title: "Labeling & Dating",
+        description: "The 7-day rule for prepared TCS foods",
+        content: `**The 7-Day Rule:**\nReady-to-eat TCS food prepared in-house can be stored for a maximum of 7 days at 41°F or lower.\n\nDay 1 = Day it was prepared\n\n**Label Must Include:**\n• Name of the food\n• Date prepared (or received if supplier)\n• Use-by date\n• Special storage instructions if applicable\n\n**FIFO - First In, First Out:**\n• Older products in front, newer in back\n• Use oldest inventory first\n• Check dates during receiving and rotation\n• Reduces food waste and ensures freshness\n\n**Shellfish Tags:**\n• Keep 90 days from last sale date\n• Must include harvest location, date, dealer info\n• Critical for tracing outbreaks`
+      }
+    ],
+    infographic: {
+      title: "The Fridge Pyramid",
+      type: "fridge-pyramid"
+    },
+    quizQuestions: [
+      {
+        question: "At what temperature must cold TCS food be received?",
+        options: ["51°F or lower", "41°F or lower", "45°F or lower", "35°F or lower"],
+        correct: 1,
+        explanation: "Cold TCS food must be received at 41°F (5°C) or lower."
+      },
+      {
+        question: "Where should raw poultry be stored in the refrigerator?",
+        options: ["Top shelf", "Middle shelf", "Bottom shelf", "Anywhere if covered"],
+        correct: 2,
+        explanation: "Raw poultry goes on the bottom shelf because it requires the highest cooking temperature (165°F)."
+      },
+      {
+        question: "How long can ready-to-eat TCS food be stored at 41°F?",
+        options: ["3 days", "5 days", "7 days", "10 days"],
+        correct: 2,
+        explanation: "The 7-day rule: ready-to-eat TCS food can be stored for a maximum of 7 days at 41°F."
+      },
+      {
+        question: "Which is a valid reason to reject a delivery?",
+        options: ["Dented cans", "Food at 45°F", "Frozen food with ice crystals", "All of the above"],
+        correct: 3,
+        explanation: "All of these are valid reasons to reject a delivery."
+      },
+      {
+        question: "What does FIFO stand for?",
+        options: ["First In, Fast Out", "First In, First Out", "Food In, Food Out", "Fresh In, Fresh Out"],
+        correct: 1,
+        explanation: "FIFO means First In, First Out - use older products before newer ones."
+      }
+    ]
+  },
+  {
+    week: 4,
+    title: "Flow of Food: Preparation to Service",
+    goal: "Navigating the 'Danger Zone'.",
+    icon: "Flame",
+    color: "orange",
+    topics: [
+      {
+        id: "w4-cooking",
+        title: "Cooking Temperatures",
+        description: "Memorizing critical limits for different proteins",
+        content: `**Critical Cooking Temperatures:**\n\n**165°F (74°C) for 1 second:**\n• Poultry (chicken, turkey, duck)\n• Stuffing and stuffed foods\n• Reheated leftovers\n• Casseroles\n\n**155°F (68°C) for 17 seconds:**\n• Ground meat (beef, pork, lamb)\n• Injected/mechanically tenderized meat\n• Ground seafood\n• Ratites (ostrich, emu)\n\n**145°F (63°C) for 15 seconds:**\n• Whole cuts of beef, pork, lamb, veal\n• Seafood (fish, shellfish)\n• Steaks/chops\n• Eggs served immediately\n\n**145°F (63°C) for 4 minutes:**\n• Roasts (beef, pork, lamb)\n\n**135°F (57°C):**\n• Fruits and vegetables for hot holding\n• Ready-to-eat foods from packages being hot held`
+      },
+      {
+        id: "w4-cooling",
+        title: "Cooling & Reheating",
+        description: "The two-stage cooling process",
+        content: `**Two-Stage Cooling Process:**\n\n**Stage 1:** Cool from 135°F to 70°F within 2 hours\n**Stage 2:** Cool from 70°F to 41°F within 4 additional hours\n\n**Total time: 6 hours maximum**\n\n**Cooling Methods:**\n• Ice water bath (stir frequently)\n• Ice paddle or cooling wands\n• Blast chiller or tumble chiller\n• Divide into smaller portions\n• Use shallow containers (no more than 4 inches deep)\n\n**Reheating Requirements:**\nFood must be reheated to **165°F within 2 hours**\n\n**Important:**\n• Only reheat once\n• Use rapid heating methods (stove, oven, microwave)\n• Steam tables are NOT for reheating (only holding)\n• Discard food not properly cooled or reheated`
+      },
+      {
+        id: "w4-service",
+        title: "Service Standards",
+        description: "Holding temperatures for hot and cold foods",
+        content: `**Hot Holding:**\n• Maintain food at **135°F (57°C) or higher**\n• Check temperatures every 2 hours\n• Never use holding equipment to reheat food\n• Cover food to retain heat and prevent contamination\n\n**Cold Holding:**\n• Maintain food at **41°F (5°C) or lower**\n• Keep food covered\n• Use ice baths properly (ice level with food level)\n\n**Time as a Control (if not using temperature):**\n• Cold food: 6 hours max (start at 41°F, discard at 70°F)\n• Hot food: 4 hours max (then discard)\n• Must have written procedures approved by regulatory authority\n\n**Self-Service/Buffet Rules:**\n• Use sneeze guards\n• Provide serving utensils for each item\n• Never refill containers - use new ones\n• Monitor temperatures continuously`
+      }
+    ],
+    infographic: {
+      title: "The Temperature Roadmap",
+      type: "temperature-danger-zone"
+    },
+    quizQuestions: [
+      {
+        question: "What is the minimum internal temperature for cooking poultry?",
+        options: ["145°F", "155°F", "165°F", "175°F"],
+        correct: 2,
+        explanation: "Poultry must reach 165°F for at least 1 second."
+      },
+      {
+        question: "In two-stage cooling, how quickly must food go from 135°F to 70°F?",
+        options: ["1 hour", "2 hours", "4 hours", "6 hours"],
+        correct: 1,
+        explanation: "Stage 1 requires cooling from 135°F to 70°F within 2 hours."
+      },
+      {
+        question: "Hot food must be held at what minimum temperature?",
+        options: ["125°F", "135°F", "145°F", "155°F"],
+        correct: 1,
+        explanation: "Hot foods must be held at 135°F or higher."
+      },
+      {
+        question: "To what temperature must food be reheated, and in how much time?",
+        options: ["145°F in 1 hour", "155°F in 2 hours", "165°F in 2 hours", "165°F in 4 hours"],
+        correct: 2,
+        explanation: "Food must be reheated to 165°F within 2 hours."
+      },
+      {
+        question: "What is the 'Danger Zone' temperature range?",
+        options: ["32°F - 100°F", "41°F - 135°F", "50°F - 150°F", "40°F - 140°F"],
+        correct: 1,
+        explanation: "The Danger Zone is 41°F to 135°F where bacteria grow most rapidly."
+      }
+    ]
+  },
+  {
+    week: 5,
+    title: "Operations, Sanitation, & Pest Management",
+    goal: "Managing the physical environment.",
+    icon: "SprayCan",
+    color: "purple",
+    topics: [
+      {
+        id: "w5-cleaning",
+        title: "Cleaning vs. Sanitizing",
+        description: "The 5-step process for a 3-compartment sink",
+        content: `**Cleaning vs. Sanitizing:**\n• **Cleaning:** Removes food and dirt from a surface\n• **Sanitizing:** Reduces pathogens to safe levels\n\n**5-Step Warewashing Process (3-Compartment Sink):**\n\n1. **SCRAPE** - Remove food debris\n2. **WASH** - Use warm water (110°F) with detergent\n3. **RINSE** - Clean, warm water to remove detergent\n4. **SANITIZE** - Chemical sanitizer OR hot water (171°F for 30 seconds)\n5. **AIR DRY** - Never use towels to dry\n\n**Chemical Sanitizer Concentrations:**\n• Chlorine: 50-99 ppm, water temp at least 75°F\n• Quat (QUAT): 200-400 ppm, water temp at least 75°F\n• Iodine: 12.5-25 ppm, water temp at least 68°F\n\n**Contact Time:**\nItems must remain in sanitizer for required time (usually 7-30 seconds depending on sanitizer)`
+      },
+      {
+        id: "w5-pest",
+        title: "Pest Control",
+        description: "Working with PCO and denying pests access",
+        content: `**Integrated Pest Management (IPM):**\n\n**1. DENY ACCESS:**\n• Seal cracks and holes in walls/floors\n• Keep doors closed; use air curtains\n• Screen windows and vents\n• Repair gaps around pipes\n\n**2. DENY FOOD:**\n• Store food properly in sealed containers\n• Clean up spills immediately\n• Empty garbage regularly\n• Keep dumpsters clean and closed\n\n**3. DENY SHELTER:**\n• Eliminate clutter\n• Store items off floor, away from walls\n• Fix plumbing leaks\n• Remove cardboard (pest habitat)\n\n**Working with a PCO (Pest Control Operator):**\n• Use licensed professionals only\n• Keep records of all treatments\n• Only PCO should apply pesticides\n• Never store pesticides near food areas`
+      },
+      {
+        id: "w5-facility",
+        title: "Facility Safety",
+        description: "Plumbing, backflow prevention, and lighting requirements",
+        content: `**Plumbing - Backflow Prevention:**\nBackflow occurs when contaminated water flows backward into clean water supply.\n\n**Prevention Methods:**\n• **Air Gap:** Physical space between water supply and potential contamination (most effective)\n• **Vacuum Breaker:** Prevents back-siphonage\n\n**Cross-Connection Hazards:**\n• Hose submerged in mop bucket\n• Spray nozzle below flood rim of sink\n• Toilets without proper gaps\n\n**Lighting Requirements:**\n• **50 foot-candles:** Food prep areas\n• **20 foot-candles:** Work areas, equipment storage\n• **10 foot-candles:** Walk-in coolers, dry storage\n\n**Other Requirements:**\n• Shatterproof bulbs or protective covers\n• Ventilation to remove heat, smoke, odors\n• Proper grease trap maintenance\n• Sewage and wastewater properly disposed`
+      }
+    ],
+    infographic: {
+      title: "Sink Success",
+      type: "sink-steps"
+    },
+    quizQuestions: [
+      {
+        question: "What is the correct order for manual warewashing?",
+        options: ["Wash, Scrape, Rinse, Sanitize, Dry", "Scrape, Wash, Rinse, Sanitize, Air Dry", "Rinse, Wash, Sanitize, Scrape, Dry", "Sanitize, Wash, Rinse, Scrape, Dry"],
+        correct: 1,
+        explanation: "The correct order is: Scrape, Wash, Rinse, Sanitize, Air Dry."
+      },
+      {
+        question: "What is the minimum hot water temperature for sanitizing in a 3-compartment sink?",
+        options: ["145°F", "155°F", "165°F", "171°F"],
+        correct: 3,
+        explanation: "Hot water sanitizing requires water at 171°F for at least 30 seconds."
+      },
+      {
+        question: "Who should apply pesticides in a food establishment?",
+        options: ["Any trained employee", "The manager", "A licensed PCO", "Anyone with the product"],
+        correct: 2,
+        explanation: "Only a licensed Pest Control Operator (PCO) should apply pesticides."
+      },
+      {
+        question: "What is an air gap used for?",
+        options: ["Ventilation", "Preventing backflow", "Cooling food", "Pest control"],
+        correct: 1,
+        explanation: "An air gap prevents backflow of contaminated water into the clean water supply."
+      },
+      {
+        question: "How many foot-candles of light are required in food prep areas?",
+        options: ["10", "20", "50", "100"],
+        correct: 2,
+        explanation: "Food prep areas require 50 foot-candles of light."
+      }
+    ]
+  }
+];
+
+export const flashcards = {
+  pathogens: [
+    { id: "p1", front: "Salmonella Typhi", back: "Found in ready-to-eat foods and beverages. Prevention: Exclude infected workers." },
+    { id: "p2", front: "Shigella spp.", back: "Spread through fecal-oral route. Found in foods contaminated by infected handler. Prevention: Proper handwashing." },
+    { id: "p3", front: "E. coli O157:H7", back: "Found in undercooked ground beef. Prevention: Cook to 155°F." },
+    { id: "p4", front: "Norovirus", back: "Most common cause of foodborne illness. Prevention: No bare-hand contact with ready-to-eat foods." },
+    { id: "p5", front: "Hepatitis A", back: "Spread through contaminated water/food. Symptom: Jaundice. Prevention: Exclude infected workers." },
+    { id: "p6", front: "Nontyphoidal Salmonella", back: "Found in poultry, eggs, meat, dairy. Prevention: Cook to proper temperatures." }
+  ],
+  temperatures: [
+    { id: "t1", front: "Poultry cooking temp", back: "165°F (74°C) for 1 second" },
+    { id: "t2", front: "Ground meat cooking temp", back: "155°F (68°C) for 17 seconds" },
+    { id: "t3", front: "Whole cuts of meat cooking temp", back: "145°F (63°C) for 15 seconds" },
+    { id: "t4", front: "Cold TCS food receiving temp", back: "41°F (5°C) or lower" },
+    { id: "t5", front: "Hot holding minimum temp", back: "135°F (57°C) or higher" },
+    { id: "t6", front: "Danger Zone", back: "41°F - 135°F (5°C - 57°C)" },
+    { id: "t7", front: "Reheating temperature", back: "165°F within 2 hours" },
+    { id: "t8", front: "Hot water sanitizing temp", back: "171°F for 30 seconds" },
+    { id: "t9", front: "Cooling Stage 1", back: "135°F to 70°F in 2 hours" },
+    { id: "t10", front: "Cooling Stage 2", back: "70°F to 41°F in 4 hours" }
+  ],
+  procedures: [
+    { id: "pr1", front: "Handwashing duration", back: "Scrub for 10-15 seconds with soap, total process about 20 seconds" },
+    { id: "pr2", front: "FIFO", back: "First In, First Out - Use oldest products first" },
+    { id: "pr3", front: "7-Day Rule", back: "Ready-to-eat TCS food stored at 41°F can be kept for 7 days max" },
+    { id: "pr4", front: "Two-Stage Cooling", back: "Stage 1: 135°F to 70°F in 2 hrs. Stage 2: 70°F to 41°F in 4 hrs." },
+    { id: "pr5", front: "3-Compartment Sink Steps", back: "Scrape, Wash, Rinse, Sanitize, Air Dry" },
+    { id: "pr6", front: "Shellfish tag retention", back: "Keep tags for 90 days from last sale date" }
+  ],
+  definitions: [
+    { id: "d1", front: "TCS Food", back: "Time/Temperature Control for Safety food - requires time and temp control to prevent bacterial growth" },
+    { id: "d2", front: "Cross-Contamination", back: "Transfer of harmful organisms from one food/surface to another" },
+    { id: "d3", front: "HSP", back: "Highly Susceptible Populations - elderly, children, pregnant, immunocompromised" },
+    { id: "d4", front: "Active Managerial Control", back: "Proactive approach to identifying and preventing food safety hazards" },
+    { id: "d5", front: "PCO", back: "Pest Control Operator - licensed professional who handles pest management" },
+    { id: "d6", front: "Air Gap", back: "Physical space between water supply and potential contamination source - prevents backflow" },
+    { id: "d7", front: "Exclude", back: "Remove employee from work entirely (for jaundice, vomiting, diarrhea, Big 6 diagnosis)" },
+    { id: "d8", front: "Restrict", back: "Limit employee from working with food (for sore throat with fever, infected wounds)" }
+  ]
+};

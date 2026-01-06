@@ -19,7 +19,7 @@ import {
   validateHotHolding,
   validateCooling,
   TEMP_LIMITS 
-} from '@/utils/foodSafety';
+} from '@/components/utils/foodSafety';
 
 export default function TempChecker() {
   const [dangerZoneTemp, setDangerZoneTemp] = useState('');

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
+import OfflineIndicator from '@/components/OfflineIndicator';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
 
 export default function Home() {
@@ -25,6 +26,11 @@ export default function Home() {
       }
     };
     fetchUser();
+    
+    // Cache critical safety data for offline use
+    import('@/utils/offlineStorage').then(({ cacheAllSafetyData }) => {
+      cacheAllSafetyData(curriculumData, flashcards);
+    });
   }, []);
 
   const { data: studyProgress = [] } = useQuery({
@@ -84,6 +90,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-sky-100">
+      <OfflineIndicator />
       {/* Header */}
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">

@@ -1,22 +1,24 @@
-import Home from './pages/Home';
-import WeekDetail from './pages/WeekDetail';
 import Flashcards from './pages/Flashcards';
+import Home from './pages/Home';
 import Resources from './pages/Resources';
-import TempChecker from './pages/TempChecker';
 import SmartFridge from './pages/SmartFridge';
 import StaffHealth from './pages/StaffHealth';
 import TCSTracker from './pages/TCSTracker';
+import TempChecker from './pages/TempChecker';
+import WeekDetail from './pages/WeekDetail';
+import CrisisMode from './pages/CrisisMode';
 
 
 export const PAGES = {
-    "Home": Home,
-    "WeekDetail": WeekDetail,
     "Flashcards": Flashcards,
+    "Home": Home,
     "Resources": Resources,
-    "TempChecker": TempChecker,
     "SmartFridge": SmartFridge,
     "StaffHealth": StaffHealth,
     "TCSTracker": TCSTracker,
+    "TempChecker": TempChecker,
+    "WeekDetail": WeekDetail,
+    "CrisisMode": CrisisMode,
 }
 
 export const pagesConfig = {

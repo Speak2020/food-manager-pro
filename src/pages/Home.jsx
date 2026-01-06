@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 import ProgressRing from '@/components/dashboard/ProgressRing';
@@ -98,6 +98,12 @@ export default function Home() {
           </div>
           
           <div className="flex items-center gap-2 flex-wrap">
+            <Link to={createPageUrl('CrisisMode')}>
+              <Button className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <AlertTriangle className="w-4 h-4 mr-2" />
+                Crisis Mode
+              </Button>
+            </Link>
             <Link to={createPageUrl('TCSTracker')}>
               <Button className="bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                 <Calendar className="w-4 h-4 mr-2" />

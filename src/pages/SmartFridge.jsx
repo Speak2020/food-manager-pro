@@ -148,7 +148,7 @@ export default function SmartFridge() {
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 py-8">
+      <main className="max-w-4xl mx-auto px-4 py-8 relative z-10">
         {/* Warning Alert */}
         <AnimatePresence>
           {showWarning && (

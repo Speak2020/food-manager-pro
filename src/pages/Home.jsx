@@ -377,6 +377,41 @@ export default function Home() {
           <QuickStats stats={stats} />
         </motion.div>
 
+        {/* Your Goal Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12 }}
+          className="mb-8 bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+            <div className="p-8 flex flex-col justify-center bg-gradient-to-br from-sky-50 to-purple-50">
+              <div className="inline-flex items-center gap-2 bg-amber-400 border-2 border-black px-3 py-1 mb-4 w-fit shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <Trophy className="w-4 h-4 text-black" />
+                <span className="text-xs font-bold text-black">YOUR GOAL</span>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-3">
+                ServSafe Manager Certification
+              </h2>
+              <p className="text-slate-600 mb-4">
+                Complete the 5-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. This is what you're working towards!
+              </p>
+              <div className="flex items-center gap-2 text-sm text-slate-500">
+                <CheckCircle className="w-4 h-4 text-green-600" />
+                <span>Nationally recognized credential</span>
+              </div>
+            </div>
+            <div className="relative h-64 md:h-auto">
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg"
+                alt="ServSafe Manager Certification"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#5B21B6]/20 to-transparent" />
+            </div>
+          </div>
+        </motion.div>
+
         {/* Gamification Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

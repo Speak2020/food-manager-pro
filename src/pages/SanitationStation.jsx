@@ -93,8 +93,17 @@ export default function SanitationStation() {
   const isAllComplete = completedSteps.length === WASHING_STEPS.length;
 
   return (
-    <div className="min-h-screen bg-sky-100">
-      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+    <div className="min-h-screen bg-sky-100 relative">
+      {/* Kitchen Background */}
+      <div className="fixed inset-0 opacity-5 pointer-events-none">
+        <img 
+          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/a21cc14d2_IMG_0918.jpg"
+          alt="Training Kitchen"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      
+      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative z-10">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <Link 
             to={createPageUrl('Home')}
@@ -116,7 +125,7 @@ export default function SanitationStation() {
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 py-8">
+      <main className="max-w-4xl mx-auto px-4 py-8 relative z-10">
         {/* Progress Banner */}
         <div className="mb-6 bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex items-center justify-between mb-4">

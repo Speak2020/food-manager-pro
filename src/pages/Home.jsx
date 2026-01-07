@@ -274,6 +274,12 @@ export default function Home() {
                   Sanitation
                 </Button>
               </Link>
+              <Link to={createPageUrl('TrainingFacility')}>
+                <Button className="bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                  <GraduationCap className="w-4 h-4 mr-2" />
+                  Our Facility
+                </Button>
+              </Link>
               <Link to={createPageUrl('SmartFridge')}>
                 <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <Refrigerator className="w-4 h-4 mr-2" />

@@ -241,8 +241,15 @@ export default function TempChecker() {
 
   return (
     <div className="min-h-screen bg-sky-100">
-      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="max-w-4xl mx-auto px-4 py-4">
+      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <img 
+            src="https://images.unsplash.com/photo-1556910096-6f5e72db6803?w=1600&q=80" 
+            alt="Chef checking temperature"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="max-w-4xl mx-auto px-4 py-4 relative z-10">
           <Link 
             to={createPageUrl('Home')}
             className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"

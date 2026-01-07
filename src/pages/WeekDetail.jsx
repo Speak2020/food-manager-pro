@@ -119,8 +119,15 @@ export default function WeekDetail() {
   return (
     <div className="min-h-screen bg-sky-100">
       {/* Header */}
-      <header className={`${colorStyles[weekData.color]} text-${weekData.color === 'blue' || weekData.color === 'orange' ? 'black' : 'white'} border-b-4 border-black`}>
-        <div className="max-w-4xl mx-auto px-4 py-6">
+      <header className={`${colorStyles[weekData.color]} text-${weekData.color === 'blue' || weekData.color === 'orange' ? 'black' : 'white'} border-b-4 border-black relative overflow-hidden`}>
+        <div className="absolute inset-0 opacity-10">
+          <img 
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&q=80" 
+            alt="Chef training"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="max-w-4xl mx-auto px-4 py-6 relative z-10">
           <Link 
             to={createPageUrl('Home')}
             className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4"

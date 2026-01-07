@@ -185,6 +185,25 @@ Focus on the most critical exam-relevant information for these topics.`,
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8">
+        {/* Hero Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8 bg-gradient-to-r from-[#5B21B6] to-purple-600 border-4 border-black p-8 text-white relative overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+        >
+          <div className="absolute inset-0 opacity-20">
+            <img 
+              src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80" 
+              alt="AI Assistant"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="relative z-10">
+            <h2 className="text-2xl font-bold mb-2">Your Personal AI Study Partner</h2>
+            <p className="text-purple-100">Get instant help, personalized study materials, and targeted practice for weak areas</p>
+          </div>
+        </motion.div>
+
         <Tabs value={activeMode} onValueChange={setActiveMode}>
           <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <TabsTrigger 
@@ -223,8 +242,15 @@ Focus on the most critical exam-relevant information for these topics.`,
 
           <TabsContent value="notes">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                <h2 className="font-bold text-lg mb-4">Paste Lesson Content</h2>
+              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
+                  <img 
+                    src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" 
+                    alt="Study notes"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h2 className="font-bold text-lg mb-4 relative z-10">Paste Lesson Content</h2>
                 <Textarea
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -281,8 +307,15 @@ Focus on the most critical exam-relevant information for these topics.`,
 
           <TabsContent value="summarize">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                <h2 className="font-bold text-lg mb-4">Enter Food Safety Concept</h2>
+              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
+                  <img 
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" 
+                    alt="Brain thinking"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h2 className="font-bold text-lg mb-4 relative z-10">Enter Food Safety Concept</h2>
                 <Textarea
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -338,8 +371,15 @@ Focus on the most critical exam-relevant information for these topics.`,
           </TabsContent>
 
           <TabsContent value="flashcards">
-            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-6">
-              <h2 className="font-bold text-lg mb-4">Personalized Flashcards</h2>
+            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-6 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-40 h-40 opacity-10">
+                <img 
+                  src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=400&q=80" 
+                  alt="Flashcards"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h2 className="font-bold text-lg mb-4 relative z-10">Personalized Flashcards</h2>
               <p className="text-slate-600 mb-6">
                 Based on your quiz scores and practice exams, I'll generate custom flashcards for topics where you need more practice.
               </p>

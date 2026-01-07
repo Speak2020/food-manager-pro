@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Crown } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Crown, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 
@@ -106,7 +106,7 @@ export default function Home() {
     queryFn: async () => {
       const allUsers = await base44.entities.User.list();
       const allPoints = await base44.entities.UserPoints.list();
-      
+
       const userScores = {};
       allPoints.forEach(point => {
         if (!userScores[point.created_by]) {
@@ -129,6 +129,28 @@ export default function Home() {
     },
     staleTime: 5 * 60 * 1000
   });
+
+  // Certificate download handler
+  const [isDownloadingCert, setIsDownloadingCert] = useState(false);
+  const handleDownloadCertificate = async () => {
+    setIsDownloadingCert(true);
+    try {
+      const response = await base44.functions.invoke('generateCertificate');
+      const blob = new Blob([response.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ServSafe-Certificate-${user?.full_name?.replace(/\s+/g, '-') || 'User'}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      a.remove();
+    } catch (error) {
+      alert(error.response?.data?.message || 'Failed to generate certificate. Please try again.');
+    } finally {
+      setIsDownloadingCert(false);
+    }
+  };
 
   // Calculate overall progress
   const totalLessons = curriculumData.reduce((acc, week) => acc + week.topics.length, 0);
@@ -297,11 +319,11 @@ export default function Home() {
               />
             </div>
             <div className="absolute inset-0 bg-gradient-to-r from-[#5B21B6] via-[#5B21B6]/95 to-[#5B21B6]/80" />
-            
+
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-6">
               <ProgressRing progress={overallProgress} size={140} strokeWidth={10} color="teal" />
-              
-              <div className="text-center md:text-left">
+
+              <div className="text-center md:text-left flex-1">
                 <h2 className="text-2xl md:text-3xl font-bold mb-2">
                   {user ? `Welcome back, ${user.full_name || 'Future Manager'}!` : 'Welcome, Future Manager!'}
                 </h2>
@@ -312,13 +334,34 @@ export default function Home() {
                     ? "Congratulations! You've completed all lessons!"
                     : `You're ${Math.round(overallProgress)}% through the curriculum. Keep going!`}
                 </p>
-                
-                <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)}>
-                  <Button className="bg-sky-400 text-black hover:bg-sky-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold">
-                    {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </Link>
+
+                <div className="flex flex-wrap gap-3">
+                  {overallProgress === 100 ? (
+                    <Button 
+                      onClick={handleDownloadCertificate}
+                      disabled={isDownloadingCert}
+                      className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
+                    >
+                      {isDownloadingCert ? (
+                        <>
+                          <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2" />
+                          Generating...
+                        </>
+                      ) : (
+                        <>
+                          <Download className="w-4 h-4 mr-2" />
+                          Download Certificate
+                        </>
+                      )}
+                    </Button>
+                  ) : null}
+                  <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)}>
+                    <Button className="bg-sky-400 text-black hover:bg-sky-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold">
+                      {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

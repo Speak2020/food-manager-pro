@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle, XCircle, ArrowRight, Trophy, RotateCcw } from 'lucide-react';
+import { CheckCircle, XCircle, ArrowRight, Trophy, RotateCcw, Sparkles, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { base44 } from '@/api/base44Client';
 
 export default function QuizComponent({ questions, weekNumber, onComplete }) {
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -10,16 +11,43 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
   const [showResult, setShowResult] = useState(false);
   const [answers, setAnswers] = useState([]);
   const [isComplete, setIsComplete] = useState(false);
+  const [aiTip, setAiTip] = useState('');
+  const [loadingTip, setLoadingTip] = useState(false);
 
   const question = questions[currentQuestion];
   const isCorrect = selectedAnswer === question?.correct;
   const score = Math.round((answers.filter(a => a).length / questions.length) * 100);
 
-  const handleSelect = (index) => {
+  const handleSelect = async (index) => {
     if (showResult) return;
     setSelectedAnswer(index);
     setShowResult(true);
     setAnswers([...answers, index === question.correct]);
+
+    // Generate AI tip if answer is incorrect
+    if (index !== question.correct) {
+      setLoadingTip(true);
+      try {
+        const tip = await base44.integrations.Core.InvokeLLM({
+          prompt: `You are a ServSafe food safety expert. A student answered this quiz question incorrectly:
+
+Question: ${question.question}
+Correct Answer: ${question.options[question.correct]}
+Student's Answer: ${question.options[index]}
+Explanation: ${question.explanation}
+
+Provide a helpful, constructive tip (2-3 sentences) to help them remember the correct answer for the ServSafe exam. Focus on practical memory techniques or mnemonics.`,
+          add_context_from_internet: false
+        });
+        setAiTip(tip);
+      } catch (e) {
+        setAiTip('');
+      } finally {
+        setLoadingTip(false);
+      }
+    } else {
+      setAiTip('');
+    }
   };
 
   const handleNext = () => {
@@ -27,6 +55,7 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
       setCurrentQuestion(prev => prev + 1);
       setSelectedAnswer(null);
       setShowResult(false);
+      setAiTip('');
     } else {
       setIsComplete(true);
       if (onComplete) {
@@ -147,15 +176,56 @@ export default function QuizComponent({ questions, weekNumber, onComplete }) {
 
           {/* Explanation */}
           {showResult && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`mt-4 p-4 border-4 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] ${isCorrect ? 'bg-sky-400' : 'bg-white'}`}
-            >
-              <p className={`text-sm font-medium ${isCorrect ? 'text-black' : 'text-gray-800'}`}>
-                {question.explanation}
-              </p>
-            </motion.div>
+            <>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`mt-4 p-4 border-4 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] ${isCorrect ? 'bg-sky-400' : 'bg-white'}`}
+              >
+                <div className="flex items-start gap-2 mb-2">
+                  {isCorrect ? (
+                    <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  ) : (
+                    <XCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                  )}
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                      {isCorrect ? 'Correct! ' : 'Not quite. '}ServSafe Guideline
+                    </p>
+                    <p className={`text-sm font-medium ${isCorrect ? 'text-black' : 'text-gray-800'}`}>
+                      {question.explanation}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* AI-Generated Tip for Incorrect Answers */}
+              {!isCorrect && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="mt-3 p-4 bg-purple-50 border-4 border-purple-300 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+                >
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="w-5 h-5 text-[#5B21B6] flex-shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#5B21B6] mb-1">
+                        AI Study Tip
+                      </p>
+                      {loadingTip ? (
+                        <div className="flex items-center gap-2 text-slate-600">
+                          <div className="w-4 h-4 border-2 border-[#5B21B6] border-t-transparent rounded-full animate-spin" />
+                          <span className="text-sm">Generating helpful tip...</span>
+                        </div>
+                      ) : aiTip ? (
+                        <p className="text-sm text-slate-700 leading-relaxed">{aiTip}</p>
+                      ) : null}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </>
           )}
 
           {/* Next button */}

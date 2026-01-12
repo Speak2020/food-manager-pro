@@ -244,6 +244,12 @@ export default function Home() {
 
             {/* Hidden on mobile */}
             <div className="hidden lg:contents">
+              <Link to={createPageUrl('Scenarios')}>
+                <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                  <ChefHat className="w-4 h-4 mr-2" />
+                  Scenarios
+                </Button>
+              </Link>
               <Link to={createPageUrl('StudyPath')}>
                 <Button className="bg-purple-500 hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <Target className="w-4 h-4 mr-2" />

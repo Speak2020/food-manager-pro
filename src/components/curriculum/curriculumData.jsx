@@ -20,9 +20,15 @@ export const curriculumData = [
       },
       {
         id: "w1-manager",
-        title: "Managerial Responsibility",
-        description: "Establishing a culture where food safety is non-negotiable",
-        content: `As a Food Service Manager, you are responsible for:\n\n**Active Managerial Control:**\n• Training staff on food safety procedures\n• Monitoring critical control points\n• Taking corrective actions when needed\n• Leading by example\n\n**Creating Food Safety Culture:**\n• Making safety expectations clear from day one\n• Providing ongoing training and feedback\n• Rewarding compliance, correcting violations\n• Documenting all food safety activities\n\n**The Cost of Failure:**\n• Lawsuits averaging $75,000+ per outbreak\n• Loss of business reputation\n• Potential criminal charges\n• Business closure`
+        title: "Managerial Responsibility & Food Safety Culture",
+        description: "Building a strong food safety culture and active managerial control",
+        content: `As a Food Service Manager, you are responsible for:\n\n**Active Managerial Control (2022 FDA Food Code):**\n• Identify food safety risks and hazards\n• Monitor critical control points (CCPs)\n• Implement corrective actions when problems arise\n• Verify that food safety systems work\n• Document and maintain records\n• Train and retrain staff regularly\n\n**Building Food Safety Culture (9th Edition):**\n• **Management Commitment:** Lead by example - managers set the tone\n• **Employee Engagement:** Empower staff to report issues without fear\n• **Open Communication:** Create channels for food safety discussions\n• **Continuous Improvement:** Regular self-inspections and audits\n• **Resource Allocation:** Provide proper equipment, time, and training\n\n**The Seven HACCP Principles:**\n1. Conduct hazard analysis\n2. Identify critical control points (CCPs)\n3. Establish critical limits\n4. Monitor CCPs\n5. Establish corrective actions\n6. Verify the system works\n7. Keep records and documentation\n\n**The Cost of Failure:**\n• Lawsuits averaging $75,000+ per outbreak\n• Loss of business reputation\n• Potential criminal charges\n• Business closure and permit revocation`
+      },
+      {
+        id: "w1-allergens",
+        title: "Food Allergen Awareness",
+        description: "NEW: Cross-contact prevention and allergen protocols (9th Edition)",
+        content: `**The Big 9 Major Food Allergens (2022 FDA):**\n1. Milk\n2. Eggs\n3. Fish\n4. Shellfish\n5. Tree nuts\n6. Peanuts\n7. Wheat\n8. Soybeans\n9. Sesame (added 2023)\n\n**Cross-Contact Prevention:**\nCross-contact occurs when allergens are transferred from one food to another.\n\n**Prevention Strategies:**\n• Use separate cutting boards for allergen-free prep\n• Wash hands after handling allergens\n• Clean and sanitize surfaces between prep\n• Store allergen-free items separately\n• Use dedicated utensils and equipment when possible\n• Never pick off allergens - remake the dish\n\n**NEW: Written Allergen Notification (9th Edition):**\n• Post clear allergen statements on menus\n• Train staff to answer allergen questions accurately\n• Document allergen information for all menu items\n• When cross-contact occurs, discard food immediately\n• Have procedures for handling allergen emergencies\n\n**Communication is Critical:**\n• Ask customers about allergies upfront\n• Verify ingredients with kitchen staff\n• Alert the chef when preparing allergen-free meals\n• Never minimize allergy concerns`
       }
     ],
     infographic: {
@@ -59,6 +65,18 @@ export const curriculumData = [
         options: ["E. coli", "Shigella", "Norovirus", "All of the above"],
         correct: 3,
         explanation: "All Big 6 pathogens can be spread through the fecal-oral route, emphasizing the importance of handwashing."
+      },
+      {
+        question: "What are the Seven HACCP Principles used for?",
+        options: ["Decorating the kitchen", "Systematic approach to food safety management", "Hiring employees", "Setting menu prices"],
+        correct: 1,
+        explanation: "HACCP provides a systematic approach to identifying and controlling food safety hazards."
+      },
+      {
+        question: "When allergen cross-contact occurs, what should you do?",
+        options: ["Pick off the allergen", "Serve anyway with a warning", "Discard the food and remake it", "Charge the customer less"],
+        correct: 2,
+        explanation: "When cross-contact occurs, food must be discarded and remade - never pick off allergens."
       }
     ]
   },
@@ -147,8 +165,8 @@ export const curriculumData = [
       {
         id: "w3-labeling",
         title: "Labeling & Dating",
-        description: "The 7-day rule for prepared TCS foods",
-        content: `**The 7-Day Rule:**\nReady-to-eat TCS food prepared in-house can be stored for a maximum of 7 days at 41°F or lower.\n\nDay 1 = Day it was prepared\n\n**Label Must Include:**\n• Name of the food\n• Date prepared (or received if supplier)\n• Use-by date\n• Special storage instructions if applicable\n\n**FIFO - First In, First Out:**\n• Older products in front, newer in back\n• Use oldest inventory first\n• Check dates during receiving and rotation\n• Reduces food waste and ensures freshness\n\n**Shellfish Tags:**\n• Keep 90 days from last sale date\n• Must include harvest location, date, dealer info\n• Critical for tracing outbreaks`
+        description: "The 7-day rule for prepared TCS foods and container refilling",
+        content: `**The 7-Day Rule:**\nReady-to-eat TCS food prepared in-house can be stored for a maximum of 7 days at 41°F or lower.\n\nDay 1 = Day it was prepared\n\n**Label Must Include:**\n• Name of the food\n• Date prepared (or received if supplier)\n• Use-by date\n• Special storage instructions if applicable\n• Allergen information (if applicable)\n\n**FIFO - First In, First Out:**\n• Older products in front, newer in back\n• Use oldest inventory first\n• Check dates during receiving and rotation\n• Reduces food waste and ensures freshness\n\n**NEW: Refilling Returnable Containers (9th Edition):**\n• Only refill containers designed for reuse\n• Beverages in personal containers: customer must handle, not staff\n• Single-use containers (takeout boxes) cannot be refilled\n• Sanitize returnable containers between uses\n• Document refilling procedures\n\n**Shellfish Tags:**\n• Keep 90 days from last sale date\n• Must include harvest location, date, dealer info\n• Critical for tracing outbreaks`
       }
     ],
     infographic: {
@@ -209,9 +227,9 @@ export const curriculumData = [
       },
       {
         id: "w4-service",
-        title: "Service Standards",
-        description: "Holding temperatures for hot and cold foods",
-        content: `**Hot Holding:**\n• Maintain food at **135°F (57°C) or higher**\n• Check temperatures every 2 hours\n• Never use holding equipment to reheat food\n• Cover food to retain heat and prevent contamination\n\n**Cold Holding:**\n• Maintain food at **41°F (5°C) or lower**\n• Keep food covered\n• Use ice baths properly (ice level with food level)\n\n**Time as a Control (if not using temperature):**\n• Cold food: 6 hours max (start at 41°F, discard at 70°F)\n• Hot food: 4 hours max (then discard)\n• Must have written procedures approved by regulatory authority\n\n**Self-Service/Buffet Rules:**\n• Use sneeze guards\n• Provide serving utensils for each item\n• Never refill containers - use new ones\n• Monitor temperatures continuously`
+        title: "Service & Holding Standards",
+        description: "NEW: Updated holding requirements without temperature control (9th Edition)",
+        content: `**Hot Holding:**\n• Maintain food at **135°F (57°C) or higher**\n• Check temperatures every 2 hours\n• Never use holding equipment to reheat food\n• Cover food to retain heat and prevent contamination\n\n**Cold Holding:**\n• Maintain food at **41°F (5°C) or lower**\n• Keep food covered\n• Use ice baths properly (ice level with food level)\n\n**NEW: Updated Time as a Control (2022 FDA Code):**\n\n**Option 1 - Cold Food Without Temperature Control:**\n• Start at 41°F or lower\n• Hold up to 6 hours\n• Label with discard time (not exceed 6 hours)\n• Discard if reaches 70°F before 6 hours\n• Must have written procedures\n\n**Option 2 - Hot Food Without Temperature Control:**\n• Start at 135°F or higher\n• Hold up to 4 hours\n• Mark with discard time\n• Discard after 4 hours (no exceptions)\n• Document procedures\n\n**IMPORTANT:** Food held without temperature control cannot be returned to temperature control and re-served.\n\n**Self-Service/Buffet Rules:**\n• Use sneeze guards (prevent contamination)\n• Provide serving utensils for each item\n• Never refill containers - use new ones\n• Monitor temperatures continuously\n• Post allergen information clearly\n• Customers must use clean plates for return trips`
       }
     ],
     infographic: {
@@ -260,9 +278,9 @@ export const curriculumData = [
     topics: [
       {
         id: "w5-cleaning",
-        title: "Cleaning vs. Sanitizing",
-        description: "The 5-step process for a 3-compartment sink",
-        content: `**Cleaning vs. Sanitizing:**\n• **Cleaning:** Removes food and dirt from a surface\n• **Sanitizing:** Reduces pathogens to safe levels\n\n**5-Step Warewashing Process (3-Compartment Sink):**\n\n1. **SCRAPE** - Remove food debris\n2. **WASH** - Use warm water (110°F) with detergent\n3. **RINSE** - Clean, warm water to remove detergent\n4. **SANITIZE** - Chemical sanitizer OR hot water (171°F for 30 seconds)\n5. **AIR DRY** - Never use towels to dry\n\n**Chemical Sanitizer Concentrations:**\n• Chlorine: 50-99 ppm, water temp at least 75°F\n• Quat (QUAT): 200-400 ppm, water temp at least 75°F\n• Iodine: 12.5-25 ppm, water temp at least 68°F\n\n**Contact Time:**\nItems must remain in sanitizer for required time (usually 7-30 seconds depending on sanitizer)`
+        title: "Cleaning, Sanitizing & Chemical Safety",
+        description: "NEW: Disinfectant use and SDS requirements (9th Edition)",
+        content: `**Cleaning vs. Sanitizing vs. Disinfecting:**\n• **Cleaning:** Removes food and dirt from a surface\n• **Sanitizing:** Reduces pathogens to safe levels (food contact surfaces)\n• **Disinfecting (NEW):** Kills more pathogens (non-food surfaces like floors, restrooms)\n\n**5-Step Warewashing Process (3-Compartment Sink):**\n\n1. **SCRAPE** - Remove food debris\n2. **WASH** - Use warm water (110°F) with detergent\n3. **RINSE** - Clean, warm water to remove detergent\n4. **SANITIZE** - Chemical sanitizer OR hot water (171°F for 30 seconds)\n5. **AIR DRY** - Never use towels to dry\n\n**Chemical Sanitizer Concentrations:**\n• **Chlorine:** 50-100 ppm, water temp at least 75°F, 7 sec contact\n• **Quat (QUAT):** 200-400 ppm, water temp at least 75°F, 30 sec contact\n• **Iodine:** 12.5-25 ppm, water temp at least 68°F, 30 sec contact\n\n**Test Strips Required:**\nUse test strips to verify sanitizer concentration every use.\n\n**NEW: Chemical Safety Requirements (9th Edition):**\n\n**Safety Data Sheets (SDS):**\n• Must be accessible to all employees\n• Keep SDS for every chemical on-site\n• Train staff on chemical hazards\n• Review SDS during orientation\n\n**Chemical Storage:**\n• Store away from food and prep areas\n• Keep in original containers with labels\n• Never mix chemicals unless directed\n• Ensure proper ventilation\n\n**NEW: Disinfectant Use:**\n• Use EPA-registered disinfectants\n• Follow label instructions for dilution\n• Apply to high-touch surfaces (door handles, light switches)\n• Allow proper contact time (usually 5-10 minutes)\n• Do not use on food contact surfaces (use sanitizers instead)`
       },
       {
         id: "w5-pest",
@@ -272,9 +290,15 @@ export const curriculumData = [
       },
       {
         id: "w5-facility",
-        title: "Facility Safety",
-        description: "Plumbing, backflow prevention, and lighting requirements",
-        content: `**Plumbing - Backflow Prevention:**\nBackflow occurs when contaminated water flows backward into clean water supply.\n\n**Prevention Methods:**\n• **Air Gap:** Physical space between water supply and potential contamination (most effective)\n• **Vacuum Breaker:** Prevents back-siphonage\n\n**Cross-Connection Hazards:**\n• Hose submerged in mop bucket\n• Spray nozzle below flood rim of sink\n• Toilets without proper gaps\n\n**Lighting Requirements:**\n• **50 foot-candles:** Food prep areas\n• **20 foot-candles:** Work areas, equipment storage\n• **10 foot-candles:** Walk-in coolers, dry storage\n\n**Other Requirements:**\n• Shatterproof bulbs or protective covers\n• Ventilation to remove heat, smoke, odors\n• Proper grease trap maintenance\n• Sewage and wastewater properly disposed`
+        title: "Facility, Equipment & Regulatory Compliance",
+        description: "NEW: Plan reviews, permits, equipment standards (9th Edition)",
+        content: `**NEW: Plan Review & Permits (9th Edition):**\n• Submit construction/remodeling plans to health department\n• Obtain valid operating permit before opening\n• Permit must be posted in public view\n• Renewal required per local regulations\n• Major equipment changes require plan review\n\n**Equipment Standards & Replacement:**\n• Use only commercial-grade, NSF-certified equipment\n• Replace equipment when: damaged, cannot be cleaned/sanitized, or obsolete\n• Maintain equipment per manufacturer specifications\n• Keep maintenance logs\n• Thermometers required in all coolers/freezers\n\n**Plumbing - Backflow Prevention:**\nBackflow occurs when contaminated water flows backward into clean water supply.\n\n**Prevention Methods:**\n• **Air Gap:** Physical space between water supply and potential contamination (most effective)\n• **Vacuum Breaker:** Prevents back-siphonage\n\n**Lighting Requirements:**\n• **50 foot-candles:** Food prep areas\n• **20 foot-candles:** Work areas, equipment storage\n• **10 foot-candles:** Walk-in coolers, dry storage\n• Shatterproof bulbs or protective covers required\n\n**Other Requirements:**\n• Ventilation to remove heat, smoke, odors\n• Proper grease trap maintenance\n• Sewage and wastewater properly disposed\n• Handwashing sinks in all prep areas`
+      },
+      {
+        id: "w5-inspections",
+        title: "Self-Inspections & Regulatory Preparedness",
+        description: "NEW: Conducting effective self-inspections (9th Edition)",
+        content: `**Why Self-Inspections Matter:**\n• Catch problems before health inspectors do\n• Demonstrate active managerial control\n• Reduce violations and potential closures\n• Build food safety culture\n\n**Self-Inspection Frequency:**\n• Weekly: Quick walkthrough (30 minutes)\n• Monthly: Comprehensive audit (2-3 hours)\n• Before official inspections\n• After employee turnover or incidents\n\n**What to Inspect:**\n\n**1. Temperature Control:**\n• Cooler/freezer temps within range\n• Food stored at proper temperatures\n• Calibrated thermometers available\n\n**2. Personal Hygiene:**\n• Staff wearing proper attire\n• Handwashing compliance\n• No bare-hand contact with RTE foods\n\n**3. Cross-Contamination Prevention:**\n• Proper food storage order\n• Clean and sanitized surfaces\n• Separate equipment for allergens\n\n**4. Cleaning & Sanitizing:**\n• 3-compartment sink setup correct\n• Test strips available and used\n• Chemical concentrations correct\n\n**5. Pest Control:**\n• No signs of pests\n• PCO records up to date\n• Pest exclusion measures in place\n\n**Preparing for Health Inspections:**\n• Keep all records accessible (temps, training, maintenance)\n• Designate a staff member to accompany inspector\n• Address violations immediately\n• Request clarification if needed\n• Follow up on inspection report promptly\n\n**Food Defense (NEW emphasis 9th Edition):**\n• Restrict access to food prep areas\n• Monitor deliveries and visitors\n• Secure chemicals and cleaners\n• Report suspicious activity\n• Have emergency contact numbers posted`
       }
     ],
     infographic: {
@@ -311,6 +335,24 @@ export const curriculumData = [
         options: ["10", "20", "50", "100"],
         correct: 2,
         explanation: "Food prep areas require 50 foot-candles of light."
+      },
+      {
+        question: "What is required for all chemicals used in a food establishment?",
+        options: ["Nothing special", "Safety Data Sheets (SDS) accessible to employees", "A lock and key", "Manager approval only"],
+        correct: 1,
+        explanation: "Safety Data Sheets (SDS) must be accessible to all employees for every chemical on-site."
+      },
+      {
+        question: "How often should self-inspections be conducted?",
+        options: ["Never", "Only when inspector arrives", "Weekly quick checks, monthly comprehensive", "Once a year"],
+        correct: 2,
+        explanation: "Effective food safety programs include weekly quick inspections and monthly comprehensive audits."
+      },
+      {
+        question: "What must be obtained before opening a new food establishment?",
+        options: ["Just start cooking", "A valid operating permit", "Customer reviews", "A loan"],
+        correct: 1,
+        explanation: "A valid operating permit must be obtained and posted before opening a food establishment."
       }
     ]
   }
@@ -348,11 +390,17 @@ export const flashcards = {
   definitions: [
     { id: "d1", front: "TCS Food", back: "Time/Temperature Control for Safety food - requires time and temp control to prevent bacterial growth" },
     { id: "d2", front: "Cross-Contamination", back: "Transfer of harmful organisms from one food/surface to another" },
-    { id: "d3", front: "HSP", back: "Highly Susceptible Populations - elderly, children, pregnant, immunocompromised" },
-    { id: "d4", front: "Active Managerial Control", back: "Proactive approach to identifying and preventing food safety hazards" },
-    { id: "d5", front: "PCO", back: "Pest Control Operator - licensed professional who handles pest management" },
-    { id: "d6", front: "Air Gap", back: "Physical space between water supply and potential contamination source - prevents backflow" },
-    { id: "d7", front: "Exclude", back: "Remove employee from work entirely (for jaundice, vomiting, diarrhea, Big 6 diagnosis)" },
-    { id: "d8", front: "Restrict", back: "Limit employee from working with food (for sore throat with fever, infected wounds)" }
+    { id: "d3", front: "Cross-Contact (NEW)", back: "Transfer of allergens from one food to another - different from cross-contamination" },
+    { id: "d4", front: "HSP", back: "Highly Susceptible Populations - elderly, children, pregnant, immunocompromised" },
+    { id: "d5", front: "Active Managerial Control", back: "Proactive approach to identifying and preventing food safety hazards using HACCP principles" },
+    { id: "d6", front: "Food Safety Culture (NEW)", back: "Shared values, beliefs, and norms that affect mindset and behavior toward food safety" },
+    { id: "d7", front: "HACCP", back: "Hazard Analysis Critical Control Point - systematic approach to food safety" },
+    { id: "d8", front: "PCO", back: "Pest Control Operator - licensed professional who handles pest management" },
+    { id: "d9", front: "Air Gap", back: "Physical space between water supply and potential contamination source - prevents backflow" },
+    { id: "d10", front: "SDS (NEW)", back: "Safety Data Sheets - documents with chemical hazard information, must be accessible to employees" },
+    { id: "d11", front: "Exclude", back: "Remove employee from work entirely (for jaundice, vomiting, diarrhea, Big 6 diagnosis)" },
+    { id: "d12", front: "Restrict", back: "Limit employee from working with food (for sore throat with fever, infected wounds)" },
+    { id: "d13", front: "Big 9 Allergens (NEW)", back: "Milk, Eggs, Fish, Shellfish, Tree nuts, Peanuts, Wheat, Soy, Sesame" },
+    { id: "d14", front: "Plan Review (NEW)", back: "Required submission of construction/remodeling plans to health department before work begins" }
   ]
 };

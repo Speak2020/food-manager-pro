@@ -146,6 +146,8 @@ export default function Achievements() {
     offlineUses: 0
   };
 
+  const earnedBadgeIds = new Set(earnedBadges.map(b => b.badge_id));
+
   // Check for newly earned badges
   useEffect(() => {
     BADGES.forEach(badge => {
@@ -157,9 +159,7 @@ export default function Achievements() {
         setTimeout(() => setNewBadge(null), 5000);
       }
     });
-  }, [stats, earnedBadgeIds]);
-
-  const earnedBadgeIds = new Set(earnedBadges.map(b => b.badge_id));
+  }, [stats, earnedBadges]);
 
   return (
     <div className="min-h-screen bg-sky-100">

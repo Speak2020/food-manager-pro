@@ -3,6 +3,7 @@ import Achievements from './pages/Achievements';
 import CrisisMode from './pages/CrisisMode';
 import Flashcards from './pages/Flashcards';
 import Home from './pages/Home';
+import Intro from './pages/Intro';
 import Landing from './pages/Landing';
 import PracticeExams from './pages/PracticeExams';
 import Resources from './pages/Resources';
@@ -11,9 +12,8 @@ import SmartFridge from './pages/SmartFridge';
 import StaffHealth from './pages/StaffHealth';
 import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
-import WeekDetail from './pages/WeekDetail';
-import Intro from './pages/Intro';
 import TrainingFacility from './pages/TrainingFacility';
+import WeekDetail from './pages/WeekDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -23,6 +23,7 @@ export const PAGES = {
     "CrisisMode": CrisisMode,
     "Flashcards": Flashcards,
     "Home": Home,
+    "Intro": Intro,
     "Landing": Landing,
     "PracticeExams": PracticeExams,
     "Resources": Resources,
@@ -31,9 +32,8 @@ export const PAGES = {
     "StaffHealth": StaffHealth,
     "TCSTracker": TCSTracker,
     "TempChecker": TempChecker,
-    "WeekDetail": WeekDetail,
-    "Intro": Intro,
     "TrainingFacility": TrainingFacility,
+    "WeekDetail": WeekDetail,
 }
 
 export const pagesConfig = {

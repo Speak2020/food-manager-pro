@@ -7,6 +7,7 @@ import { createPageUrl } from '@/utils';
 import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Crown, Download, CheckCircle, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
+import OnboardingTour from '@/components/onboarding/OnboardingTour';
 
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
@@ -21,12 +22,24 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
+  const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
         const userData = await base44.auth.me();
         setUser(userData);
+        
+        // Check if user needs onboarding
+        if (!userData.onboarding_completed) {
+          setShowOnboarding(true);
+          // Send welcome email in background
+          try {
+            await base44.functions.invoke('sendWelcomeEmail');
+          } catch (emailError) {
+            console.error('Failed to send welcome email:', emailError);
+          }
+        }
         
         // Fetch streaks
         const streak = await calculateCurrentStreak();
@@ -216,6 +229,12 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-sky-100">
       <OfflineIndicator />
+      
+      {/* Onboarding Tour */}
+      {showOnboarding && (
+        <OnboardingTour onComplete={() => setShowOnboarding(false)} />
+      )}
+      
       {/* Header */}
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -230,12 +249,12 @@ export default function Home() {
           </div>
           
           <div className="flex items-center gap-2 flex-wrap">
-            <Link to={createPageUrl('Achievements')}>
+            <Link to={createPageUrl('Achievements')} data-tour="points">
               <PointsDisplay points={totalPoints} />
             </Link>
 
             {/* Priority buttons - always visible */}
-            <Link to={createPageUrl('PracticeExams')}>
+            <Link to={createPageUrl('PracticeExams')} data-tour="practice-exams">
               <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                 <BookOpen className="w-4 h-4 md:mr-2" />
                 <span className="hidden md:inline">Practice Exams</span>
@@ -244,7 +263,7 @@ export default function Home() {
 
             {/* Hidden on mobile */}
             <div className="hidden lg:contents">
-              <Link to={createPageUrl('Scenarios')}>
+              <Link to={createPageUrl('Scenarios')} data-tour="scenarios">
                 <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <ChefHat className="w-4 h-4 mr-2" />
                   Scenarios
@@ -298,13 +317,13 @@ export default function Home() {
                   Smart Fridge
                 </Button>
               </Link>
-              <Link to={createPageUrl('TempChecker')}>
+              <Link to={createPageUrl('TempChecker')} data-tour="temp-checker">
                 <Button className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <ThermometerSun className="w-4 h-4 mr-2" />
                   Temp Checker
                 </Button>
               </Link>
-              <Link to={createPageUrl('Flashcards')}>
+              <Link to={createPageUrl('Flashcards')} data-tour="flashcards">
                 <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <Brain className="w-4 h-4 mr-2" />
                   Flashcards
@@ -565,15 +584,16 @@ export default function Home() {
               const progress = getWeekProgress(week.week);
               const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
               const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
-              
+
               return (
-                <WeekCard
-                  key={week.week}
-                  week={week}
-                  progress={progress}
-                  isUnlocked={isUnlocked}
-                  index={index}
-                />
+                <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
+                  <WeekCard
+                    week={week}
+                    progress={progress}
+                    isUnlocked={isUnlocked}
+                    index={index}
+                  />
+                </div>
               );
             })}
           </div>

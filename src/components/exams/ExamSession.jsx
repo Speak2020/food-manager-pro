@@ -5,10 +5,11 @@ import { base44 } from '@/api/base44Client';
 import { awardPointsSafely } from '@/components/gamification/pointsService';
 import { 
   Clock, AlertTriangle, CheckCircle, XCircle, 
-  ChevronRight, ChevronLeft, Trophy
+  ChevronRight, ChevronLeft, Trophy, BarChart3
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import confetti from 'canvas-confetti';
+import ExamAnalysis from './ExamAnalysis';
 
 export default function ExamSession({ questions, examType, domain, onComplete }) {
   const queryClient = useQueryClient();
@@ -16,6 +17,7 @@ export default function ExamSession({ questions, examType, domain, onComplete })
   const [answers, setAnswers] = useState({});
   const [timeRemaining, setTimeRemaining] = useState(examType === 'full' ? 5400 : 900); // 90 or 15 min
   const [showResults, setShowResults] = useState(false);
+  const [showAnalysis, setShowAnalysis] = useState(false);
   const [examStartTime] = useState(Date.now());
 
   const saveExamMutation = useMutation({
@@ -84,6 +86,31 @@ export default function ExamSession({ questions, examType, domain, onComplete })
 
   const answeredCount = Object.keys(answers).length;
   const progress = (answeredCount / questions.length) * 100;
+
+  if (showAnalysis) {
+    return (
+      <div className="min-h-screen bg-sky-100 py-8">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] mb-6">
+            <h1 className="text-3xl font-bold mb-2">Detailed Exam Analysis</h1>
+            <p className="text-slate-600">Review your performance by domain and identify areas for improvement</p>
+          </div>
+          <ExamAnalysis
+            questions={questions}
+            answers={answers}
+            onRetry={() => {
+              setShowAnalysis(false);
+              setShowResults(false);
+              setCurrentQuestion(0);
+              setAnswers({});
+              setTimeRemaining(examType === 'full' ? 5400 : 900);
+            }}
+            onExit={onComplete}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (showResults) {
     const correctCount = questions.filter(q => answers[q.id] === q.correct).length;
@@ -176,12 +203,22 @@ export default function ExamSession({ questions, examType, domain, onComplete })
               </div>
             </div>
 
-            <Button
-              onClick={onComplete}
-              className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-lg py-6"
-            >
-              Back to Practice Exams
-            </Button>
+            <div className="flex gap-4">
+              <Button
+                onClick={() => setShowAnalysis(true)}
+                className="flex-1 bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-lg py-6"
+              >
+                <BarChart3 className="w-5 h-5 mr-2" />
+                View Detailed Analysis
+              </Button>
+              <Button
+                onClick={onComplete}
+                variant="outline"
+                className="flex-1 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-lg py-6"
+              >
+                Back to Practice Exams
+              </Button>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -1,0 +1,777 @@
+// Comprehensive ServSafe Practice Exam Questions - 2022 FDA Food Code & 9th Edition
+// 90-question pool covering all domains
+
+export const expandedExamQuestions = [
+  // Domain 1: Foodborne Microorganisms & Allergens (18 questions)
+  {
+    id: 'q1',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Which of the following is the most common cause of foodborne illness?',
+    options: ['Salmonella Typhi', 'Norovirus', 'E. coli O157:H7', 'Hepatitis A'],
+    correct: 1,
+    explanation: 'Norovirus is responsible for the majority of foodborne illness cases in the United States.'
+  },
+  {
+    id: 'q2',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'An employee diagnosed with Hepatitis A must be:',
+    options: ['Restricted from food handling', 'Excluded from work', 'Allowed to work with gloves', 'Monitored daily'],
+    correct: 1,
+    explanation: 'Hepatitis A is one of the Big 6 pathogens requiring immediate exclusion from work.'
+  },
+  {
+    id: 'q3',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Which pathogen is associated with undercooked ground beef?',
+    options: ['Shigella', 'E. coli O157:H7', 'Norovirus', 'Salmonella Typhi'],
+    correct: 1,
+    explanation: 'E. coli O157:H7 is commonly found in undercooked ground beef and must be cooked to 155°F.'
+  },
+  {
+    id: 'q4',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'How many major food allergens are recognized by the FDA as of 2023?',
+    options: ['6', '8', '9', '10'],
+    correct: 2,
+    explanation: 'The Big 9 allergens include milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy, and sesame (added 2023).'
+  },
+  {
+    id: 'q5',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'What should be done if allergen cross-contact occurs?',
+    options: ['Pick off the allergen', 'Serve with a warning', 'Discard and remake the food', 'Charge customer less'],
+    correct: 2,
+    explanation: 'When cross-contact occurs, food must be discarded and remade. Never pick off allergens.'
+  },
+  {
+    id: 'q6',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Which population is considered highly susceptible to foodborne illness?',
+    options: ['Teenagers', 'Adults 25-40', 'Pregnant women', 'College students'],
+    correct: 2,
+    explanation: 'Pregnant women have compromised immune systems and are highly susceptible to foodborne illness.'
+  },
+  {
+    id: 'q7',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Salmonella Typhi is primarily transmitted through:',
+    options: ['Air', 'Contaminated water and food', 'Direct skin contact', 'Insects'],
+    correct: 1,
+    explanation: 'Salmonella Typhi is transmitted through contaminated water and food, often from infected handlers.'
+  },
+  {
+    id: 'q8',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'What is the main symptom of Hepatitis A infection?',
+    options: ['Fever', 'Jaundice (yellowing of skin)', 'Rash', 'Coughing'],
+    correct: 1,
+    explanation: 'Jaundice (yellowing of skin and eyes) is the hallmark symptom of Hepatitis A.'
+  },
+  {
+    id: 'q9',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Which food is most commonly associated with Norovirus outbreaks?',
+    options: ['Ground beef', 'Ready-to-eat foods', 'Cooked poultry', 'Canned goods'],
+    correct: 1,
+    explanation: 'Norovirus is most commonly spread through ready-to-eat foods contaminated by infected handlers.'
+  },
+  {
+    id: 'q10',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'A customer with a shellfish allergy orders a salad. What is the safest practice?',
+    options: ['Use the same cutting board', 'Use dedicated equipment and surfaces', 'Just wash the cutting board', 'Add a warning label'],
+    correct: 1,
+    explanation: 'Use dedicated equipment and surfaces to prevent cross-contact with allergens.'
+  },
+  {
+    id: 'q11',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'FAT TOM represents the conditions needed for:',
+    options: ['Food preservation', 'Bacterial growth', 'Allergen control', 'Pest prevention'],
+    correct: 1,
+    explanation: 'FAT TOM (Food, Acidity, Temperature, Time, Oxygen, Moisture) represents conditions for bacterial growth.'
+  },
+  {
+    id: 'q12',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Shigella is primarily spread through:',
+    options: ['Airborne transmission', 'Fecal-oral route', 'Blood contact', 'Animal bites'],
+    correct: 1,
+    explanation: 'Shigella is spread through the fecal-oral route, emphasizing the importance of handwashing.'
+  },
+  {
+    id: 'q13',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Which statement about allergen information is required under the 9th Edition?',
+    options: ['Verbal notification only', 'Written allergen statements must be posted', 'No notification needed', 'Only for packaged foods'],
+    correct: 1,
+    explanation: 'The 9th Edition emphasizes posting written allergen notifications for menu items.'
+  },
+  {
+    id: 'q14',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'What temperature range do bacteria multiply most rapidly?',
+    options: ['32°F - 41°F', '41°F - 135°F', '135°F - 165°F', '165°F - 212°F'],
+    correct: 1,
+    explanation: 'The Temperature Danger Zone (41°F - 135°F) is where bacteria multiply most rapidly.'
+  },
+  {
+    id: 'q15',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Nontyphoidal Salmonella is commonly found in:',
+    options: ['Vegetables only', 'Poultry and eggs', 'Bread products', 'Canned foods'],
+    correct: 1,
+    explanation: 'Nontyphoidal Salmonella is commonly found in poultry, eggs, meat, and dairy products.'
+  },
+  {
+    id: 'q16',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Which toxin is produced by Staphylococcus aureus?',
+    options: ['Botulinum toxin', 'Enterotoxin', 'Aflatoxin', 'Scombrotoxin'],
+    correct: 1,
+    explanation: 'Staph aureus produces enterotoxin, which causes rapid onset of illness (1-6 hours).'
+  },
+  {
+    id: 'q17',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'A facility serving immunocompromised patients should NEVER serve:',
+    options: ['Well-done steak', 'Pasteurized milk', 'Raw sprouts', 'Cooked vegetables'],
+    correct: 2,
+    explanation: 'Highly susceptible populations should never be served raw or undercooked foods including raw sprouts.'
+  },
+  {
+    id: 'q18',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Sesame was added as a major allergen in:',
+    options: ['2019', '2021', '2023', '2025'],
+    correct: 2,
+    explanation: 'Sesame was added as the 9th major allergen in 2023, effective for food labeling.'
+  },
+
+  // Domain 2: Personal Hygiene (15 questions)
+  {
+    id: 'q19',
+    domain: 'Personal Hygiene',
+    question: 'How long should the entire handwashing process take?',
+    options: ['10 seconds', '20 seconds', '30 seconds', '60 seconds'],
+    correct: 1,
+    explanation: 'The complete handwashing process should take about 20 seconds, with 10-15 seconds of scrubbing.'
+  },
+  {
+    id: 'q20',
+    domain: 'Personal Hygiene',
+    question: 'An employee with vomiting and diarrhea should be:',
+    options: ['Restricted to non-food tasks', 'Excluded from work', 'Required to wear double gloves', 'Monitored every 2 hours'],
+    correct: 1,
+    explanation: 'Vomiting and diarrhea are symptoms requiring immediate exclusion from work.'
+  },
+  {
+    id: 'q21',
+    domain: 'Personal Hygiene',
+    question: 'Which jewelry is permitted in food preparation areas?',
+    options: ['Wristwatch', 'Plain wedding band', 'Medical bracelet', 'Earrings'],
+    correct: 1,
+    explanation: 'Only a plain wedding band is allowed. All other jewelry must be removed.'
+  },
+  {
+    id: 'q22',
+    domain: 'Personal Hygiene',
+    question: 'When must food handlers wash their hands?',
+    options: ['Before starting work', 'After handling raw meat', 'After using the restroom', 'All of the above'],
+    correct: 3,
+    explanation: 'Food handlers must wash hands before work, after handling raw foods, after restroom use, and many other times.'
+  },
+  {
+    id: 'q23',
+    domain: 'Personal Hygiene',
+    question: 'What is the minimum water temperature for handwashing?',
+    options: ['80°F', '100°F', '110°F', '120°F'],
+    correct: 1,
+    explanation: 'Water for handwashing must be at least 100°F (38°C).'
+  },
+  {
+    id: 'q24',
+    domain: 'Personal Hygiene',
+    question: 'An employee has a sore throat with fever and works in a nursing home. What action is required?',
+    options: ['Restrict from food handling', 'Exclude from work', 'Allow to work with mask', 'Monitor symptoms'],
+    correct: 1,
+    explanation: 'In facilities serving highly susceptible populations, sore throat with fever requires exclusion.'
+  },
+  {
+    id: 'q25',
+    domain: 'Personal Hygiene',
+    question: 'What should food handlers do before putting on gloves?',
+    options: ['Nothing', 'Wash hands', 'Use sanitizer only', 'Dry hands with apron'],
+    correct: 1,
+    explanation: 'Hands must be washed before putting on gloves.'
+  },
+  {
+    id: 'q26',
+    domain: 'Personal Hygiene',
+    question: 'Hair restraints are required for:',
+    options: ['Front-of-house staff only', 'Back-of-house staff only', 'All food handlers', 'Managers only'],
+    correct: 2,
+    explanation: 'All food handlers must wear proper hair restraints to prevent contamination.'
+  },
+  {
+    id: 'q27',
+    domain: 'Personal Hygiene',
+    question: 'An infected wound on a food handler\'s hand must be:',
+    options: ['Left uncovered', 'Covered with a bandage only', 'Covered with bandage AND glove/finger cot', 'Ignored if small'],
+    correct: 2,
+    explanation: 'Infected wounds must be covered with a bandage AND a glove or finger cot.'
+  },
+  {
+    id: 'q28',
+    domain: 'Personal Hygiene',
+    question: 'Single-use gloves should be changed:',
+    options: ['Every 4 hours', 'When torn or contaminated', 'At end of shift', 'Never during service'],
+    correct: 1,
+    explanation: 'Gloves must be changed when torn, contaminated, or when switching tasks.'
+  },
+  {
+    id: 'q29',
+    domain: 'Personal Hygiene',
+    question: 'Bare-hand contact with ready-to-eat food is:',
+    options: ['Always acceptable', 'Never recommended', 'Acceptable if hands are washed', 'Only for hot foods'],
+    correct: 1,
+    explanation: 'Bare-hand contact with ready-to-eat foods is never recommended to prevent pathogen transmission.'
+  },
+  {
+    id: 'q30',
+    domain: 'Personal Hygiene',
+    question: 'Food handlers can eat in:',
+    options: ['Food prep areas', 'Designated areas only', 'Walk-in coolers', 'Anywhere if careful'],
+    correct: 1,
+    explanation: 'Eating, drinking, and smoking are only allowed in designated areas away from food prep.'
+  },
+  {
+    id: 'q31',
+    domain: 'Personal Hygiene',
+    question: 'Jaundice (yellowing of skin and eyes) requires:',
+    options: ['Restriction', 'Exclusion', 'Medical clearance only', 'No action'],
+    correct: 1,
+    explanation: 'Jaundice indicates possible Hepatitis A and requires immediate exclusion from work.'
+  },
+  {
+    id: 'q32',
+    domain: 'Personal Hygiene',
+    question: 'An employee reports they were diagnosed with E. coli. The manager should:',
+    options: ['Let them work with gloves', 'Exclude them from work', 'Restrict to non-food tasks', 'Monitor daily'],
+    correct: 1,
+    explanation: 'Big 6 pathogen diagnoses require exclusion from work.'
+  },
+  {
+    id: 'q33',
+    domain: 'Personal Hygiene',
+    question: 'Aprons should be removed when:',
+    options: ['Never', 'Using the restroom', 'Switching tasks', 'End of shift only'],
+    correct: 1,
+    explanation: 'Aprons must be removed before using the restroom, taking out trash, and leaving food prep areas.'
+  },
+
+  // Domain 3: Purchasing, Receiving & Storage (12 questions)
+  {
+    id: 'q34',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Cold TCS food must be received at what temperature?',
+    options: ['45°F or lower', '41°F or lower', '50°F or lower', '32°F or lower'],
+    correct: 1,
+    explanation: 'Cold TCS foods must be received at 41°F (5°C) or lower.'
+  },
+  {
+    id: 'q35',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Where should raw poultry be stored in the refrigerator?',
+    options: ['Top shelf', 'Second shelf', 'Third shelf', 'Bottom shelf'],
+    correct: 3,
+    explanation: 'Raw poultry requires the highest cooking temperature (165°F), so it goes on the bottom shelf.'
+  },
+  {
+    id: 'q36',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Ready-to-eat TCS food prepared in-house can be stored for how many days at 41°F?',
+    options: ['3 days', '5 days', '7 days', '10 days'],
+    correct: 2,
+    explanation: 'The 7-day rule: Ready-to-eat TCS food can be stored for a maximum of 7 days at 41°F or lower.'
+  },
+  {
+    id: 'q37',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'What does FIFO stand for?',
+    options: ['First In, Fast Out', 'First In, First Out', 'Food In, Food Out', 'Fresh In, Fresh Out'],
+    correct: 1,
+    explanation: 'FIFO means First In, First Out - use older products before newer ones.'
+  },
+  {
+    id: 'q38',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Shellfish tags must be kept on file for:',
+    options: ['30 days', '60 days', '90 days', '120 days'],
+    correct: 2,
+    explanation: 'Shellfish tags must be kept for 90 days from the last sale date for traceability.'
+  },
+  {
+    id: 'q39',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Food should be stored at least how many inches off the floor?',
+    options: ['2 inches', '4 inches', '6 inches', '8 inches'],
+    correct: 2,
+    explanation: 'Food must be stored at least 6 inches off the floor to prevent contamination.'
+  },
+  {
+    id: 'q40',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Which is a valid reason to reject a delivery?',
+    options: ['Food at 50°F', 'Dented cans', 'Ice crystals on frozen food', 'All of the above'],
+    correct: 3,
+    explanation: 'All of these are valid reasons to reject a delivery.'
+  },
+  {
+    id: 'q41',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'TCS food labels must include:',
+    options: ['Name only', 'Date only', 'Name and date prepared/use-by date', 'Name, date, and price'],
+    correct: 2,
+    explanation: 'Labels must include the food name, date prepared, and use-by date.'
+  },
+  {
+    id: 'q42',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Fresh eggs must be received at what temperature?',
+    options: ['41°F or lower', '45°F or lower', '50°F or lower', 'Any temperature'],
+    correct: 1,
+    explanation: 'Fresh shell eggs must be received at 41°F (5°C) or lower.'
+  },
+  {
+    id: 'q43',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Frozen food should be:',
+    options: ['Slightly soft', 'Solid and frozen with no ice crystals', 'Flexible', 'Have some liquid'],
+    correct: 1,
+    explanation: 'Frozen food should be solid with no signs of thawing or refreezing (ice crystals).'
+  },
+  {
+    id: 'q44',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Per 9th Edition, single-use containers can be refilled:',
+    options: ['Anytime', 'Never', 'Only for beverages', 'With customer permission'],
+    correct: 1,
+    explanation: 'Single-use containers (takeout boxes, cups) cannot be refilled per updated guidelines.'
+  },
+  {
+    id: 'q45',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Raw ground meat should be stored on which shelf?',
+    options: ['Top', 'Second', 'Third', 'Fourth (above poultry)'],
+    correct: 3,
+    explanation: 'Ground meat (155°F cooking temp) goes above poultry but below whole cuts and seafood.'
+  },
+
+  // Domain 4: Preparation, Cooking & Serving (18 questions)
+  {
+    id: 'q46',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'What is the minimum internal cooking temperature for poultry?',
+    options: ['145°F for 15 seconds', '155°F for 17 seconds', '165°F for 1 second', '175°F for 1 second'],
+    correct: 2,
+    explanation: 'Poultry must reach 165°F (74°C) for at least 1 second.'
+  },
+  {
+    id: 'q47',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Ground beef must be cooked to what internal temperature?',
+    options: ['145°F for 15 seconds', '155°F for 17 seconds', '165°F for 1 second', '135°F'],
+    correct: 1,
+    explanation: 'Ground meat must reach 155°F (68°C) for 17 seconds.'
+  },
+  {
+    id: 'q48',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'What is the minimum internal cooking temperature for fish?',
+    options: ['135°F', '145°F for 15 seconds', '155°F for 17 seconds', '165°F for 1 second'],
+    correct: 1,
+    explanation: 'Seafood must be cooked to 145°F (63°C) for 15 seconds.'
+  },
+  {
+    id: 'q49',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'In two-stage cooling, food must be cooled from 135°F to 70°F in:',
+    options: ['1 hour', '2 hours', '4 hours', '6 hours'],
+    correct: 1,
+    explanation: 'Stage 1 requires cooling from 135°F to 70°F within 2 hours.'
+  },
+  {
+    id: 'q50',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'What is the total time allowed for two-stage cooling?',
+    options: ['2 hours', '4 hours', '6 hours', '8 hours'],
+    correct: 2,
+    explanation: 'Total cooling time (135°F to 41°F) is 6 hours maximum.'
+  },
+  {
+    id: 'q51',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Food must be reheated to what temperature?',
+    options: ['135°F', '145°F', '155°F', '165°F'],
+    correct: 3,
+    explanation: 'Food must be reheated to 165°F within 2 hours.'
+  },
+  {
+    id: 'q52',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'What is the minimum temperature for hot holding?',
+    options: ['125°F', '135°F', '145°F', '155°F'],
+    correct: 1,
+    explanation: 'Hot foods must be held at 135°F (57°C) or higher.'
+  },
+  {
+    id: 'q53',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'What is the maximum temperature for cold holding?',
+    options: ['32°F', '41°F', '45°F', '50°F'],
+    correct: 1,
+    explanation: 'Cold foods must be held at 41°F (5°C) or lower.'
+  },
+  {
+    id: 'q54',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Per 2022 FDA Code, cold food without temperature control can be held for:',
+    options: ['2 hours', '4 hours', '6 hours', '8 hours'],
+    correct: 2,
+    explanation: 'Cold food starting at 41°F can be held without temperature control for up to 6 hours (discard if reaches 70°F).'
+  },
+  {
+    id: 'q55',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Hot food without temperature control can be held for:',
+    options: ['2 hours', '4 hours', '6 hours', '8 hours'],
+    correct: 1,
+    explanation: 'Hot food starting at 135°F can be held without temperature control for up to 4 hours, then must be discarded.'
+  },
+  {
+    id: 'q56',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'What is the Temperature Danger Zone?',
+    options: ['32°F - 100°F', '41°F - 135°F', '50°F - 150°F', '40°F - 140°F'],
+    correct: 1,
+    explanation: 'The Temperature Danger Zone is 41°F to 135°F.'
+  },
+  {
+    id: 'q57',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Where should internal temperature be measured in food?',
+    options: ['Surface', 'Edge', 'Thickest part', 'Any part'],
+    correct: 2,
+    explanation: 'Temperature should be measured in the thickest part of the food.'
+  },
+  {
+    id: 'q58',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Thermometers should be calibrated:',
+    options: ['Daily', 'Weekly', 'Monthly', 'Yearly'],
+    correct: 0,
+    explanation: 'Thermometers should be calibrated daily to ensure accuracy.'
+  },
+  {
+    id: 'q59',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Which is an acceptable thawing method?',
+    options: ['On the counter', 'In the refrigerator', 'In hot water', 'In the sun'],
+    correct: 1,
+    explanation: 'Safe thawing methods include refrigeration, under cold running water, microwave (if cooking immediately), or as part of cooking.'
+  },
+  {
+    id: 'q60',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Stuffed pasta must be cooked to:',
+    options: ['145°F', '155°F', '165°F', '175°F'],
+    correct: 2,
+    explanation: 'Stuffed foods must reach 165°F for 1 second.'
+  },
+  {
+    id: 'q61',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'An ice bath for cooling should have ice:',
+    options: ['Covering the bottom', 'Halfway up the container', 'Level with the food', 'Above the food'],
+    correct: 2,
+    explanation: 'Ice level should be equal to or above the food level for effective cooling.'
+  },
+  {
+    id: 'q62',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Steam tables should be used for:',
+    options: ['Reheating food', 'Cooking food', 'Holding hot food only', 'Cooling food'],
+    correct: 2,
+    explanation: 'Steam tables are for holding, not cooking or reheating food.'
+  },
+  {
+    id: 'q63',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Which method can rapidly cool hot food?',
+    options: ['Large deep containers', 'Shallow pans (2-4 inches deep)', 'Covered tightly', 'Room temperature first'],
+    correct: 1,
+    explanation: 'Shallow pans (2-4 inches deep) allow rapid cooling.'
+  },
+
+  // Domain 5: Facilities, Cleaning & Sanitizing (15 questions)
+  {
+    id: 'q64',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is the correct order for manual warewashing?',
+    options: [
+      'Wash, Rinse, Scrape, Sanitize, Dry',
+      'Scrape, Wash, Rinse, Sanitize, Air Dry',
+      'Rinse, Wash, Sanitize, Scrape, Dry',
+      'Sanitize, Wash, Rinse, Air Dry'
+    ],
+    correct: 1,
+    explanation: 'The correct order is: Scrape, Wash, Rinse, Sanitize, Air Dry.'
+  },
+  {
+    id: 'q65',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is the minimum hot water temperature for sanitizing?',
+    options: ['145°F', '155°F', '165°F', '171°F'],
+    correct: 3,
+    explanation: 'Hot water sanitizing requires 171°F for at least 30 seconds.'
+  },
+  {
+    id: 'q66',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is the correct concentration for chlorine sanitizer?',
+    options: ['25-50 ppm', '50-100 ppm', '100-200 ppm', '200-400 ppm'],
+    correct: 1,
+    explanation: 'Chlorine sanitizer should be 50-100 ppm.'
+  },
+  {
+    id: 'q67',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is the correct concentration for quat sanitizer?',
+    options: ['25-50 ppm', '50-99 ppm', '100-200 ppm', '200-400 ppm'],
+    correct: 3,
+    explanation: 'Quat sanitizer should be 200-400 ppm.'
+  },
+  {
+    id: 'q68',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Who should apply pesticides in a food establishment?',
+    options: ['Any trained employee', 'The manager', 'A licensed PCO', 'Kitchen supervisor'],
+    correct: 2,
+    explanation: 'Only a licensed Pest Control Operator (PCO) should apply pesticides.'
+  },
+  {
+    id: 'q69',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is an air gap used for?',
+    options: ['Ventilation', 'Preventing backflow', 'Cooling food', 'Pest control'],
+    correct: 1,
+    explanation: 'An air gap prevents backflow of contaminated water into clean water supply.'
+  },
+  {
+    id: 'q70',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'How many foot-candles of light are required in food prep areas?',
+    options: ['10', '20', '50', '100'],
+    correct: 2,
+    explanation: 'Food prep areas require 50 foot-candles of light.'
+  },
+  {
+    id: 'q71',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Per 9th Edition, Safety Data Sheets (SDS) must be:',
+    options: ['Locked in office', 'Accessible to all employees', 'Only for managers', 'Not required'],
+    correct: 1,
+    explanation: 'SDS must be accessible to all employees for every chemical on-site.'
+  },
+  {
+    id: 'q72',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Test strips are used to:',
+    options: ['Measure temperature', 'Verify sanitizer concentration', 'Check pH', 'Test water hardness'],
+    correct: 1,
+    explanation: 'Test strips verify chemical sanitizer concentration.'
+  },
+  {
+    id: 'q73',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Cleaning removes _____ while sanitizing reduces _____:',
+    options: ['Germs, dirt', 'Dirt, pathogens', 'Pathogens, dirt', 'Bacteria, viruses'],
+    correct: 1,
+    explanation: 'Cleaning removes food and dirt; sanitizing reduces pathogens to safe levels.'
+  },
+  {
+    id: 'q74',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Per 9th Edition, disinfectants should be used on:',
+    options: ['Food contact surfaces', 'Non-food contact surfaces', 'Cutting boards', 'Utensils'],
+    correct: 1,
+    explanation: 'Disinfectants are for non-food surfaces (floors, restrooms). Use sanitizers on food contact surfaces.'
+  },
+  {
+    id: 'q75',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Integrated Pest Management focuses on:',
+    options: ['Using maximum pesticides', 'Denying pests access, food, and shelter', 'Ignoring minor issues', 'Seasonal treatments only'],
+    correct: 1,
+    explanation: 'IPM focuses on denying pests access, food, and shelter - not just chemical treatments.'
+  },
+  {
+    id: 'q76',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Per 9th Edition, before opening a food establishment you must obtain:',
+    options: ['Nothing special', 'A valid operating permit', 'Insurance only', 'A loan'],
+    correct: 1,
+    explanation: 'A valid operating permit must be obtained and posted before opening.'
+  },
+  {
+    id: 'q77',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Major equipment changes require:',
+    options: ['Nothing', 'Plan review by health department', 'Manager approval only', 'Verbal notification'],
+    correct: 1,
+    explanation: 'Major construction or equipment changes require plan review and approval.'
+  },
+  {
+    id: 'q78',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Walk-in coolers require how many foot-candles of light?',
+    options: ['5', '10', '20', '50'],
+    correct: 1,
+    explanation: 'Walk-in coolers and dry storage areas require 10 foot-candles.'
+  },
+
+  // Domain 6: Management & Training (12 questions)
+  {
+    id: 'q79',
+    domain: 'Management & Training',
+    question: 'What is Active Managerial Control?',
+    options: ['Hiring more staff', 'Proactively preventing food safety hazards', 'Increasing prices', 'Reducing portions'],
+    correct: 1,
+    explanation: 'Active Managerial Control means proactively identifying and preventing food safety hazards.'
+  },
+  {
+    id: 'q80',
+    domain: 'Management & Training',
+    question: 'What does HACCP stand for?',
+    options: [
+      'Hazard Analysis Critical Control Point',
+      'Health and Cleanliness Control Program',
+      'Hygiene and Cooking Control Point',
+      'Hazard Avoidance Cleaning Protocol'
+    ],
+    correct: 0,
+    explanation: 'HACCP stands for Hazard Analysis Critical Control Point.'
+  },
+  {
+    id: 'q81',
+    domain: 'Management & Training',
+    question: 'Per 9th Edition, building a food safety culture includes:',
+    options: ['Strict punishments only', 'Management commitment and employee engagement', 'More rules', 'Higher pay'],
+    correct: 1,
+    explanation: 'Food safety culture requires management commitment, employee engagement, and open communication.'
+  },
+  {
+    id: 'q82',
+    domain: 'Management & Training',
+    question: 'How many HACCP principles are there?',
+    options: ['5', '7', '10', '12'],
+    correct: 1,
+    explanation: 'There are 7 HACCP principles for systematic food safety management.'
+  },
+  {
+    id: 'q83',
+    domain: 'Management & Training',
+    question: 'Per 9th Edition, self-inspections should be conducted:',
+    options: ['Never', 'Only when inspector arrives', 'Weekly quick checks, monthly comprehensive', 'Once yearly'],
+    correct: 2,
+    explanation: 'Effective programs include weekly quick inspections and monthly comprehensive audits.'
+  },
+  {
+    id: 'q84',
+    domain: 'Management & Training',
+    question: 'What is the first step in HACCP?',
+    options: ['Monitor CCPs', 'Conduct hazard analysis', 'Verify system', 'Keep records'],
+    correct: 1,
+    explanation: 'The first HACCP principle is to conduct a hazard analysis.'
+  },
+  {
+    id: 'q85',
+    domain: 'Management & Training',
+    question: 'A Critical Control Point (CCP) is:',
+    options: [
+      'Any step in food preparation',
+      'A point where hazards can be prevented or controlled',
+      'The final step only',
+      'Temperature checking'
+    ],
+    correct: 1,
+    explanation: 'A CCP is a step where a food safety hazard can be prevented, eliminated, or reduced to safe levels.'
+  },
+  {
+    id: 'q86',
+    domain: 'Management & Training',
+    question: 'Food defense focuses on preventing:',
+    options: ['Cross-contamination', 'Intentional contamination', 'Improper cooling', 'Poor hygiene'],
+    correct: 1,
+    explanation: 'Food defense addresses intentional contamination and tampering.'
+  },
+  {
+    id: 'q87',
+    domain: 'Management & Training',
+    question: 'During a suspected foodborne illness outbreak, what should you do first?',
+    options: ['Continue operations', 'Isolate and label suspected food', 'Discard all food', 'Close establishment'],
+    correct: 1,
+    explanation: 'Isolate and label suspected food to prevent further service while investigating.'
+  },
+  {
+    id: 'q88',
+    domain: 'Management & Training',
+    question: 'Per 9th Edition, employee training records should be:',
+    options: ['Destroyed after training', 'Kept for 30 days', 'Maintained as documentation', 'Optional'],
+    correct: 2,
+    explanation: 'Training records should be maintained as part of active managerial control documentation.'
+  },
+  {
+    id: 'q89',
+    domain: 'Management & Training',
+    question: 'The flow of food refers to:',
+    options: ['Path from purchasing to service', 'Speed of service', 'Staff movement', 'Cleaning schedule'],
+    correct: 0,
+    explanation: 'Flow of food is the path food takes from purchasing through storage, prep, cooking, and service.'
+  },
+  {
+    id: 'q90',
+    domain: 'Management & Training',
+    question: 'Corrective action in HACCP is taken when:',
+    options: ['Every day', 'Critical limits are not met', 'Customer complains', 'Randomly'],
+    correct: 1,
+    explanation: 'Corrective actions are taken when monitoring shows critical limits have not been met.'
+  }
+];
+
+// Get a random selection of 40 questions for full exam (realistic ServSafe format)
+export const getFullExam = () => {
+  const shuffled = [...expandedExamQuestions].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, 40);
+};
+
+// Get 90-question comprehensive exam (uses all questions)
+export const getComprehensiveExam = () => {
+  return [...expandedExamQuestions].sort(() => 0.5 - Math.random());
+};
+
+// Domain-specific practice
+export const getDomainExam = (domain) => {
+  const domainQuestions = expandedExamQuestions.filter(q => q.domain === domain);
+  return domainQuestions.sort(() => 0.5 - Math.random());
+};
+
+export const domains = [
+  'Foodborne Microorganisms & Allergens',
+  'Personal Hygiene',
+  'Purchasing, Receiving & Storage',
+  'Preparation, Cooking & Serving',
+  'Facilities, Cleaning & Sanitizing',
+  'Management & Training'
+];

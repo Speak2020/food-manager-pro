@@ -14,6 +14,7 @@ import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import WeekDetail from './pages/WeekDetail';
+import StudyPath from './pages/StudyPath';
 import __Layout from './Layout.jsx';
 
 
@@ -34,6 +35,7 @@ export const PAGES = {
     "TempChecker": TempChecker,
     "TrainingFacility": TrainingFacility,
     "WeekDetail": WeekDetail,
+    "StudyPath": StudyPath,
 }
 
 export const pagesConfig = {

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Crown, Download, CheckCircle } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Crown, Download, CheckCircle, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 
@@ -244,6 +244,12 @@ export default function Home() {
 
             {/* Hidden on mobile */}
             <div className="hidden lg:contents">
+              <Link to={createPageUrl('StudyPath')}>
+                <Button className="bg-purple-500 hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                  <Target className="w-4 h-4 mr-2" />
+                  Study Path
+                </Button>
+              </Link>
               <Link to={createPageUrl('AIAssistant')}>
                 <Button className="bg-purple-500 hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <Zap className="w-4 h-4 mr-2" />

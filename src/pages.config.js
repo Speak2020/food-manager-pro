@@ -16,6 +16,7 @@ import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import WeekDetail from './pages/WeekDetail';
 import Scenarios from './pages/Scenarios';
+import Profile from './pages/Profile';
 import __Layout from './Layout.jsx';
 
 
@@ -38,6 +39,7 @@ export const PAGES = {
     "TrainingFacility": TrainingFacility,
     "WeekDetail": WeekDetail,
     "Scenarios": Scenarios,
+    "Profile": Profile,
 }
 
 export const pagesConfig = {

@@ -1,0 +1,280 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { base44 } from '@/api/base44Client';
+import { useNavigate } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { ChefHat, Upload, Check, ArrowLeft, User } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+
+const DEFAULT_AVATARS = [
+  { id: 'chef', emoji: '👨‍🍳', label: 'Chef' },
+  { id: 'chef-woman', emoji: '👩‍🍳', label: 'Chef Woman' },
+  { id: 'cook', emoji: '🧑‍🍳', label: 'Cook' },
+  { id: 'food', emoji: '🍽️', label: 'Food' },
+  { id: 'hat', emoji: '👨‍🎓', label: 'Graduate' },
+  { id: 'hat-woman', emoji: '👩‍🎓', label: 'Graduate Woman' },
+  { id: 'book', emoji: '📚', label: 'Student' },
+  { id: 'star', emoji: '⭐', label: 'Star' },
+  { id: 'trophy', emoji: '🏆', label: 'Trophy' },
+  { id: 'fire', emoji: '🔥', label: 'On Fire' },
+  { id: 'rocket', emoji: '🚀', label: 'Rocket' },
+  { id: 'brain', emoji: '🧠', label: 'Brain' }
+];
+
+export default function Profile() {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [selectedAvatar, setSelectedAvatar] = useState(null);
+  const [fullName, setFullName] = useState('');
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const userData = await base44.auth.me();
+        setUser(userData);
+        setFullName(userData.full_name || '');
+        setSelectedAvatar(userData.avatar || null);
+      } catch (e) {
+        navigate(createPageUrl('Landing'));
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchUser();
+  }, [navigate]);
+
+  const handleAvatarSelect = (avatar) => {
+    setSelectedAvatar(avatar);
+  };
+
+  const handleFileUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert('File size must be less than 5MB');
+      return;
+    }
+
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      alert('Please upload an image file');
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      const { data } = await base44.integrations.Core.UploadFile({ file });
+      setSelectedAvatar(data.file_url);
+    } catch (error) {
+      alert('Failed to upload image. Please try again.');
+      console.error('Upload error:', error);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    try {
+      await base44.auth.updateMe({
+        full_name: fullName,
+        avatar: selectedAvatar
+      });
+      
+      // Refresh user data
+      const userData = await base44.auth.me();
+      setUser(userData);
+      
+      alert('Profile updated successfully!');
+    } catch (error) {
+      alert('Failed to update profile. Please try again.');
+      console.error('Save error:', error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const getAvatarDisplay = (avatarValue) => {
+    if (!avatarValue) {
+      return user?.full_name?.[0] || 'U';
+    }
+    
+    // Check if it's an emoji avatar
+    const emojiAvatar = DEFAULT_AVATARS.find(a => `emoji:${a.id}` === avatarValue);
+    if (emojiAvatar) {
+      return emojiAvatar.emoji;
+    }
+    
+    // It's a custom uploaded image
+    if (avatarValue.startsWith('http')) {
+      return <img src={avatarValue} alt="Avatar" className="w-full h-full object-cover" />;
+    }
+    
+    return avatarValue[0] || 'U';
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-sky-100">
+      {/* Header */}
+      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <User className="w-5 h-5 text-white" />
+            </div>
+            <h1 className="font-bold text-slate-800">My Profile</h1>
+          </div>
+          
+          <Button
+            onClick={() => navigate(createPageUrl('Home'))}
+            variant="outline"
+            className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+            size="sm"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Dashboard
+          </Button>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8"
+        >
+          {/* Current Avatar Preview */}
+          <div className="text-center mb-8">
+            <div className="inline-block">
+              <div className="w-32 h-32 bg-[#5B21B6] border-4 border-black flex items-center justify-center text-6xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-3 overflow-hidden">
+                {getAvatarDisplay(selectedAvatar)}
+              </div>
+              <p className="text-sm text-slate-600">Current Avatar</p>
+            </div>
+          </div>
+
+          {/* Name */}
+          <div className="mb-8">
+            <label className="block text-sm font-bold text-slate-800 mb-2">
+              Full Name
+            </label>
+            <Input
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="Enter your name"
+              className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+            />
+          </div>
+
+          {/* Preset Avatars */}
+          <div className="mb-8">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Choose an Avatar</h3>
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
+              {DEFAULT_AVATARS.map((avatar) => (
+                <button
+                  key={avatar.id}
+                  onClick={() => handleAvatarSelect(`emoji:${avatar.id}`)}
+                  className={`relative w-full aspect-square border-4 border-black flex items-center justify-center text-4xl hover:bg-sky-100 transition-colors ${
+                    selectedAvatar === `emoji:${avatar.id}` ? 'bg-sky-200' : 'bg-white'
+                  }`}
+                >
+                  {avatar.emoji}
+                  {selectedAvatar === `emoji:${avatar.id}` && (
+                    <div className="absolute top-1 right-1 w-6 h-6 bg-green-500 border-2 border-black flex items-center justify-center">
+                      <Check className="w-3 h-3 text-white" />
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Upload Custom Avatar */}
+          <div className="mb-8">
+            <h3 className="text-lg font-bold text-slate-800 mb-4">Or Upload Your Own</h3>
+            <div className="border-4 border-dashed border-slate-300 p-8 text-center">
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                disabled={isUploading}
+                className="hidden"
+                id="avatar-upload"
+              />
+              <label
+                htmlFor="avatar-upload"
+                className="cursor-pointer inline-block"
+              >
+                <Button
+                  type="button"
+                  disabled={isUploading}
+                  className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                  asChild
+                >
+                  <span>
+                    {isUploading ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2" />
+                        Uploading...
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4 mr-2" />
+                        Upload Image
+                      </>
+                    )}
+                  </span>
+                </Button>
+              </label>
+              <p className="text-xs text-slate-500 mt-3">
+                Max 5MB • JPG, PNG, GIF
+              </p>
+            </div>
+          </div>
+
+          {/* Save Button */}
+          <div className="flex justify-end gap-3">
+            <Button
+              onClick={() => navigate(createPageUrl('Home'))}
+              variant="outline"
+              className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleSave}
+              disabled={isSaving}
+              className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+            >
+              {isSaving ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Check className="w-4 h-4 mr-2" />
+                  Save Changes
+                </>
+              )}
+            </Button>
+          </div>
+        </motion.div>
+      </main>
+    </div>
+  );
+}

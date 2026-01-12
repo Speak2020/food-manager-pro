@@ -253,6 +253,20 @@ export default function Home() {
               <PointsDisplay points={totalPoints} />
             </Link>
 
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+              size="sm"
+            >
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold">
+                  {user?.full_name?.[0] || 'U'}
+                </div>
+                <span className="max-w-[120px] truncate hidden sm:inline">{user?.full_name || 'Logout'}</span>
+              </div>
+            </Button>
+
             {/* Priority buttons - always visible */}
             <Link to={createPageUrl('PracticeExams')} data-tour="practice-exams">
               <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
@@ -658,7 +672,7 @@ export default function Home() {
 
         {/* Footer with Branding */}
         <footer className="bg-white border-t-4 border-black py-4 mt-12">
-          <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="max-w-6xl mx-auto px-4 flex items-center justify-center">
             <div className="flex items-center gap-2">
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
@@ -669,20 +683,6 @@ export default function Home() {
                 Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
               </p>
             </div>
-
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
-              size="sm"
-            >
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold">
-                  {user?.full_name?.[0] || 'U'}
-                </div>
-                <span className="max-w-[120px] truncate">{user?.full_name || 'User'}</span>
-              </div>
-            </Button>
           </div>
         </footer>
         </div>

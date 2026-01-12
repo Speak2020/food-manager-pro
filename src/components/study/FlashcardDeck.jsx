@@ -5,6 +5,29 @@ import { Button } from '@/components/ui/button';
 import { useQueryClient } from '@tanstack/react-query';
 import { awardPointsSafely } from '@/components/gamification/pointsService';
 
+// Image mapping for flashcards based on content
+const getCardImage = (cardId, front) => {
+  // Pathogens
+  if (cardId?.startsWith('p')) {
+    return 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80'; // Lab/science
+  }
+  // Temperatures
+  if (cardId?.startsWith('t')) {
+    if (front?.toLowerCase().includes('poultry')) return 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80';
+    if (front?.toLowerCase().includes('ground')) return 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=800&q=80';
+    if (front?.toLowerCase().includes('fish')) return 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80';
+    if (front?.toLowerCase().includes('cooling')) return 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80';
+    return 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80'; // Thermometer
+  }
+  // Procedures
+  if (cardId?.startsWith('pr')) {
+    if (front?.toLowerCase().includes('hand')) return 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80';
+    return 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80'; // Chef working
+  }
+  // Definitions
+  return 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80'; // Restaurant kitchen
+};
+
 export default function FlashcardDeck({ cards, category, onMastered }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -14,6 +37,7 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
   const queryClient = useQueryClient();
 
   const currentCard = shuffledCards[currentIndex];
+  const cardImage = getCardImage(currentCard?.id, currentCard?.front);
 
   const handleNext = () => {
     setIsFlipped(false);
@@ -106,12 +130,22 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
         >
           {/* Front */}
           <div 
-            className={`absolute inset-0 ${categoryColors[category]} ${category === 'temperatures' || category === 'procedures' ? 'text-black' : 'text-white'} p-6 flex flex-col items-center justify-center border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] backface-hidden`}
+            className="absolute inset-0 border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] backface-hidden overflow-hidden"
             style={{ backfaceVisibility: 'hidden' }}
           >
-            <p className="text-xs uppercase tracking-wider mb-4 opacity-70">{category}</p>
-            <h3 className="text-2xl font-bold text-center">{currentCard?.front}</h3>
-            <p className="text-sm mt-4 opacity-70">Tap to flip</p>
+            <div className="relative w-full h-full">
+              <img 
+                src={cardImage} 
+                alt="" 
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30" />
+              <div className="relative h-full p-6 flex flex-col items-center justify-center text-white">
+                <p className="text-xs uppercase tracking-wider mb-4 opacity-90 font-bold">{category}</p>
+                <h3 className="text-2xl font-bold text-center drop-shadow-lg">{currentCard?.front}</h3>
+                <p className="text-sm mt-4 opacity-80">Tap to flip</p>
+              </div>
+            </div>
           </div>
 
           {/* Back */}

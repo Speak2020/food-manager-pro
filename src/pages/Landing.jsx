@@ -220,6 +220,71 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* How It Works */}
+      <section className="bg-white border-y-4 border-black py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4">
+            How It Works
+          </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            Get certified in just 3 simple steps. No complicated process, no hidden fees.
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-center"
+            >
+              <div className="relative mx-auto w-24 h-24 bg-sky-400 border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <span className="text-4xl font-bold text-black">1</span>
+                <div className="hidden md:block absolute -right-8 top-1/2 -translate-y-1/2">
+                  <ArrowRight className="w-6 h-6 text-slate-400" />
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-slate-800 mb-3">Sign Up Free</h3>
+              <p className="text-slate-600">
+                Create your account in 30 seconds. No credit card required. Start with 2 weeks completely free.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="text-center"
+            >
+              <div className="relative mx-auto w-24 h-24 bg-[#5B21B6] border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <span className="text-4xl font-bold text-white">2</span>
+                <div className="hidden md:block absolute -right-8 top-1/2 -translate-y-1/2">
+                  <ArrowRight className="w-6 h-6 text-slate-400" />
+                </div>
+              </div>
+              <h3 className="text-xl font-bold text-slate-800 mb-3">Study 5 Weeks</h3>
+              <p className="text-slate-600">
+                Complete interactive lessons, practice with flashcards, take mock exams. Study anywhere, even offline.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="text-center"
+            >
+              <div className="mx-auto w-24 h-24 bg-green-500 border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <span className="text-4xl font-bold text-black">3</span>
+              </div>
+              <h3 className="text-xl font-bold text-slate-800 mb-3">Pass & Get Certified</h3>
+              <p className="text-slate-600">
+                Take your ServSafe exam with confidence. 94% of our users pass on their first try. Guaranteed or refund.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Benefits Grid */}
       <section className="max-w-7xl mx-auto px-4 py-16">
         <motion.div
@@ -441,6 +506,96 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* App Screenshots Demo */}
+      <section className="bg-gradient-to-br from-purple-50 to-sky-50 border-y-4 border-black py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4">
+            See The App In Action
+          </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            Beautiful, intuitive interface designed for real-world food safety managers
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-[#5B21B6] p-4 border-b-4 border-black">
+                <h3 className="text-white font-bold flex items-center gap-2">
+                  <Brain className="w-5 h-5" />
+                  Interactive Flashcards
+                </h3>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
+                alt="Flashcard interface"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  Swipe through 50+ flashcards covering temperatures, pathogens, and procedures
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-sky-400 p-4 border-b-4 border-black">
+                <h3 className="text-black font-bold flex items-center gap-2">
+                  <ClipboardList className="w-5 h-5" />
+                  Timed Practice Exams
+                </h3>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1606787366850-de6ba86b9412?w=800&q=80"
+                alt="Practice exam interface"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  40-question exams with instant feedback and detailed explanations
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-green-500 p-4 border-b-4 border-black">
+                <h3 className="text-black font-bold flex items-center gap-2">
+                  <ThermometerSun className="w-5 h-5" />
+                  Temperature Checker
+                </h3>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80"
+                alt="Temperature checker tool"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  Instant validation for cooking temps, danger zones, and cooling processes
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-amber-400 p-4 border-b-4 border-black">
+                <h3 className="text-black font-bold flex items-center gap-2">
+                  <Trophy className="w-5 h-5" />
+                  Gamification & Badges
+                </h3>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80"
+                alt="Achievements and badges"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  Earn points, unlock badges, and compete on leaderboards
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Visual Tools Showcase */}
       <section className="bg-gradient-to-br from-sky-100 to-purple-100 border-b-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
@@ -513,6 +668,212 @@ export default function Landing() {
                 </div>
                 <p className="text-sm text-slate-600">All guides work without internet connection</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Comparison */}
+      <section className="bg-white border-y-4 border-black py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4">
+            Choose Your Path to Certification
+          </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            All plans include full curriculum, practice exams, and lifetime access to daily tools
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Free Trial */}
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-slate-800 mb-2">Free Trial</h3>
+                <div className="text-4xl font-bold text-[#5B21B6] mb-2">$0</div>
+                <p className="text-sm text-slate-600">First 2 weeks free</p>
+              </div>
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">Access Week 1 & 2 content</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">20 practice questions</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">Basic flashcards</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">All kitchen tools</span>
+                </li>
+              </ul>
+              <Button 
+                onClick={handleSignUp}
+                className="w-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                variant="outline"
+              >
+                Start Free Trial
+              </Button>
+            </div>
+
+            {/* Most Popular */}
+            <div className="bg-[#5B21B6] border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-400 border-2 border-black px-4 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <p className="text-xs font-bold text-black">MOST POPULAR</p>
+              </div>
+              <div className="text-center mb-6 mt-4">
+                <h3 className="text-2xl font-bold text-white mb-2">Premium</h3>
+                <div className="text-4xl font-bold text-amber-400 mb-2">$39</div>
+                <p className="text-sm text-purple-200">per month</p>
+              </div>
+              <ul className="space-y-3 mb-6 text-white">
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span>Full 5-week curriculum</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span>Unlimited practice exams</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span>AI Study Assistant</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span>Personalized study path</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span>Certificate generator</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <span>Priority support</span>
+                </li>
+              </ul>
+              <Button 
+                onClick={handleSignUp}
+                className="w-full bg-amber-400 hover:bg-amber-500 text-black border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold"
+              >
+                Start Premium
+              </Button>
+            </div>
+
+            {/* Lifetime */}
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-slate-800 mb-2">Lifetime</h3>
+                <div className="text-4xl font-bold text-[#5B21B6] mb-2">$149</div>
+                <p className="text-sm text-slate-600">One-time payment</p>
+              </div>
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">Everything in Premium</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">Lifetime access</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">All future updates</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">Re-certification courses</span>
+                </li>
+              </ul>
+              <Button 
+                onClick={handleSignUp}
+                className="w-full bg-green-500 hover:bg-green-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+              >
+                Get Lifetime Access
+              </Button>
+            </div>
+          </div>
+
+          <p className="text-center text-slate-600 mt-8">
+            💳 All plans include 60-day money-back guarantee • Cancel anytime
+          </p>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="bg-sky-50 border-y-4 border-black py-16">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-center text-slate-600 mb-12">
+            Everything you need to know about getting ServSafe certified
+          </p>
+          
+          <div className="space-y-4">
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-lg font-bold text-slate-800 mb-3">
+                Will this actually help me pass the ServSafe exam?
+              </h3>
+              <p className="text-slate-600">
+                Yes! 94% of our users pass on their first try. Our curriculum covers all 5 domains tested on the ServSafe Manager exam, with 40+ practice questions that mirror the real test. We're so confident that we offer a 100% money-back guarantee if you fail.
+              </p>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-lg font-bold text-slate-800 mb-3">
+                Is this an official ServSafe course?
+              </h3>
+              <p className="text-slate-600">
+                We're a study preparation app, not the official ServSafe certification provider. You'll still need to register and pay for the actual ServSafe exam separately. Think of us as your personal study coach that dramatically increases your chances of passing.
+              </p>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-lg font-bold text-slate-800 mb-3">
+                What if I fail the exam after completing your course?
+              </h3>
+              <p className="text-slate-600">
+                Complete our 5-week program and fail? We'll refund 100% of your payment, no questions asked. We've helped 10,000+ managers pass, and we stand behind our training.
+              </p>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-lg font-bold text-slate-800 mb-3">
+                Can I really study offline?
+              </h3>
+              <p className="text-slate-600">
+                Absolutely. All lessons, flashcards, and tools work 100% offline after initial download. Perfect for studying during your commute or in areas with poor internet.
+              </p>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-lg font-bold text-slate-800 mb-3">
+                How is this different from free YouTube videos or PDFs?
+              </h3>
+              <p className="text-slate-600">
+                Free materials are scattered, boring, and lack structure. We provide gamified learning, timed practice exams, instant feedback, progress tracking, and real-world tools you'll use after certification. Plus, our 94% pass rate speaks for itself.
+              </p>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-lg font-bold text-slate-800 mb-3">
+                What if I need more than 5 weeks to study?
+              </h3>
+              <p className="text-slate-600">
+                No problem! The 5-week timeline is a guide. With Premium or Lifetime access, study at your own pace. Some users finish in 3 weeks, others take 8. You have full flexibility.
+              </p>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-lg font-bold text-slate-800 mb-3">
+                Can I cancel anytime?
+              </h3>
+              <p className="text-slate-600">
+                Yes, cancel your Premium subscription anytime from your account settings. No hidden fees, no cancellation charges. Lifetime access is yours forever with a one-time payment.
+              </p>
             </div>
           </div>
         </div>

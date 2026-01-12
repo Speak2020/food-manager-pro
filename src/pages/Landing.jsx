@@ -20,6 +20,15 @@ export default function Landing() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
+        // Allow viewing landing page with ?preview=true
+        const urlParams = new URLSearchParams(window.location.search);
+        const isPreview = urlParams.get('preview') === 'true';
+        
+        if (isPreview) {
+          setIsLoading(false);
+          return;
+        }
+        
         const user = await base44.auth.me();
         if (user) {
           navigate(createPageUrl('Home'));

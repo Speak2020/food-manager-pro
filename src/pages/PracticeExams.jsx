@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ExamSession from '@/components/exams/ExamSession';
-import { getFullExam, getDomainExam, domains } from '@/components/exams/examQuestions';
+import { getFullExam, getDomainExam, domains } from '@/components/exams/examQuestionsExpanded';
 
 export default function PracticeExams() {
   const [activeExam, setActiveExam] = useState(null);
@@ -139,7 +139,7 @@ export default function PracticeExams() {
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-slate-800">Full Practice Exam</h2>
-                <p className="text-slate-600">Complete 40-question mock certification test</p>
+                <p className="text-slate-600">2022 FDA Code & 9th Edition - 40 questions from 90-question pool</p>
               </div>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function PracticeExams() {
             <Target className="w-6 h-6 text-[#5B21B6]" />
             <div>
               <h2 className="text-xl font-bold text-slate-800">Domain-Specific Practice</h2>
-              <p className="text-sm text-slate-500">Focus on specific food safety topics</p>
+              <p className="text-sm text-slate-500">Master each of the 6 ServSafe domains individually</p>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ export default function PracticeExams() {
                 <h3 className="text-lg font-bold text-slate-800 mb-3">{domain}</h3>
                 <div className="flex items-center gap-2 mb-4 text-sm text-slate-600">
                   <ClipboardList className="w-4 h-4" />
-                  <span>10 questions</span>
+                  <span>10-18 questions</span>
                   <span>•</span>
                   <Clock className="w-4 h-4" />
                   <span>15 minutes</span>

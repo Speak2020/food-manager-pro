@@ -286,11 +286,7 @@ export default function Landing() {
       </section>
 
       {/* Benefits Grid */}
-      <section className="relative max-w-7xl mx-auto px-4 py-16 overflow-hidden">
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0 bg-gradient-to-br from-sky-200 via-purple-100 to-amber-100" />
-        </div>
-        <div className="relative z-10">
+      <section className="max-w-7xl mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -324,7 +320,6 @@ export default function Landing() {
               </motion.div>
             );
           })}
-        </div>
         </div>
       </section>
 
@@ -435,9 +430,7 @@ export default function Landing() {
       </section>
 
       {/* Comparison Section */}
-      <section className="relative border-b-4 border-black py-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-sky-200 via-purple-100 to-teal-100" />
-        <div className="relative z-10">
+      <section className="bg-gradient-to-br from-sky-200 via-purple-100 to-teal-100 border-b-4 border-black py-16">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">
             Traditional Study vs. This App
@@ -651,7 +644,6 @@ export default function Landing() {
               </div>
             </div>
           </div>
-        </div>
         </div>
       </section>
 

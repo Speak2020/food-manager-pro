@@ -126,15 +126,15 @@ export default function Landing() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#5B21B6] border-b-4 border-black">
-        <div className="absolute inset-0 opacity-20">
+      <section className="relative overflow-hidden border-b-4 border-black">
+        <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&q=80" 
-            alt="Professional chef"
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/af7cae1d4_kichen.jpg" 
+            alt="Professional kitchen team"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#5B21B6] via-[#5B21B6]/90 to-[#5B21B6]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-[#5B21B6]/85 to-black/75" />
         <div className="max-w-7xl mx-auto px-4 py-20 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -286,7 +286,11 @@ export default function Landing() {
       </section>
 
       {/* Benefits Grid */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
+      <section className="relative max-w-7xl mx-auto px-4 py-16 overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0 bg-gradient-to-br from-sky-200 via-purple-100 to-amber-100" />
+        </div>
+        <div className="relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -320,6 +324,7 @@ export default function Landing() {
               </motion.div>
             );
           })}
+        </div>
         </div>
       </section>
 
@@ -430,7 +435,9 @@ export default function Landing() {
       </section>
 
       {/* Comparison Section */}
-      <section className="bg-sky-100 border-b-4 border-black py-16">
+      <section className="relative border-b-4 border-black py-16 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-sky-200 via-purple-100 to-teal-100" />
+        <div className="relative z-10">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">
             Traditional Study vs. This App
@@ -467,13 +474,20 @@ export default function Landing() {
       </section>
 
       {/* Features List */}
-      <section className="bg-white border-y-4 border-black py-16">
-        <div className="max-w-7xl mx-auto px-4">
+      <section className="relative border-y-4 border-black py-16 overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80"
+            alt="Restaurant kitchen background"
+            className="w-full h-full object-cover opacity-10"
+          />
+        </div>
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
               <img 
-                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80"
-                alt="Professional chef in kitchen"
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/af7cae1d4_kichen.jpg"
+                alt="Professional kitchen team in action"
                 className="w-full h-96 object-cover border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
               />
             </div>
@@ -605,8 +619,8 @@ export default function Landing() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <img 
-                src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80"
-                alt="Commercial kitchen"
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/af7cae1d4_kichen.jpg"
+                alt="Professional kitchen team"
                 className="w-full h-48 object-cover"
               />
               <div className="p-4">
@@ -637,6 +651,7 @@ export default function Landing() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -915,8 +930,16 @@ export default function Landing() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="bg-gradient-to-r from-[#5B21B6] to-purple-600 border-t-4 border-black py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center">
+      <section className="relative border-t-4 border-black py-20 overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1600&q=80"
+            alt="Professional kitchen"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#5B21B6]/90 via-purple-600/90 to-[#5B21B6]/90" />
+        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

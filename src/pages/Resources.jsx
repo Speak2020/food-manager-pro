@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Lightbulb, ThermometerSun, Refrigerator, 
-  Droplets, Sparkles, AlertOctagon, FileText, Download
+  Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -94,6 +94,9 @@ const quickReferences = [
 
 export default function Resources() {
   const [selectedInfographic, setSelectedInfographic] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  
+  const foodCodePdfUrl = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/d3cc5d2fc_fodecode2022_part1_pages1-92.pdf';
 
   if (selectedInfographic) {
     const infographic = infographics.find(i => i.id === selectedInfographic);
@@ -150,6 +153,7 @@ export default function Resources() {
             <TabsTrigger value="infographics">Infographics</TabsTrigger>
             <TabsTrigger value="quick-ref">Quick Reference</TabsTrigger>
             <TabsTrigger value="checklists">Checklists</TabsTrigger>
+            <TabsTrigger value="food-code">FDA Food Code 2022</TabsTrigger>
           </TabsList>
 
           <TabsContent value="infographics">
@@ -264,6 +268,142 @@ export default function Resources() {
                 </div>
               </motion.div>
             </div>
+          </TabsContent>
+
+          <TabsContent value="food-code">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+            >
+              <div className="bg-gradient-to-r from-[#5B21B6] to-purple-600 text-white px-6 py-4 border-b-4 border-black">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <BookOpen className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold text-lg">FDA Food Code 2022</h3>
+                      <p className="text-sm text-purple-100">Official U.S. Food and Drug Administration Guidelines</p>
+                    </div>
+                  </div>
+                  <a 
+                    href={foodCodePdfUrl} 
+                    download="FDA-Food-Code-2022.pdf"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download PDF
+                  </a>
+                </div>
+              </div>
+
+              <div className="p-6">
+                <div className="mb-6">
+                  <h4 className="font-bold text-slate-800 mb-3">About This Document</h4>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                    The FDA Food Code is the federal model code that provides scientifically sound technical and legal guidance 
+                    for regulating the retail and food service industry. It represents FDA's best advice for a uniform system 
+                    of provisions that address food safety and protection.
+                  </p>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
+                    <div className="p-3 bg-sky-50 border-2 border-sky-200">
+                      <p className="font-bold text-[#5B21B6]">92 Pages</p>
+                      <p className="text-slate-600">Full Document</p>
+                    </div>
+                    <div className="p-3 bg-sky-50 border-2 border-sky-200">
+                      <p className="font-bold text-[#5B21B6]">8 Chapters</p>
+                      <p className="text-slate-600">Comprehensive</p>
+                    </div>
+                    <div className="p-3 bg-sky-50 border-2 border-sky-200">
+                      <p className="font-bold text-[#5B21B6]">2022 Edition</p>
+                      <p className="text-slate-600">Latest Version</p>
+                    </div>
+                    <div className="p-3 bg-sky-50 border-2 border-sky-200">
+                      <p className="font-bold text-[#5B21B6]">Official</p>
+                      <p className="text-slate-600">FDA Resource</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <h4 className="font-bold text-slate-800 mb-3">What's Inside</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    {[
+                      { chapter: "Chapter 1", title: "Purpose and Definitions" },
+                      { chapter: "Chapter 2", title: "Management and Personnel" },
+                      { chapter: "Chapter 3", title: "Food" },
+                      { chapter: "Chapter 4", title: "Equipment, Utensils, and Linens" },
+                      { chapter: "Chapter 5", title: "Water, Plumbing, and Waste" },
+                      { chapter: "Chapter 6", title: "Physical Facilities" },
+                      { chapter: "Chapter 7", title: "Poisonous or Toxic Materials" },
+                      { chapter: "Chapter 8", title: "Compliance and Enforcement" }
+                    ].map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-2 p-3 bg-slate-50 border-2 border-slate-200">
+                        <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                          {idx + 1}
+                        </div>
+                        <div>
+                          <p className="font-semibold text-slate-800">{item.chapter}</p>
+                          <p className="text-slate-600">{item.title}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-amber-50 border-2 border-amber-200 p-4 mb-6">
+                  <p className="text-sm text-slate-700">
+                    <span className="font-bold">📚 Study Tip:</span> This is the source material that the ServSafe exam is based on. 
+                    Use it as a reference when you need detailed explanations of regulations and requirements.
+                  </p>
+                </div>
+
+                {/* PDF Viewer */}
+                <div className="border-4 border-black">
+                  <div className="bg-slate-100 px-4 py-3 border-b-2 border-black flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                        disabled={currentPage === 1}
+                        className="p-2 bg-white border-2 border-black disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <span className="text-sm font-semibold text-slate-800">
+                        Page {currentPage} of 92
+                      </span>
+                      <button
+                        onClick={() => setCurrentPage(Math.min(92, currentPage + 1))}
+                        disabled={currentPage === 92}
+                        className="p-2 bg-white border-2 border-black disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                    
+                    <input
+                      type="number"
+                      min="1"
+                      max="92"
+                      value={currentPage}
+                      onChange={(e) => {
+                        const page = parseInt(e.target.value);
+                        if (page >= 1 && page <= 92) {
+                          setCurrentPage(page);
+                        }
+                      }}
+                      className="w-20 px-3 py-1 border-2 border-black text-center text-sm"
+                      placeholder="Page"
+                    />
+                  </div>
+                  
+                  <iframe
+                    src={`${foodCodePdfUrl}#page=${currentPage}`}
+                    className="w-full h-[600px]"
+                    title="FDA Food Code 2022"
+                  />
+                </div>
+              </div>
+            </motion.div>
           </TabsContent>
         </Tabs>
       </main>

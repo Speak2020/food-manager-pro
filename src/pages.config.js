@@ -6,8 +6,10 @@ import Home from './pages/Home';
 import Intro from './pages/Intro';
 import Landing from './pages/Landing';
 import PracticeExams from './pages/PracticeExams';
+import Profile from './pages/Profile';
 import Resources from './pages/Resources';
 import SanitationStation from './pages/SanitationStation';
+import Scenarios from './pages/Scenarios';
 import SmartFridge from './pages/SmartFridge';
 import StaffHealth from './pages/StaffHealth';
 import StudyPath from './pages/StudyPath';
@@ -15,8 +17,6 @@ import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import WeekDetail from './pages/WeekDetail';
-import Scenarios from './pages/Scenarios';
-import Profile from './pages/Profile';
 import __Layout from './Layout.jsx';
 
 
@@ -29,8 +29,10 @@ export const PAGES = {
     "Intro": Intro,
     "Landing": Landing,
     "PracticeExams": PracticeExams,
+    "Profile": Profile,
     "Resources": Resources,
     "SanitationStation": SanitationStation,
+    "Scenarios": Scenarios,
     "SmartFridge": SmartFridge,
     "StaffHealth": StaffHealth,
     "StudyPath": StudyPath,
@@ -38,8 +40,6 @@ export const PAGES = {
     "TempChecker": TempChecker,
     "TrainingFacility": TrainingFacility,
     "WeekDetail": WeekDetail,
-    "Scenarios": Scenarios,
-    "Profile": Profile,
 }
 
 export const pagesConfig = {

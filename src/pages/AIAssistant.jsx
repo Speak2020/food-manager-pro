@@ -63,7 +63,9 @@ export default function AIAssistant() {
     
     try {
       const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a ServSafe Manager Certification study assistant. Create comprehensive, well-organized study notes from this lesson content. Format with clear headings, bullet points, and key takeaways.
+        prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022. Create comprehensive, well-organized study notes from this lesson content. Format with clear headings, bullet points, and key takeaways.
+
+You have access to the complete FDA Food Code 2022 (92 pages) which is the official source material for ServSafe certification. Reference specific sections when relevant.
 
 Lesson Content:
 ${input}
@@ -72,6 +74,7 @@ Create study notes that:
 - Highlight the most critical information
 - Use clear formatting with headers and bullets
 - Include key terms and definitions
+- Reference FDA Food Code sections when applicable
 - Add memory aids where helpful
 - End with 3-5 key takeaways`,
         add_context_from_internet: false
@@ -93,7 +96,7 @@ Create study notes that:
     
     try {
       const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a ServSafe Manager Certification study assistant. Summarize this food safety concept in a clear, concise way that's easy to remember for the exam.
+        prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022 (92 pages). Summarize this food safety concept in a clear, concise way that's easy to remember for the exam.
 
 Concept:
 ${input}
@@ -101,6 +104,7 @@ ${input}
 Provide:
 - A 2-3 sentence summary
 - Why it matters for food safety
+- Reference relevant FDA Food Code chapter/section if applicable
 - A simple memory trick or acronym if applicable
 - Related exam topics`,
         add_context_from_internet: false
@@ -129,7 +133,7 @@ Provide:
       const topicsText = weakTopics.map(t => `Week ${t.week}: ${t.title}`).join('\n');
       
       const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a ServSafe Manager Certification study assistant. Based on the user's weak performance in these topics, generate 10 targeted flashcards to help them improve.
+        prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022. Based on the user's weak performance in these topics, generate 10 targeted flashcards to help them improve.
 
 Weak Topics:
 ${topicsText}
@@ -137,6 +141,7 @@ ${topicsText}
 For each flashcard, provide:
 - Front: A clear question or term
 - Back: A concise, accurate answer with key details
+- Reference FDA Food Code sections where applicable
 
 Format each as:
 **Q: [Question]**

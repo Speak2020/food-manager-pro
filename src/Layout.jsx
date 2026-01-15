@@ -4,25 +4,25 @@ export default function Layout({ children, currentPageName }) {
   // SEO configuration per page
   const seoConfig = {
     Landing: {
-      title: 'ServSafe Manager Training | Pass Your Exam in 5 Weeks',
-      description: 'Complete ServSafe Manager certification prep with interactive study tools, practice exams, and real-time safety guides. Study offline, track progress, earn badges. Free to start.'
+      title: 'Food Manager Pro | Pass Your Exam in 5 Weeks',
+      description: 'Complete food manager certification prep with interactive study tools, practice exams, and real-time safety guides. Study offline, track progress, earn badges. Free to start.'
     },
     Home: {
-      title: 'Dashboard | ServSafe Manager Training',
-      description: 'Your personalized ServSafe study dashboard with progress tracking, achievements, and daily safety tools.'
+      title: 'Dashboard | Food Manager Pro',
+      description: 'Your personalized food safety study dashboard with progress tracking, achievements, and daily safety tools.'
     },
     PracticeExams: {
-      title: 'Practice Exams | ServSafe Manager Training',
-      description: 'Take full 40-question ServSafe practice exams with instant feedback. Track your progress and pass with confidence.'
+      title: 'Practice Exams | Food Manager Pro',
+      description: 'Take full 40-question practice exams with instant feedback. Track your progress and pass with confidence.'
     },
     Achievements: {
-      title: 'Achievements & Leaderboard | ServSafe Manager Training',
+      title: 'Achievements & Leaderboard | Food Manager Pro',
       description: 'View your badges, points, and ranking. Compete with other food safety managers.'
     }
   };
 
   const pageSEO = seoConfig[currentPageName] || {
-    title: 'ServSafe Manager Training',
+    title: 'Food Manager Pro',
     description: 'Professional food safety training and certification prep'
   };
 

@@ -243,7 +243,7 @@ export default function Home() {
               <ChefHat className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="font-bold text-slate-800">ServSafe Manager</h1>
+              <h1 className="font-bold text-slate-800">Food Manager Pro</h1>
               <p className="text-xs text-slate-500">Food Safety Training</p>
             </div>
           </div>
@@ -356,12 +356,7 @@ export default function Home() {
                   Sanitation
                 </Button>
               </Link>
-              <Link to={createPageUrl('TrainingFacility')}>
-                <Button className="bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
-                  <GraduationCap className="w-4 h-4 mr-2" />
-                  Our Facility
-                </Button>
-              </Link>
+
               <Link to={createPageUrl('SmartFridge')}>
                 <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <Refrigerator className="w-4 h-4 mr-2" />
@@ -406,7 +401,7 @@ export default function Home() {
                   <ProgressRing progress={overallProgress} size={100} strokeWidth={8} color="teal" />
                   <div>
                     <h2 className="text-2xl md:text-3xl font-bold mb-1">
-                      {user ? `Welcome back, ${user.full_name || 'Future Manager'}!` : 'Welcome!'}
+                      {user ? `Welcome back, ${user.full_name}!` : 'Welcome!'}
                     </h2>
                     <p className="text-purple-100 text-sm">
                       {overallProgress === 0 
@@ -420,10 +415,10 @@ export default function Home() {
                 
                 <p className="text-purple-100 mb-6">
                   {overallProgress === 0 
-                    ? "Start your ServSafe Manager certification training today and become a certified food safety professional."
-                    : overallProgress === 100
-                    ? "Amazing work! You've completed all lessons. Ready to download your certificate?"
-                    : "Keep up the great work! You're making excellent progress towards certification."}
+                      ? "Start your food safety certification training today and become a certified food safety professional."
+                      : overallProgress === 100
+                      ? "Amazing work! You've completed all lessons. Ready to download your certificate?"
+                      : "Keep up the great work! You're making excellent progress towards certification."}
                 </p>
 
                 <div className="flex flex-wrap gap-3">
@@ -492,10 +487,10 @@ export default function Home() {
                 <span className="text-xs font-bold text-black">YOUR GOAL</span>
               </div>
               <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-3">
-                ServSafe Manager Certification
+                Food Manager Certification
               </h2>
               <p className="text-slate-600 mb-4">
-                Complete the 5-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. This is what you're working towards!
+                Complete the 5-week curriculum, pass your practice exams, and earn your official Food Manager Certification. This is what you're working towards!
               </p>
               <div className="flex items-center gap-2 text-sm text-slate-500">
                 <CheckCircle className="w-4 h-4 text-green-600" />
@@ -505,7 +500,7 @@ export default function Home() {
             <div className="relative h-64 md:h-auto">
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg"
-                alt="ServSafe Manager Certification"
+                alt="Food Manager Certification"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#5B21B6]/20 to-transparent" />

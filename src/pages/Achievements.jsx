@@ -24,7 +24,7 @@ export default function Achievements() {
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
   const [newBadge, setNewBadge] = useState(null);
-  const [viewMode, setViewMode] = useState('global'); // 'global' or 'friends'
+
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -74,51 +74,7 @@ export default function Achievements() {
     queryFn: () => base44.entities.PracticeExam.list()
   });
 
-  const { data: userFriends = [] } = useQuery({
-    queryKey: ['userFriends'],
-    queryFn: () => base44.entities.UserFriend.list()
-  });
 
-  const { data: leaderboard = [] } = useQuery({
-    queryKey: ['leaderboard', viewMode],
-    queryFn: async () => {
-      const allUsers = await base44.entities.User.list();
-      const allPoints = await base44.entities.UserPoints.list();
-      
-      const userScores = {};
-      allPoints.forEach(point => {
-        if (!userScores[point.created_by]) {
-          userScores[point.created_by] = 0;
-        }
-        userScores[point.created_by] += (point.points_earned || 0);
-      });
-
-      let filteredUsers = allUsers;
-      
-      // Filter by friends if in friends mode
-      if (viewMode === 'friends') {
-        const friendEmails = userFriends
-          .filter(f => f.status === 'accepted')
-          .map(f => f.friend_email);
-        friendEmails.push(user?.email); // Include current user
-        filteredUsers = allUsers.filter(u => friendEmails.includes(u.email));
-      }
-
-      return filteredUsers
-        .map(u => ({
-          email: u.email,
-          name: u.full_name,
-          points: userScores[u.email] || 0
-        }))
-        .sort((a, b) => {
-          if (b.points !== a.points) return b.points - a.points;
-          return (a.name || '').localeCompare(b.name || '');
-        })
-        .slice(0, 10);
-    },
-    staleTime: 5 * 60 * 1000,
-    cacheTime: 10 * 60 * 1000
-  });
 
   const totalPoints = userPoints.reduce((sum, p) => sum + p.points_earned, 0);
   const completedLessons = studyProgress.filter(p => p.completed).length;
@@ -194,8 +150,8 @@ export default function Achievements() {
                 <Trophy className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-slate-800">Achievements</h1>
-                <p className="text-sm text-slate-500">Your progress and rewards</p>
+                <h1 className="text-xl font-bold text-slate-800">My Achievements</h1>
+                <p className="text-sm text-slate-500">Track your personal progress and rewards</p>
               </div>
             </div>
 
@@ -251,90 +207,6 @@ export default function Achievements() {
               );
             })}
           </div>
-        </motion.div>
-
-        {/* Leaderboard */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
-        >
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-3">
-              <Trophy className="w-6 h-6 text-amber-500" />
-              <h2 className="text-2xl font-bold text-slate-800">Leaderboard</h2>
-            </div>
-            <div className="flex gap-2">
-              <Button
-                onClick={() => setViewMode('global')}
-                variant={viewMode === 'global' ? 'default' : 'outline'}
-                size="sm"
-                className={`border-2 border-black font-bold ${
-                  viewMode === 'global' 
-                    ? 'bg-[#5B21B6] text-white' 
-                    : 'bg-white'
-                }`}
-              >
-                Global
-              </Button>
-              <Button
-                onClick={() => setViewMode('friends')}
-                variant={viewMode === 'friends' ? 'default' : 'outline'}
-                size="sm"
-                className={`border-2 border-black font-bold ${
-                  viewMode === 'friends' 
-                    ? 'bg-[#5B21B6] text-white' 
-                    : 'bg-white'
-                }`}
-              >
-                Friends
-              </Button>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            {leaderboard.map((entry, index) => {
-              const isCurrentUser = entry.email === user?.email;
-              const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
-              
-              return (
-                <motion.div
-                  key={entry.email}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 + index * 0.05 }}
-                  className={`flex items-center justify-between p-4 border-2 ${
-                    isCurrentUser 
-                      ? 'border-[#5B21B6] bg-purple-50 font-bold' 
-                      : 'border-gray-300 bg-gray-50'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-lg font-bold w-8">
-                      {medal || `#${index + 1}`}
-                    </span>
-                    <div>
-                      <p className={`font-bold ${isCurrentUser ? 'text-[#5B21B6]' : 'text-slate-800'}`}>
-                        {entry.name || 'Anonymous'}
-                        {isCurrentUser && ' (You)'}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-amber-500" />
-                    <span className="font-bold">{entry.points}</span>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {leaderboard.length === 0 && (
-            <p className="text-center text-slate-500 py-8">
-              No rankings yet. Complete lessons to earn points!
-            </p>
-          )}
         </motion.div>
 
         {/* Stats */}

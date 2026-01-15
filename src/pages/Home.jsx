@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Crown, Download, CheckCircle, Target } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import OnboardingTour from '@/components/onboarding/OnboardingTour';
@@ -114,34 +114,7 @@ export default function Home() {
     queryFn: () => base44.entities.UserBadge.list()
   });
 
-  const { data: leaderboard = [] } = useQuery({
-    queryKey: ['leaderboard-preview'],
-    queryFn: async () => {
-      const allUsers = await base44.entities.User.list();
-      const allPoints = await base44.entities.UserPoints.list();
 
-      const userScores = {};
-      allPoints.forEach(point => {
-        if (!userScores[point.created_by]) {
-          userScores[point.created_by] = 0;
-        }
-        userScores[point.created_by] += (point.points_earned || 0);
-      });
-
-      return allUsers
-        .map(u => ({
-          email: u.email,
-          name: u.full_name,
-          points: userScores[u.email] || 0
-        }))
-        .sort((a, b) => {
-          if (b.points !== a.points) return b.points - a.points;
-          return (a.name || '').localeCompare(b.name || '');
-        })
-        .slice(0, 5);
-    },
-    staleTime: 5 * 60 * 1000
-  });
 
   // Certificate download handler
   const [isDownloadingCert, setIsDownloadingCert] = useState(false);
@@ -569,41 +542,38 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Mini Leaderboard */}
+          {/* Personal Progress */}
           <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center gap-2 mb-3">
-              <Crown className="w-5 h-5 text-amber-500" />
-              <h3 className="font-bold text-slate-800">Leaderboard</h3>
+              <Target className="w-5 h-5 text-[#5B21B6]" />
+              <h3 className="font-bold text-slate-800">My Progress</h3>
             </div>
-            <div className="space-y-2">
-              {leaderboard.slice(0, 3).map((entry, idx) => {
-                const isCurrentUser = entry.email === user?.email;
-                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
-                return (
-                  <div 
-                    key={entry.email} 
-                    className={`flex items-center justify-between p-2 border-2 ${
-                      isCurrentUser ? 'border-[#5B21B6] bg-purple-50' : 'border-slate-200 bg-slate-50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 flex-1 min-w-0">
-                      <span className="text-sm">{medal}</span>
-                      <p className={`text-xs font-bold truncate ${isCurrentUser ? 'text-[#5B21B6]' : 'text-slate-800'}`}>
-                        {entry.name || 'Anonymous'}
-                        {isCurrentUser && ' (You)'}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Zap className="w-3 h-3 text-amber-500" />
-                      <span className="text-xs font-bold">{entry.points}</span>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between p-3 bg-purple-50 border-2 border-purple-200">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#5B21B6]" />
+                  <span className="text-sm font-medium">Lessons</span>
+                </div>
+                <span className="text-lg font-bold text-[#5B21B6]">{completedLessons}</span>
+              </div>
+              <div className="flex items-center justify-between p-3 bg-amber-50 border-2 border-amber-200">
+                <div className="flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-amber-600" />
+                  <span className="text-sm font-medium">Streak</span>
+                </div>
+                <span className="text-lg font-bold text-amber-600">{currentStreak} days</span>
+              </div>
+              <div className="flex items-center justify-between p-3 bg-green-50 border-2 border-green-200">
+                <div className="flex items-center gap-2">
+                  <Award className="w-4 h-4 text-green-600" />
+                  <span className="text-sm font-medium">Badges</span>
+                </div>
+                <span className="text-lg font-bold text-green-600">{earnedBadges.length}</span>
+              </div>
             </div>
             <Link to={createPageUrl('Achievements')}>
               <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-                Full Rankings
+                View All Achievements
               </Button>
             </Link>
           </div>

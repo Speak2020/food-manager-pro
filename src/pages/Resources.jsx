@@ -96,7 +96,27 @@ export default function Resources() {
   const [selectedInfographic, setSelectedInfographic] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   
-  const foodCodePdfUrl = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/d3cc5d2fc_fodecode2022_part1_pages1-92.pdf';
+  const foodCodeParts = [
+    {
+      url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/d3cc5d2fc_fodecode2022_part1_pages1-92.pdf',
+      startPage: 1,
+      endPage: 92
+    },
+    {
+      url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/a3120e1f3_fodecode2022_part2_pages93-184.pdf',
+      startPage: 93,
+      endPage: 184
+    }
+  ];
+  
+  const totalPages = 184;
+  
+  // Calculate which PDF part to show
+  const getCurrentPdfInfo = () => {
+    const part = foodCodeParts.find(p => currentPage >= p.startPage && currentPage <= p.endPage);
+    const pageInPdf = currentPage - part.startPage + 1;
+    return { url: part.url, pageInPdf };
+  };
 
   if (selectedInfographic) {
     const infographic = infographics.find(i => i.id === selectedInfographic);
@@ -285,14 +305,24 @@ export default function Resources() {
                       <p className="text-sm text-purple-100">Official U.S. Food and Drug Administration Guidelines</p>
                     </div>
                   </div>
-                  <a 
-                    href={foodCodePdfUrl} 
-                    download="FDA-Food-Code-2022.pdf"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
-                  >
-                    <Download className="w-4 h-4" />
-                    Download PDF
-                  </a>
+                  <div className="flex gap-2">
+                    <a 
+                      href={foodCodeParts[0].url} 
+                      download="FDA-Food-Code-2022-Part1.pdf"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                    >
+                      <Download className="w-3 h-3" />
+                      Part 1
+                    </a>
+                    <a 
+                      href={foodCodeParts[1].url} 
+                      download="FDA-Food-Code-2022-Part2.pdf"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                    >
+                      <Download className="w-3 h-3" />
+                      Part 2
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -306,7 +336,7 @@ export default function Resources() {
                   </p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">
-                      <p className="font-bold text-[#5B21B6]">92 Pages</p>
+                      <p className="font-bold text-[#5B21B6]">184 Pages</p>
                       <p className="text-slate-600">Full Document</p>
                     </div>
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">
@@ -369,11 +399,11 @@ export default function Resources() {
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <span className="text-sm font-semibold text-slate-800">
-                        Page {currentPage} of 92
+                        Page {currentPage} of {totalPages}
                       </span>
                       <button
-                        onClick={() => setCurrentPage(Math.min(92, currentPage + 1))}
-                        disabled={currentPage === 92}
+                        onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                        disabled={currentPage === totalPages}
                         className="p-2 bg-white border-2 border-black disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -383,11 +413,11 @@ export default function Resources() {
                     <input
                       type="number"
                       min="1"
-                      max="92"
+                      max={totalPages}
                       value={currentPage}
                       onChange={(e) => {
                         const page = parseInt(e.target.value);
-                        if (page >= 1 && page <= 92) {
+                        if (page >= 1 && page <= totalPages) {
                           setCurrentPage(page);
                         }
                       }}
@@ -397,7 +427,7 @@ export default function Resources() {
                   </div>
                   
                   <iframe
-                    src={`${foodCodePdfUrl}#page=${currentPage}`}
+                    src={`${getCurrentPdfInfo().url}#page=${getCurrentPdfInfo().pageInPdf}`}
                     className="w-full h-[600px]"
                     title="FDA Food Code 2022"
                   />

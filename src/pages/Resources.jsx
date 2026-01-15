@@ -8,6 +8,52 @@ import {
   Calendar, CheckCircle, AlertTriangle, UserX
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import { base44 } from '@/api/base44Client';
+
+function DownloadFormButton({ formType, fileName }) {
+  const [loading, setLoading] = useState(false);
+
+  const handleDownload = async () => {
+    setLoading(true);
+    try {
+      const response = await base44.functions.invoke('generateFoodSafetyForms', { formType });
+      const blob = new Blob([response.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      a.remove();
+    } catch (error) {
+      alert('Failed to generate form. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Button
+      onClick={handleDownload}
+      disabled={loading}
+      className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
+    >
+      {loading ? (
+        <>
+          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+          Generating...
+        </>
+      ) : (
+        <>
+          <Download className="w-4 h-4 mr-2" />
+          Download Form (PDF)
+        </>
+      )}
+    </Button>
+  );
+}
 
 // Infographics
 import TemperatureDangerZone from '@/components/infographics/TemperatureDangerZone';
@@ -392,16 +438,11 @@ export default function Resources() {
                     </p>
                   </div>
 
-                  <Button
-                    disabled
-                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
-                  >
-                    Coming Soon
-                  </Button>
-                </div>
-              </motion.div>
+                  <DownloadFormButton formType="cooler-temp" fileName="Cooler-Temperature-Log.pdf" />
+                  </div>
+                  </motion.div>
 
-              {/* Freezer Temperature Log */}
+                  {/* Freezer Temperature Log */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -444,16 +485,11 @@ export default function Resources() {
                     </p>
                   </div>
 
-                  <Button
-                    disabled
-                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
-                  >
-                    Coming Soon
-                  </Button>
-                </div>
-              </motion.div>
+                  <DownloadFormButton formType="freezer-temp" fileName="Freezer-Temperature-Log.pdf" />
+                  </div>
+                  </motion.div>
 
-              {/* Pest Control Log */}
+                  {/* Pest Control Log */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -496,16 +532,11 @@ export default function Resources() {
                     </p>
                   </div>
 
-                  <Button
-                    disabled
-                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
-                  >
-                    Coming Soon
-                  </Button>
-                </div>
-              </motion.div>
+                  <DownloadFormButton formType="pest-control" fileName="Pest-Control-Log.pdf" />
+                  </div>
+                  </motion.div>
 
-              {/* Equipment Maintenance Log */}
+                  {/* Equipment Maintenance Log */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -548,16 +579,11 @@ export default function Resources() {
                     </p>
                   </div>
 
-                  <Button
-                    disabled
-                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
-                  >
-                    Coming Soon
-                  </Button>
-                </div>
-              </motion.div>
+                  <DownloadFormButton formType="equipment-maintenance" fileName="Equipment-Maintenance-Log.pdf" />
+                  </div>
+                  </motion.div>
 
-              {/* Fire Suppression Log */}
+                  {/* Fire Suppression Log */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -600,16 +626,11 @@ export default function Resources() {
                     </p>
                   </div>
 
-                  <Button
-                    disabled
-                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
-                  >
-                    Coming Soon
-                  </Button>
-                </div>
-              </motion.div>
+                  <DownloadFormButton formType="fire-suppression" fileName="Fire-Suppression-Log.pdf" />
+                  </div>
+                  </motion.div>
 
-              {/* Employee Illness Reporting Log */}
+                  {/* Employee Illness Reporting Log */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -652,16 +673,11 @@ export default function Resources() {
                     </p>
                   </div>
 
-                  <Button
-                    disabled
-                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
-                  >
-                    Coming Soon
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-          </TabsContent>
+                  <DownloadFormButton formType="employee-illness" fileName="Employee-Illness-Log.pdf" />
+                  </div>
+                  </motion.div>
+                  </div>
+                  </TabsContent>
 
           <TabsContent value="practice-test">
             <motion.div

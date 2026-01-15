@@ -652,8 +652,8 @@ export default function Home() {
             <div className="relative bg-white border-4 border-black hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
               <div className="relative h-40 overflow-hidden">
                 <img 
-                  src="https://images.unsplash.com/photo-1606787366850-de6ba86b9412?w=800&q=80" 
-                  alt="Study resources"
+                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80" 
+                  alt="Note taking and studying"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

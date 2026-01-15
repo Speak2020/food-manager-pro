@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Lightbulb, ThermometerSun, Refrigerator, 
-  Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen, ChevronLeft, ChevronRight
+  Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen, ChevronLeft, ChevronRight,
+  Calendar, CheckCircle, AlertTriangle, UserX
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -294,6 +295,7 @@ export default function Resources() {
 
           <TabsContent value="forms">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* TCS Food Tracker */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -328,23 +330,18 @@ export default function Resources() {
                       <CheckCircle className="w-4 h-4 text-green-600" />
                       <span>Color-coded expiration alerts</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span>Storage location tracking</span>
-                    </div>
                   </div>
 
                   <div className="bg-sky-50 border-2 border-sky-200 p-4 mb-4">
                     <p className="text-xs text-slate-600">
-                      <span className="font-bold">💡 Tip:</span> Print this form weekly and post it near your coolers. 
-                      Update daily as you prep or open TCS foods.
+                      <span className="font-bold">💡 Tip:</span> Print this form weekly and post it near your coolers.
                     </p>
                   </div>
 
                   <a 
                     href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/tcs-tracker-form.pdf"
                     download="TCS-Food-Tracker.pdf"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
                   >
                     <Download className="w-4 h-4" />
                     Download Form (PDF)
@@ -352,57 +349,312 @@ export default function Resources() {
                 </div>
               </motion.div>
 
+              {/* Cooler Temperature Log */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
+                transition={{ delay: 0.05 }}
                 className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
               >
                 <div className="bg-gradient-to-r from-sky-400 to-sky-500 text-black px-6 py-4 border-b-4 border-black">
                   <div className="flex items-center gap-3">
-                    <ThermometerSun className="w-6 h-6" />
+                    <Refrigerator className="w-6 h-6" />
                     <div>
-                      <h3 className="font-bold">Temperature Log Sheet</h3>
-                      <p className="text-sm">Daily Cooler & Freezer Temps</p>
+                      <h3 className="font-bold">Cooler Temperature Log</h3>
+                      <p className="text-sm">Refrigerator Monitoring Form</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="p-6">
                   <p className="text-sm text-slate-700 mb-4">
-                    Log refrigerator and freezer temperatures twice daily to ensure safe food storage 
-                    and maintain regulatory compliance.
+                    Log refrigerator temperatures twice daily to ensure safe cold storage at 41°F or lower.
                   </p>
 
                   <div className="space-y-2 mb-4 text-sm">
                     <div className="flex items-center gap-2">
                       <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span>Morning & evening check boxes</span>
+                      <span>AM & PM temperature checks</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span>Multiple cooler/freezer sections</span>
+                      <span>Multiple cooler sections</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle className="w-4 h-4 text-green-600" />
                       <span>Corrective action notes</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span>Manager signature line</span>
-                    </div>
                   </div>
 
                   <div className="bg-amber-50 border-2 border-amber-200 p-4 mb-4">
                     <p className="text-xs text-slate-600">
-                      <span className="font-bold">⚠️ Remember:</span> Coolers must be 41°F or lower. 
-                      Freezers must be 0°F or lower.
+                      <span className="font-bold">⚠️ Standard:</span> Coolers must be 41°F or lower.
                     </p>
                   </div>
 
                   <Button
                     disabled
-                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold"
+                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
+                  >
+                    Coming Soon
+                  </Button>
+                </div>
+              </motion.div>
+
+              {/* Freezer Temperature Log */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <ThermometerSun className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Freezer Temperature Log</h3>
+                      <p className="text-sm text-blue-100">Frozen Storage Monitoring</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Monitor freezer temperatures daily to maintain proper frozen food storage at 0°F or lower.
+                  </p>
+
+                  <div className="space-y-2 mb-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Daily temperature recording</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Multiple freezer units</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Action taken documentation</span>
+                    </div>
+                  </div>
+
+                  <div className="bg-amber-50 border-2 border-amber-200 p-4 mb-4">
+                    <p className="text-xs text-slate-600">
+                      <span className="font-bold">⚠️ Standard:</span> Freezers must be 0°F or lower.
+                    </p>
+                  </div>
+
+                  <Button
+                    disabled
+                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
+                  >
+                    Coming Soon
+                  </Button>
+                </div>
+              </motion.div>
+
+              {/* Pest Control Log */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Pest Control Log</h3>
+                      <p className="text-sm text-orange-100">IPM Service Records</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Document pest control operator visits, treatments applied, and follow-up actions required.
+                  </p>
+
+                  <div className="space-y-2 mb-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>PCO visit dates & services</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Pest sightings documentation</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Treatment & corrective actions</span>
+                    </div>
+                  </div>
+
+                  <div className="bg-sky-50 border-2 border-sky-200 p-4 mb-4">
+                    <p className="text-xs text-slate-600">
+                      <span className="font-bold">💡 Tip:</span> Keep PCO service contracts and licenses on file.
+                    </p>
+                  </div>
+
+                  <Button
+                    disabled
+                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
+                  >
+                    Coming Soon
+                  </Button>
+                </div>
+              </motion.div>
+
+              {/* Equipment Maintenance Log */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-gray-700 to-gray-800 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <Sparkles className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Equipment Maintenance Log</h3>
+                      <p className="text-sm text-gray-300">Service & Repair Records</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Track equipment maintenance, repairs, and calibration to ensure optimal performance and food safety.
+                  </p>
+
+                  <div className="space-y-2 mb-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Equipment service schedule</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Repair documentation</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Thermometer calibration log</span>
+                    </div>
+                  </div>
+
+                  <div className="bg-sky-50 border-2 border-sky-200 p-4 mb-4">
+                    <p className="text-xs text-slate-600">
+                      <span className="font-bold">💡 Tip:</span> Keep warranty info and technician contacts.
+                    </p>
+                  </div>
+
+                  <Button
+                    disabled
+                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
+                  >
+                    Coming Soon
+                  </Button>
+                </div>
+              </motion.div>
+
+              {/* Fire Suppression Log */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <AlertOctagon className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Fire Suppression System Log</h3>
+                      <p className="text-sm text-red-100">Inspection & Service Records</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Document hood suppression system inspections, testing, and maintenance per NFPA standards.
+                  </p>
+
+                  <div className="space-y-2 mb-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Semi-annual inspections</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>System testing records</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Fire extinguisher checks</span>
+                    </div>
+                  </div>
+
+                  <div className="bg-amber-50 border-2 border-amber-200 p-4 mb-4">
+                    <p className="text-xs text-slate-600">
+                      <span className="font-bold">⚠️ Required:</span> Professional inspection every 6 months.
+                    </p>
+                  </div>
+
+                  <Button
+                    disabled
+                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
+                  >
+                    Coming Soon
+                  </Button>
+                </div>
+              </motion.div>
+
+              {/* Employee Illness Reporting Log */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-pink-500 to-pink-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <UserX className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Employee Illness Reporting Log</h3>
+                      <p className="text-sm text-pink-100">Exclusion & Restriction Records</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Track employee illness reports, symptoms, and work restrictions to prevent foodborne illness outbreaks.
+                  </p>
+
+                  <div className="space-y-2 mb-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Symptom documentation</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Exclusion/restriction dates</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Medical clearance tracking</span>
+                    </div>
+                  </div>
+
+                  <div className="bg-amber-50 border-2 border-amber-200 p-4 mb-4">
+                    <p className="text-xs text-slate-600">
+                      <span className="font-bold">⚠️ Big 6:</span> Norovirus, Hepatitis A, Salmonella, Shigella, E. coli, typhoid.
+                    </p>
+                  </div>
+
+                  <Button
+                    disabled
+                    className="w-full bg-gray-300 text-gray-500 border-2 border-black cursor-not-allowed font-bold text-sm"
                   >
                     Coming Soon
                   </Button>

@@ -311,12 +311,7 @@ export default function Home() {
                   Crisis Mode
                 </Button>
               </Link>
-              <Link to={createPageUrl('TCSTracker')}>
-                <Button className="bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  TCS Tracker
-                </Button>
-              </Link>
+
               <Link to={createPageUrl('StaffHealth')}>
                 <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <UserX className="w-4 h-4 mr-2" />

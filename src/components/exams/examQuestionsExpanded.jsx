@@ -1424,6 +1424,453 @@ export const expandedExamQuestions = [
     options: ['145°F for 15 seconds', '155°F for 17 seconds', '165°F for 15 seconds', 'Any temperature'],
     correct: 0,
     explanation: 'Eggs cooked for immediate service must reach 145°F for 15 seconds minimum.'
+  },
+
+  // Official ServSafe Practice Test Questions (2023 Edition)
+  {
+    id: 'q161',
+    domain: 'Management & Training',
+    question: 'Which agency enforces food safety in a restaurant or foodservice operation?',
+    options: [
+      'Centers for Disease Control and Prevention',
+      'Food and Drug Administration',
+      'State or local regulatory authority',
+      'U.S. Department of Agriculture'
+    ],
+    correct: 2,
+    explanation: 'State or local regulatory authorities inspect and enforce food safety codes in restaurants. FDA creates model codes; CDC tracks outbreaks; USDA oversees meat/poultry plants.'
+  },
+  {
+    id: 'q162',
+    domain: 'Management & Training',
+    question: 'Three components of active managerial control include:',
+    options: [
+      'Identifying risks, creating specifications, and training',
+      'Identifying risks, corrective action, and training',
+      'Identifying risks, creating purchase orders, and training',
+      'Identifying risks, re-certifying equipment, and training'
+    ],
+    correct: 1,
+    explanation: 'Active managerial control includes identifying risks, implementing controls/corrective actions, monitoring, and training staff.'
+  },
+  {
+    id: 'q163',
+    domain: 'Management & Training',
+    question: 'Sewage is backing up from a floor drain in a prep area. What is the first thing that should be done?',
+    options: [
+      'Notify the local regulatory authority',
+      'Stop service in the operation',
+      'Determine if there is a significant risk to food',
+      'Attempt to unblock the drain'
+    ],
+    correct: 2,
+    explanation: 'First assess if food is at risk. If sewage threatens food safety, then stop service, notify authorities, and clean up.'
+  },
+  {
+    id: 'q164',
+    domain: 'Management & Training',
+    question: 'To prevent deliberate contamination, a manager should know who is in the facility, monitor product security, keep food defense information accessible, and know:',
+    options: [
+      'When to register with the EPA',
+      'How to fill out an incident report',
+      'Where to find Safety Data Sheets',
+      'Whom to contact about suspicious activity'
+    ],
+    correct: 3,
+    explanation: 'Food defense requires knowing whom to contact (FBI, local police) if suspicious activity or tampering is suspected.'
+  },
+  {
+    id: 'q165',
+    domain: 'Personal Hygiene',
+    question: 'A food handler who has just used their cell phone must do what before handling food?',
+    options: ['Apply hand antiseptic', 'Wash hands', 'Put disposable gloves back on', 'Wipe hands on cloth towel'],
+    correct: 1,
+    explanation: 'Cell phones are contaminated with pathogens. Hands must be washed after using a phone before handling food.'
+  },
+  {
+    id: 'q166',
+    domain: 'Personal Hygiene',
+    question: 'As part of handwashing, food handlers must scrub their hands and arms with soap for at least:',
+    options: ['3 seconds', '5 seconds', '10 seconds', '20 seconds'],
+    correct: 2,
+    explanation: 'The scrubbing step of handwashing requires at least 10 seconds (some sources say 10-15 seconds).'
+  },
+  {
+    id: 'q167',
+    domain: 'Personal Hygiene',
+    question: 'To work with food, a food handler with an infected hand wound must:',
+    options: [
+      'Cover wound with impermeable cover and wear a single-use glove',
+      'Cover wound with impermeable cover and limit contact with food',
+      'Wash hands and bandage wound with impermeable cover',
+      'Apply ointment and bandage wound with impermeable cover'
+    ],
+    correct: 0,
+    explanation: 'Infected wounds require double protection: impermeable bandage AND a glove or finger cot over it.'
+  },
+  {
+    id: 'q168',
+    domain: 'Personal Hygiene',
+    question: 'How should food handlers keep their fingernails?',
+    options: ['Short and unfiled', 'Short and unpolished', 'Long and unfiled', 'Long and unpolished'],
+    correct: 1,
+    explanation: 'Fingernails must be kept short (trimmed) and unpolished (no nail polish or artificial nails).'
+  },
+  {
+    id: 'q169',
+    domain: 'Personal Hygiene',
+    question: 'What should a manager of a quick-service operation do if a food handler reports a sore throat and fever?',
+    options: [
+      'Exclude the food handler from the operation',
+      'Report illness to local regulatory authority',
+      'Speak with the food handler\'s medical practitioner',
+      'Restrict the food handler from working with exposed food, utensils, and equipment'
+    ],
+    correct: 3,
+    explanation: 'In general foodservice (not highly susceptible populations), sore throat with fever requires restriction from food handling duties.'
+  },
+  {
+    id: 'q170',
+    domain: 'Personal Hygiene',
+    question: 'What action should a manager take when a food handler reports diarrhea and being diagnosed with Shigella spp.?',
+    options: [
+      'Keep the food handler away from duties that involve food',
+      'Exclude the food handler from the operation',
+      'Make sure the food handler is supplied with disposable gloves',
+      'Make sure the food handler washes hands often'
+    ],
+    correct: 1,
+    explanation: 'Shigella is a Big 6 pathogen. Diagnosed employees must be excluded from work and require written medical clearance to return.'
+  },
+  {
+    id: 'q171',
+    domain: 'Personal Hygiene',
+    question: 'Which food handler is less likely to contaminate food, utensils, and equipment?',
+    options: [
+      'Server eating soup at the server station',
+      'Dishwasher chewing gum while washing dishes',
+      'Prep cook drinking soda while prepping food',
+      'Chef smoking in a designated area outside the establishment'
+    ],
+    correct: 3,
+    explanation: 'Smoking in a designated area outside (away from food) is acceptable. Eating/drinking in food prep areas is not.'
+  },
+  {
+    id: 'q172',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'How long must shellstock tags or labels be kept on file?',
+    options: [
+      '30 days after the day shellfish were received',
+      '90 days after the day shellfish were received',
+      '30 days after the last shellfish was removed from container',
+      '90 days after the last shellfish was removed from container'
+    ],
+    correct: 3,
+    explanation: 'Shellstock tags must be kept 90 days from the date the LAST shellfish was sold, served, or removed from container.'
+  },
+  {
+    id: 'q173',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'When receiving a delivery of food, it is important to:',
+    options: [
+      'Inspect only the TCS food',
+      'Inspect all food immediately before storing it',
+      'Inspect it within two hours',
+      'Store it immediately and inspect later'
+    ],
+    correct: 1,
+    explanation: 'All food must be inspected immediately upon delivery for temperature, quality, and damage before storing.'
+  },
+  {
+    id: 'q174',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Which item is stored correctly in the cooler?',
+    options: [
+      'Macaroni salad stored above raw salmon',
+      'Raw ground pork stored below raw poultry',
+      'Raw poultry stored above raw pork roast',
+      'Sliced pineapple stored below raw steaks'
+    ],
+    correct: 0,
+    explanation: 'Ready-to-eat foods (macaroni salad) should be stored above raw foods. Ground pork should be below poultry.'
+  },
+  {
+    id: 'q175',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Ready-to-eat TCS food must be date marked if it will be stored for longer than:',
+    options: ['12 hours', '24 hours', '36 hours', '48 hours'],
+    correct: 1,
+    explanation: 'Ready-to-eat TCS food held for more than 24 hours must be date marked with discard date (7 days from prep).'
+  },
+  {
+    id: 'q176',
+    domain: 'Management & Training',
+    question: 'A recall notice is received for orange juice. The manager matched the item, removed it, and stored it securely. What should the manager do next?',
+    options: [
+      'Refer to the vendor notification for next steps',
+      'Contact the supplier and arrange for product pickup',
+      'Label the item to prevent it from being placed back in inventory',
+      'Inform the media, customers, and employees'
+    ],
+    correct: 2,
+    explanation: 'After segregating recalled product, label it clearly "Do Not Use" or "Do Not Discard" to prevent accidental use.'
+  },
+  {
+    id: 'q177',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'What is the maximum time ready-to-eat TCS food can be stored at 41°F before it must be sold, served, or thrown out?',
+    options: ['2 days', '5 days', '7 days', '9 days'],
+    correct: 2,
+    explanation: 'The 7-day rule: Ready-to-eat TCS food can be stored maximum 7 days at 41°F or lower from date of preparation.'
+  },
+  {
+    id: 'q178',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Pathogens are likely to grow well in a meat stew that is:',
+    options: [
+      'Below freezing temperature',
+      'At refrigeration temperatures',
+      'Between 41°F and 135°F (5°C and 57°C)',
+      'Cooked to correct internal temperature'
+    ],
+    correct: 2,
+    explanation: 'The Temperature Danger Zone (41°F-135°F) provides ideal conditions for rapid pathogen growth.'
+  },
+  {
+    id: 'q179',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Which is a TCS food?',
+    options: ['Bananas', 'Coffee', 'Crackers', 'Sprouts'],
+    correct: 3,
+    explanation: 'Raw sprouts are TCS foods that require temperature control and can harbor pathogens like Salmonella and E. coli.'
+  },
+  {
+    id: 'q180',
+    domain: 'Purchasing, Receiving & Storage',
+    question: 'Cut melons should be stored at what internal temperature?',
+    options: ['41°F (5°C) or lower', '45°F (7°C) or lower', '51°F (11°C) or lower', '55°F (13°C) or lower'],
+    correct: 0,
+    explanation: 'Once cut, melons become TCS food and must be stored at 41°F or lower to prevent pathogen growth.'
+  },
+  {
+    id: 'q181',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Why are preschool-age children at higher risk for getting a foodborne illness?',
+    options: [
+      'They do not have strong appetites',
+      'They do not receive enough nutrition',
+      'They are more likely to suffer allergic reactions',
+      'They have not yet built up their immune systems'
+    ],
+    correct: 3,
+    explanation: 'Young children have undeveloped immune systems, making them highly susceptible to foodborne illness.'
+  },
+  {
+    id: 'q182',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'What is one factor that affects the growth of bacteria in food?',
+    options: ['Leanness', 'Density', 'Ripeness', 'Acidity'],
+    correct: 3,
+    explanation: 'Acidity (pH) is a key factor in FAT TOM. Bacteria grow best in foods with pH between 4.6-7.5.'
+  },
+  {
+    id: 'q183',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Using one set of cutting boards for raw poultry and another for ready-to-eat food reduces the risk of:',
+    options: ['Cross-contamination', 'Time-temperature abuse', 'Physical contamination', 'Toxic-metal poisoning'],
+    correct: 0,
+    explanation: 'Separating equipment for raw and ready-to-eat foods prevents cross-contamination of pathogens.'
+  },
+  {
+    id: 'q184',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Peanuts and soy products can be dangerous for people with:',
+    options: ['FAT TOM', 'Food allergies', 'Chemical sensitivity', 'Poor personal hygiene'],
+    correct: 1,
+    explanation: 'Peanuts and soy are both major allergens in the Big 9 that can cause severe allergic reactions.'
+  },
+  {
+    id: 'q185',
+    domain: 'Foodborne Microorganisms & Allergens',
+    question: 'Wheezing and hives are symptoms of:',
+    options: ['Food allergies', 'Norovirus', 'Botulism', 'Hepatitis A'],
+    correct: 0,
+    explanation: 'Wheezing, hives, shortness of breath, and swelling are common allergic reaction symptoms.'
+  },
+  {
+    id: 'q186',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'A catering employee removed 135°F lasagna from hot-holding at 11:00 am. By what time must the lasagna be thrown out?',
+    options: ['12:00 p.m.', '2:00 p.m.', '3:00 p.m.', '4:00 p.m.'],
+    correct: 2,
+    explanation: 'Hot food held without temperature control (starting at 135°F+) can be held maximum 4 hours. 11am + 4hrs = 3pm.'
+  },
+  {
+    id: 'q187',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Which operation is NEVER allowed to hold TCS food without temperature control?',
+    options: ['Catered event', 'Nursing home', 'Bar with Happy Hour', 'Bakery'],
+    correct: 1,
+    explanation: 'Facilities serving highly susceptible populations (nursing homes, hospitals, daycare) cannot use time-as-control procedures.'
+  },
+  {
+    id: 'q188',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Which action could contaminate food at a self-service area?',
+    options: [
+      'Keeping hot TCS food at 135°F',
+      'Allowing customers to reuse plates',
+      'Labeling all containers and handles',
+      'Taking food temperatures every hour'
+    ],
+    correct: 1,
+    explanation: 'Customers reusing plates can contaminate food in self-service areas. Fresh plates must be provided for each trip.'
+  },
+  {
+    id: 'q189',
+    domain: 'Preparation, Cooking & Serving',
+    question: 'Which food item may be handled with bare hands?',
+    options: [
+      'Cooked pasta for salad',
+      'Chopped potatoes for soup',
+      'Canned tuna for sandwiches',
+      'Pickled watermelon for garnish'
+    ],
+    correct: 1,
+    explanation: 'Foods that will be cooked (like chopped potatoes for soup) can be handled with bare hands since cooking kills pathogens.'
+  },
+  {
+    id: 'q190',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'When preparing to wash dishes in a three-compartment sink, what is the first task?',
+    options: [
+      'Remove leftover food from the dishes',
+      'Fill the first sink with detergent and water',
+      'Clean and sanitize the sinks and drain boards',
+      'Make sure there is a working clock with a second hand'
+    ],
+    correct: 2,
+    explanation: 'BEFORE washing dishes, the sinks and drain boards themselves must be cleaned and sanitized first.'
+  },
+  {
+    id: 'q191',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'When pouring sanitizer into a spray bottle, the bottle must be labeled with the:',
+    options: [
+      'Common name of the chemical',
+      'Expiration date of the chemical',
+      'Date the chemical was transferred',
+      'Name of the person who transferred it'
+    ],
+    correct: 0,
+    explanation: 'Working containers must be clearly labeled with the common name of the chemical for safety identification.'
+  },
+  {
+    id: 'q192',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Which does NOT require sanitizing?',
+    options: ['Plates', 'Knives', 'Walls', 'Tongs'],
+    correct: 2,
+    explanation: 'Walls are non-food-contact surfaces that require cleaning but not sanitizing. Food-contact surfaces require sanitizing.'
+  },
+  {
+    id: 'q193',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is the definition of sanitizing?',
+    options: [
+      'Washing a surface to a clean level',
+      'Using a cloth on a surface until clean',
+      'Removing dirt on a surface to safe levels',
+      'Reducing pathogens on a surface to safe levels'
+    ],
+    correct: 3,
+    explanation: 'Sanitizing reduces the number of pathogens on a surface to safe levels (not eliminating all microorganisms).'
+  },
+  {
+    id: 'q194',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'To ensure chemical sanitizer is at correct strength:',
+    options: [
+      'Rinse from surface and apply a second time',
+      'Test the surface to confirm no pathogens',
+      'Heat to temperature recommended by manufacturer',
+      'Use a test kit to check concentration when mixing'
+    ],
+    correct: 3,
+    explanation: 'Test strips or kits must be used to verify sanitizer concentration (ppm) is within effective range.'
+  },
+  {
+    id: 'q195',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Outdoor garbage containers must be:',
+    options: [
+      'Moved frequently',
+      'Kept covered with tight-fitting lids',
+      'Kept away from customer parking',
+      'Lined with plastic or wet-strength paper'
+    ],
+    correct: 1,
+    explanation: 'Outdoor refuse containers require tight-fitting lids to prevent pests, odors, and contamination.'
+  },
+  {
+    id: 'q196',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is a cross-connection?',
+    options: [
+      'Threaded faucet',
+      'Device that prevents a vacuum',
+      'Brass valve that mixes hot and cold water',
+      'Physical link between sources of safe and dirty water'
+    ],
+    correct: 3,
+    explanation: 'Cross-connection is a physical link between potable (drinkable) and non-potable water, which is dangerous and prohibited.'
+  },
+  {
+    id: 'q197',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What step must managers take after creating a master cleaning schedule and training staff?',
+    options: [
+      'Monitor the cleaning program',
+      'Determine what should be cleaned',
+      'Determine who should do each task',
+      'Time staff on how long they take to clean'
+    ],
+    correct: 0,
+    explanation: 'After creating and training, managers must monitor the cleaning program with signature verification and inspections.'
+  },
+  {
+    id: 'q198',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'A handwashing station should have running water supplied at a temperature of at least:',
+    options: ['70°F (21°C)', '75°F (24°C)', '80°F (27°C)', '85°F (29°C)'],
+    correct: 3,
+    explanation: 'Handwashing stations must provide water at minimum 85°F (29°C), though 100°F is recommended for effective cleaning.'
+  },
+  {
+    id: 'q199',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is the best way to eliminate pests that have entered the operation?',
+    options: [
+      'Raise the heat in the operation after-hours',
+      'Lower the heat in the operation after-hours',
+      'Work with a licensed pest control operator (PCO)',
+      'Apply over-the-counter pesticides'
+    ],
+    correct: 2,
+    explanation: 'Only licensed Pest Control Operators should apply pesticides and eliminate pest infestations in food establishments.'
+  },
+  {
+    id: 'q200',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'How high should floor-mounted equipment be from the floor?',
+    options: [
+      'At least 1 inch (3 centimeters)',
+      'At least 2 inches (5 centimeters)',
+      'At least 4 inches (10 centimeters)',
+      'At least 6 inches (15 centimeters)'
+    ],
+    correct: 3,
+    explanation: 'Floor-mounted equipment must be sealed to floor OR elevated at least 6 inches (15 cm) to allow cleaning underneath.'
   }
 ];
 

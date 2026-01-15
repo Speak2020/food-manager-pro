@@ -156,12 +156,12 @@ export default function Landing() {
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Pass Your Exam in 5 Weeks<br />
+              Pass ServSafe Manager in 5 Weeks<br />
               <span className="text-sky-400">Or Your Money Back</span>
             </h1>
             
             <p className="text-xl text-teal-100 mb-4 max-w-2xl mx-auto">
-              The #1 rated study app used by 10,000+ aspiring managers. 94% pass rate on first attempt.
+              The #1 rated ServSafe Manager study app used by 10,000+ aspiring managers. 94% pass rate on first attempt.
             </p>
             
             <div className="flex items-center justify-center gap-1 mb-8">
@@ -287,7 +287,7 @@ export default function Landing() {
               </div>
               <h3 className="text-xl font-bold text-slate-800 mb-3">Pass & Get Certified</h3>
               <p className="text-slate-600">
-                Take your exam with confidence. 94% of our users pass on their first try. Guaranteed or refund.
+                Take your ServSafe Manager exam with confidence. 94% of our users pass on their first try. Guaranteed or refund.
               </p>
             </motion.div>
           </div>
@@ -825,25 +825,25 @@ export default function Landing() {
             Frequently Asked Questions
           </h2>
           <p className="text-center text-slate-600 mb-12">
-            Everything you need to know about getting certified
+            Everything you need to know about getting ServSafe Manager certified
           </p>
           
           <div className="space-y-4">
             <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-lg font-bold text-slate-800 mb-3">
-                Will this actually help me pass the food manager exam?
+                Will this actually help me pass the ServSafe Manager exam?
               </h3>
               <p className="text-slate-600">
-                Yes! 94% of our users pass on their first try. Our curriculum covers all 5 domains tested on food manager certification exams, with 40+ practice questions that mirror the real test. We're so confident that we offer a 100% money-back guarantee if you fail.
+                Yes! 94% of our users pass on their first try. Our curriculum covers all 5 domains tested on the ServSafe Manager exam, with 40+ practice questions that mirror the real test. We're so confident that we offer a 100% money-back guarantee if you fail.
               </p>
             </div>
 
             <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-lg font-bold text-slate-800 mb-3">
-                Is this an official certification course?
+                Is this an official ServSafe course?
               </h3>
               <p className="text-slate-600">
-                We're a study preparation app, not the official certification provider. You'll still need to register and pay for the actual exam separately. Think of us as your personal study coach that dramatically increases your chances of passing.
+                We're a ServSafe Manager study preparation app, not the official ServSafe certification provider. You'll still need to register and pay for the actual ServSafe exam separately through their official channels. Think of us as your personal study coach that dramatically increases your chances of passing.
               </p>
             </div>
 
@@ -908,7 +908,7 @@ export default function Landing() {
                   100% Pass Guarantee or Full Refund
                 </h3>
                 <p className="text-lg text-slate-600 mb-4">
-                  Complete our 5-week program and fail your exam? We'll refund every penny. No questions asked. That's how confident we are.
+                  Complete our 5-week program and fail your ServSafe Manager exam? We'll refund every penny. No questions asked. That's how confident we are.
                 </p>
                 <div className="flex flex-wrap gap-4 text-sm">
                   <div className="flex items-center gap-2">

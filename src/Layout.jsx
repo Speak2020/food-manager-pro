@@ -4,16 +4,16 @@ export default function Layout({ children, currentPageName }) {
   // SEO configuration per page
   const seoConfig = {
     Landing: {
-      title: 'Food Manager Pro | Pass Your Exam in 5 Weeks',
-      description: 'Complete food manager certification prep with interactive study tools, practice exams, and real-time safety guides. Study offline, track progress, earn badges. Free to start.'
+      title: 'Food Manager Pro | Pass ServSafe Manager in 5 Weeks',
+      description: 'Complete ServSafe Manager certification prep with interactive study tools, practice exams, and real-time safety guides. Study offline, track progress, earn badges. Free to start.'
     },
     Home: {
       title: 'Dashboard | Food Manager Pro',
-      description: 'Your personalized food safety study dashboard with progress tracking, achievements, and daily safety tools.'
+      description: 'Your personalized ServSafe Manager study dashboard with progress tracking, achievements, and daily safety tools.'
     },
     PracticeExams: {
       title: 'Practice Exams | Food Manager Pro',
-      description: 'Take full 40-question practice exams with instant feedback. Track your progress and pass with confidence.'
+      description: 'Take full 40-question ServSafe Manager practice exams with instant feedback. Track your progress and pass with confidence.'
     },
     Achievements: {
       title: 'Achievements & Leaderboard | Food Manager Pro',
@@ -23,7 +23,7 @@ export default function Layout({ children, currentPageName }) {
 
   const pageSEO = seoConfig[currentPageName] || {
     title: 'Food Manager Pro',
-    description: 'Professional food safety training and certification prep'
+    description: 'ServSafe Manager training and certification prep'
   };
 
   useEffect(() => {

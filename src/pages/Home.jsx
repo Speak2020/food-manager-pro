@@ -428,7 +428,7 @@ export default function Home() {
               {/* Image Side */}
               <div className="relative h-64 md:h-auto order-1 md:order-2">
                 <img 
-                  src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80" 
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb06d7009_image_20260115_Google_Gemini_11.jpg" 
                   alt="Professional chef in commercial kitchen"
                   className="w-full h-full object-cover"
                 />

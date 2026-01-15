@@ -341,6 +341,60 @@ export default function Resources() {
 
           <TabsContent value="forms">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* TCS Food Tracker */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-[#5B21B6] to-purple-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <Calendar className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">TCS Food Date Marking Log</h3>
+                      <p className="text-sm text-purple-100">7-Day Rule Tracking Form</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Track ready-to-eat TCS foods to ensure they're used or discarded within 7 days. 
+                    Essential for compliance with food safety regulations.
+                  </p>
+
+                  <div className="space-y-2 mb-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Track prep dates automatically</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Calculate discard dates (Day 7)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <span>Color-coded expiration alerts</span>
+                    </div>
+                  </div>
+
+                  <div className="bg-sky-50 border-2 border-sky-200 p-4 mb-4">
+                    <p className="text-xs text-slate-600">
+                      <span className="font-bold">💡 Tip:</span> Print this form weekly and post it near your coolers.
+                    </p>
+                  </div>
+
+                  <a 
+                    href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/tcs-tracker-form.pdf"
+                    download="TCS-Food-Tracker.pdf"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download Form (PDF)
+                  </a>
+                </div>
+              </motion.div>
+
               {/* Cooler Temperature Log */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

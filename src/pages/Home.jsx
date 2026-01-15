@@ -285,6 +285,13 @@ export default function Home() {
               </Button>
             </Link>
 
+            <Link to={createPageUrl('ScheduleExam')}>
+              <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <Calendar className="w-4 h-4 md:mr-2" />
+                <span className="hidden md:inline">Schedule Exam</span>
+              </Button>
+            </Link>
+
             {/* Hidden on mobile */}
             <div className="hidden lg:contents">
               <Link to={createPageUrl('Scenarios')} data-tour="scenarios">

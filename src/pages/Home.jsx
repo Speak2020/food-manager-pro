@@ -353,9 +353,8 @@ export default function Home() {
                 </Button>
               </Link>
             </div>
-              </div>
-        </div>
-      </header>
+          </div>
+        </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8">
         {/* Welcome Section */}

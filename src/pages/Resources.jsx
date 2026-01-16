@@ -717,8 +717,7 @@ export default function Resources() {
                       <p className="text-sm text-purple-100">Official U.S. Food and Drug Administration Guidelines</p>
                     </div>
                   </div>
-
-              </div>
+                </div>
 
               <div className="p-6">
                 <div className="mb-6 bg-green-50 border-2 border-green-200 p-4">

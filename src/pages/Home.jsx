@@ -361,7 +361,8 @@ export default function Home() {
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-        </header>
+        </div>
+      </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8">
         {/* Welcome Section */}

@@ -213,68 +213,12 @@ export default function Home() {
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <ChefHat className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h1 className="font-bold text-slate-800">Food Manager Pro</h1>
-              <p className="text-xs text-slate-500">Food Safety Training</p>
+            <div className="w-12 h-12 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <ChefHat className="w-7 h-7 text-white" />
             </div>
           </div>
           
           <div className="flex items-center gap-2">
-            <Link to={createPageUrl('Achievements')} data-tour="points">
-              <PointsDisplay points={totalPoints} />
-            </Link>
-
-            <Link to={createPageUrl('Profile')}>
-              <Button
-                variant="outline"
-                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
-                size="sm"
-              >
-                <div className="w-6 h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
-                  {user?.avatar ? (
-                    user.avatar.startsWith('emoji:') ? (
-                      <span className="text-sm">
-                        {(() => {
-                          const emojiId = user.avatar.replace('emoji:', '');
-                          const avatars = [
-                            { id: 'chef', emoji: '👨‍🍳' },
-                            { id: 'chef-woman', emoji: '👩‍🍳' },
-                            { id: 'cook', emoji: '🧑‍🍳' },
-                            { id: 'food', emoji: '🍽️' },
-                            { id: 'hat', emoji: '👨‍🎓' },
-                            { id: 'hat-woman', emoji: '👩‍🎓' },
-                            { id: 'book', emoji: '📚' },
-                            { id: 'star', emoji: '⭐' },
-                            { id: 'trophy', emoji: '🏆' },
-                            { id: 'fire', emoji: '🔥' },
-                            { id: 'rocket', emoji: '🚀' },
-                            { id: 'brain', emoji: '🧠' }
-                          ];
-                          return avatars.find(a => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
-                        })()}
-                      </span>
-                    ) : (
-                      <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                    )
-                  ) : (
-                    user?.full_name?.[0] || 'U'
-                  )}
-                </div>
-              </Button>
-            </Link>
-
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden sm:flex"
-              size="sm"
-            >
-              Logout
-            </Button>
-
             {/* Navigation Menu Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -360,6 +304,58 @@ export default function Home() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+
+            <Link to={createPageUrl('Achievements')} data-tour="points">
+              <PointsDisplay points={totalPoints} />
+            </Link>
+
+            <Link to={createPageUrl('Profile')}>
+              <Button
+                variant="outline"
+                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                size="sm"
+              >
+                <div className="w-6 h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                  {user?.avatar ? (
+                    user.avatar.startsWith('emoji:') ? (
+                      <span className="text-sm">
+                        {(() => {
+                          const emojiId = user.avatar.replace('emoji:', '');
+                          const avatars = [
+                            { id: 'chef', emoji: '👨‍🍳' },
+                            { id: 'chef-woman', emoji: '👩‍🍳' },
+                            { id: 'cook', emoji: '🧑‍🍳' },
+                            { id: 'food', emoji: '🍽️' },
+                            { id: 'hat', emoji: '👨‍🎓' },
+                            { id: 'hat-woman', emoji: '👩‍🎓' },
+                            { id: 'book', emoji: '📚' },
+                            { id: 'star', emoji: '⭐' },
+                            { id: 'trophy', emoji: '🏆' },
+                            { id: 'fire', emoji: '🔥' },
+                            { id: 'rocket', emoji: '🚀' },
+                            { id: 'brain', emoji: '🧠' }
+                          ];
+                          return avatars.find(a => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
+                        })()}
+                      </span>
+                    ) : (
+                      <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
+                    )
+                  ) : (
+                    user?.full_name?.[0] || 'U'
+                  )}
+                </div>
+              </Button>
+            </Link>
+
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden sm:flex"
+              size="sm"
+            >
+              Logout
+            </Button>
           </div>
         </div>
       </header>

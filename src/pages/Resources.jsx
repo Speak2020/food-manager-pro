@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Lightbulb, ThermometerSun, Refrigerator, 
-  Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen, ChevronLeft, ChevronRight,
+  Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen,
   Calendar, CheckCircle, AlertTriangle, UserX
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -141,39 +141,6 @@ const quickReferences = [
 
 export default function Resources() {
   const [selectedInfographic, setSelectedInfographic] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  
-  const foodCodeParts = [
-    {
-      url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/d3cc5d2fc_fodecode2022_part1_pages1-92.pdf',
-      startPage: 1,
-      endPage: 92
-    },
-    {
-      url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/a3120e1f3_fodecode2022_part2_pages93-184.pdf',
-      startPage: 93,
-      endPage: 184
-    },
-    {
-      url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/f21dd5656_2024-12-20-fodecode2022-print-0743-part3-of-8.pdf',
-      startPage: 185,
-      endPage: 236
-    },
-    {
-      url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cae996376_2024-12-20-fodecode2022-print-0743-part5-of-8.pdf',
-      startPage: 237,
-      endPage: 328
-    }
-  ];
-
-  const totalPages = 328;
-  
-  // Calculate which PDF part to show
-  const getCurrentPdfInfo = () => {
-    const part = foodCodeParts.find(p => currentPage >= p.startPage && currentPage <= p.endPage);
-    const pageInPdf = currentPage - part.startPage + 1;
-    return { url: part.url, pageInPdf };
-  };
 
   if (selectedInfographic) {
     const infographic = infographics.find(i => i.id === selectedInfographic);
@@ -751,39 +718,7 @@ export default function Resources() {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <a 
-                      href={foodCodeParts[0].url} 
-                      download="FDA-Food-Code-2022-Part1.pdf"
-                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
-                    >
-                      <Download className="w-3 h-3" />
-                      Part 1
-                    </a>
-                    <a 
-                      href={foodCodeParts[1].url} 
-                      download="FDA-Food-Code-2022-Part2.pdf"
-                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
-                    >
-                      <Download className="w-3 h-3" />
-                      Part 2
-                    </a>
-                    <a 
-                      href={foodCodeParts[2].url} 
-                      download="FDA-Food-Code-2022-Part3.pdf"
-                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
-                    >
-                      <Download className="w-3 h-3" />
-                      Part 3
-                    </a>
-                    <a 
-                      href={foodCodeParts[3].url} 
-                      download="FDA-Food-Code-2022-Part5.pdf"
-                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
-                    >
-                      <Download className="w-3 h-3" />
-                      Part 5
-                    </a>
-                  </div>
+
                 </div>
               </div>
 
@@ -821,11 +756,7 @@ export default function Resources() {
                     for regulating the retail and food service industry. It represents FDA's best advice for a uniform system 
                     of provisions that address food safety and protection.
                   </p>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
-                    <div className="p-3 bg-sky-50 border-2 border-sky-200">
-                      <p className="font-bold text-[#5B21B6]">328 Pages</p>
-                      <p className="text-slate-600">Full Document</p>
-                    </div>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-center text-xs">
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">
                       <p className="font-bold text-[#5B21B6]">8 Chapters</p>
                       <p className="text-slate-600">Comprehensive</p>
@@ -867,57 +798,11 @@ export default function Resources() {
                   </div>
                 </div>
 
-                <div className="bg-amber-50 border-2 border-amber-200 p-4 mb-6">
+                <div className="bg-amber-50 border-2 border-amber-200 p-4">
                   <p className="text-sm text-slate-700">
                     <span className="font-bold">📚 Study Tip:</span> This is the source material that the ServSafe exam is based on. 
                     Use it as a reference when you need detailed explanations of regulations and requirements.
                   </p>
-                </div>
-
-                {/* PDF Viewer */}
-                <div className="border-4 border-black">
-                  <div className="bg-slate-100 px-4 py-3 border-b-2 border-black flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                        disabled={currentPage === 1}
-                        className="p-2 bg-white border-2 border-black disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                      </button>
-                      <span className="text-sm font-semibold text-slate-800">
-                        Page {currentPage} of {totalPages}
-                      </span>
-                      <button
-                        onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                        disabled={currentPage === totalPages}
-                        className="p-2 bg-white border-2 border-black disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                    
-                    <input
-                      type="number"
-                      min="1"
-                      max={totalPages}
-                      value={currentPage}
-                      onChange={(e) => {
-                        const page = parseInt(e.target.value);
-                        if (page >= 1 && page <= totalPages) {
-                          setCurrentPage(page);
-                        }
-                      }}
-                      className="w-20 px-3 py-1 border-2 border-black text-center text-sm"
-                      placeholder="Page"
-                    />
-                  </div>
-                  
-                  <iframe
-                    src={`${getCurrentPdfInfo().url}#page=${getCurrentPdfInfo().pageInPdf}`}
-                    className="w-full h-[600px]"
-                    title="FDA Food Code 2022"
-                  />
                 </div>
               </div>
             </motion.div>

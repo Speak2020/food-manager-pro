@@ -718,6 +718,7 @@ export default function Resources() {
                     </div>
                   </div>
                 </div>
+              </div>
 
               <div className="p-6">
                 <div className="mb-6 bg-green-50 border-2 border-green-200 p-4">

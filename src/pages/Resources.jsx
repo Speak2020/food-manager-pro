@@ -781,7 +781,7 @@ export default function Resources() {
                   </p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">
-                      <p className="font-bold text-[#5B21B6]">184 Pages</p>
+                      <p className="font-bold text-[#5B21B6]">328 Pages</p>
                       <p className="text-slate-600">Full Document</p>
                     </div>
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">

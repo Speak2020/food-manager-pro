@@ -372,7 +372,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {/* Content Side */}
               <div className="relative bg-cover bg-center p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)'}}>
-                <div className="absolute inset-0 bg-gradient-to-br from-[#5B21B6]/90 to-purple-600/90" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#2E0854]/95 to-[#1e1b4b]/95" />
                 <div className="relative z-10 flex items-center gap-4 mb-6">
                   <ProgressRing progress={overallProgress} size={100} strokeWidth={8} color="teal" />
                   <div>

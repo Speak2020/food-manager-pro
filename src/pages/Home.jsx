@@ -212,7 +212,7 @@ export default function Home() {
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <ChefHat className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -233,7 +233,7 @@ export default function Home() {
                 size="sm"
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                  <div className="w-6 h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
                     {user?.avatar ? (
                       user.avatar.startsWith('emoji:') ? (
                         <span className="text-sm">
@@ -301,13 +301,13 @@ export default function Home() {
                 </Button>
               </Link>
               <Link to={createPageUrl('StudyPath')}>
-                <Button className="bg-purple-500 hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <Target className="w-4 h-4 mr-2" />
                   Study Path
                 </Button>
               </Link>
               <Link to={createPageUrl('AIAssistant')}>
-                <Button className="bg-purple-500 hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <Zap className="w-4 h-4 mr-2" />
                   AI Assistant
                 </Button>
@@ -339,7 +339,7 @@ export default function Home() {
                 </Button>
               </Link>
               <Link to={createPageUrl('TempChecker')} data-tour="temp-checker">
-                <Button className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
                   <ThermometerSun className="w-4 h-4 mr-2" />
                   Temp Checker
                 </Button>
@@ -433,7 +433,7 @@ export default function Home() {
                   alt="Professional chef in commercial kitchen"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#5B21B6]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/30 to-transparent" />
               </div>
             </div>
           </div>
@@ -479,7 +479,7 @@ export default function Home() {
                 alt="ServSafe Manager Certification"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#5B21B6]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/20 to-transparent" />
             </div>
           </div>
         </motion.div>
@@ -515,7 +515,7 @@ export default function Home() {
           {/* Recent Badges */}
           <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center gap-2 mb-3">
-              <Medal className="w-5 h-5 text-[#5B21B6]" />
+              <Medal className="w-5 h-5 text-[#2E0854]" />
               <h3 className="font-bold text-slate-800">Recent Badges</h3>
             </div>
             {recentBadges.length > 0 ? (
@@ -548,16 +548,16 @@ export default function Home() {
           {/* Personal Progress */}
           <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center gap-2 mb-3">
-              <Target className="w-5 h-5 text-[#5B21B6]" />
+              <Target className="w-5 h-5 text-[#2E0854]" />
               <h3 className="font-bold text-slate-800">My Progress</h3>
             </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between p-3 bg-purple-50 border-2 border-purple-200">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#5B21B6]" />
+                  <BookOpen className="w-4 h-4 text-[#2E0854]" />
                   <span className="text-sm font-medium">Lessons</span>
                 </div>
-                <span className="text-lg font-bold text-[#5B21B6]">{completedLessons}</span>
+                <span className="text-lg font-bold text-[#2E0854]">{completedLessons}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-amber-50 border-2 border-amber-200">
                 <div className="flex items-center gap-2">
@@ -641,7 +641,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="p-4 bg-[#5B21B6] text-white">
+              <div className="p-4 bg-[#2E0854] text-white">
                 <p className="text-sm text-purple-100">
                   {totalCards} cards across 4 categories
                 </p>

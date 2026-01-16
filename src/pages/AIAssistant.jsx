@@ -178,7 +178,7 @@ Focus on the most critical exam-relevant information for these topics.`,
           </Link>
           
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="w-12 h-12 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -194,7 +194,7 @@ Focus on the most critical exam-relevant information for these topics.`,
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 bg-gradient-to-r from-[#5B21B6] to-purple-600 border-4 border-black p-8 text-white relative overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+          className="mb-8 bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] border-4 border-black p-8 text-white relative overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
         >
           <div className="absolute inset-0 opacity-20">
             <img 
@@ -205,7 +205,7 @@ Focus on the most critical exam-relevant information for these topics.`,
           </div>
           <div className="relative z-10">
             <h2 className="text-2xl font-bold mb-2">Your Personal AI Study Partner</h2>
-            <p className="text-purple-100">Get instant help, personalized study materials, and targeted practice for weak areas</p>
+            <p className="text-[#ddd6fe]">Get instant help, personalized study materials, and targeted practice for weak areas</p>
           </div>
         </motion.div>
 
@@ -213,14 +213,14 @@ Focus on the most critical exam-relevant information for these topics.`,
           <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <TabsTrigger 
               value="chat" 
-              className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
+              className="data-[state=active]:bg-[#2E0854] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               Study Buddy
             </TabsTrigger>
             <TabsTrigger 
               value="notes" 
-              className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
+              className="data-[state=active]:bg-[#2E0854] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
             >
               <BookOpen className="w-4 h-4 mr-2" />
               Study Notes
@@ -234,7 +234,7 @@ Focus on the most critical exam-relevant information for these topics.`,
             </TabsTrigger>
             <TabsTrigger 
               value="flashcards" 
-              className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
+              className="data-[state=active]:bg-[#2E0854] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
             >
               <TrendingDown className="w-4 h-4 mr-2" />
               Weak Topics
@@ -265,7 +265,7 @@ Focus on the most critical exam-relevant information for these topics.`,
                 <Button
                   onClick={generateStudyNotes}
                   disabled={isGenerating || !input.trim()}
-                  className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
+                  className="w-full bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
                 >
                   {isGenerating ? (
                     <>
@@ -298,7 +298,7 @@ Focus on the most critical exam-relevant information for these topics.`,
                 <div className="min-h-[300px] max-h-[500px] overflow-y-auto prose prose-sm max-w-none">
                   {isGenerating ? (
                     <div className="flex items-center justify-center h-[300px]">
-                      <Loader2 className="w-8 h-8 animate-spin text-[#5B21B6]" />
+                      <Loader2 className="w-8 h-8 animate-spin text-[#2E0854]" />
                     </div>
                   ) : output ? (
                     <ReactMarkdown>{output}</ReactMarkdown>
@@ -405,7 +405,7 @@ Focus on the most critical exam-relevant information for these topics.`,
               <Button
                 onClick={generatePersonalizedFlashcards}
                 disabled={isGenerating}
-                className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
+                className="w-full bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
               >
                 {isGenerating ? (
                   <>

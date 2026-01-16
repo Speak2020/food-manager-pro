@@ -114,7 +114,7 @@ export default function Landing() {
       <nav className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <ChefHat className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -143,7 +143,7 @@ export default function Landing() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-[#5B21B6]/85 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-[#2E0854]/85 to-black/75" />
         <div className="max-w-7xl mx-auto px-4 py-20 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -264,7 +264,7 @@ export default function Landing() {
               transition={{ delay: 0.3 }}
               className="text-center"
             >
-              <div className="relative mx-auto w-24 h-24 bg-[#5B21B6] border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="relative mx-auto w-24 h-24 bg-[#2E0854] border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                 <span className="text-4xl font-bold text-white">2</span>
                 <div className="hidden md:block absolute -right-8 top-1/2 -translate-y-1/2">
                   <ArrowRight className="w-6 h-6 text-slate-400" />
@@ -341,7 +341,7 @@ export default function Landing() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <div className="text-4xl md:text-5xl font-bold text-[#5B21B6] mb-2">10,000+</div>
+              <div className="text-4xl md:text-5xl font-bold text-[#2E0854] mb-2">10,000+</div>
               <p className="text-slate-600 font-medium">Managers Trained</p>
             </motion.div>
             <motion.div
@@ -365,7 +365,7 @@ export default function Landing() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-              <div className="text-4xl md:text-5xl font-bold text-[#5B21B6] mb-2">5 Weeks</div>
+              <div className="text-4xl md:text-5xl font-bold text-[#2E0854] mb-2">5 Weeks</div>
               <p className="text-slate-600 font-medium">Average Time to Pass</p>
             </motion.div>
           </div>
@@ -409,7 +409,7 @@ export default function Landing() {
               <p className="text-sm text-slate-500">Restaurant Manager, Chicago</p>
             </div>
 
-            <div className="bg-gradient-to-r from-[#5B21B6] to-purple-600 border-4 border-black p-6 text-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 text-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="flex gap-1 mb-3">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
@@ -419,7 +419,7 @@ export default function Landing() {
                 "I failed twice with other study materials. This app got me certified in 4 weeks. The gamification kept me engaged!"
               </p>
               <p className="font-bold">— Maria Rodriguez</p>
-              <p className="text-sm text-purple-200">Kitchen Manager, Miami</p>
+              <p className="text-sm text-[#c4b5fd]">Kitchen Manager, Miami</p>
             </div>
 
             <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -439,7 +439,7 @@ export default function Landing() {
       </section>
 
       {/* Comparison Section */}
-      <section className="bg-gradient-to-br from-sky-200 via-purple-100 to-teal-100 border-b-4 border-black py-16">
+      <section className="bg-gradient-to-br from-sky-200 via-[#ddd6fe] to-teal-100 border-b-4 border-black py-16">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">
             Traditional Study vs. This App
@@ -460,7 +460,7 @@ export default function Landing() {
             </div>
 
             {/* New Way */}
-            <div className="bg-[#5B21B6] border-4 border-black p-6 text-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-[#2E0854] border-4 border-black p-6 text-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-xl font-bold mb-4">✅ This Training App</h3>
               <ul className="space-y-2">
                 <li>• Interactive flashcards & games</li>
@@ -523,7 +523,7 @@ export default function Landing() {
       </section>
 
       {/* App Screenshots Demo */}
-      <section className="bg-gradient-to-br from-purple-50 to-sky-50 border-y-4 border-black py-16">
+      <section className="bg-gradient-to-br from-[#f5f3ff] to-sky-50 border-y-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4">
             See The App In Action
@@ -534,7 +534,7 @@ export default function Landing() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-              <div className="bg-[#5B21B6] p-4 border-b-4 border-black">
+              <div className="bg-[#2E0854] p-4 border-b-4 border-black">
                 <h3 className="text-white font-bold flex items-center gap-2">
                   <Brain className="w-5 h-5" />
                   Interactive Flashcards
@@ -613,7 +613,7 @@ export default function Landing() {
       </section>
 
       {/* Visual Tools Showcase */}
-      <section className="bg-gradient-to-br from-sky-100 to-purple-100 border-b-4 border-black py-16">
+      <section className="bg-gradient-to-br from-sky-100 to-[#ddd6fe] border-b-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-12">
             Real Kitchen, Real Tools
@@ -663,7 +663,7 @@ export default function Landing() {
             <div className="space-y-6">
               <div className="bg-white border-2 border-black p-4">
                 <div className="flex items-center gap-3 mb-2">
-                  <Clock className="w-5 h-5 text-[#5B21B6]" />
+                  <Clock className="w-5 h-5 text-[#2E0854]" />
                   <p className="font-bold">5-Week Curriculum</p>
                 </div>
                 <p className="text-sm text-slate-600">Structured study plan from basics to certification</p>
@@ -671,7 +671,7 @@ export default function Landing() {
               
               <div className="bg-white border-2 border-black p-4">
                 <div className="flex items-center gap-3 mb-2">
-                  <Brain className="w-5 h-5 text-[#5B21B6]" />
+                  <Brain className="w-5 h-5 text-[#2E0854]" />
                   <p className="font-bold">Interactive Quizzes</p>
                 </div>
                 <p className="text-sm text-slate-600">Test your knowledge before the real exam</p>
@@ -679,7 +679,7 @@ export default function Landing() {
               
               <div className="bg-white border-2 border-black p-4">
                 <div className="flex items-center gap-3 mb-2">
-                  <Wifi className="w-5 h-5 text-[#5B21B6]" />
+                  <Wifi className="w-5 h-5 text-[#2E0854]" />
                   <p className="font-bold">Offline Access</p>
                 </div>
                 <p className="text-sm text-slate-600">All guides work without internet connection</p>
@@ -704,7 +704,7 @@ export default function Landing() {
             <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <div className="text-center mb-6">
                 <h3 className="text-2xl font-bold text-slate-800 mb-2">Free Trial</h3>
-                <div className="text-4xl font-bold text-[#5B21B6] mb-2">$0</div>
+                <div className="text-4xl font-bold text-[#2E0854] mb-2">$0</div>
                 <p className="text-sm text-slate-600">First 2 weeks free</p>
               </div>
               <ul className="space-y-3 mb-6">
@@ -735,14 +735,14 @@ export default function Landing() {
             </div>
 
             {/* Most Popular */}
-            <div className="bg-[#5B21B6] border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative">
+            <div className="bg-[#2E0854] border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative">
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-400 border-2 border-black px-4 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                 <p className="text-xs font-bold text-black">MOST POPULAR</p>
               </div>
               <div className="text-center mb-6 mt-4">
                 <h3 className="text-2xl font-bold text-white mb-2">Premium</h3>
                 <div className="text-4xl font-bold text-amber-400 mb-2">$39</div>
-                <p className="text-sm text-purple-200">per month</p>
+                <p className="text-sm text-[#c4b5fd]">per month</p>
               </div>
               <ul className="space-y-3 mb-6 text-white">
                 <li className="flex items-start gap-2">
@@ -782,7 +782,7 @@ export default function Landing() {
             <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <div className="text-center mb-6">
                 <h3 className="text-2xl font-bold text-slate-800 mb-2">Lifetime</h3>
-                <div className="text-4xl font-bold text-[#5B21B6] mb-2">$149</div>
+                <div className="text-4xl font-bold text-[#2E0854] mb-2">$149</div>
                 <p className="text-sm text-slate-600">One-time payment</p>
               </div>
               <ul className="space-y-3 mb-6">
@@ -939,7 +939,7 @@ export default function Landing() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#5B21B6]/90 via-purple-600/90 to-[#5B21B6]/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2E0854]/90 via-[#1e1b4b]/90 to-[#2E0854]/90" />
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

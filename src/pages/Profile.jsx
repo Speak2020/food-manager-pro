@@ -133,7 +133,7 @@ export default function Profile() {
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <User className="w-5 h-5 text-white" />
             </div>
             <h1 className="font-bold text-slate-800">My Profile</h1>
@@ -160,7 +160,7 @@ export default function Profile() {
           {/* Current Avatar Preview */}
           <div className="text-center mb-8">
             <div className="inline-block">
-              <div className="w-32 h-32 bg-[#5B21B6] border-4 border-black flex items-center justify-center text-6xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-3 overflow-hidden">
+              <div className="w-32 h-32 bg-[#2E0854] border-4 border-black flex items-center justify-center text-6xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-3 overflow-hidden">
                 {getAvatarDisplay(selectedAvatar)}
               </div>
               <p className="text-sm text-slate-600">Current Avatar</p>
@@ -258,7 +258,7 @@ export default function Profile() {
             <Button
               onClick={handleSave}
               disabled={isSaving}
-              className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+              className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
             >
               {isSaving ? (
                 <>

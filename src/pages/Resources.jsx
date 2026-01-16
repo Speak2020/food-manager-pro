@@ -38,7 +38,7 @@ function DownloadFormButton({ formType, fileName }) {
     <Button
       onClick={handleDownload}
       disabled={loading}
-      className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
+      className="w-full bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
     >
       {loading ? (
         <>
@@ -237,7 +237,7 @@ export default function Resources() {
                   transition={{ delay: index * 0.1 }}
                   className="bg-white border-4 border-black overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 >
-                  <div className="bg-[#5B21B6] text-white px-4 py-3 border-b-4 border-black">
+                  <div className="bg-[#2E0854] text-white px-4 py-3 border-b-4 border-black">
                     <h3 className="font-semibold">{section.title}</h3>
                   </div>
                   <div className="p-4">
@@ -264,7 +264,7 @@ export default function Resources() {
                 className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <FileText className="w-6 h-6 text-[#5B21B6]" />
+                  <FileText className="w-6 h-6 text-[#2E0854]" />
                   <h3 className="font-semibold text-slate-800">Manager's Daily Checklist</h3>
                 </div>
                 <div className="space-y-2 text-sm">
@@ -324,12 +324,12 @@ export default function Resources() {
                 animate={{ opacity: 1, y: 0 }}
                 className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
               >
-                <div className="bg-gradient-to-r from-[#5B21B6] to-purple-600 text-white px-6 py-4 border-b-4 border-black">
+                <div className="bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] text-white px-6 py-4 border-b-4 border-black">
                   <div className="flex items-center gap-3">
                     <Calendar className="w-6 h-6" />
                     <div>
                       <h3 className="font-bold">TCS Food Date Marking Log</h3>
-                      <p className="text-sm text-purple-100">7-Day Rule Tracking Form</p>
+                      <p className="text-sm text-[#ddd6fe]">7-Day Rule Tracking Form</p>
                     </div>
                   </div>
                 </div>
@@ -364,7 +364,7 @@ export default function Resources() {
                   <a 
                     href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/tcs-tracker-form.pdf"
                     download="TCS-Food-Tracker.pdf"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-sm"
                   >
                     <Download className="w-4 h-4" />
                     Download Form (PDF)
@@ -708,13 +708,13 @@ export default function Resources() {
               animate={{ opacity: 1, y: 0 }}
               className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
             >
-              <div className="bg-gradient-to-r from-[#5B21B6] to-purple-600 text-white px-6 py-4 border-b-4 border-black">
+              <div className="bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] text-white px-6 py-4 border-b-4 border-black">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <BookOpen className="w-6 h-6" />
                     <div>
                       <h3 className="font-bold text-lg">FDA Food Code 2022</h3>
-                      <p className="text-sm text-purple-100">Official U.S. Food and Drug Administration Guidelines</p>
+                      <p className="text-sm text-[#ddd6fe]">Official U.S. Food and Drug Administration Guidelines</p>
                     </div>
                   </div>
                 </div>
@@ -730,7 +730,7 @@ export default function Resources() {
                       href="https://www.fda.gov/media/164194/download"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3 py-2 bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
                     >
                       <Download className="w-3 h-3" />
                       Full PDF (4.75 MB)
@@ -756,15 +756,15 @@ export default function Resources() {
                   </p>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-center text-xs">
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">
-                      <p className="font-bold text-[#5B21B6]">8 Chapters</p>
+                      <p className="font-bold text-[#2E0854]">8 Chapters</p>
                       <p className="text-slate-600">Comprehensive</p>
                     </div>
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">
-                      <p className="font-bold text-[#5B21B6]">2022 Edition</p>
+                      <p className="font-bold text-[#2E0854]">2022 Edition</p>
                       <p className="text-slate-600">Latest Version</p>
                     </div>
                     <div className="p-3 bg-sky-50 border-2 border-sky-200">
-                      <p className="font-bold text-[#5B21B6]">Official</p>
+                      <p className="font-bold text-[#2E0854]">Official</p>
                       <p className="text-slate-600">FDA Resource</p>
                     </div>
                   </div>
@@ -784,7 +784,7 @@ export default function Resources() {
                       { chapter: "Chapter 8", title: "Compliance and Enforcement" }
                     ].map((item, idx) => (
                       <div key={idx} className="flex items-start gap-2 p-3 bg-slate-50 border-2 border-slate-200">
-                        <div className="w-6 h-6 bg-[#5B21B6] border-2 border-black flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                        <div className="w-6 h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
                           {idx + 1}
                         </div>
                         <div>

@@ -221,7 +221,8 @@ export default function Home() {
             </div>
           </div>
           
-          <div className="flex items-center gap-2 flex-wrap">
+          {/* Scrollable container for all header buttons */}
+          <div className="flex items-center gap-2 overflow-x-auto w-full max-w-full scrollbar-hide">
             <Link to={createPageUrl('Achievements')} data-tour="points">
               <PointsDisplay points={totalPoints} />
             </Link>
@@ -229,7 +230,7 @@ export default function Home() {
             <Link to={createPageUrl('Profile')}>
               <Button
                 variant="outline"
-                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0"
                 size="sm"
               >
                 <div className="flex items-center gap-2">
@@ -271,23 +272,20 @@ export default function Home() {
             <Button
               onClick={handleLogout}
               variant="outline"
-              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0"
               size="sm"
             >
               Logout
             </Button>
-
-            {/* Scrollable navigation on mobile */}
-            <div className="flex items-center gap-2 overflow-x-auto max-w-full lg:overflow-visible scrollbar-hide">
               <Link to={createPageUrl('PracticeExams')} data-tour="practice-exams">
-                <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <BookOpen className="w-4 h-4 md:mr-2" />
                   <span className="hidden md:inline">Practice Exams</span>
                 </Button>
               </Link>
 
               <Link to={createPageUrl('ScheduleExam')}>
-                <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <Calendar className="w-4 h-4 md:mr-2" />
                   <span className="hidden md:inline">Schedule Exam</span>
                 </Button>

@@ -158,10 +158,15 @@ export default function Resources() {
       url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/f21dd5656_2024-12-20-fodecode2022-print-0743-part3-of-8.pdf',
       startPage: 185,
       endPage: 236
+    },
+    {
+      url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cae996376_2024-12-20-fodecode2022-print-0743-part5-of-8.pdf',
+      startPage: 237,
+      endPage: 328
     }
   ];
 
-  const totalPages = 236;
+  const totalPages = 328;
   
   // Calculate which PDF part to show
   const getCurrentPdfInfo = () => {

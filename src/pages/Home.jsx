@@ -4,8 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import OnboardingTour from '@/components/onboarding/OnboardingTour';
 
@@ -221,8 +222,7 @@ export default function Home() {
             </div>
           </div>
           
-          {/* Scrollable container for all header buttons */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full max-w-full scrollbar-hide">
+          <div className="flex items-center gap-2">
             <Link to={createPageUrl('Achievements')} data-tour="points">
               <PointsDisplay points={totalPoints} />
             </Link>
@@ -230,41 +230,38 @@ export default function Home() {
             <Link to={createPageUrl('Profile')}>
               <Button
                 variant="outline"
-                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0"
+                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
                 size="sm"
               >
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
-                    {user?.avatar ? (
-                      user.avatar.startsWith('emoji:') ? (
-                        <span className="text-sm">
-                          {(() => {
-                            const emojiId = user.avatar.replace('emoji:', '');
-                            const avatars = [
-                              { id: 'chef', emoji: '👨‍🍳' },
-                              { id: 'chef-woman', emoji: '👩‍🍳' },
-                              { id: 'cook', emoji: '🧑‍🍳' },
-                              { id: 'food', emoji: '🍽️' },
-                              { id: 'hat', emoji: '👨‍🎓' },
-                              { id: 'hat-woman', emoji: '👩‍🎓' },
-                              { id: 'book', emoji: '📚' },
-                              { id: 'star', emoji: '⭐' },
-                              { id: 'trophy', emoji: '🏆' },
-                              { id: 'fire', emoji: '🔥' },
-                              { id: 'rocket', emoji: '🚀' },
-                              { id: 'brain', emoji: '🧠' }
-                            ];
-                            return avatars.find(a => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
-                          })()}
-                        </span>
-                      ) : (
-                        <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                      )
+                <div className="w-6 h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                  {user?.avatar ? (
+                    user.avatar.startsWith('emoji:') ? (
+                      <span className="text-sm">
+                        {(() => {
+                          const emojiId = user.avatar.replace('emoji:', '');
+                          const avatars = [
+                            { id: 'chef', emoji: '👨‍🍳' },
+                            { id: 'chef-woman', emoji: '👩‍🍳' },
+                            { id: 'cook', emoji: '🧑‍🍳' },
+                            { id: 'food', emoji: '🍽️' },
+                            { id: 'hat', emoji: '👨‍🎓' },
+                            { id: 'hat-woman', emoji: '👩‍🎓' },
+                            { id: 'book', emoji: '📚' },
+                            { id: 'star', emoji: '⭐' },
+                            { id: 'trophy', emoji: '🏆' },
+                            { id: 'fire', emoji: '🔥' },
+                            { id: 'rocket', emoji: '🚀' },
+                            { id: 'brain', emoji: '🧠' }
+                          ];
+                          return avatars.find(a => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
+                        })()}
+                      </span>
                     ) : (
-                      user?.full_name?.[0] || 'U'
-                    )}
-                  </div>
-                  <span className="max-w-[120px] truncate hidden sm:inline">{user?.full_name || 'User'}</span>
+                      <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
+                    )
+                  ) : (
+                    user?.full_name?.[0] || 'U'
+                  )}
                 </div>
               </Button>
             </Link>
@@ -272,87 +269,97 @@ export default function Home() {
             <Button
               onClick={handleLogout}
               variant="outline"
-              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden sm:flex"
               size="sm"
             >
               Logout
             </Button>
-              <Link to={createPageUrl('PracticeExams')} data-tour="practice-exams">
-                <Button className="bg-green-500 hover:bg-green-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <BookOpen className="w-4 h-4 md:mr-2" />
-                  <span className="hidden md:inline">Practice Exams</span>
-                </Button>
-              </Link>
 
-              <Link to={createPageUrl('ScheduleExam')}>
-                <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <Calendar className="w-4 h-4 md:mr-2" />
-                  <span className="hidden md:inline">Schedule Exam</span>
+            {/* Navigation Menu Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                  <Menu className="w-4 h-4" />
                 </Button>
-              </Link>
-              <Link to={createPageUrl('Scenarios')} data-tour="scenarios">
-                <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <ChefHat className="w-4 h-4 mr-2" />
-                  Scenarios
-                </Button>
-              </Link>
-              <Link to={createPageUrl('StudyPath')}>
-                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <Target className="w-4 h-4 mr-2" />
-                  Study Path
-                </Button>
-              </Link>
-              <Link to={createPageUrl('AIAssistant')}>
-                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <Zap className="w-4 h-4 mr-2" />
-                  AI Assistant
-                </Button>
-              </Link>
-              <Link to={createPageUrl('CrisisMode')}>
-                <Button className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <AlertTriangle className="w-4 h-4 mr-2" />
-                  Crisis Mode
-                </Button>
-              </Link>
-
-              <Link to={createPageUrl('StaffHealth')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <UserX className="w-4 h-4 mr-2" />
-                  Staff Health
-                </Button>
-              </Link>
-              <Link to={createPageUrl('SanitationStation')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <Droplets className="w-4 h-4 mr-2" />
-                  Sanitation
-                </Button>
-              </Link>
-
-              <Link to={createPageUrl('SmartFridge')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <Refrigerator className="w-4 h-4 mr-2" />
-                  Smart Fridge
-                </Button>
-              </Link>
-              <Link to={createPageUrl('TempChecker')} data-tour="temp-checker">
-                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <ThermometerSun className="w-4 h-4 mr-2" />
-                  Temp Checker
-                </Button>
-              </Link>
-              <Link to={createPageUrl('Flashcards')} data-tour="flashcards">
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <Brain className="w-4 h-4 mr-2" />
-                  Flashcards
-                </Button>
-              </Link>
-              <Link to={createPageUrl('Resources')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
-                  <Lightbulb className="w-4 h-4 mr-2" />
-                  Resources
-                </Button>
-              </Link>
-            </div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
+                    <BookOpen className="w-4 h-4" />
+                    Practice Exams
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer">
+                    <Calendar className="w-4 h-4" />
+                    Schedule Exam
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Scenarios')} className="flex items-center gap-2 cursor-pointer">
+                    <ChefHat className="w-4 h-4" />
+                    Scenarios
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer">
+                    <Target className="w-4 h-4" />
+                    Study Path
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('AIAssistant')} className="flex items-center gap-2 cursor-pointer">
+                    <Zap className="w-4 h-4" />
+                    AI Assistant
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('CrisisMode')} className="flex items-center gap-2 cursor-pointer">
+                    <AlertTriangle className="w-4 h-4" />
+                    Crisis Mode
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
+                    <UserX className="w-4 h-4" />
+                    Staff Health
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer">
+                    <Droplets className="w-4 h-4" />
+                    Sanitation
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer">
+                    <Refrigerator className="w-4 h-4" />
+                    Smart Fridge
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer">
+                    <ThermometerSun className="w-4 h-4" />
+                    Temp Checker
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Flashcards
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer">
+                    <Lightbulb className="w-4 h-4" />
+                    Resources
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </header>
 

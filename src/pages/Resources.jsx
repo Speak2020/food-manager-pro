@@ -416,8 +416,8 @@ export default function Resources() {
                   </div>
 
                   <DownloadFormButton formType="cooler-temp" fileName="Cooler-Temperature-Log.pdf" />
-                  </div>
-                  </motion.div>
+                </div>
+              </motion.div>
 
                   {/* Freezer Temperature Log */}
               <motion.div
@@ -463,8 +463,8 @@ export default function Resources() {
                   </div>
 
                   <DownloadFormButton formType="freezer-temp" fileName="Freezer-Temperature-Log.pdf" />
-                  </div>
-                  </motion.div>
+                </div>
+              </motion.div>
 
                   {/* Pest Control Log */}
               <motion.div
@@ -510,8 +510,8 @@ export default function Resources() {
                   </div>
 
                   <DownloadFormButton formType="pest-control" fileName="Pest-Control-Log.pdf" />
-                  </div>
-                  </motion.div>
+                </div>
+              </motion.div>
 
                   {/* Equipment Maintenance Log */}
               <motion.div
@@ -557,8 +557,8 @@ export default function Resources() {
                   </div>
 
                   <DownloadFormButton formType="equipment-maintenance" fileName="Equipment-Maintenance-Log.pdf" />
-                  </div>
-                  </motion.div>
+                </div>
+              </motion.div>
 
                   {/* Fire Suppression Log */}
               <motion.div
@@ -604,8 +604,8 @@ export default function Resources() {
                   </div>
 
                   <DownloadFormButton formType="fire-suppression" fileName="Fire-Suppression-Log.pdf" />
-                  </div>
-                  </motion.div>
+                </div>
+              </motion.div>
 
                   {/* Employee Illness Reporting Log */}
               <motion.div
@@ -651,10 +651,10 @@ export default function Resources() {
                   </div>
 
                   <DownloadFormButton formType="employee-illness" fileName="Employee-Illness-Log.pdf" />
-                  </div>
-                  </motion.div>
-                  </div>
-                  </TabsContent>
+                </div>
+              </motion.div>
+            </div>
+          </TabsContent>
 
           <TabsContent value="practice-test">
             <motion.div

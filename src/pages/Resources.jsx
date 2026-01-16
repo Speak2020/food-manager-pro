@@ -788,6 +788,32 @@ export default function Resources() {
               </div>
 
               <div className="p-6">
+                <div className="mb-6 bg-green-50 border-2 border-green-200 p-4">
+                  <p className="text-sm text-slate-700 mb-3">
+                    <span className="font-bold">📥 Download Complete Document:</span>
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <a 
+                      href="https://www.fda.gov/media/164194/download"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                    >
+                      <Download className="w-3 h-3" />
+                      Full PDF (4.75 MB)
+                    </a>
+                    <a 
+                      href="https://www.fda.gov/media/184685/download"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-white hover:bg-slate-50 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                    >
+                      <Download className="w-3 h-3" />
+                      Print Version (6.28 MB)
+                    </a>
+                  </div>
+                </div>
+
                 <div className="mb-6">
                   <h4 className="font-bold text-slate-800 mb-3">About This Document</h4>
                   <p className="text-slate-600 text-sm leading-relaxed mb-4">

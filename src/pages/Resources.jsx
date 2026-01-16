@@ -767,6 +767,22 @@ export default function Resources() {
                       <Download className="w-3 h-3" />
                       Part 2
                     </a>
+                    <a 
+                      href={foodCodeParts[2].url} 
+                      download="FDA-Food-Code-2022-Part3.pdf"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                    >
+                      <Download className="w-3 h-3" />
+                      Part 3
+                    </a>
+                    <a 
+                      href={foodCodeParts[3].url} 
+                      download="FDA-Food-Code-2022-Part5.pdf"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                    >
+                      <Download className="w-3 h-3" />
+                      Part 5
+                    </a>
                   </div>
                 </div>
               </div>

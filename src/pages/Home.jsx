@@ -291,68 +291,68 @@ export default function Home() {
                 </Button>
               </Link>
               <Link to={createPageUrl('Scenarios')} data-tour="scenarios">
-                <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-amber-500 hover:bg-amber-600 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <ChefHat className="w-4 h-4 mr-2" />
                   Scenarios
                 </Button>
               </Link>
               <Link to={createPageUrl('StudyPath')}>
-                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <Target className="w-4 h-4 mr-2" />
                   Study Path
                 </Button>
               </Link>
               <Link to={createPageUrl('AIAssistant')}>
-                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
+                <Button className="bg-[#7c3aed] hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <Zap className="w-4 h-4 mr-2" />
                   AI Assistant
                 </Button>
               </Link>
               <Link to={createPageUrl('CrisisMode')}>
-                <Button className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <AlertTriangle className="w-4 h-4 mr-2" />
                   Crisis Mode
                 </Button>
               </Link>
 
               <Link to={createPageUrl('StaffHealth')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <UserX className="w-4 h-4 mr-2" />
                   Staff Health
                 </Button>
               </Link>
               <Link to={createPageUrl('SanitationStation')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <Droplets className="w-4 h-4 mr-2" />
                   Sanitation
                 </Button>
               </Link>
 
               <Link to={createPageUrl('SmartFridge')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <Refrigerator className="w-4 h-4 mr-2" />
                   Smart Fridge
                 </Button>
               </Link>
               <Link to={createPageUrl('TempChecker')} data-tour="temp-checker">
-                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <ThermometerSun className="w-4 h-4 mr-2" />
                   Temp Checker
                 </Button>
               </Link>
               <Link to={createPageUrl('Flashcards')} data-tour="flashcards">
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <Brain className="w-4 h-4 mr-2" />
                   Flashcards
                 </Button>
               </Link>
               <Link to={createPageUrl('Resources')}>
-                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap" size="sm">
+                <Button className="bg-white hover:bg-gray-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold whitespace-nowrap flex-shrink-0" size="sm">
                   <Lightbulb className="w-4 h-4 mr-2" />
                   Resources
                 </Button>
               </Link>
-              </div>
+            </div>
               </div>
         </div>
       </header>

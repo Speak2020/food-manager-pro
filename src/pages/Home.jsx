@@ -371,8 +371,9 @@ export default function Home() {
           <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {/* Content Side */}
-              <div className="bg-gradient-to-br from-[#5B21B6] to-purple-600 p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1">
-                <div className="flex items-center gap-4 mb-6">
+              <div className="relative bg-cover bg-center p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)'}}>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#5B21B6]/90 to-purple-600/90" />
+                <div className="relative z-10 flex items-center gap-4 mb-6">
                   <ProgressRing progress={overallProgress} size={100} strokeWidth={8} color="teal" />
                   <div>
                     <h2 className="text-2xl md:text-3xl font-bold mb-1">
@@ -388,7 +389,7 @@ export default function Home() {
                   </div>
                 </div>
                 
-                <p className="text-purple-100 mb-6">
+                <p className="relative z-10 text-purple-100 mb-6">
                   {overallProgress === 0 
                       ? "Start your ServSafe Manager certification training today and become a certified food safety professional."
                       : overallProgress === 100
@@ -396,7 +397,7 @@ export default function Home() {
                       : "Keep up the great work! You're making excellent progress towards ServSafe Manager certification."}
                 </p>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="relative z-10 flex flex-wrap gap-3">
                   {overallProgress === 100 ? (
                     <Button 
                       onClick={handleDownloadCertificate}

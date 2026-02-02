@@ -212,21 +212,21 @@ export default function Home() {
       {/* Header */}
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg" 
                 alt="Food Manager Pro Logo" 
                 className="w-full h-full object-cover"
               />
             </div>
-            <div>
-              <h1 className="font-bold text-slate-800">Food Manager Pro</h1>
-              <p className="text-xs text-slate-500">Food Safety Training</p>
+            <div className="hidden xs:block sm:block">
+              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
+              <p className="text-xs text-slate-500 hidden sm:block">Food Safety Training</p>
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Link to={createPageUrl('Achievements')} data-tour="points">
               <PointsDisplay points={totalPoints} />
             </Link>
@@ -234,10 +234,10 @@ export default function Home() {
             <Link to={createPageUrl('Profile')}>
               <Button
                 variant="outline"
-                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
                 size="sm"
               >
-                <div className="w-6 h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
                   {user?.avatar ? (
                     user.avatar.startsWith('emoji:') ? (
                       <span className="text-sm">
@@ -273,7 +273,7 @@ export default function Home() {
             <Button
               onClick={handleLogout}
               variant="outline"
-              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden sm:flex"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden md:flex text-xs sm:text-sm"
               size="sm"
             >
               Logout
@@ -282,8 +282,8 @@ export default function Home() {
             {/* Navigation Menu Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold" size="sm">
-                  <Menu className="w-4 h-4" />
+                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
+                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
@@ -368,25 +368,25 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-8">
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
         {/* Welcome Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-4 sm:mb-6 md:mb-8"
         >
-          <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+          <div className="bg-white border-2 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {/* Content Side */}
-              <div className="relative bg-cover bg-center p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)'}}>
+              <div className="relative bg-cover bg-center p-4 sm:p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)'}}>
                 <div className="absolute inset-0 bg-gradient-to-br from-[#2E0854]/95 to-[#1e1b4b]/95" />
-                <div className="relative z-10 flex items-center gap-4 mb-6">
-                  <ProgressRing progress={overallProgress} size={100} strokeWidth={8} color="teal" />
-                  <div>
-                    <h2 className="text-2xl md:text-3xl font-bold mb-1">
+                <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
+                  <ProgressRing progress={overallProgress} size={80} strokeWidth={6} color="teal" className="sm:w-[100px]" />
+                  <div className="text-center sm:text-left">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">
                       {user ? `Welcome back, ${user.full_name}!` : 'Welcome!'}
                     </h2>
-                    <p className="text-purple-100 text-sm">
+                    <p className="text-purple-100 text-xs sm:text-sm">
                       {overallProgress === 0 
                         ? "Ready to begin your journey?"
                         : overallProgress === 100
@@ -396,7 +396,7 @@ export default function Home() {
                   </div>
                 </div>
                 
-                <p className="relative z-10 text-purple-100 mb-6">
+                <p className="relative z-10 text-purple-100 text-sm sm:text-base mb-4 sm:mb-6 text-center sm:text-left">
                   {overallProgress === 0 
                       ? "Start your ServSafe Manager certification training today and become a certified food safety professional."
                       : overallProgress === 100
@@ -404,12 +404,13 @@ export default function Home() {
                       : "Keep up the great work! You're making excellent progress towards ServSafe Manager certification."}
                 </p>
 
-                <div className="relative z-10 flex flex-wrap gap-3">
+                <div className="relative z-10 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 items-center sm:items-start">
                   {overallProgress === 100 ? (
                     <Button 
                       onClick={handleDownloadCertificate}
                       disabled={isDownloadingCert}
-                      className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
+                      className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto"
+                      size="sm"
                     >
                       {isDownloadingCert ? (
                         <>
@@ -418,16 +419,16 @@ export default function Home() {
                         </>
                       ) : (
                         <>
-                          <Download className="w-4 h-4 mr-2" />
+                          <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                           Download Certificate
                         </>
                       )}
                     </Button>
                   ) : null}
-                  <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)}>
-                    <Button className="bg-sky-400 text-black hover:bg-sky-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold">
+                  <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
+                    <Button className="bg-sky-400 text-black hover:bg-sky-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full" size="sm">
                       {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
-                      <ArrowRight className="w-4 h-4 ml-2" />
+                      <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
                     </Button>
                   </Link>
                 </div>
@@ -451,7 +452,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mb-8"
+          className="mb-4 sm:mb-6 md:mb-8"
         >
           <QuickStats stats={stats} />
         </motion.div>
@@ -461,22 +462,22 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12 }}
-          className="mb-8 bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden"
+          className="mb-4 sm:mb-6 md:mb-8 bg-white border-2 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-            <div className="p-8 flex flex-col justify-center bg-gradient-to-br from-sky-50 to-purple-50">
-              <div className="inline-flex items-center gap-2 bg-amber-400 border-2 border-black px-3 py-1 mb-4 w-fit shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <Trophy className="w-4 h-4 text-black" />
+            <div className="p-4 sm:p-6 md:p-8 flex flex-col justify-center bg-gradient-to-br from-sky-50 to-purple-50">
+              <div className="inline-flex items-center gap-2 bg-amber-400 border-2 border-black px-2 sm:px-3 py-1 mb-3 sm:mb-4 w-fit shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <Trophy className="w-3 h-3 sm:w-4 sm:h-4 text-black" />
                 <span className="text-xs font-bold text-black">YOUR GOAL</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mb-3">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 mb-2 sm:mb-3">
                 ServSafe Manager Certification
               </h2>
-              <p className="text-slate-600 mb-4">
+              <p className="text-sm sm:text-base text-slate-600 mb-3 sm:mb-4">
                 Complete the 5-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. This is what you're working towards!
               </p>
-              <div className="flex items-center gap-2 text-sm text-slate-500">
-                <CheckCircle className="w-4 h-4 text-green-600" />
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+                <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-green-600" />
                 <span>Nationally recognized credential</span>
               </div>
             </div>
@@ -496,18 +497,18 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8"
         >
           {/* Streak Widget */}
-          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center justify-between mb-3">
-              <Flame className="w-8 h-8 text-white" />
+          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center justify-between mb-2 sm:mb-3">
+              <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               <div className="text-right">
-                <div className="text-3xl font-bold text-white">{currentStreak}</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">{currentStreak}</div>
                 <div className="text-xs text-white/80">day streak</div>
               </div>
             </div>
-            <p className="text-sm text-white/90 mb-2">
+            <p className="text-xs sm:text-sm text-white/90 mb-1 sm:mb-2">
               {currentStreak === 0 
                 ? "Start your streak today!" 
                 : currentStreak >= longestStreak
@@ -520,10 +521,10 @@ export default function Home() {
           </div>
 
           {/* Recent Badges */}
-          <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center gap-2 mb-3">
-              <Medal className="w-5 h-5 text-[#2E0854]" />
-              <h3 className="font-bold text-slate-800">Recent Badges</h3>
+          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center gap-2 mb-2 sm:mb-3">
+              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-[#2E0854]" />
+              <h3 className="font-bold text-sm sm:text-base text-slate-800">Recent Badges</h3>
             </div>
             {recentBadges.length > 0 ? (
               <div className="space-y-2">
@@ -553,10 +554,10 @@ export default function Home() {
           </div>
 
           {/* Personal Progress */}
-          <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center gap-2 mb-3">
-              <Target className="w-5 h-5 text-[#2E0854]" />
-              <h3 className="font-bold text-slate-800">My Progress</h3>
+          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-2 mb-2 sm:mb-3">
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-[#2E0854]" />
+              <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
             </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between p-3 bg-purple-50 border-2 border-purple-200">
@@ -595,13 +596,13 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <GraduationCap className="w-5 h-5 text-black" />
+          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-black" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-slate-800">Weekly Modules</h2>
-              <p className="text-sm text-slate-500">5-week comprehensive curriculum</p>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-800">Weekly Modules</h2>
+              <p className="text-xs sm:text-sm text-slate-500">5-week comprehensive curriculum</p>
             </div>
           </div>
 
@@ -630,26 +631,26 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4"
+          className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
         >
           <Link to={createPageUrl('Flashcards')}>
-            <div className="relative bg-white border-4 border-black hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-              <div className="relative h-40 overflow-hidden">
+            <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+              <div className="relative h-32 sm:h-40 overflow-hidden">
                 <img 
                   src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80" 
                   alt="Study flashcards"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3">
+                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
                   <div className="flex items-center gap-2 text-white">
-                    <Brain className="w-6 h-6" />
-                    <h3 className="text-lg font-bold">Practice Flashcards</h3>
+                    <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
                   </div>
                 </div>
               </div>
-              <div className="p-4 bg-[#2E0854] text-white">
-                <p className="text-sm text-purple-100">
+              <div className="p-3 sm:p-4 bg-[#2E0854] text-white">
+                <p className="text-xs sm:text-sm text-purple-100">
                   {totalCards} cards across 4 categories
                 </p>
               </div>
@@ -657,23 +658,23 @@ export default function Home() {
           </Link>
 
           <Link to={createPageUrl('Resources')}>
-            <div className="relative bg-white border-4 border-black hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-              <div className="relative h-40 overflow-hidden">
+            <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+              <div className="relative h-32 sm:h-40 overflow-hidden">
                 <img 
                   src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80" 
                   alt="Note taking and studying"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3">
+                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
                   <div className="flex items-center gap-2 text-white">
-                    <Lightbulb className="w-6 h-6" />
-                    <h3 className="text-lg font-bold">Study Resources</h3>
+                    <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <h3 className="text-base sm:text-lg font-bold">Study Resources</h3>
                   </div>
                 </div>
               </div>
-              <div className="p-4 bg-sky-400 text-black">
-                <p className="text-sm text-black/80">
+              <div className="p-3 sm:p-4 bg-sky-400 text-black">
+                <p className="text-xs sm:text-sm text-black/80">
                   Infographics, checklists, and quick references
                 </p>
               </div>
@@ -683,15 +684,15 @@ export default function Home() {
         </main>
 
         {/* Footer with Branding */}
-        <footer className="bg-white border-t-4 border-black py-4 mt-12">
-          <div className="max-w-6xl mx-auto px-4 flex items-center justify-center">
-            <div className="flex items-center gap-2">
+        <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
+          <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
+            <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
                 alt="Speak Life Learning Academy"
-                className="h-8 w-auto"
+                className="h-6 sm:h-8 w-auto"
               />
-              <p className="text-sm text-slate-600">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
               </p>
             </div>

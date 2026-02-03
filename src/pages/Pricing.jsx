@@ -1,0 +1,331 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { base44 } from '@/api/base44Client';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { Check, Zap, Crown, Sparkles, ArrowRight, Clock, ChefHat } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+export default function Pricing() {
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [processingPlan, setProcessingPlan] = useState(null);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const userData = await base44.auth.me();
+        setUser(userData);
+      } catch (e) {
+        console.error('Error fetching user:', e);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchUser();
+  }, []);
+
+  const handleStartTrial = async () => {
+    if (!user) {
+      window.location.href = createPageUrl('Landing');
+      return;
+    }
+
+    setProcessingPlan('trial');
+    try {
+      const now = new Date();
+      const trialEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      
+      await base44.auth.updateMe({
+        subscription_status: 'trial',
+        trial_start_date: now.toISOString(),
+        trial_end_date: trialEnd.toISOString()
+      });
+
+      window.location.href = createPageUrl('Home');
+    } catch (error) {
+      alert('Failed to start trial. Please try again.');
+    } finally {
+      setProcessingPlan(null);
+    }
+  };
+
+  const handleCheckout = async (plan) => {
+    if (!user) {
+      window.location.href = createPageUrl('Landing');
+      return;
+    }
+
+    setProcessingPlan(plan);
+    try {
+      const response = await base44.functions.invoke('createCheckoutSession', {
+        plan,
+        user_email: user.email,
+        user_id: user.id
+      });
+
+      if (response.data.url) {
+        window.location.href = response.data.url;
+      }
+    } catch (error) {
+      alert(error.response?.data?.error || 'Failed to initiate checkout. Please try again.');
+    } finally {
+      setProcessingPlan(null);
+    }
+  };
+
+  const plans = [
+    {
+      id: 'trial',
+      name: '7-Day Free Trial',
+      price: '$0',
+      period: 'for 7 days',
+      description: 'Perfect for getting started',
+      icon: Clock,
+      color: 'sky',
+      features: [
+        'Full access to all 5-week curriculum',
+        'Interactive flashcards & quizzes',
+        'Practice exams with feedback',
+        'AI Study Assistant',
+        'Smart tools (Temp Checker, Fridge)',
+        'Progress tracking & badges',
+        'Offline study mode'
+      ],
+      cta: 'Start Free Trial',
+      popular: false,
+      action: handleStartTrial
+    },
+    {
+      id: 'lifetime',
+      name: 'Lifetime Access',
+      price: '$49',
+      period: 'one-time',
+      description: 'Best value - pay once, own forever',
+      icon: Crown,
+      color: 'amber',
+      features: [
+        'Everything in Free Trial',
+        'Lifetime access - no recurring fees',
+        'All future updates included',
+        'Priority email support',
+        'Downloadable certificates',
+        'Advanced analytics & insights',
+        'Access from unlimited devices'
+      ],
+      cta: 'Get Lifetime Access',
+      popular: true,
+      action: () => handleCheckout('lifetime')
+    },
+    {
+      id: 'monthly',
+      name: 'Monthly Subscription',
+      price: '$9.99',
+      period: 'per month',
+      description: 'Flexible monthly option',
+      icon: Sparkles,
+      color: 'purple',
+      features: [
+        'Everything in Free Trial',
+        'Cancel anytime',
+        'Pay as you go',
+        'Email support',
+        'Downloadable certificates',
+        'Progress tracking',
+        'Regular content updates'
+      ],
+      cta: 'Start Monthly Plan',
+      popular: false,
+      action: () => handleCheckout('monthly')
+    }
+  ];
+
+  const colorMap = {
+    sky: {
+      bg: 'bg-sky-400',
+      border: 'border-sky-400',
+      text: 'text-sky-600',
+      button: 'bg-sky-400 hover:bg-sky-500'
+    },
+    amber: {
+      bg: 'bg-amber-400',
+      border: 'border-amber-400',
+      text: 'text-amber-600',
+      button: 'bg-amber-400 hover:bg-amber-500'
+    },
+    purple: {
+      bg: 'bg-purple-400',
+      border: 'border-purple-400',
+      text: 'text-purple-600',
+      button: 'bg-purple-400 hover:bg-purple-500'
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-sky-100">
+      {/* Header */}
+      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg" 
+                alt="Food Manager Pro Logo" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <h1 className="font-bold text-base text-slate-800">Food Manager Pro</h1>
+              <p className="text-xs text-slate-500">Food Safety Training</p>
+            </div>
+          </div>
+          
+          {user && (
+            <Link to={createPageUrl('Home')}>
+              <Button variant="outline" className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
+                <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                Back to Dashboard
+              </Button>
+            </Link>
+          )}
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 py-12">
+        {/* Hero Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-16"
+        >
+          <div className="inline-flex items-center gap-2 bg-amber-400 border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+            <ChefHat className="w-5 h-5" />
+            <span className="font-bold text-sm">SERVSAFE MANAGER CERTIFICATION</span>
+          </div>
+          
+          <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-4">
+            Pass Your ServSafe Exam
+          </h1>
+          <p className="text-xl text-slate-600 mb-2">
+            Complete 5-week curriculum with interactive tools
+          </p>
+          <p className="text-lg text-slate-500">
+            Join thousands of certified food safety managers
+          </p>
+        </motion.div>
+
+        {/* Pricing Cards */}
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {plans.map((plan, index) => {
+            const Icon = plan.icon;
+            const colors = colorMap[plan.color];
+            
+            return (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className={`relative bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] ${
+                  plan.popular ? 'md:-mt-4 md:mb-4' : ''
+                }`}
+              >
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-4 py-1 border-2 border-black font-bold text-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    MOST POPULAR
+                  </div>
+                )}
+
+                <div className={`${colors.bg} border-b-4 border-black p-6 flex items-center justify-center`}>
+                  <Icon className="w-12 h-12 text-black" />
+                </div>
+
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-slate-800 mb-2">{plan.name}</h3>
+                  <p className="text-sm text-slate-600 mb-4">{plan.description}</p>
+                  
+                  <div className="mb-6">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl font-bold text-slate-800">{plan.price}</span>
+                      <span className="text-slate-600">{plan.period}</span>
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={plan.action}
+                    disabled={processingPlan !== null}
+                    className={`w-full ${colors.button} text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold mb-6`}
+                  >
+                    {processingPlan === plan.id ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2" />
+                        Processing...
+                      </>
+                    ) : (
+                      plan.cta
+                    )}
+                  </Button>
+
+                  <div className="space-y-3">
+                    {plan.features.map((feature, idx) => (
+                      <div key={idx} className="flex items-start gap-2">
+                        <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span className="text-sm text-slate-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Trust Badges */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="text-center"
+        >
+          <p className="text-sm text-slate-500 mb-4">Trusted by food service professionals nationwide</p>
+          <div className="flex items-center justify-center gap-6 flex-wrap">
+            <div className="flex items-center gap-2 bg-white border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <Check className="w-5 h-5 text-green-600" />
+              <span className="font-bold text-sm">Secure Payment</span>
+            </div>
+            <div className="flex items-center gap-2 bg-white border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <Check className="w-5 h-5 text-green-600" />
+              <span className="font-bold text-sm">Money-Back Guarantee</span>
+            </div>
+            <div className="flex items-center gap-2 bg-white border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <Check className="w-5 h-5 text-green-600" />
+              <span className="font-bold text-sm">Cancel Anytime</span>
+            </div>
+          </div>
+        </motion.div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-white border-t-4 border-black py-6 mt-16">
+        <div className="max-w-6xl mx-auto px-4 text-center">
+          <img 
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+            alt="Speak Life Learning Academy"
+            className="h-8 w-auto mx-auto mb-2"
+          />
+          <p className="text-sm text-slate-600">
+            Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

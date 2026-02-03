@@ -1,0 +1,76 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
+import Stripe from 'npm:stripe@17.5.0';
+
+const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'), {
+  apiVersion: '2024-12-18.acacia'
+});
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+
+    if (!user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { plan, user_email, user_id } = await req.json();
+
+    if (!plan || !user_email || !user_id) {
+      return Response.json({ error: 'Missing required fields' }, { status: 400 });
+    }
+
+    // Get or create Stripe customer
+    let customer;
+    if (user.stripe_customer_id) {
+      customer = await stripe.customers.retrieve(user.stripe_customer_id);
+    } else {
+      customer = await stripe.customers.create({
+        email: user_email,
+        metadata: {
+          user_id: user_id,
+          base44_app_id: Deno.env.get('BASE44_APP_ID')
+        }
+      });
+
+      // Save customer ID to user profile
+      await base44.auth.updateMe({
+        stripe_customer_id: customer.id
+      });
+    }
+
+    // Determine price ID based on plan
+    const priceId = plan === 'lifetime' 
+      ? Deno.env.get('STRIPE_PRICE_ID_LIFETIME')
+      : Deno.env.get('STRIPE_PRICE_ID_MONTHLY');
+
+    if (!priceId) {
+      return Response.json({ error: 'Price ID not configured' }, { status: 500 });
+    }
+
+    // Create checkout session
+    const sessionConfig = {
+      customer: customer.id,
+      line_items: [{
+        price: priceId,
+        quantity: 1
+      }],
+      mode: plan === 'lifetime' ? 'payment' : 'subscription',
+      success_url: `${req.headers.get('origin')}/Home?payment=success`,
+      cancel_url: `${req.headers.get('origin')}/Pricing?payment=cancelled`,
+      metadata: {
+        user_id: user_id,
+        plan: plan,
+        base44_app_id: Deno.env.get('BASE44_APP_ID')
+      }
+    };
+
+    const session = await stripe.checkout.sessions.create(sessionConfig);
+
+    return Response.json({ url: session.url });
+
+  } catch (error) {
+    console.error('Checkout session error:', error);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});

@@ -293,7 +293,7 @@ export default function Pricing() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="text-center"
+          className="text-center mb-16"
         >
           <p className="text-sm text-slate-500 mb-4">Trusted by food service professionals nationwide</p>
           <div className="flex items-center justify-center gap-6 flex-wrap">
@@ -309,6 +309,67 @@ export default function Pricing() {
               <Check className="w-5 h-5 text-green-600" />
               <span className="font-bold text-sm">Cancel Anytime</span>
             </div>
+          </div>
+        </motion.div>
+
+        {/* FAQ Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="max-w-4xl mx-auto"
+        >
+          <h2 className="text-3xl font-bold text-slate-800 text-center mb-8">
+            Frequently Asked Questions
+          </h2>
+
+          <div className="space-y-4">
+            {[
+              {
+                question: "What is a Food Protection Manager Certification?",
+                answer: "A Certified Food Protection Manager (CFPM) is a food manager or supervisor who has the knowledge and skills to oversee the safe storage, preparation and service of food in the workplace. Most locations require CFPMs to pass an ANAB-accredited or state-accepted certification exam like ServSafe."
+              },
+              {
+                question: "Who needs this certification?",
+                answer: "Food manager certification is required for supervisors or managers of food-service employees in restaurants, cafes, bars, retail food stores, school cafeterias, catering operations, hotels, assisted living facilities, and more. If you supervise staff who handle food in any capacity, this certification is for you."
+              },
+              {
+                question: "Is this equivalent to ServSafe?",
+                answer: "Yes! Our training prepares you for the Food Protection Manager Certification Exam, which is equivalent to ServSafe (National Restaurant Association), NRFSP, and other approved provider programs."
+              },
+              {
+                question: "What happens after my 7-day trial?",
+                answer: "After your 7-day free trial, you can choose to upgrade to either lifetime access for a one-time payment of $27, or continue with a monthly subscription at $9.99/month. You'll maintain full access to all features during your trial period."
+              },
+              {
+                question: "What's included in the training?",
+                answer: "Our comprehensive 5-week curriculum covers time and temperature control, preventing foodborne illness, cross-contamination, the Big 6 pathogens, managerial responsibilities, regulatory compliance, and much more. You'll get interactive flashcards, practice exams, AI assistance, and real-world tools."
+              },
+              {
+                question: "Can I cancel my subscription anytime?",
+                answer: "Yes! Monthly subscriptions can be cancelled at any time with no penalties. Lifetime access members have permanent access with no recurring fees whatsoever."
+              },
+              {
+                question: "Why choose lifetime access over monthly?",
+                answer: "At just $27 one-time (less than 3 months of subscription), lifetime access gives you permanent, unlimited access to all current and future content updates. It's the best value if you're serious about passing your exam and want ongoing reference materials."
+              },
+              {
+                question: "Is my payment information secure?",
+                answer: "Absolutely. All payments are processed through Stripe, a leading payment processor trusted by millions of businesses worldwide. We never store your payment information on our servers."
+              }
+            ].map((faq, index) => (
+              <div
+                key={index}
+                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6"
+              >
+                <h3 className="text-lg font-bold text-slate-800 mb-2">
+                  {faq.question}
+                </h3>
+                <p className="text-slate-600">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </main>

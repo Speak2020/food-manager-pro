@@ -99,7 +99,7 @@ export default function Pricing() {
     {
       id: 'lifetime',
       name: 'Lifetime Access',
-      price: '$49',
+      price: '$27',
       period: 'one-time',
       description: 'Best value - pay once, own forever',
       icon: Crown,

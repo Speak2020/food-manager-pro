@@ -257,12 +257,12 @@ export default function Profile() {
               <h3 className="text-lg font-bold text-slate-800">Daily Study Goal</h3>
             </div>
             <p className="text-sm text-slate-600 mb-4">
-              Set your daily study target to build consistency
+              Set your daily study target (5-30 minutes) to build consistency
             </p>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-4xl font-bold text-[#2E0854]">{dailyGoal}</span>
-                <span className="text-sm text-slate-600">minutes/day</span>
+            <div className="bg-slate-50 border-2 border-slate-200 p-6 mb-4">
+              <div className="text-center mb-4">
+                <span className="text-5xl font-bold text-[#2E0854]">{dailyGoal}</span>
+                <span className="text-xl text-slate-600 ml-2">min</span>
               </div>
               <Slider
                 value={[dailyGoal]}
@@ -270,13 +270,18 @@ export default function Profile() {
                 min={5}
                 max={30}
                 step={5}
-                className="w-full"
+                className="w-full mb-3"
               />
               <div className="flex justify-between text-xs text-slate-500">
                 <span>5 min</span>
                 <span>15 min</span>
                 <span>30 min</span>
               </div>
+            </div>
+            <div className="bg-sky-50 border-2 border-sky-200 p-4">
+              <p className="text-xs text-slate-600">
+                💡 <strong>Tip:</strong> Consistent daily practice is more effective than long, infrequent sessions. Start small and build your streak!
+              </p>
             </div>
           </div>
 

@@ -5,11 +5,12 @@ import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Lightbulb, ThermometerSun, Refrigerator, 
   Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen,
-  Calendar, CheckCircle, AlertTriangle, UserX
+  Calendar, CheckCircle, AlertTriangle, UserX, Wifi
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
+import OfflineDownloadManager from '@/components/offline/OfflineDownloadManager';
 
 function DownloadFormButton({ formType, fileName }) {
   const [loading, setLoading] = useState(false);
@@ -192,8 +193,12 @@ export default function Resources() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <Tabs defaultValue="infographics">
+        <Tabs defaultValue="offline">
           <TabsList className="mb-6">
+            <TabsTrigger value="offline">
+              <Wifi className="w-4 h-4 mr-2" />
+              Offline
+            </TabsTrigger>
             <TabsTrigger value="infographics">Infographics</TabsTrigger>
             <TabsTrigger value="quick-ref">Quick Reference</TabsTrigger>
             <TabsTrigger value="checklists">Checklists</TabsTrigger>
@@ -201,6 +206,10 @@ export default function Resources() {
             <TabsTrigger value="practice-test">Practice Tests</TabsTrigger>
             <TabsTrigger value="food-code">FDA Food Code 2022</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="offline">
+            <OfflineDownloadManager />
+          </TabsContent>
 
           <TabsContent value="infographics">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

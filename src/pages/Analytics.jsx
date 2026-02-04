@@ -13,6 +13,7 @@ import TimeAnalytics from '@/components/analytics/TimeAnalytics';
 import PerformanceAnalytics from '@/components/analytics/PerformanceAnalytics';
 import WeakAreasAnalytics from '@/components/analytics/WeakAreasAnalytics';
 import ComparisonAnalytics from '@/components/analytics/ComparisonAnalytics';
+import { AnalyticsSkeleton } from '@/components/ui/skeleton-screens';
 
 export default function Analytics() {
   const [user, setUser] = useState(null);
@@ -55,11 +56,7 @@ export default function Analytics() {
   });
 
   if (!user) {
-    return (
-      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <AnalyticsSkeleton />;
   }
 
   return (

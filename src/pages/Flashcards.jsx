@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 
 import FlashcardDeck from '@/components/study/FlashcardDeck';
 import { flashcards } from '@/components/curriculum/curriculumData';
+import { FlashcardsSkeleton } from '@/components/ui/skeleton-screens';
 
 const categories = [
   { id: 'pathogens', name: 'Big 6 Pathogens', icon: Bug, color: 'red' },

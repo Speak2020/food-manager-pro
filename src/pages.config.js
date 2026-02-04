@@ -48,8 +48,11 @@
  * The mainPage value must match a key in the PAGES object exactly.
  */
 import AIAssistant from './pages/AIAssistant';
+import AITutor from './pages/AITutor';
 import Achievements from './pages/Achievements';
 import AdminDashboard from './pages/AdminDashboard';
+import Analytics from './pages/Analytics';
+import CrisisCoach from './pages/CrisisCoach';
 import CrisisMode from './pages/CrisisMode';
 import Flashcards from './pages/Flashcards';
 import Home from './pages/Home';
@@ -69,16 +72,16 @@ import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import WeekDetail from './pages/WeekDetail';
-import AITutor from './pages/AITutor';
-import CrisisCoach from './pages/CrisisCoach';
-import Analytics from './pages/Analytics';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "AIAssistant": AIAssistant,
+    "AITutor": AITutor,
     "Achievements": Achievements,
     "AdminDashboard": AdminDashboard,
+    "Analytics": Analytics,
+    "CrisisCoach": CrisisCoach,
     "CrisisMode": CrisisMode,
     "Flashcards": Flashcards,
     "Home": Home,
@@ -98,9 +101,6 @@ export const PAGES = {
     "TempChecker": TempChecker,
     "TrainingFacility": TrainingFacility,
     "WeekDetail": WeekDetail,
-    "AITutor": AITutor,
-    "CrisisCoach": CrisisCoach,
-    "Analytics": Analytics,
 }
 
 export const pagesConfig = {

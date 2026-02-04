@@ -81,11 +81,7 @@ export default function PracticeExams() {
   }
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <PracticeExamSkeleton />;
   }
 
   // Show upgrade prompt if trial user has used both attempts

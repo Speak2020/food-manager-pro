@@ -16,6 +16,7 @@ import ExamReadinessScore from '@/components/dashboard/ExamReadinessScore';
 import ContinueCard from '@/components/dashboard/ContinueCard';
 import OfflineIndicator from '@/components/OfflineIndicator';
 import StudyTimer from '@/components/study/StudyTimer';
+import { DashboardSkeleton } from '@/components/ui/skeleton-screens';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
 import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
@@ -200,11 +201,7 @@ export default function Home() {
   };
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   return (

@@ -14,6 +14,7 @@ import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
 import OfflineIndicator from '@/components/OfflineIndicator';
+import StudyTimer from '@/components/study/StudyTimer';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
 import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
@@ -88,6 +89,11 @@ export default function Home() {
   const { data: studyProgress = [] } = useQuery({
     queryKey: ['studyProgress'],
     queryFn: () => base44.entities.StudyProgress.list()
+  });
+
+  const { data: studySessions = [] } = useQuery({
+    queryKey: ['studySessions'],
+    queryFn: () => base44.entities.StudySession.list()
   });
 
   const { data: quizScores = [] } = useQuery({
@@ -178,6 +184,12 @@ export default function Home() {
   const iconMap = {
     BookOpen, Trophy, Award, Brain, Lightbulb, Zap
   };
+
+  // Calculate today's study minutes
+  const today = new Date().toISOString().split('T')[0];
+  const todayMinutes = studySessions
+    .filter(s => s.session_date === today)
+    .reduce((sum, s) => sum + s.duration_minutes, 0);
 
   const stats = {
     lessonsCompleted: completedLessons,
@@ -617,8 +629,16 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8"
         >
+          {/* Study Timer */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <StudyTimer 
+              dailyGoal={user?.daily_study_goal_minutes || 15}
+              todayMinutes={todayMinutes}
+            />
+          </div>
+
           {/* Streak Widget */}
           <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between mb-2 sm:mb-3">

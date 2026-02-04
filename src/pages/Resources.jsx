@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -195,7 +194,7 @@ export default function Resources() {
 
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Tabs defaultValue="offline">
-          <TabsList className="mb-6">
+          <TabsList className="mb-6 flex-wrap">
             <TabsTrigger value="offline">
               <Wifi className="w-4 h-4 mr-2" />
               Offline

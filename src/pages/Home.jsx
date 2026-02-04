@@ -389,11 +389,11 @@ export default function Home() {
                     </h2>
                     {overallProgress === 0 ? (
                       <div className="bg-sky-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                        <p className="text-black font-bold text-sm">👋 Your next step: Start Week 1, Lesson 1</p>
+                        <p className="text-black font-bold text-sm">🚀 Ready to begin? Start with Week 1, Lesson 1</p>
                       </div>
                     ) : overallProgress === 100 ? (
                       <div className="bg-green-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                        <p className="text-black font-bold text-sm">🎉 All lessons complete!</p>
+                        <p className="text-black font-bold text-sm">🎉 Curriculum complete! Ready for practice exams?</p>
                       </div>
                     ) : (
                       <div className="space-y-2">
@@ -426,39 +426,48 @@ export default function Home() {
                 
                 <p className="relative z-10 text-purple-100 text-sm sm:text-base mb-4 sm:mb-6 text-center sm:text-left">
                   {overallProgress === 0 
-                      ? "Start your ServSafe Manager certification training today and become a certified food safety professional."
+                      ? "Your complete ServSafe Manager certification training starts here. Let's master food safety together, one lesson at a time."
                       : overallProgress === 100
-                      ? "Amazing work! You've completed all lessons. Ready to download your certificate?"
+                      ? "Outstanding! All curriculum complete. Now solidify your knowledge with practice exams before the real test."
                       : "Keep up the great work! You're making excellent progress towards ServSafe Manager certification."}
                 </p>
 
                 <div className="relative z-10 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 items-center sm:items-start">
                   {overallProgress === 100 ? (
-                    <Button 
-                      onClick={handleDownloadCertificate}
-                      disabled={isDownloadingCert}
-                      className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto"
-                      size="sm"
-                    >
-                      {isDownloadingCert ? (
-                        <>
-                          <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2" />
-                          Generating...
-                        </>
-                      ) : (
-                        <>
-                          <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-                          Download Certificate
-                        </>
-                      )}
-                    </Button>
-                  ) : null}
-                  <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
-                    <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full" size="sm">
-                      {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
-                      <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
-                    </Button>
-                  </Link>
+                    <>
+                      <Link to={createPageUrl('PracticeExams')} className="w-full sm:w-auto">
+                        <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full" size="sm">
+                          Take Practice Exam
+                          <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
+                        </Button>
+                      </Link>
+                      <Button 
+                        onClick={handleDownloadCertificate}
+                        disabled={isDownloadingCert}
+                        className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto"
+                        size="sm"
+                      >
+                        {isDownloadingCert ? (
+                          <>
+                            <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2" />
+                            Generating...
+                          </>
+                        ) : (
+                          <>
+                            <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                            Download Certificate
+                          </>
+                        )}
+                      </Button>
+                    </>
+                  ) : (
+                    <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
+                      <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full" size="sm">
+                        {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
+                        <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
+                      </Button>
+                    </Link>
+                  )}
                 </div>
               </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -7,6 +7,7 @@ import {
   Zap, Calendar, Users, ArrowRight, CheckCircle } from
 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { base44 } from '@/api/base44Client';
 
 const TOUR_STEPS = [
 {
@@ -25,34 +26,64 @@ const TOUR_STEPS = [
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 
 export default function Intro() {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const handleNext = () => {
+  useEffect(() => {
+    const checkOnboardingStatus = async () => {
+      try {
+        const user = await base44.auth.me();
+        if (user?.data?.onboarding_completed) {
+          navigate(createPageUrl('Home'));
+          return;
+        }
+      } catch (e) {
+        // Not authenticated, redirect to Pricing
+        navigate(createPageUrl('Pricing'));
+        return;
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    checkOnboardingStatus();
+  }, [navigate]);
+
+  const handleNext = async () => {
     if (currentStep < TOUR_STEPS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
+      await base44.auth.updateMe({ data: { onboarding_completed: true } });
       navigate(createPageUrl('Home'));
     }
   };
 
-  const handleSkip = () => {
+  const handleSkip = async () => {
+    await base44.auth.updateMe({ data: { onboarding_completed: true } });
     navigate(createPageUrl('Home'));
   };
 
   const step = TOUR_STEPS[currentStep];
   const Icon = step.icon;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-violet-950 flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-violet-950 p-4 min-h-screen from-[#5B21B6] via-purple-600 to-[#5B21B6] flex items-center justify-center">
@@ -65,7 +96,7 @@ export default function Intro() {
 
 
             <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-              <ChefHat className="bg-slate-50 text-[#5B21B6] lucide lucide-chef-hat w-10 h-10" />
+              <ChefHat className="w-10 h-10 text-[#5B21B6]" />
             </div>
             <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
 

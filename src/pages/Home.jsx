@@ -8,7 +8,6 @@ import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, Thermom
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
-import OnboardingTour from '@/components/onboarding/OnboardingTour';
 
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
@@ -24,7 +23,6 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
-  const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -33,14 +31,9 @@ export default function Home() {
         setUser(userData);
         
         // Check if user needs onboarding
-        if (!userData.onboarding_completed) {
-          setShowOnboarding(true);
-          // Send welcome email in background
-          try {
-            await base44.functions.invoke('sendWelcomeEmail');
-          } catch (emailError) {
-            console.error('Failed to send welcome email:', emailError);
-          }
+        if (!userData.data?.onboarding_completed) {
+          navigate(createPageUrl('Intro'));
+          return;
         }
         
         // Fetch streaks
@@ -49,8 +42,8 @@ export default function Home() {
         setCurrentStreak(streak);
         setLongestStreak(longest);
       } catch (e) {
-        // Redirect to landing if not authenticated
-        window.location.href = createPageUrl('Landing');
+        // Redirect to pricing if not authenticated
+        window.location.href = createPageUrl('Pricing');
       } finally {
         setIsLoading(false);
       }
@@ -215,11 +208,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-sky-100">
       <OfflineIndicator />
-      
-      {/* Onboarding Tour */}
-      {showOnboarding && (
-        <OnboardingTour onComplete={() => setShowOnboarding(false)} />
-      )}
       
       {/* Header */}
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">

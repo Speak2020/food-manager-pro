@@ -14,13 +14,22 @@ export default function HandwashingSteps() {
 
   return (
     <div className="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-3xl p-6 md:p-8 text-white">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-          <Droplets className="w-6 h-6" />
-        </div>
-        <div>
-          <h3 className="text-xl font-bold">The 20-Second Scrub</h3>
-          <p className="text-blue-100 text-sm">Proper handwashing technique</p>
+      {/* Header Image */}
+      <div className="relative h-48 mb-6 rounded-2xl overflow-hidden border-4 border-black">
+        <img 
+          src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80"
+          alt="Handwashing at commercial sink"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center border-2 border-white backdrop-blur">
+            <Droplets className="w-6 h-6" />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold">The 20-Second Scrub</h3>
+            <p className="text-blue-100 text-sm">Proper handwashing technique</p>
+          </div>
         </div>
       </div>
 

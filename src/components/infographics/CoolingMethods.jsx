@@ -38,17 +38,27 @@ export default function CoolingMethods() {
 
   return (
     <div className="space-y-6">
-      {/* FDA Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 border-4 border-black p-6 text-white">
-        <div className="flex items-center gap-3 mb-2">
+      {/* FDA Header with Image */}
+      <div className="bg-gradient-to-r from-blue-600 to-blue-800 border-4 border-black overflow-hidden">
+        <div className="relative h-48">
           <img 
-            src="https://www.fda.gov/themes/custom/preview/assets/img/FDA-logo.png" 
-            alt="FDA Logo"
-            className="h-8 w-auto bg-white p-1"
+            src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=80"
+            alt="Professional kitchen food cooling"
+            className="w-full h-full object-cover"
           />
-          <h2 className="text-2xl font-bold">FDA Food Code: Proper Cooling Methods</h2>
+          <div className="absolute inset-0 bg-gradient-to-t from-blue-900/95 to-blue-900/70" />
+          <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+            <div className="flex items-center gap-3 mb-2">
+              <img 
+                src="https://www.fda.gov/themes/custom/preview/assets/img/FDA-logo.png" 
+                alt="FDA Logo"
+                className="h-8 w-auto bg-white p-1 border-2 border-white"
+              />
+              <h2 className="text-2xl font-bold">FDA Food Code: Proper Cooling Methods</h2>
+            </div>
+            <p className="text-blue-100 text-sm">Section 3-501.15 - Cooling Time/Temperature Control for Safety Foods</p>
+          </div>
         </div>
-        <p className="text-blue-100 text-sm">Section 3-501.15 - Cooling Time/Temperature Control for Safety Foods</p>
       </div>
 
       {/* Two-Stage Cooling Visual */}

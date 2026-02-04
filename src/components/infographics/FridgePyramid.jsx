@@ -48,13 +48,22 @@ export default function FridgePyramid() {
 
   return (
     <div className="bg-gradient-to-br from-slate-100 to-slate-200 rounded-3xl p-6 md:p-8">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center">
-          <Refrigerator className="w-6 h-6 text-white" />
-        </div>
-        <div>
-          <h3 className="text-xl font-bold text-slate-800">The Fridge Pyramid</h3>
-          <p className="text-slate-500 text-sm">Store by cooking temperature - highest temp at bottom</p>
+      {/* Header Image */}
+      <div className="relative h-48 mb-6 rounded-2xl overflow-hidden border-4 border-black">
+        <img 
+          src="https://images.unsplash.com/photo-1571091655789-405eb7a3a3a8?w=800&q=80"
+          alt="Commercial refrigerator organization"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center border-2 border-white">
+            <Refrigerator className="w-6 h-6 text-white" />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-white">The Fridge Pyramid</h3>
+            <p className="text-white/90 text-sm">Store by cooking temperature - highest temp at bottom</p>
+          </div>
         </div>
       </div>
 

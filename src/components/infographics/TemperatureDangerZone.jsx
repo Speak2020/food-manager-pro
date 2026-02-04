@@ -17,13 +17,22 @@ export default function TemperatureDangerZone() {
 
   return (
     <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 md:p-8">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
-          <ThermometerSun className="w-6 h-6 text-red-400" />
-        </div>
-        <div>
-          <h3 className="text-xl font-bold text-white">Temperature Roadmap</h3>
-          <p className="text-slate-400 text-sm">Critical temperatures for food safety</p>
+      {/* Header Image */}
+      <div className="relative h-48 mb-6 rounded-2xl overflow-hidden border-4 border-black">
+        <img 
+          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80"
+          alt="Food thermometer checking temperature"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center border-2 border-white backdrop-blur">
+            <ThermometerSun className="w-6 h-6 text-red-400" />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-white">Temperature Roadmap</h3>
+            <p className="text-slate-300 text-sm">Critical temperatures for food safety</p>
+          </div>
         </div>
       </div>
 

@@ -29,6 +29,12 @@ export default function ExamSession({ questions, examType, domain, onComplete })
   });
 
   useEffect(() => {
+    // Track exam start
+    base44.entities.AnalyticsEvent.create({
+      event_type: 'practice_exam_started',
+      metadata: { exam_type: examType, domain: domain || null }
+    }).catch(e => console.error('Failed to track:', e));
+
     const timer = setInterval(() => {
       setTimeRemaining(prev => {
         if (prev <= 1) {
@@ -72,6 +78,18 @@ export default function ExamSession({ questions, examType, domain, onComplete })
     if (passed && examResult?.id) {
       await awardPointsSafely('exam_passed', examResult.id);
     }
+
+    // Track exam completion
+    await base44.entities.AnalyticsEvent.create({
+      event_type: passed ? 'practice_exam_passed' : 'practice_exam_completed',
+      metadata: { 
+        exam_type: examType, 
+        domain: domain || null,
+        score,
+        passed,
+        time_taken_seconds: timeTaken
+      }
+    }).catch(e => console.error('Failed to track:', e));
 
     setShowResults(true);
 

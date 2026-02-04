@@ -25,13 +25,13 @@ const TOUR_STEPS = [
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
+  image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80"
 }];
 
 
@@ -55,13 +55,13 @@ export default function Intro() {
   const Icon = step.icon;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-purple-950 to-indigo-950 flex items-center justify-center p-4">
+    <div className="bg-violet-950 p-4 min-h-screen from-[#5B21B6] via-purple-600 to-[#5B21B6] flex items-center justify-center">
       <div className="max-w-5xl w-full">
         {/* Welcome Screen - Only show on first step */}
         {currentStep === 0 &&
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }} className="mb-8 text-center">
+          animate={{ opacity: 1, scale: 1 }} className="bg-violet-900 mb-8 text-center">
 
 
             <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">

@@ -156,6 +156,12 @@ I'm handling this call in real-time. Give me talking points.`
     setAiResponse('');
     setIsLoading(true);
 
+    // Track Crisis Coach usage
+    base44.entities.AnalyticsEvent.create({
+      event_type: 'crisis_coach_used',
+      metadata: { scenario_id: scenario.id, scenario_title: scenario.title }
+    }).catch(e => console.error('Failed to track:', e));
+
     try {
       const response = await base44.integrations.Core.InvokeLLM({
         prompt: `You are a ServSafe Manager emergency coach. A food service manager is experiencing a REAL emergency and needs immediate, actionable guidance.

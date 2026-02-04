@@ -75,7 +75,7 @@ export default function WeekCard({ week, progress, isUnlocked = true, index }) {
         to={isUnlocked ? createPageUrl(`WeekDetail?week=${week.week}`) : "#"}
         className={`block ${!isUnlocked && 'cursor-not-allowed'}`}
       >
-        <div className={`transition-all duration-300 ${styles.bg} ${styles.border} ${isUnlocked ? 'hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' : 'opacity-60'} overflow-hidden`}>
+        <div className={`transition-all duration-300 ${styles.bg} ${styles.border} ${isUnlocked ? 'hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]' : 'opacity-60'} overflow-hidden`}>
           <div className="flex flex-col sm:flex-row items-stretch">
             {/* Image Section */}
             <div className="relative w-full sm:w-40 h-32 sm:h-auto flex-shrink-0">

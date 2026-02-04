@@ -13,6 +13,7 @@ import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
 import ExamReadinessScore from '@/components/dashboard/ExamReadinessScore';
+import ContinueCard from '@/components/dashboard/ContinueCard';
 import OfflineIndicator from '@/components/OfflineIndicator';
 import StudyTimer from '@/components/study/StudyTimer';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
@@ -390,6 +391,13 @@ export default function Home() {
       </header>
 
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
+        {/* Continue Card */}
+        <ContinueCard 
+          studyProgress={studyProgress}
+          practiceExams={practiceExams}
+          overallProgress={overallProgress}
+        />
+
         {/* Welcome Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

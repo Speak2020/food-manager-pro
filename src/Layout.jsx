@@ -16,8 +16,8 @@ export default function Layout({ children, currentPageName }) {
       description: 'Take full 40-question ServSafe Manager practice exams with instant feedback. Track your progress and pass with confidence.'
     },
     Achievements: {
-      title: 'Achievements & Leaderboard | Food Manager Pro',
-      description: 'View your badges, points, and ranking. Compete with other food safety managers.'
+      title: 'Achievements | Food Manager Pro',
+      description: 'View your badges, points, and personal progress in food safety training.'
     }
   };
 

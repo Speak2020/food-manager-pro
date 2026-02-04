@@ -150,8 +150,8 @@ export default function Achievements() {
                 <Trophy className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-slate-800">My Achievements</h1>
-                <p className="text-sm text-slate-500">Track your personal progress and rewards</p>
+                <h1 className="text-xl font-bold text-slate-800">Achievements</h1>
+                <p className="text-sm text-slate-500">Track your progress and rewards</p>
               </div>
             </div>
 

@@ -84,10 +84,10 @@ export default function Pricing() {
       icon: Clock,
       color: 'sky',
       features: [
+        '🤖 AI Tutor - Ask questions 24/7',
         'Full access to all 5-week curriculum',
         'Interactive flashcards & quizzes',
-        'Practice exams with feedback',
-        'AI Study Assistant',
+        'Sample practice questions',
         'Smart tools (Temp Checker, Fridge)',
         'Progress tracking & badges',
         'Offline study mode'
@@ -105,13 +105,13 @@ export default function Pricing() {
       icon: Crown,
       color: 'amber',
       features: [
+        '🤖 Unlimited AI Tutor access',
         'Everything in Free Trial',
+        'Full 40-question practice exams',
         'Lifetime access - no recurring fees',
         'All future updates included',
         'Priority email support',
-        'Downloadable certificates',
-        'Advanced analytics & insights',
-        'Access from unlimited devices'
+        'Downloadable certificates'
       ],
       cta: 'Get Lifetime Access',
       popular: true,
@@ -126,12 +126,12 @@ export default function Pricing() {
       icon: Sparkles,
       color: 'purple',
       features: [
+        '🤖 Unlimited AI Tutor access',
         'Everything in Free Trial',
+        'Full 40-question practice exams',
         'Cancel anytime',
-        'Pay as you go',
         'Email support',
         'Downloadable certificates',
-        'Progress tracking',
         'Regular content updates'
       ],
       cta: 'Start Monthly Plan',
@@ -214,20 +214,21 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-amber-400 border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-            <ChefHat className="w-5 h-5" />
-            <span className="font-bold text-sm">SERVSAFE MANAGER CERTIFICATION</span>
-          </div>
-          
-          <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-4">
-            Pass Your ServSafe Exam
-          </h1>
-          <p className="text-xl text-slate-600 mb-2">
-            Complete 5-week curriculum with interactive tools
-          </p>
-          <p className="text-lg text-slate-500 mb-6">
-            Join thousands of certified food safety managers
-          </p>
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] animate-pulse">
+              <Sparkles className="w-5 h-5 text-white" />
+              <span className="font-bold text-sm text-white">NEW: FIRST-EVER AI TUTOR FOR SERVSAFE</span>
+            </div>
+
+            <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-4">
+              Pass Your ServSafe Exam<br />
+              <span className="text-[#2E0854]">With AI-Powered Learning</span>
+            </h1>
+            <p className="text-xl text-slate-600 mb-2">
+              Get instant answers from our AI Tutor + complete 5-week curriculum
+            </p>
+            <p className="text-lg text-slate-500 mb-6">
+              The only ServSafe prep with real-time AI tutoring
+            </p>
           
           {!user && (
             <div className="inline-flex items-center gap-2 text-sm text-slate-600">
@@ -347,6 +348,57 @@ export default function Pricing() {
         </motion.div>
 
         {/* App Screenshots */}
+        {/* AI Tutor Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="mb-16"
+        >
+          <div className="bg-gradient-to-br from-purple-100 to-pink-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <div className="bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <span className="text-white font-bold text-sm">🚀 INDUSTRY FIRST</span>
+              </div>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 text-center mb-4">
+              AI Tutor - Revolutionary Learning Experience
+            </h2>
+            <p className="text-center text-slate-700 mb-8 max-w-3xl mx-auto text-lg">
+              We're the <strong>first and only</strong> ServSafe training platform with a real-time AI tutor. Get instant, detailed answers to any food safety question - like having a personal instructor available 24/7.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="bg-white border-2 border-black p-4 text-center">
+                <div className="text-3xl mb-2">⚡</div>
+                <p className="font-bold text-slate-800 mb-1">Instant Answers</p>
+                <p className="text-xs text-slate-600">No waiting for replies</p>
+              </div>
+              <div className="bg-white border-2 border-black p-4 text-center">
+                <div className="text-3xl mb-2">🎯</div>
+                <p className="font-bold text-slate-800 mb-1">Tailored Examples</p>
+                <p className="text-xs text-slate-600">Real restaurant scenarios</p>
+              </div>
+              <div className="bg-white border-2 border-black p-4 text-center">
+                <div className="text-3xl mb-2">🧠</div>
+                <p className="font-bold text-slate-800 mb-1">Deep Understanding</p>
+                <p className="text-xs text-slate-600">Not just memorization</p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6">
+              <p className="text-sm text-slate-700 mb-4">
+                <strong className="text-[#2E0854]">Example:</strong> "Explain cross-contamination with kitchen examples"
+              </p>
+              <div className="bg-slate-50 border-2 border-slate-300 p-4 text-sm text-slate-700 italic">
+                "Cross-contamination happens when harmful bacteria transfer from one surface to another. Here's a real scenario: You cut raw chicken on a cutting board, then use the same board for lettuce without washing it. The Salmonella from the chicken now contaminates the lettuce...
+
+                <strong className="not-italic block mt-2">Prevention:</strong> Use separate color-coded boards, clean and sanitize between tasks, and remember: ready-to-eat foods should never touch raw proteins!"
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, BookOpen, ChevronRight, Zap } from 'lucide-react';
+import { Check, BookOpen, ChevronRight, Zap, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
 import { useQueryClient } from '@tanstack/react-query';
 import { awardPointsSafely } from '@/components/gamification/pointsService';
 import { createWithOfflineSupport } from '@/components/utils/offlineSync';
 import { recordStudyActivity } from '@/components/gamification/streakService';
+import AITutorButton from './AITutorButton';
 
 export default function LessonContent({ topic, isCompleted, onComplete }) {
   const [showContent, setShowContent] = useState(true);
@@ -75,6 +76,8 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
             <div className="prose prose-slate prose-sm max-w-none">
               <ReactMarkdown>{topic.content}</ReactMarkdown>
             </div>
+
+            <AITutorButton topic={topic} />
 
             {!isCompleted && (
               <div className="mt-6 pt-4 border-t border-slate-100">

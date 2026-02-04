@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, BookOpen, ClipboardList, Image, 
-  ChevronRight, CheckCircle, PlayCircle
+  ChevronRight, CheckCircle, PlayCircle, Bot
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -152,6 +152,30 @@ export default function WeekDetail() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-8">
+        {/* AI Tutor Quick Access */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6 bg-gradient-to-r from-purple-500 to-pink-500 border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-white border-2 border-black flex items-center justify-center">
+                <Bot className="w-5 h-5 text-purple-500" />
+              </div>
+              <div>
+                <p className="text-white font-bold">AI Tutor Available</p>
+                <p className="text-white/80 text-sm">Click the AI button on any lesson to get instant help</p>
+              </div>
+            </div>
+            <Link to={createPageUrl('AITutor')}>
+              <Button variant="outline" className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
+                Open Full Tutor
+              </Button>
+            </Link>
+          </div>
+        </motion.div>
+
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <TabsTrigger value="lessons" className="flex items-center gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">

@@ -88,7 +88,7 @@ export default function WeakAreasAnalytics({ quizScores, practiceExams, studyPro
                   </p>
                 </div>
                 <Link to={createPageUrl(`WeekDetail?week=${week.week}`)}>
-                  <Button size="sm" className="bg-red-600 hover:bg-red-700 border-2 border-black">
+                  <Button size="sm" className="bg-red-600 hover:bg-red-700 border-2 border-black min-h-11 text-sm">
                     Review Week
                   </Button>
                 </Link>
@@ -117,7 +117,7 @@ export default function WeakAreasAnalytics({ quizScores, practiceExams, studyPro
                   </p>
                 </div>
                 <Link to={createPageUrl('PracticeExams')}>
-                  <Button size="sm" className="bg-orange-600 hover:bg-orange-700 border-2 border-black">
+                  <Button size="sm" className="bg-orange-600 hover:bg-orange-700 border-2 border-black min-h-11 text-sm">
                     Practice Domain
                   </Button>
                 </Link>
@@ -153,7 +153,7 @@ export default function WeakAreasAnalytics({ quizScores, practiceExams, studyPro
                   </div>
                 </div>
                 <Link to={createPageUrl(`WeekDetail?week=${week.week}`)}>
-                  <Button size="sm" className="bg-blue-600 hover:bg-blue-700 border-2 border-black ml-4">
+                  <Button size="sm" className="bg-blue-600 hover:bg-blue-700 border-2 border-black ml-4 min-h-11 text-sm">
                     Continue
                   </Button>
                 </Link>

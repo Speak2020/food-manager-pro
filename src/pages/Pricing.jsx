@@ -226,14 +226,14 @@ export default function Pricing() {
                 <span className="font-bold text-sm text-white">AI TUTOR + CRISIS COACH - NO COMPETITOR HAS THIS</span>
               </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-4">
               Pass Your ServSafe Exam<br />
               <span className="text-[#2E0854]">With AI-Powered Learning</span>
             </h1>
-            <p className="text-xl text-slate-600 mb-2">
+            <p className="text-lg sm:text-xl text-slate-600 mb-2">
               Get instant answers from our AI Tutor + complete 5-week curriculum
             </p>
-            <p className="text-lg text-slate-500 mb-6">
+            <p className="text-base sm:text-lg text-slate-500 mb-6">
               The only ServSafe prep with real-time AI tutoring
             </p>
           
@@ -282,20 +282,20 @@ export default function Pricing() {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-2xl font-bold text-slate-800 mb-2">{plan.name}</h3>
-                  <p className="text-sm text-slate-600 mb-4">{plan.description}</p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-2">{plan.name}</h3>
+                  <p className="text-sm sm:text-base text-slate-600 mb-4">{plan.description}</p>
                   
                   <div className="mb-6">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-slate-800">{plan.price}</span>
-                      <span className="text-slate-600">{plan.period}</span>
+                      <span className="text-3xl sm:text-4xl font-bold text-slate-800">{plan.price}</span>
+                      <span className="text-sm sm:text-base text-slate-600">{plan.period}</span>
                     </div>
                   </div>
 
                   <Button
                     onClick={plan.action}
                     disabled={processingPlan !== null}
-                    className={`w-full ${colors.button} text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold mb-6`}
+                    className={`w-full ${colors.button} text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold mb-6 min-h-11 text-base`}
                   >
                     {processingPlan === plan.id ? (
                       <>

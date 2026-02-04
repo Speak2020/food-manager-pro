@@ -465,7 +465,7 @@ export default function Home() {
                   {overallProgress === 100 ? (
                     <>
                       <Link to={createPageUrl('PracticeExams')} className="w-full sm:w-auto">
-                        <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full" size="sm">
+                        <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
                           Take Practice Exam
                           <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
                         </Button>
@@ -473,7 +473,7 @@ export default function Home() {
                       <Button 
                         onClick={handleDownloadCertificate}
                         disabled={isDownloadingCert}
-                        className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto"
+                        className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto min-h-11"
                         size="sm"
                       >
                         {isDownloadingCert ? (
@@ -491,7 +491,7 @@ export default function Home() {
                     </>
                   ) : (
                     <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
-                      <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full" size="sm">
+                      <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
                         {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
                         <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
                       </Button>

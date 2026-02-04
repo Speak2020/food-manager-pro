@@ -111,7 +111,7 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
                 <p className="text-white/80 text-sm mb-4">{nextStep.weekInfo}</p>
               )}
               <Link to={nextStep.link}>
-                <Button className="bg-white hover:bg-white/90 text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold transition-all">
+                <Button className="bg-white hover:bg-white/90 text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold transition-all min-h-11 text-base">
                   {nextStep.action}
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>

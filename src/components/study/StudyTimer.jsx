@@ -6,10 +6,19 @@ import { base44 } from '@/api/base44Client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
-  const [timeLeft, setTimeLeft] = useState(dailyGoal * 60);
+  // Ensure dailyGoal is within valid range (5-30 minutes)
+  const validGoal = Math.max(5, Math.min(30, dailyGoal));
+  const [timeLeft, setTimeLeft] = useState(validGoal * 60);
   const [isRunning, setIsRunning] = useState(false);
   const [sessionStartTime, setSessionStartTime] = useState(null);
   const queryClient = useQueryClient();
+
+  // Update timeLeft when dailyGoal changes
+  useEffect(() => {
+    if (!isRunning && !sessionStartTime) {
+      setTimeLeft(validGoal * 60);
+    }
+  }, [validGoal]);
 
   const saveSessionMutation = useMutation({
     mutationFn: async (minutes) => {
@@ -57,13 +66,13 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
 
   const handleReset = () => {
     setIsRunning(false);
-    setTimeLeft(dailyGoal * 60);
+    setTimeLeft(validGoal * 60);
     setSessionStartTime(null);
   };
 
   const handleComplete = async () => {
     setIsRunning(false);
-    const minutesStudied = Math.round((dailyGoal * 60 - timeLeft) / 60);
+    const minutesStudied = Math.round((validGoal * 60 - timeLeft) / 60);
     if (minutesStudied > 0) {
       await saveSessionMutation.mutateAsync(minutesStudied);
     }
@@ -72,34 +81,60 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
 
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
-  const progress = ((dailyGoal * 60 - timeLeft) / (dailyGoal * 60)) * 100;
-  const totalToday = todayMinutes + Math.round((dailyGoal * 60 - timeLeft) / 60);
-  const goalMet = totalToday >= dailyGoal;
+  const progress = ((validGoal * 60 - timeLeft) / (validGoal * 60)) * 100;
+  const totalToday = todayMinutes + Math.round((validGoal * 60 - timeLeft) / 60);
+  const goalMet = totalToday >= validGoal;
+  const progressPercent = Math.min((totalToday / validGoal) * 100, 100);
 
   return (
     <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-      <div className="flex items-center gap-2 mb-4">
-        <Clock className="w-5 h-5 text-slate-700" />
-        <h3 className="font-bold text-lg text-slate-800">Study Timer</h3>
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          <Clock className="w-5 h-5 text-slate-700" />
+          <h3 className="font-bold text-lg text-slate-800">Daily Study Goal</h3>
+        </div>
+        {goalMet && (
+          <div className="bg-green-400 border-2 border-black px-2 py-1">
+            <span className="text-xs font-bold text-black">✓ COMPLETE</span>
+          </div>
+        )}
       </div>
 
       <div className="text-center mb-4">
         <div className="text-5xl font-bold text-slate-800 mb-2">
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </div>
-        <div className="flex items-center justify-center gap-2 text-sm text-slate-600">
-          <span>Today: {totalToday}/{dailyGoal} min</span>
-          {goalMet && <CheckCircle className="w-4 h-4 text-green-600" />}
+        <div className="flex items-center justify-center gap-2 text-sm">
+          <span className={goalMet ? 'text-green-700 font-bold' : 'text-slate-600'}>
+            {totalToday}/{validGoal} min today
+          </span>
         </div>
       </div>
 
       <div className="mb-4">
-        <div className="h-2 bg-slate-200 border-2 border-black overflow-hidden">
+        <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span>Session Progress</span>
+          <span>{Math.round(progress)}%</span>
+        </div>
+        <div className="h-2 bg-slate-200 border-2 border-black overflow-hidden mb-3">
           <motion.div
             className="h-full bg-sky-400"
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(progress, 100)}%` }}
             transition={{ duration: 0.3 }}
+          />
+        </div>
+        
+        <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span>Daily Goal Progress</span>
+          <span>{Math.round(progressPercent)}%</span>
+        </div>
+        <div className="h-3 bg-slate-200 border-2 border-black overflow-hidden">
+          <motion.div
+            className={`h-full ${goalMet ? 'bg-green-500' : 'bg-amber-400'}`}
+            initial={{ width: 0 }}
+            animate={{ width: `${progressPercent}%` }}
+            transition={{ duration: 0.5 }}
           />
         </div>
       </div>
@@ -144,12 +179,18 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
 
       {goalMet && (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mt-4 bg-green-100 border-2 border-green-600 p-3 text-center"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mt-4 bg-green-400 border-2 border-black p-3 text-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
         >
-          <p className="text-sm font-bold text-green-800">🎉 Daily goal achieved!</p>
+          <p className="text-sm font-bold text-black">🎉 Daily goal achieved! Keep up the great work!</p>
         </motion.div>
+      )}
+      
+      {!goalMet && totalToday > 0 && (
+        <p className="mt-4 text-xs text-center text-slate-500">
+          {validGoal - totalToday} min remaining to reach your goal
+        </p>
       )}
     </div>
   );

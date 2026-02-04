@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Check, BookOpen, ChevronRight, Zap, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,6 +14,16 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
   const [showPoints, setShowPoints] = useState(false);
   const [isAwarding, setIsAwarding] = useState(false);
   const queryClient = useQueryClient();
+
+  useEffect(() => {
+    // Track lesson view
+    if (showContent) {
+      createWithOfflineSupport('AnalyticsEvent', {
+        event_type: 'lesson_viewed',
+        metadata: { lesson_id: topic.id, lesson_title: topic.title }
+      }).catch(e => console.error('Failed to track view:', e));
+    }
+  }, [showContent, topic.id]);
 
   const handleComplete = async () => {
     if (isAwarding) return;
@@ -31,6 +41,16 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
         
         // Record study activity for streak
         await recordStudyActivity();
+
+        // Track lesson completion for analytics
+        try {
+          await createWithOfflineSupport('AnalyticsEvent', {
+            event_type: 'lesson_completed',
+            metadata: { lesson_id: topic.id, lesson_title: topic.title }
+          });
+        } catch (e) {
+          console.error('Failed to track analytics:', e);
+        }
       } catch (e) {
         console.error('Failed to award points:', e);
       } finally {

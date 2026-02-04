@@ -93,6 +93,16 @@ export default function Flashcards() {
     return stats;
   };
 
+  React.useEffect(() => {
+    if (selectedCategory) {
+      // Track flashcard session start
+      base44.entities.AnalyticsEvent.create({
+        event_type: 'flashcard_session_started',
+        metadata: { category: selectedCategory }
+      }).catch(e => console.error('Failed to track:', e));
+    }
+  }, [selectedCategory]);
+
   if (selectedCategory) {
     const cards = flashcards[selectedCategory] || [];
     const category = categories.find(c => c.id === selectedCategory);

@@ -308,6 +308,20 @@ export default function Pricing() {
           })}
         </div>
 
+        {/* Disclaimer */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.35 }}
+          className="max-w-4xl mx-auto mb-12"
+        >
+          <div className="bg-amber-50 border-4 border-amber-600 p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <p className="text-sm text-slate-700 text-center leading-relaxed">
+              <strong className="text-amber-900">⚠️ Important Disclaimer:</strong> This platform is a study aid designed to help you prepare for the ServSafe Manager Certification Exam. While our training materials are comprehensive and have helped thousands of students succeed, <strong>we do not guarantee that you will pass the exam</strong>. Your success depends on your individual effort, study habits, and test-taking abilities. This is not an official ServSafe certification provider - you must register for and take the official exam separately.
+            </p>
+          </div>
+        </motion.div>
+
         {/* Trust Badges */}
         <motion.div
           initial={{ opacity: 0 }}

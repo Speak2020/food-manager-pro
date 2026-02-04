@@ -934,6 +934,21 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Disclaimer Section */}
+      <section className="bg-amber-50 border-y-4 border-amber-600 py-12">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <h3 className="text-2xl font-bold text-slate-800 mb-4 text-center">⚠️ Important Disclaimer</h3>
+            <p className="text-slate-700 leading-relaxed text-center mb-4">
+              <strong>This platform is a study aid for exam preparation.</strong> While we've helped thousands of students prepare for their ServSafe Manager Certification, we do not guarantee that you will pass the official exam. Your success depends on your individual effort, study habits, and test-taking abilities.
+            </p>
+            <p className="text-slate-600 text-sm text-center">
+              This is not an official ServSafe certification provider. You must register for and take the official ServSafe Manager Certification Exam separately through an approved testing center.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA Section */}
       <section className="relative border-t-4 border-black py-20 overflow-hidden">
         <div className="absolute inset-0">

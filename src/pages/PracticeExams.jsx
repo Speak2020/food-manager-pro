@@ -17,13 +17,25 @@ export default function PracticeExams() {
   const [examType, setExamType] = useState(null);
   const [hasAccess, setHasAccess] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const [isTrial, setIsTrial] = useState(false);
+  const [attemptsUsed, setAttemptsUsed] = useState(0);
 
   useEffect(() => {
     const checkAccess = async () => {
       try {
         const user = await base44.auth.me();
         const status = user?.data?.subscription_status;
-        setHasAccess(status === 'active' || status === 'lifetime');
+        const isPaid = status === 'active' || status === 'lifetime';
+        const isTrialUser = status === 'trial';
+        
+        setHasAccess(isPaid);
+        setIsTrial(isTrialUser);
+        
+        // Count how many full exams the user has taken
+        if (isTrialUser) {
+          const exams = await base44.entities.PracticeExam.filter({ exam_type: 'full' });
+          setAttemptsUsed(exams.length);
+        }
       } catch {
         setHasAccess(false);
       } finally {
@@ -76,7 +88,143 @@ export default function PracticeExams() {
     );
   }
 
-  if (!hasAccess) {
+  // Show upgrade prompt if trial user has used both attempts
+  if (isTrial && attemptsUsed >= 2) {
+    return (
+      <div className="min-h-screen bg-sky-100">
+        <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <div className="max-w-6xl mx-auto px-4 py-4">
+            <Link 
+              to={createPageUrl('Home')}
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Dashboard
+            </Link>
+            
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <ClipboardList className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-slate-800">Practice Exams</h1>
+                <p className="text-sm text-slate-500">Mock ServSafe certification tests</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main className="max-w-4xl mx-auto px-4 py-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-gradient-to-br from-green-50 to-emerald-50 border-4 border-green-600 p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+          >
+            <div className="flex items-start gap-4 mb-6">
+              <div className="w-16 h-16 bg-green-500 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <Trophy className="w-8 h-8 text-white" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-2xl font-bold text-green-900 mb-2">You've Used Your 2 Free Practice Exams!</h2>
+                <p className="text-green-800 leading-relaxed">
+                  Great job testing the waters! You've completed your 2 free practice exam attempts. Ready to unlock unlimited practice exams and maximize your chances of passing?
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 mb-6">
+              <h3 className="font-bold text-slate-800 mb-4">Upgrade to Get:</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span><strong>Unlimited</strong> full practice exams</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span>Domain-specific practice tests</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span>Detailed score analytics</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span>AI Tutor with unlimited questions</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span>All 5 weeks of curriculum</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  <span>Certificate generator</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <p className="text-green-900 font-bold mb-2 text-lg">
+                🎉 Special Offer: Upgrade Now & Save
+              </p>
+              <p className="text-green-800 mb-4">
+                Join thousands who passed on their first try with unlimited practice
+              </p>
+              <Link to={createPageUrl('Pricing')}>
+                <Button className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold text-lg px-8 py-6">
+                  View Pricing Plans
+                  <Trophy className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Show their scores */}
+          {examHistory.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="mt-8 bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+            >
+              <h3 className="text-lg font-bold mb-4">Your Trial Exam Results</h3>
+              <div className="space-y-3">
+                {examHistory.filter(e => e.exam_type === 'full').slice(0, 2).map((exam, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between p-3 bg-gray-50 border-2 border-gray-300"
+                  >
+                    <div className="flex items-center gap-3">
+                      {exam.passed ? (
+                        <CheckCircle className="w-5 h-5 text-green-500" />
+                      ) : (
+                        <ClipboardList className="w-5 h-5 text-slate-400" />
+                      )}
+                      <div>
+                        <p className="font-bold text-sm">Practice Exam #{index + 1}</p>
+                        <p className="text-xs text-slate-500">
+                          {exam.correct_answers}/{exam.total_questions} correct
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className={`text-lg font-bold ${exam.passed ? 'text-green-600' : 'text-red-600'}`}>
+                        {Math.round(exam.score)}%
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {exam.passed ? 'Passed' : 'Keep practicing!'}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </main>
+      </div>
+    );
+  }
+
+  if (!hasAccess && !isTrial) {
     return (
       <div className="min-h-screen bg-sky-100">
         <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -151,11 +299,11 @@ export default function PracticeExams() {
 
             <div className="text-center">
               <p className="text-amber-900 font-bold mb-4">
-                Upgrade to a paid plan to unlock practice exams and ace your certification!
+                Start your free trial to get 2 practice exam attempts!
               </p>
               <Link to={createPageUrl('Pricing')}>
                 <Button className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold text-lg px-8 py-6">
-                  View Pricing Plans
+                  Start Free Trial
                   <ArrowLeft className="w-5 h-5 ml-2 rotate-180" />
                 </Button>
               </Link>
@@ -239,6 +387,36 @@ export default function PracticeExams() {
               <p className="text-3xl font-bold text-slate-800">{fullExamHistory.length}</p>
             </motion.div>
           </div>
+        )}
+
+        {/* Trial Banner */}
+        {isTrial && attemptsUsed < 2 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-gradient-to-r from-sky-400 to-blue-500 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-8"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center">
+                  <Trophy className="w-6 h-6 text-[#5B21B6]" />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-lg">
+                    🎉 Trial: {2 - attemptsUsed} Free Practice Exam{2 - attemptsUsed === 1 ? '' : 's'} Remaining
+                  </p>
+                  <p className="text-white/90 text-sm">
+                    Upgrade anytime for unlimited attempts + AI Tutor access
+                  </p>
+                </div>
+              </div>
+              <Link to={createPageUrl('Pricing')}>
+                <Button variant="outline" className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
+                  View Plans
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
         )}
 
         {/* Full Practice Exam */}

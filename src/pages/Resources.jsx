@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -5,7 +6,7 @@ import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Lightbulb, ThermometerSun, Refrigerator, 
   Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen,
-  Calendar, CheckCircle, AlertTriangle, UserX, Wifi
+  Calendar, CheckCircle, AlertTriangle, UserX, Wifi, Video
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -203,6 +204,10 @@ export default function Resources() {
             <TabsTrigger value="quick-ref">Quick Reference</TabsTrigger>
             <TabsTrigger value="checklists">Checklists</TabsTrigger>
             <TabsTrigger value="forms">Downloadable Forms</TabsTrigger>
+            <TabsTrigger value="video-content">
+              <Video className="w-4 h-4 mr-2" />
+              Video Content
+            </TabsTrigger>
             <TabsTrigger value="practice-test">Practice Tests</TabsTrigger>
             <TabsTrigger value="food-code">FDA Food Code 2022</TabsTrigger>
           </TabsList>
@@ -660,6 +665,91 @@ export default function Resources() {
                   </div>
 
                   <DownloadFormButton formType="employee-illness" fileName="Employee-Illness-Log.pdf" />
+                </div>
+              </motion.div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="video-content">
+            <div className="space-y-6">
+              {/* Handwashing Video */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <Droplets className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Proper Handwashing Protocols</h3>
+                      <p className="text-sm text-blue-100">Essential for preventing foodborne illness</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="aspect-video w-full mb-4">
+                    <iframe
+                      src="https://www.youtube.com/embed/sSl2BkpG-vk"
+                      title="Proper Handwashing Techniques"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-4 border-black"
+                    ></iframe>
+                  </div>
+                  <p className="text-sm text-slate-700 mb-2">
+                    This video demonstrates the critical 20-second handwashing process, a fundamental step in ensuring food safety.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/watch?v=sSl2BkpG-vk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    Watch on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Cooling Methods Video */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <ThermometerSun className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Proper Food Cooling Techniques</h3>
+                      <p className="text-sm text-orange-100">Prevent bacterial growth in the Danger Zone</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="aspect-video w-full mb-4">
+                    <iframe
+                      src="https://www.youtube.com/embed/Vfv5CiD_QXM"
+                      title="Proper Food Cooling Techniques"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-4 border-black"
+                    ></iframe>
+                  </div>
+                  <p className="text-sm text-slate-700 mb-2">
+                    Learn the two-stage cooling process and effective methods to rapidly cool hot foods, keeping them out of the temperature danger zone.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/watch?v=Vfv5CiD_QXM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    Watch on YouTube
+                  </a>
                 </div>
               </motion.div>
             </div>

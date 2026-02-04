@@ -1,0 +1,260 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { ArrowLeft, Send, Loader2, Bot, User, Sparkles, BookOpen, Lightbulb, AlertCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { base44 } from '@/api/base44Client';
+import { curriculumData } from '@/components/curriculum/curriculumData';
+import ReactMarkdown from 'react-markdown';
+
+export default function AITutor() {
+  const [messages, setMessages] = useState([
+    {
+      role: 'assistant',
+      content: "👋 Hi! I'm your ServSafe AI Tutor. I'm here to help you understand food safety concepts, answer questions about the curriculum, and guide you through difficult topics. What would you like to learn about today?"
+    }
+  ]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef(null);
+  const textareaRef = useRef(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const suggestedQuestions = [
+    "Explain the temperature danger zone",
+    "What are the Big 6 pathogens?",
+    "How do I properly cool hot foods?",
+    "What's the difference between cleaning and sanitizing?",
+    "Explain cross-contamination with examples"
+  ];
+
+  const handleSend = async () => {
+    if (!input.trim() || isLoading) return;
+
+    const userMessage = input.trim();
+    setInput('');
+    setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
+    setIsLoading(true);
+
+    try {
+      // Build context from curriculum
+      const curriculumContext = curriculumData.map(week => 
+        `Week ${week.week}: ${week.title}\n${week.topics.map(t => `- ${t.title}`).join('\n')}`
+      ).join('\n\n');
+
+      const conversationHistory = messages.slice(-6).map(m => 
+        `${m.role === 'user' ? 'Student' : 'Tutor'}: ${m.content}`
+      ).join('\n');
+
+      const prompt = `You are an expert ServSafe Manager Certification tutor. Your role is to:
+- Explain food safety concepts clearly and accurately
+- Provide real-world examples from restaurant operations
+- Break down complex topics into simple, memorable points
+- Reference specific FDA Food Code sections when relevant
+- Use analogies and mnemonics to aid learning
+- Be encouraging and patient
+
+Curriculum Overview:
+${curriculumContext}
+
+Conversation History:
+${conversationHistory}
+
+Student Question: ${userMessage}
+
+Provide a clear, educational response that helps the student understand this topic. Use examples, bullet points, and practical applications. Keep responses concise but thorough (200-300 words).`;
+
+      const response = await base44.integrations.Core.InvokeLLM({ prompt });
+      
+      setMessages(prev => [...prev, { 
+        role: 'assistant', 
+        content: response 
+      }]);
+    } catch (error) {
+      setMessages(prev => [...prev, { 
+        role: 'assistant', 
+        content: "I apologize, but I'm having trouble responding right now. Please try again in a moment." 
+      }]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  const handleSuggestedQuestion = (question) => {
+    setInput(question);
+    textareaRef.current?.focus();
+  };
+
+  return (
+    <div className="min-h-screen bg-sky-100 flex flex-col">
+      {/* Header */}
+      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-5xl mx-auto px-4 py-4">
+          <Link 
+            to={createPageUrl('Home')}
+            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Dashboard
+          </Link>
+          
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <Bot className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-slate-800">AI Tutor</h1>
+              <p className="text-sm text-slate-500">Ask questions, get instant explanations</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Messages Area */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-5xl mx-auto px-4 py-6">
+          <div className="space-y-4">
+            {messages.map((message, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                {message.role === 'assistant' && (
+                  <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex-shrink-0">
+                    <Bot className="w-5 h-5 text-white" />
+                  </div>
+                )}
+
+                <div className={`max-w-[80%] ${
+                  message.role === 'user' 
+                    ? 'bg-slate-800 text-white border-2 border-black' 
+                    : 'bg-white border-2 border-black'
+                } p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]`}>
+                  {message.role === 'user' ? (
+                    <p className="text-sm leading-relaxed">{message.content}</p>
+                  ) : (
+                    <ReactMarkdown 
+                      className="prose prose-sm max-w-none"
+                      components={{
+                        p: ({children}) => <p className="mb-3 last:mb-0 leading-relaxed text-slate-700">{children}</p>,
+                        ul: ({children}) => <ul className="list-disc ml-4 mb-3 space-y-1 text-slate-700">{children}</ul>,
+                        ol: ({children}) => <ol className="list-decimal ml-4 mb-3 space-y-1 text-slate-700">{children}</ol>,
+                        li: ({children}) => <li className="leading-relaxed">{children}</li>,
+                        strong: ({children}) => <strong className="font-bold text-slate-900">{children}</strong>,
+                        code: ({children}) => <code className="bg-slate-100 px-1 py-0.5 rounded text-sm text-slate-800">{children}</code>,
+                        h3: ({children}) => <h3 className="font-bold text-slate-900 mb-2 mt-3 first:mt-0">{children}</h3>
+                      }}
+                    >
+                      {message.content}
+                    </ReactMarkdown>
+                  )}
+                </div>
+
+                {message.role === 'user' && (
+                  <div className="w-10 h-10 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex-shrink-0">
+                    <User className="w-5 h-5 text-black" />
+                  </div>
+                )}
+              </motion.div>
+            ))}
+
+            {isLoading && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex gap-3"
+              >
+                <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                  <Bot className="w-5 h-5 text-white" />
+                </div>
+                <div className="bg-white border-2 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="flex items-center gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin text-[#2E0854]" />
+                    <span className="text-sm text-slate-600">Thinking...</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Suggested Questions */}
+          {messages.length === 1 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="mt-8"
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <Lightbulb className="w-5 h-5 text-[#2E0854]" />
+                <p className="text-sm font-bold text-slate-700">Suggested Questions:</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {suggestedQuestions.map((question, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleSuggestedQuestion(question)}
+                    className="text-left p-3 bg-white border-2 border-slate-300 hover:border-[#2E0854] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all text-sm text-slate-700"
+                  >
+                    {question}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </div>
+      </div>
+
+      {/* Input Area */}
+      <div className="border-t-4 border-black bg-white">
+        <div className="max-w-5xl mx-auto px-4 py-4">
+          <div className="flex gap-3">
+            <Textarea
+              ref={textareaRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="Ask me anything about food safety..."
+              disabled={isLoading}
+              className="flex-1 min-h-[60px] max-h-[200px] border-2 border-black resize-none focus:ring-0 focus:border-[#2E0854]"
+            />
+            <Button
+              onClick={handleSend}
+              disabled={!input.trim() || isLoading}
+              className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold px-6"
+            >
+              {isLoading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Send className="w-5 h-5" />
+              )}
+            </Button>
+          </div>
+          <p className="text-xs text-slate-500 mt-2">
+            💡 Press Enter to send, Shift+Enter for new line
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

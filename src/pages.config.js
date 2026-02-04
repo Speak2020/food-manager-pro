@@ -70,6 +70,7 @@ import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import WeekDetail from './pages/WeekDetail';
 import AITutor from './pages/AITutor';
+import CrisisCoach from './pages/CrisisCoach';
 import __Layout from './Layout.jsx';
 
 
@@ -97,6 +98,7 @@ export const PAGES = {
     "TrainingFacility": TrainingFacility,
     "WeekDetail": WeekDetail,
     "AITutor": AITutor,
+    "CrisisCoach": CrisisCoach,
 }
 
 export const pagesConfig = {

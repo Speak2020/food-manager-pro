@@ -94,8 +94,9 @@ export default function Pricing() {
       ],
       cta: 'Start Free Trial',
       popular: false,
-      action: handleStartTrial
-    },
+      action: handleStartTrial,
+      badge: null
+      },
     {
       id: 'lifetime',
       name: 'Lifetime Access',
@@ -115,8 +116,9 @@ export default function Pricing() {
       ],
       cta: 'Get Lifetime Access',
       popular: true,
-      action: () => handleCheckout('lifetime')
-    },
+      action: () => handleCheckout('lifetime'),
+      badge: '🚨 Crisis Coach Included'
+      },
     {
       id: 'monthly',
       name: 'Monthly Subscription',
@@ -136,8 +138,9 @@ export default function Pricing() {
       ],
       cta: 'Start Monthly Plan',
       popular: false,
-      action: () => handleCheckout('monthly')
-    }
+      action: () => handleCheckout('monthly'),
+      badge: null
+      }
   ];
 
   const colorMap = {
@@ -214,10 +217,14 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] animate-pulse">
-              <Sparkles className="w-5 h-5 text-white" />
-              <span className="font-bold text-sm text-white">NEW: FIRST-EVER AI TUTOR FOR SERVSAFE</span>
-            </div>
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 border-2 border-black px-4 py-2 mb-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] animate-pulse">
+                <Sparkles className="w-5 h-5 text-white" />
+                <span className="font-bold text-sm text-white">NEW: CRISIS COACH AI - REAL-TIME EMERGENCY GUIDANCE</span>
+              </div>
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+                <Sparkles className="w-5 h-5 text-white" />
+                <span className="font-bold text-sm text-white">AI TUTOR + CRISIS COACH - NO COMPETITOR HAS THIS</span>
+              </div>
 
             <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-4">
               Pass Your ServSafe Exam<br />
@@ -262,6 +269,11 @@ export default function Pricing() {
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-4 py-1 border-2 border-black font-bold text-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                     MOST POPULAR
+                  </div>
+                )}
+                {plan.badge && (
+                  <div className="absolute -top-4 right-4 bg-red-600 text-white px-3 py-1 border-2 border-black font-bold text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    {plan.badge}
                   </div>
                 )}
 

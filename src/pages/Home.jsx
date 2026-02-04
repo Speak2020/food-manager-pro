@@ -380,19 +380,47 @@ export default function Home() {
               {/* Content Side */}
               <div className="relative bg-cover bg-center p-4 sm:p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)'}}>
                 <div className="absolute inset-0 bg-gradient-to-br from-[#2E0854]/95 to-[#1e1b4b]/95" />
-                <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
+                <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-4 sm:mb-6">
                   <ProgressRing progress={overallProgress} size={80} strokeWidth={6} color="teal" className="sm:w-[100px]" />
-                  <div className="text-center sm:text-left">
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">
-                      {user ? `Welcome back, ${user.full_name}!` : 'Welcome!'}
+                  <div className="text-center sm:text-left flex-1">
+                    <p className="text-purple-200 text-sm sm:text-base mb-2">Welcome back,</p>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-white">
+                      {user?.full_name || 'Manager'}
                     </h2>
-                    <p className="text-purple-100 text-xs sm:text-sm">
-                      {overallProgress === 0 
-                        ? "Ready to begin your journey?"
-                        : overallProgress === 100
-                        ? "All lessons complete!"
-                        : `${Math.round(overallProgress)}% complete`}
-                    </p>
+                    {overallProgress === 0 ? (
+                      <div className="bg-sky-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        <p className="text-black font-bold text-sm">👋 Your next step: Start Week 1, Lesson 1</p>
+                      </div>
+                    ) : overallProgress === 100 ? (
+                      <div className="bg-green-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        <p className="text-black font-bold text-sm">🎉 All lessons complete!</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-purple-100">
+                          <div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse" />
+                          <p className="text-sm">
+                            Your next step: <span className="font-bold text-sky-300">
+                              {(() => {
+                                const currentWeek = getCurrentWeek();
+                                const weekData = curriculumData.find(w => w.week === currentWeek);
+                                if (!weekData) return "Continue your journey";
+                                const incompleteLessons = weekData.topics.filter(
+                                  topic => !studyProgress.find(p => p.lesson_id === topic.id && p.completed)
+                                );
+                                if (incompleteLessons.length > 0) {
+                                  return `Week ${currentWeek}, ${incompleteLessons[0].title}`;
+                                }
+                                return `Start Week ${currentWeek + 1}`;
+                              })()}
+                            </span>
+                          </p>
+                        </div>
+                        <p className="text-purple-200 text-xs">
+                          {Math.round(overallProgress)}% complete • {completedLessons} of {totalLessons} lessons done
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
                 

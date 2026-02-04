@@ -3,9 +3,10 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, Upload, Check, ArrowLeft, User } from 'lucide-react';
+import { ChefHat, Upload, Check, ArrowLeft, User, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Slider } from '@/components/ui/slider';
 
 const DEFAULT_AVATARS = [
   { id: 'chef', emoji: '👨‍🍳', label: 'Chef' },
@@ -30,6 +31,7 @@ export default function Profile() {
   const [isUploading, setIsUploading] = useState(false);
   const [selectedAvatar, setSelectedAvatar] = useState(null);
   const [fullName, setFullName] = useState('');
+  const [dailyGoal, setDailyGoal] = useState(15);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -38,6 +40,7 @@ export default function Profile() {
         setUser(userData);
         setFullName(userData.full_name || '');
         setSelectedAvatar(userData.avatar || null);
+        setDailyGoal(userData.daily_study_goal_minutes || 15);
       } catch (e) {
         navigate(createPageUrl('Landing'));
       } finally {
@@ -84,7 +87,8 @@ export default function Profile() {
     try {
       await base44.auth.updateMe({
         full_name: fullName,
-        avatar: selectedAvatar
+        avatar: selectedAvatar,
+        daily_study_goal_minutes: dailyGoal
       });
       
       // Refresh user data
@@ -243,6 +247,36 @@ export default function Profile() {
               <p className="text-xs text-slate-500 mt-3">
                 Max 5MB • JPG, PNG, GIF
               </p>
+            </div>
+          </div>
+
+          {/* Daily Study Goal */}
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-4">
+              <Clock className="w-5 h-5 text-slate-700" />
+              <h3 className="text-lg font-bold text-slate-800">Daily Study Goal</h3>
+            </div>
+            <p className="text-sm text-slate-600 mb-4">
+              Set your daily study target to build consistency
+            </p>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-4xl font-bold text-[#2E0854]">{dailyGoal}</span>
+                <span className="text-sm text-slate-600">minutes/day</span>
+              </div>
+              <Slider
+                value={[dailyGoal]}
+                onValueChange={(value) => setDailyGoal(value[0])}
+                min={5}
+                max={30}
+                step={5}
+                className="w-full"
+              />
+              <div className="flex justify-between text-xs text-slate-500">
+                <span>5 min</span>
+                <span>15 min</span>
+                <span>30 min</span>
+              </div>
             </div>
           </div>
 

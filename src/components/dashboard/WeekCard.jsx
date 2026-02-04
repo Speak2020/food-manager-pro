@@ -17,37 +17,37 @@ const colorStyles = {
   teal: {
     bg: "bg-white",
     border: "border-black border-4",
-    icon: "bg-[#5B21B6]",
-    text: "text-[#5B21B6]",
-    badge: "bg-[#5B21B6] text-white border-2 border-black"
+    icon: "bg-slate-700",
+    text: "text-slate-700",
+    badge: "bg-slate-700 text-white border-2 border-black"
   },
   blue: {
     bg: "bg-white",
     border: "border-black border-4",
-    icon: "bg-sky-400",
-    text: "text-sky-600",
-    badge: "bg-sky-400 text-black border-2 border-black"
+    icon: "bg-slate-700",
+    text: "text-slate-700",
+    badge: "bg-slate-700 text-white border-2 border-black"
   },
   green: {
     bg: "bg-white",
     border: "border-black border-4",
-    icon: "bg-[#5B21B6]",
-    text: "text-[#5B21B6]",
-    badge: "bg-[#5B21B6] text-white border-2 border-black"
+    icon: "bg-slate-700",
+    text: "text-slate-700",
+    badge: "bg-slate-700 text-white border-2 border-black"
   },
   orange: {
     bg: "bg-white",
     border: "border-black border-4",
-    icon: "bg-sky-400",
-    text: "text-sky-600",
-    badge: "bg-sky-400 text-black border-2 border-black"
+    icon: "bg-slate-700",
+    text: "text-slate-700",
+    badge: "bg-slate-700 text-white border-2 border-black"
   },
   purple: {
     bg: "bg-white",
     border: "border-black border-4",
-    icon: "bg-[#5B21B6]",
-    text: "text-[#5B21B6]",
-    badge: "bg-[#5B21B6] text-white border-2 border-black"
+    icon: "bg-slate-700",
+    text: "text-slate-700",
+    badge: "bg-slate-700 text-white border-2 border-black"
   }
 };
 

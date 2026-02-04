@@ -589,7 +589,7 @@ export default function Home() {
           {/* Recent Badges */}
           <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-[#2E0854]" />
+              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
               <h3 className="font-bold text-sm sm:text-base text-slate-800">Recent Badges</h3>
             </div>
             {recentBadges.length > 0 ? (
@@ -622,16 +622,16 @@ export default function Home() {
           {/* Personal Progress */}
           <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-[#2E0854]" />
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
               <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
             </div>
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-purple-50 border-2 border-purple-200">
+              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#2E0854]" />
+                  <BookOpen className="w-4 h-4 text-slate-700" />
                   <span className="text-sm font-medium">Lessons</span>
                 </div>
-                <span className="text-lg font-bold text-[#2E0854]">{completedLessons}</span>
+                <span className="text-lg font-bold text-slate-700">{completedLessons}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-amber-50 border-2 border-amber-200">
                 <div className="flex items-center gap-2">
@@ -640,12 +640,12 @@ export default function Home() {
                 </div>
                 <span className="text-lg font-bold text-amber-600">{currentStreak} days</span>
               </div>
-              <div className="flex items-center justify-between p-3 bg-green-50 border-2 border-green-200">
+              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
                 <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-green-600" />
+                  <Award className="w-4 h-4 text-slate-700" />
                   <span className="text-sm font-medium">Badges</span>
                 </div>
-                <span className="text-lg font-bold text-green-600">{earnedBadges.length}</span>
+                <span className="text-lg font-bold text-slate-700">{earnedBadges.length}</span>
               </div>
             </div>
             <Link to={createPageUrl('Achievements')}>
@@ -663,8 +663,8 @@ export default function Home() {
           transition={{ delay: 0.2 }}
         >
           <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-black" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-bold text-slate-800">Weekly Modules</h2>

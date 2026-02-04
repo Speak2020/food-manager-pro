@@ -33,10 +33,10 @@ export default function QuickStats({ stats }) {
   ];
 
   const colorMap = {
-    teal: "bg-[#5B21B6] text-white",
-    purple: "bg-[#5B21B6] text-white",
-    amber: "bg-sky-400 text-black",
-    blue: "bg-sky-400 text-black"
+    teal: "bg-slate-700 text-white",
+    purple: "bg-slate-700 text-white",
+    amber: "bg-slate-700 text-white",
+    blue: "bg-slate-700 text-white"
   };
 
   return (

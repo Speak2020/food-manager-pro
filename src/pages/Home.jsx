@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Menu } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Menu, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
@@ -670,22 +670,53 @@ export default function Home() {
                 })}
               </div>
             ) : (
-              <div>
-                <p className="text-sm text-slate-600 mb-3">
+              <div className="space-y-2">
+                <p className="text-xs text-slate-600 mb-3">
                   {overallProgress === 0 
-                    ? "Earn your first badge by completing a lesson!"
-                    : "Complete more lessons to earn badges!"}
+                    ? "🏆 Start earning badges now!"
+                    : "Keep going to unlock more badges!"}
                 </p>
-                {overallProgress === 0 && (
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 p-2 bg-slate-50 border-2 border-slate-200 opacity-60">
-                      <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center">
-                        <BookOpen className="w-4 h-4 text-slate-600" />
+                {/* Preview Badges */}
+                <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center relative">
+                      <BookOpen className="w-4 h-4 text-slate-600" />
+                      <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                        <Lock className="w-3 h-3 text-white" />
+                      </div>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-bold text-slate-700">First Steps</p>
+                      <p className="text-xs text-slate-500">{completedLessons}/1 lessons</p>
+                    </div>
+                  </div>
+                  <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">
+                    <div 
+                      className="h-full bg-slate-400 transition-all"
+                      style={{ width: `${Math.min((completedLessons / 1) * 100, 100)}%` }}
+                    />
+                  </div>
+                </div>
+
+                {completedLessons < 5 && (
+                  <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center relative">
+                        <Zap className="w-4 h-4 text-slate-600" />
+                        <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                          <Lock className="w-3 h-3 text-white" />
+                        </div>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-bold text-slate-600">First Steps</p>
-                        <p className="text-xs text-slate-500">Complete 1 lesson</p>
+                        <p className="text-xs font-bold text-slate-700">Getting Started</p>
+                        <p className="text-xs text-slate-500">{completedLessons}/5 lessons</p>
                       </div>
+                    </div>
+                    <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">
+                      <div 
+                        className="h-full bg-slate-400 transition-all"
+                        style={{ width: `${Math.min((completedLessons / 5) * 100, 100)}%` }}
+                      />
                     </div>
                   </div>
                 )}

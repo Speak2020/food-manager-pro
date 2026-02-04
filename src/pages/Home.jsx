@@ -12,6 +12,7 @@ import PointsDisplay from '@/components/gamification/PointsDisplay';
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
+import ExamReadinessScore from '@/components/dashboard/ExamReadinessScore';
 import OfflineIndicator from '@/components/OfflineIndicator';
 import StudyTimer from '@/components/study/StudyTimer';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
@@ -553,11 +554,28 @@ export default function Home() {
           )}
         </motion.div>
 
-        {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
+        {/* Exam Readiness Score */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12 }}
+          className="mb-6 sm:mb-8"
+        >
+          <ExamReadinessScore
+            lessonsCompleted={completedLessons}
+            totalLessons={totalLessons}
+            cardsMastered={masteredCards}
+            totalCards={totalCards}
+            practiceExams={practiceExams}
+            currentStreak={currentStreak}
+          />
+        </motion.div>
+
+        {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
           className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative"
         >
           {/* Decorative corner accent */}
@@ -630,7 +648,7 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
+          transition={{ delay: 0.18 }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8"
         >
           {/* Study Timer */}

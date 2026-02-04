@@ -71,6 +71,7 @@ import TrainingFacility from './pages/TrainingFacility';
 import WeekDetail from './pages/WeekDetail';
 import AITutor from './pages/AITutor';
 import CrisisCoach from './pages/CrisisCoach';
+import Analytics from './pages/Analytics';
 import __Layout from './Layout.jsx';
 
 
@@ -99,6 +100,7 @@ export const PAGES = {
     "WeekDetail": WeekDetail,
     "AITutor": AITutor,
     "CrisisCoach": CrisisCoach,
+    "Analytics": Analytics,
 }
 
 export const pagesConfig = {

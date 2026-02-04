@@ -12,13 +12,22 @@ export default function OutbreakCost() {
 
   return (
     <div className="bg-gradient-to-br from-red-600 to-rose-700 rounded-3xl p-6 md:p-8 text-white">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-          <AlertOctagon className="w-6 h-6" />
-        </div>
-        <div>
-          <h3 className="text-xl font-bold">The Cost of a Sick Customer</h3>
-          <p className="text-red-200 text-sm">Why food safety is non-negotiable</p>
+      {/* Header Image */}
+      <div className="relative h-48 mb-6 rounded-2xl overflow-hidden border-4 border-black">
+        <img 
+          src="https://images.unsplash.com/photo-1505935428862-770b6f24f629?w=800&q=80"
+          alt="Empty restaurant due to outbreak"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-red-900/90 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center border-2 border-white backdrop-blur">
+            <AlertOctagon className="w-6 h-6" />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold">The Cost of a Sick Customer</h3>
+            <p className="text-red-100 text-sm">Why food safety is non-negotiable</p>
+          </div>
         </div>
       </div>
 

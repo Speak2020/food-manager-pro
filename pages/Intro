@@ -55,7 +55,7 @@ export default function Intro() {
   const Icon = step.icon;
 
   return (
-    <div className="bg-violet-900 p-4 min-h-screen from-[#5B21B6] via-purple-600 to-[#5B21B6] flex items-center justify-center">
+    <div className="bg-violet-950 p-4 min-h-screen from-[#5B21B6] via-purple-600 to-[#5B21B6] flex items-center justify-center">
       <div className="max-w-5xl w-full">
         {/* Welcome Screen - Only show on first step */}
         {currentStep === 0 &&

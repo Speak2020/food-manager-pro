@@ -35,11 +35,17 @@ export default function Pricing() {
     try {
       const now = new Date();
       const trialEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-      
+
       await base44.auth.updateMe({
         subscription_status: 'trial',
         trial_start_date: now.toISOString(),
         trial_end_date: trialEnd.toISOString()
+      });
+
+      // Track trial start
+      await base44.entities.AnalyticsEvent.create({
+        event_type: 'trial_started',
+        metadata: { timestamp: now.toISOString() }
       });
 
       window.location.href = createPageUrl('Home');

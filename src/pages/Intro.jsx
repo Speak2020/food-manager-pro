@@ -80,13 +80,14 @@ export default function Intro() {
         )}
 
         {/* Tour Card */}
-        <motion.div
-          key={currentStep}
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -50 }}
-          className="bg-white border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]"
-        >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentStep}
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -50 }}
+            className="bg-white border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]"
+          >
           {/* Image Section */}
           <div className="relative h-64 md:h-80 overflow-hidden border-b-4 border-black">
             <img 
@@ -188,6 +189,7 @@ export default function Intro() {
             </div>
           </div>
         </motion.div>
+        </AnimatePresence>
 
         {/* Footer Note */}
         <motion.p

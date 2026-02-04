@@ -38,11 +38,14 @@ export default function Flashcards() {
   });
 
   const updateProgressMutation = useMutation({
-    mutationFn: async ({ cardId, mastered }) => {
+    mutationFn: async ({ cardId, masteryLevel }) => {
       const { createWithOfflineSupport, updateWithOfflineSupport } = await import('@/components/utils/offlineSync');
       const existing = flashcardProgress.find(p => p.card_id === cardId);
+      const mastered = masteryLevel === 'known'; // Keep mastered field in sync
+      
       if (existing) {
         return updateWithOfflineSupport('FlashcardProgress', existing.id, {
+          mastery_level: masteryLevel,
           mastered,
           times_reviewed: (existing.times_reviewed || 0) + 1,
           last_reviewed: new Date().toISOString()
@@ -51,6 +54,7 @@ export default function Flashcards() {
         return createWithOfflineSupport('FlashcardProgress', {
           card_id: cardId,
           category: selectedCategory,
+          mastery_level: masteryLevel,
           mastered,
           times_reviewed: 1,
           last_reviewed: new Date().toISOString()
@@ -60,15 +64,32 @@ export default function Flashcards() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['flashcardProgress'] })
   });
 
-  const handleMastered = (cardId, mastered) => {
-    updateProgressMutation.mutate({ cardId, mastered });
+  const handleMastered = (cardId, masteryLevel) => {
+    updateProgressMutation.mutate({ cardId, masteryLevel });
   };
 
   const getMasteredCount = (categoryId) => {
     const categoryCards = flashcards[categoryId] || [];
     return flashcardProgress.filter(
-      p => categoryCards.some(c => c.id === p.card_id) && p.mastered
+      p => categoryCards.some(c => c.id === p.card_id) && (p.mastery_level === 'known' || p.mastered)
     ).length;
+  };
+
+  const getMasteryStats = (categoryId) => {
+    const categoryCards = flashcards[categoryId] || [];
+    const stats = { known: 0, learning: 0, needs_review: 0 };
+    
+    categoryCards.forEach(card => {
+      const progress = flashcardProgress.find(p => p.card_id === card.id);
+      if (progress) {
+        const level = progress.mastery_level || (progress.mastered ? 'known' : 'needs_review');
+        stats[level] = (stats[level] || 0) + 1;
+      } else {
+        stats.needs_review++;
+      }
+    });
+    
+    return stats;
   };
 
   if (selectedCategory) {
@@ -102,10 +123,37 @@ export default function Flashcards() {
         </header>
 
         <main className="max-w-4xl mx-auto px-4 py-8">
+          {/* Mastery Summary */}
+          <div className="mb-6 p-4 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <h3 className="text-sm font-bold text-slate-800 mb-3">Mastery Progress</h3>
+            <div className="flex gap-4">
+              {(() => {
+                const stats = getMasteryStats(selectedCategory);
+                return (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 bg-red-400 border-2 border-black" />
+                      <span className="text-sm"><span className="font-bold">{stats.needs_review}</span> Need Review</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 bg-amber-400 border-2 border-black" />
+                      <span className="text-sm"><span className="font-bold">{stats.learning}</span> Learning</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 bg-green-400 border-2 border-black" />
+                      <span className="text-sm"><span className="font-bold">{stats.known}</span> Known</span>
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          </div>
+          
           <FlashcardDeck
             cards={cards}
             category={selectedCategory}
             onMastered={handleMastered}
+            progressData={flashcardProgress}
           />
         </main>
       </div>
@@ -193,24 +241,36 @@ export default function Flashcards() {
           className="mt-8 p-6 bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
         >
           <h3 className="font-bold text-slate-800 mb-4">Overall Progress</h3>
-          <div className="flex items-center gap-6">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-[#5B21B6]">
-                {flashcardProgress.filter(p => p.mastered).length}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="text-center p-4 bg-green-100 border-2 border-black">
+              <div className="text-3xl font-bold text-green-700">
+                {flashcardProgress.filter(p => p.mastery_level === 'known' || p.mastered).length}
               </div>
-              <div className="text-sm text-slate-500">Cards Mastered</div>
+              <div className="text-sm text-slate-600 font-bold">Known</div>
             </div>
-            <div className="text-center">
+            <div className="text-center p-4 bg-amber-100 border-2 border-black">
+              <div className="text-3xl font-bold text-amber-700">
+                {flashcardProgress.filter(p => p.mastery_level === 'learning').length}
+              </div>
+              <div className="text-sm text-slate-600 font-bold">Learning</div>
+            </div>
+            <div className="text-center p-4 bg-red-100 border-2 border-black">
+              <div className="text-3xl font-bold text-red-700">
+                {Object.values(flashcards).flat().length - flashcardProgress.filter(p => p.mastery_level === 'known' || p.mastery_level === 'learning' || p.mastered).length}
+              </div>
+              <div className="text-sm text-slate-600 font-bold">Need Review</div>
+            </div>
+            <div className="text-center p-4 bg-slate-100 border-2 border-black">
               <div className="text-3xl font-bold text-slate-800">
                 {Object.values(flashcards).flat().length}
               </div>
-              <div className="text-sm text-slate-500">Total Cards</div>
+              <div className="text-sm text-slate-600 font-bold">Total Cards</div>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-sky-600">
+            <div className="text-center p-4 bg-sky-100 border-2 border-black">
+              <div className="text-3xl font-bold text-sky-700">
                 {flashcardProgress.reduce((sum, p) => sum + (p.times_reviewed || 0), 0)}
               </div>
-              <div className="text-sm text-slate-500">Total Reviews</div>
+              <div className="text-sm text-slate-600 font-bold">Total Reviews</div>
             </div>
           </div>
         </motion.div>

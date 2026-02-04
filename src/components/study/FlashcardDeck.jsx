@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Check, X, ChevronLeft, ChevronRight, Shuffle, Zap, Lightbulb, Sparkles } from 'lucide-react';
+import { RotateCcw, Check, X, ChevronLeft, ChevronRight, Shuffle, Zap, Lightbulb, Sparkles, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useQueryClient } from '@tanstack/react-query';
 import { awardPointsSafely } from '@/components/gamification/pointsService';
@@ -30,10 +30,31 @@ const getCardImage = (cardId, front) => {
   return 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80'; // Restaurant kitchen
 };
 
-export default function FlashcardDeck({ cards, category, onMastered }) {
+export default function FlashcardDeck({ cards, category, onMastered, progressData = [] }) {
+  // Prioritize cards: needs_review > learning > known
+  const prioritizedCards = useMemo(() => {
+    const cardsByPriority = {
+      needs_review: [],
+      learning: [],
+      known: []
+    };
+    
+    cards.forEach(card => {
+      const progress = progressData.find(p => p.card_id === card.id);
+      const level = progress?.mastery_level || 'needs_review';
+      cardsByPriority[level].push(card);
+    });
+    
+    return [
+      ...cardsByPriority.needs_review,
+      ...cardsByPriority.learning,
+      ...cardsByPriority.known
+    ];
+  }, [cards, progressData]);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [shuffledCards, setShuffledCards] = useState(cards);
+  const [shuffledCards, setShuffledCards] = useState(prioritizedCards);
   const [showPoints, setShowPoints] = useState(false);
   const [isAwarding, setIsAwarding] = useState(false);
   const [showTip, setShowTip] = useState(false);
@@ -43,6 +64,8 @@ export default function FlashcardDeck({ cards, category, onMastered }) {
 
   const currentCard = shuffledCards[currentIndex];
   const cardImage = getCardImage(currentCard?.id, currentCard?.front);
+  const currentProgress = progressData.find(p => p.card_id === currentCard?.id);
+  const currentMasteryLevel = currentProgress?.mastery_level || 'needs_review';
 
   const handleNext = () => {
     setIsFlipped(false);
@@ -93,27 +116,28 @@ Provide a helpful memory tip or mnemonic (2-3 sentences) to help them remember t
     }
   };
 
-  const handleMastered = async (mastered) => {
+  const handleMasteryLevel = async (masteryLevel) => {
     if (isAwarding) return;
     
-    if (mastered && onMastered) {
-      setIsAwarding(true);
-      try {
+    setIsAwarding(true);
+    try {
+      // Award points only when marking as "known"
+      if (masteryLevel === 'known') {
         const result = await awardPointsSafely('flashcard_mastered', currentCard.id);
-        
         if (result.success) {
           queryClient.invalidateQueries({ queryKey: ['userPoints'] });
           setShowPoints(true);
           setTimeout(() => setShowPoints(false), 3000);
         }
-        onMastered(currentCard.id, mastered);
-      } catch (e) {
-        console.error('Failed to award points:', e);
-      } finally {
-        setIsAwarding(false);
       }
-    } else if (onMastered) {
-      onMastered(currentCard.id, mastered);
+      
+      if (onMastered) {
+        onMastered(currentCard.id, masteryLevel);
+      }
+    } catch (e) {
+      console.error('Failed to update mastery:', e);
+    } finally {
+      setIsAwarding(false);
     }
     
     // Reset tip state
@@ -224,31 +248,61 @@ Provide a helpful memory tip or mnemonic (2-3 sentences) to help them remember t
         )}
       </AnimatePresence>
 
+      {/* Mastery Level Indicator */}
+      <div className="w-full max-w-md mt-4 p-3 bg-slate-100 border-2 border-slate-300 flex items-center justify-between">
+        <span className="text-xs font-bold text-slate-600 uppercase">Current Status:</span>
+        <div className={`px-3 py-1 border-2 border-black text-xs font-bold ${
+          currentMasteryLevel === 'known' ? 'bg-green-400' :
+          currentMasteryLevel === 'learning' ? 'bg-amber-400' :
+          'bg-red-400'
+        }`}>
+          {currentMasteryLevel === 'known' ? '✓ Known' :
+           currentMasteryLevel === 'learning' ? '◐ Learning' :
+           '✗ Needs Review'}
+        </div>
+      </div>
+
       {/* Controls */}
-      <div className="flex items-center gap-3 mt-6">
-        <Button variant="outline" size="icon" onClick={handlePrev}>
-          <ChevronLeft className="w-5 h-5" />
-        </Button>
-        
-        <Button 
-          className="bg-white text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
-          onClick={() => handleMastered(false)}
-        >
-          <X className="w-4 h-4 mr-2" />
-          Still Learning
-        </Button>
-        
-        <Button 
-          className="bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
-          onClick={() => handleMastered(true)}
-        >
-          <Check className="w-4 h-4 mr-2" />
-          Got It!
-        </Button>
-        
-        <Button variant="outline" size="icon" onClick={handleNext}>
-          <ChevronRight className="w-5 h-5" />
-        </Button>
+      <div className="flex flex-col items-center gap-3 mt-6">
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="icon" onClick={handlePrev}>
+            <ChevronLeft className="w-5 h-5" />
+          </Button>
+          
+          <Button 
+            className="bg-red-400 hover:bg-red-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
+            onClick={() => handleMasteryLevel('needs_review')}
+            disabled={isAwarding}
+          >
+            <AlertCircle className="w-4 h-4 mr-2" />
+            Needs Review
+          </Button>
+          
+          <Button 
+            className="bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
+            onClick={() => handleMasteryLevel('learning')}
+            disabled={isAwarding}
+          >
+            <RotateCcw className="w-4 h-4 mr-2" />
+            Learning
+          </Button>
+          
+          <Button 
+            className="bg-green-400 hover:bg-green-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold"
+            onClick={() => handleMasteryLevel('known')}
+            disabled={isAwarding}
+          >
+            <Check className="w-4 h-4 mr-2" />
+            Known
+          </Button>
+          
+          <Button variant="outline" size="icon" onClick={handleNext}>
+            <ChevronRight className="w-5 h-5" />
+          </Button>
+        </div>
+        <p className="text-xs text-slate-500 text-center">
+          Cards prioritized: Needs Review → Learning → Known
+        </p>
       </div>
 
       <div className="flex items-center gap-2 mt-4">

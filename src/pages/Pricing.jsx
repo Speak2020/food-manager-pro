@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Check, Zap, Crown, Sparkles, ArrowRight, Clock, ChefHat, Star, LogIn } from 'lucide-react';
+import { Check, Zap, Crown, Sparkles, ArrowRight, Clock, ChefHat, Star, LogIn, XCircle, AlertTriangle, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Pricing() {

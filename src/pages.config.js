@@ -50,6 +50,7 @@
 import AIAssistant from './pages/AIAssistant';
 import AITutor from './pages/AITutor';
 import Achievements from './pages/Achievements';
+import AdminAnalytics from './pages/AdminAnalytics';
 import AdminDashboard from './pages/AdminDashboard';
 import Analytics from './pages/Analytics';
 import CrisisCoach from './pages/CrisisCoach';
@@ -72,7 +73,6 @@ import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import WeekDetail from './pages/WeekDetail';
-import AdminAnalytics from './pages/AdminAnalytics';
 import __Layout from './Layout.jsx';
 
 
@@ -80,6 +80,7 @@ export const PAGES = {
     "AIAssistant": AIAssistant,
     "AITutor": AITutor,
     "Achievements": Achievements,
+    "AdminAnalytics": AdminAnalytics,
     "AdminDashboard": AdminDashboard,
     "Analytics": Analytics,
     "CrisisCoach": CrisisCoach,
@@ -102,7 +103,6 @@ export const PAGES = {
     "TempChecker": TempChecker,
     "TrainingFacility": TrainingFacility,
     "WeekDetail": WeekDetail,
-    "AdminAnalytics": AdminAnalytics,
 }
 
 export const pagesConfig = {

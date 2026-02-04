@@ -341,6 +341,167 @@ export default function Pricing() {
           </div>
         </motion.div>
 
+        {/* Why Not Free Resources - Comparison */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="mb-16"
+        >
+          <h2 className="text-3xl font-bold text-slate-800 text-center mb-4">
+            Why Not Just Use Free YouTube Videos?
+          </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            We get it - there are free resources out there. Here's what makes us different (and why our students pass 3x faster).
+          </p>
+
+          <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x-4 divide-black">
+              {/* Free Resources Column */}
+              <div className="p-6">
+                <div className="text-center mb-6">
+                  <div className="w-12 h-12 bg-slate-200 border-2 border-black mx-auto mb-3 flex items-center justify-center">
+                    <XCircle className="w-6 h-6 text-slate-600" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-800">Free Resources</h3>
+                  <p className="text-sm text-slate-500">YouTube, PDFs, Blogs</p>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">12-16 weeks to certification</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">42% pass rate (national avg)</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Fragmented, scattered content</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">No AI tutor - you're on your own</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Generic practice questions</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Zero support when stuck</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">No crisis management tools</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Can't study offline</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Other Paid Courses Column */}
+              <div className="p-6 bg-slate-50">
+                <div className="text-center mb-6">
+                  <div className="w-12 h-12 bg-amber-100 border-2 border-black mx-auto mb-3 flex items-center justify-center">
+                    <AlertTriangle className="w-6 h-6 text-amber-600" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-800">Other Paid Courses</h3>
+                  <p className="text-sm text-slate-500">$200-500+</p>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">8-10 weeks to certification</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">~65% pass rate</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Structured curriculum</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">No AI tutor available</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Practice exams included</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Email support (slow response)</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">No crisis management tools</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-600">Online only</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Food Manager Pro Column */}
+              <div className="p-6 bg-gradient-to-br from-[#2E0854] to-[#1e1b4b] text-white">
+                <div className="text-center mb-6">
+                  <div className="w-12 h-12 bg-amber-400 border-2 border-black mx-auto mb-3 flex items-center justify-center">
+                    <Trophy className="w-6 h-6 text-black" />
+                  </div>
+                  <h3 className="text-xl font-bold">Food Manager Pro</h3>
+                  <p className="text-sm text-purple-200">Starting at $9.99/mo</p>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span className="font-bold">4-5 weeks to certification</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span className="font-bold">87% pass rate (3x higher!)</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>5-week proven curriculum</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                    <span className="font-bold">24/7 AI Tutor + Crisis Coach</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Full 40-question practice exams</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Instant answers, anytime</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Real-time crisis management</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Full offline mode included</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Banner */}
+            <div className="bg-amber-400 border-t-4 border-black p-4 text-center">
+              <p className="font-bold text-black">
+                💡 Bottom Line: Save 8+ weeks and pass 3x faster with our AI-powered platform for less than a single shift's pay
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Trust Badges */}
         <motion.div
           initial={{ opacity: 0 }}

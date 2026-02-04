@@ -482,7 +482,52 @@ export default function Home() {
           transition={{ delay: 0.1 }}
           className="mb-4 sm:mb-6 md:mb-8"
         >
-          <QuickStats stats={stats} />
+          {overallProgress === 0 ? (
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-xl font-bold text-slate-800 mb-3">🚀 Ready to Start Your Journey?</h3>
+              <p className="text-slate-600 mb-4">
+                You're about to begin a 5-week program that will prepare you for ServSafe Manager certification. Here's what to expect:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex items-center gap-3 p-3 bg-slate-50 border-2 border-slate-200">
+                  <BookOpen className="w-5 h-5 text-slate-700" />
+                  <div>
+                    <p className="font-bold text-slate-800">{stats.totalLessons} Lessons</p>
+                    <p className="text-xs text-slate-600">Complete at your pace</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-slate-50 border-2 border-slate-200">
+                  <Brain className="w-5 h-5 text-slate-700" />
+                  <div>
+                    <p className="font-bold text-slate-800">{stats.totalCards} Flashcards</p>
+                    <p className="text-xs text-slate-600">Master key concepts</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : overallProgress === 100 ? (
+            <div className="bg-gradient-to-br from-green-400 to-emerald-500 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-2xl font-bold text-black mb-2">🎉 Curriculum Complete!</h3>
+              <p className="text-black/80 mb-4">
+                You've completed all {stats.totalLessons} lessons and mastered the material. You're ready for the exam!
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <div className="bg-white border-2 border-black px-3 py-1">
+                  <span className="text-sm font-bold text-slate-800">✓ All Lessons Done</span>
+                </div>
+                <div className="bg-white border-2 border-black px-3 py-1">
+                  <span className="text-sm font-bold text-slate-800">✓ {stats.cardsMastered}/{stats.totalCards} Cards Mastered</span>
+                </div>
+                {stats.bestScore && stats.bestScore >= 75 && (
+                  <div className="bg-white border-2 border-black px-3 py-1">
+                    <span className="text-sm font-bold text-slate-800">✓ Passing Score Achieved</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
+            <QuickStats stats={stats} />
+          )}
         </motion.div>
 
         {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
@@ -575,14 +620,18 @@ export default function Home() {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-white/90 mb-1 sm:mb-2">
-              {currentStreak === 0 
+              {overallProgress === 0
+                ? "🌟 Complete your first lesson to start!"
+                : currentStreak === 0 
                 ? "Start your streak today!" 
                 : currentStreak >= longestStreak
                 ? "🔥 New record! Keep it up!"
                 : `Best: ${longestStreak} days`}
             </p>
             <div className="text-xs text-white/70">
-              Study daily to maintain your streak
+              {overallProgress === 0 
+                ? "Build consistency with daily study"
+                : "Study daily to maintain your streak"}
             </div>
           </div>
 
@@ -590,7 +639,9 @@ export default function Home() {
           <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
               <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">Recent Badges</h3>
+              <h3 className="font-bold text-sm sm:text-base text-slate-800">
+                {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
+              </h3>
             </div>
             {recentBadges.length > 0 ? (
               <div className="space-y-2">
@@ -610,11 +661,30 @@ export default function Home() {
                 })}
               </div>
             ) : (
-              <p className="text-sm text-slate-500">Complete lessons to earn badges!</p>
+              <div>
+                <p className="text-sm text-slate-600 mb-3">
+                  {overallProgress === 0 
+                    ? "Earn your first badge by completing a lesson!"
+                    : "Complete more lessons to earn badges!"}
+                </p>
+                {overallProgress === 0 && (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 p-2 bg-slate-50 border-2 border-slate-200 opacity-60">
+                      <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center">
+                        <BookOpen className="w-4 h-4 text-slate-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-slate-600">First Steps</p>
+                        <p className="text-xs text-slate-500">Complete 1 lesson</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
             <Link to={createPageUrl('Achievements')}>
               <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-                View All ({earnedBadges.length})
+                {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
               </Button>
             </Link>
           </div>
@@ -667,8 +737,16 @@ export default function Home() {
               <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-slate-800">Weekly Modules</h2>
-              <p className="text-xs sm:text-sm text-slate-500">5-week comprehensive curriculum</p>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-800">
+                {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500">
+                {overallProgress === 0 
+                  ? 'Begin with Week 1 to master food safety basics' 
+                  : overallProgress === 100 
+                  ? 'All weeks complete - review anytime'
+                  : `Week ${stats.currentWeek} of 5 in progress`}
+              </p>
             </div>
           </div>
 

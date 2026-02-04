@@ -32,9 +32,13 @@ export default function Landing() {
         const user = await base44.auth.me();
         if (user) {
           navigate(createPageUrl('Home'));
+        } else {
+          // Redirect non-authenticated users to Pricing page
+          navigate(createPageUrl('Pricing'));
         }
       } catch (e) {
-        // User not authenticated, stay on landing
+        // User not authenticated, redirect to Pricing
+        navigate(createPageUrl('Pricing'));
       } finally {
         setIsLoading(false);
       }

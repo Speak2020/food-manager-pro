@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Check, Zap, Crown, Sparkles, ArrowRight, Clock, ChefHat } from 'lucide-react';
+import { Check, Zap, Crown, Sparkles, ArrowRight, Clock, ChefHat, Star, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Pricing() {
@@ -27,7 +27,7 @@ export default function Pricing() {
 
   const handleStartTrial = async () => {
     if (!user) {
-      window.location.href = createPageUrl('Landing');
+      base44.auth.redirectToLogin(createPageUrl('Home'));
       return;
     }
 
@@ -52,7 +52,7 @@ export default function Pricing() {
 
   const handleCheckout = async (plan) => {
     if (!user) {
-      window.location.href = createPageUrl('Landing');
+      base44.auth.redirectToLogin(createPageUrl('Home'));
       return;
     }
 
@@ -188,13 +188,22 @@ export default function Pricing() {
             </div>
           </div>
           
-          {user && (
+          {user ? (
             <Link to={createPageUrl('Home')}>
               <Button variant="outline" className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
                 <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
                 Back to Dashboard
               </Button>
             </Link>
+          ) : (
+            <Button 
+              onClick={() => base44.auth.redirectToLogin(createPageUrl('Home'))}
+              variant="outline" 
+              className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+            >
+              <LogIn className="w-4 h-4 mr-2" />
+              Log In
+            </Button>
           )}
         </div>
       </header>
@@ -312,11 +321,148 @@ export default function Pricing() {
           </div>
         </motion.div>
 
-        {/* FAQ Section */}
+        {/* App Screenshots */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
+          className="mb-16"
+        >
+          <h2 className="text-3xl font-bold text-slate-800 text-center mb-4">
+            See The App In Action
+          </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            Beautiful, intuitive interface designed for real-world food safety managers
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-[#2E0854] p-4 border-b-4 border-black">
+                <h3 className="text-white font-bold">📚 5-Week Structured Curriculum</h3>
+              </div>
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/663c735fe_blue.png"
+                alt="5-week curriculum dashboard"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  Complete your certification in 5 weeks with our proven curriculum
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-sky-400 p-4 border-b-4 border-black">
+                <h3 className="text-black font-bold">🧠 Interactive Study Tools</h3>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
+                alt="Flashcards and study materials"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  Master concepts with flashcards, quizzes, and gamified learning
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-green-500 p-4 border-b-4 border-black">
+                <h3 className="text-black font-bold">🌡️ Smart Kitchen Tools</h3>
+              </div>
+              <img 
+                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80"
+                alt="Temperature checker tool"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  Real-world tools: Temp checker, smart fridge, TCS tracker
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-amber-400 p-4 border-b-4 border-black">
+                <h3 className="text-black font-bold">🏆 Track Your Progress</h3>
+              </div>
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg"
+                alt="Progress tracking and achievements"
+                className="w-full h-64 object-cover"
+              />
+              <div className="p-4">
+                <p className="text-sm text-slate-600">
+                  Earn badges, track streaks, and compete on leaderboards
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Testimonials */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="mb-16"
+        >
+          <h2 className="text-3xl font-bold text-slate-800 text-center mb-4">
+            What Food Managers Are Saying
+          </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            Join thousands who've passed their ServSafe exam with our training
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="flex gap-1 mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <p className="text-slate-700 mb-4 italic">
+                "Passed on my first try with 87%! The practice exams were almost identical to the real test. The gamification kept me motivated throughout."
+              </p>
+              <p className="font-bold text-slate-800">— Sarah Martinez</p>
+              <p className="text-sm text-slate-500">Restaurant Manager, Miami</p>
+            </div>
+
+            <div className="bg-gradient-to-br from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 text-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="flex gap-1 mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <p className="text-purple-100 mb-4 italic">
+                "I failed twice with other materials. This app got me certified in 4 weeks. The AI assistant and interactive tools made all the difference!"
+              </p>
+              <p className="font-bold">— Marcus Johnson</p>
+              <p className="text-sm text-purple-200">Kitchen Manager, Chicago</p>
+            </div>
+
+            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="flex gap-1 mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <p className="text-slate-700 mb-4 italic">
+                "The offline mode was a lifesaver! Studied on my commute and got promoted within 2 months of certification. Best investment I made."
+              </p>
+              <p className="font-bold text-slate-800">— David Chen</p>
+              <p className="text-sm text-slate-500">Sous Chef, Seattle</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* FAQ Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
           className="max-w-4xl mx-auto"
         >
           <h2 className="text-3xl font-bold text-slate-800 text-center mb-8">

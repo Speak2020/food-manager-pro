@@ -198,8 +198,7 @@ export default function Pricing() {
           ) : (
             <Button 
               onClick={() => base44.auth.redirectToLogin(createPageUrl('Home'))}
-              variant="outline" 
-              className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+              className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
             >
               <LogIn className="w-4 h-4 mr-2" />
               Log In
@@ -226,9 +225,21 @@ export default function Pricing() {
           <p className="text-xl text-slate-600 mb-2">
             Complete 5-week curriculum with interactive tools
           </p>
-          <p className="text-lg text-slate-500">
+          <p className="text-lg text-slate-500 mb-6">
             Join thousands of certified food safety managers
           </p>
+          
+          {!user && (
+            <div className="inline-flex items-center gap-2 text-sm text-slate-600">
+              <span>Already have an account?</span>
+              <button
+                onClick={() => base44.auth.redirectToLogin(createPageUrl('Home'))}
+                className="text-[#2E0854] font-bold underline hover:text-[#1e1b4b]"
+              >
+                Log in here →
+              </button>
+            </div>
+          )}
         </motion.div>
 
         {/* Pricing Cards */}

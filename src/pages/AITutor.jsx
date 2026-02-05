@@ -15,7 +15,7 @@ export default function AITutor() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: "👋 Hi! I'm your ServSafe AI Tutor. I'm here to help you understand food safety concepts, answer questions about the curriculum, and guide you through difficult topics. What would you like to learn about today?"
+      content: "👋 Hi! I'm Food Safety Mentor, your personal AI tutor. I'm here to help you understand food safety concepts, answer questions about the curriculum, and guide you through difficult topics. What would you like to learn about today?"
     }
   ]);
   const [input, setInput] = useState('');
@@ -156,8 +156,8 @@ Provide a clear, educational response that helps the student understand this top
               <Bot className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">AI Tutor</h1>
-              <p className="text-sm text-slate-500">Ask questions, get instant explanations</p>
+              <h1 className="text-xl font-bold text-slate-800">Food Safety Mentor</h1>
+              <p className="text-sm text-slate-500">Your personal AI tutor for ServSafe success</p>
             </div>
           </div>
         </div>

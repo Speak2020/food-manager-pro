@@ -231,7 +231,7 @@ Focus on the most critical exam-relevant information for these topics.`,
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">AI Study Assistant</h1>
+              <h1 className="text-xl font-bold text-slate-800">Study Spark</h1>
               <p className="text-sm text-slate-500">Personalized study materials powered by AI</p>
             </div>
           </div>
@@ -284,7 +284,7 @@ Focus on the most critical exam-relevant information for these topics.`,
             />
           </div>
           <div className="relative z-10">
-            <h2 className="text-2xl font-bold mb-2">Your Personal AI Study Partner</h2>
+            <h2 className="text-2xl font-bold mb-2">Study Spark - Your AI Study Partner</h2>
             <p className="text-[#ddd6fe]">Get instant help, personalized study materials, and targeted practice for weak areas</p>
           </div>
         </motion.div>

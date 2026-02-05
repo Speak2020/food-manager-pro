@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Sparkles, BookOpen, Brain, TrendingDown, MessageCircle,
-  Loader2, Copy, Check, AlertCircle
+  Loader2, Copy, Check, AlertCircle, Zap
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { curriculumData } from '@/components/curriculum/curriculumData';
 import ReactMarkdown from 'react-markdown';
 import ChatInterface from '@/components/chat/ChatInterface';
+import SpacedRepetitionReview from '@/components/study/SpacedRepetitionReview';
 
 const DAILY_QUERY_LIMIT = 50;
 
@@ -393,13 +394,20 @@ Generate flashcards that directly address the user's specific knowledge gaps.`,
         </motion.div>
 
         <Tabs value={activeMode} onValueChange={setActiveMode}>
-          <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex-wrap">
             <TabsTrigger 
               value="chat" 
               className="data-[state=active]:bg-[#2E0854] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               Study Buddy
+            </TabsTrigger>
+            <TabsTrigger 
+              value="srs" 
+              className="data-[state=active]:bg-green-500 data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold"
+            >
+              <Zap className="w-4 h-4 mr-2" />
+              Daily Review
             </TabsTrigger>
             <TabsTrigger 
               value="notes" 
@@ -426,6 +434,17 @@ Generate flashcards that directly address the user's specific knowledge gaps.`,
 
           <TabsContent value="chat">
             <ChatInterface agentName="study_buddy" />
+          </TabsContent>
+
+          <TabsContent value="srs">
+            <div className="mb-6 bg-gradient-to-r from-green-500 to-emerald-500 border-4 border-black p-6 text-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <h2 className="text-xl font-bold mb-2">🧠 Spaced Repetition Review</h2>
+              <p className="text-sm text-white/90">
+                Science-backed learning: Review cards at optimal intervals to maximize long-term retention. 
+                Cards you get wrong will appear more frequently, while mastered cards appear less often.
+              </p>
+            </div>
+            <SpacedRepetitionReview />
           </TabsContent>
 
           <TabsContent value="notes">

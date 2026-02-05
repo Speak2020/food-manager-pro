@@ -59,7 +59,14 @@ export default function PracticeExams() {
     : null;
 
   const handleStartExam = (type, domain = null) => {
-    const questions = type === 'full' ? getFullExam() : getDomainExam(domain);
+    let questions = type === 'full' ? getFullExam() : getDomainExam(domain);
+    
+    // Randomize question order
+    questions = questions
+      .map(q => ({ ...q, sort: Math.random() }))
+      .sort((a, b) => a.sort - b.sort)
+      .map(({ sort, ...q }) => q);
+    
     setActiveExam({ questions, type, domain });
     setExamType(type);
   };

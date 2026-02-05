@@ -5,8 +5,10 @@ import { base44 } from '@/api/base44Client';
 import { awardPointsSafely } from '@/components/gamification/pointsService';
 import { 
   Clock, AlertTriangle, CheckCircle, XCircle, 
-  ChevronRight, ChevronLeft, Trophy, BarChart3
+  ChevronRight, ChevronLeft, Trophy, BarChart3, Brain, ArrowRight, Lightbulb
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
 import confetti from 'canvas-confetti';
 import ExamAnalysis from './ExamAnalysis';
@@ -19,6 +21,8 @@ export default function ExamSession({ questions, examType, domain, onComplete })
   const [showResults, setShowResults] = useState(false);
   const [showAnalysis, setShowAnalysis] = useState(false);
   const [examStartTime] = useState(Date.now());
+  const [showExplanation, setShowExplanation] = useState(false);
+  const [isGeneratingRecommendations, setIsGeneratingRecommendations] = useState(false);
 
   const saveExamMutation = useMutation({
     mutationFn: async (data) => {
@@ -56,6 +60,7 @@ export default function ExamSession({ questions, examType, domain, onComplete })
 
   const handleAnswer = (questionId, answerIndex) => {
     setAnswers({ ...answers, [questionId]: answerIndex });
+    setShowExplanation(false);
   };
 
   const handleSubmit = async () => {
@@ -64,6 +69,13 @@ export default function ExamSession({ questions, examType, domain, onComplete })
     const timeTaken = Math.floor((Date.now() - examStartTime) / 1000);
     const passed = score >= 75;
 
+    // Analyze weak areas
+    const incorrectQuestions = questions.filter(q => answers[q.id] !== q.correct);
+    const weakDomains = {};
+    incorrectQuestions.forEach(q => {
+      weakDomains[q.domain] = (weakDomains[q.domain] || 0) + 1;
+    });
+
     const examResult = await saveExamMutation.mutateAsync({
       exam_type: examType,
       domain: domain || null,
@@ -71,7 +83,11 @@ export default function ExamSession({ questions, examType, domain, onComplete })
       total_questions: questions.length,
       correct_answers: correctCount,
       time_taken_seconds: timeTaken,
-      passed
+      passed,
+      metadata: {
+        weak_domains: weakDomains,
+        incorrect_count: incorrectQuestions.length
+      }
     });
 
     // Award points if passed (use exam ID for uniqueness)
@@ -87,9 +103,15 @@ export default function ExamSession({ questions, examType, domain, onComplete })
         domain: domain || null,
         score,
         passed,
-        time_taken_seconds: timeTaken
+        time_taken_seconds: timeTaken,
+        weak_domains: weakDomains
       }
     }).catch(e => console.error('Failed to track:', e));
+
+    // Generate AI recommendations for weak areas if score < 85%
+    if (score < 85 && incorrectQuestions.length > 0) {
+      generateStudyRecommendations(incorrectQuestions, weakDomains);
+    }
 
     setShowResults(true);
 
@@ -99,6 +121,71 @@ export default function ExamSession({ questions, examType, domain, onComplete })
         spread: 70,
         origin: { y: 0.6 }
       });
+    }
+  };
+
+  const generateStudyRecommendations = async (incorrectQuestions, weakDomains) => {
+    setIsGeneratingRecommendations(true);
+    
+    try {
+      const topWeakDomains = Object.entries(weakDomains)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([domain, count]) => `${domain} (${count} incorrect)`);
+
+      const incorrectTopics = incorrectQuestions.map(q => q.question).slice(0, 5);
+
+      // Generate targeted flashcards for weak areas
+      const flashcardPrompt = `Based on this ServSafe practice exam performance, create 5 targeted flashcards for the weakest areas:
+
+Weak Domains: ${topWeakDomains.join(', ')}
+Sample Incorrect Questions:
+${incorrectTopics.map((q, i) => `${i + 1}. ${q}`).join('\n')}
+
+Create flashcards that:
+- Focus on the specific concepts they missed
+- Use FDA Food Code references where applicable
+- Include practical scenarios
+- Help reinforce correct understanding
+
+Format each as:
+**Q: [Question]**
+A: [Answer]`;
+
+      const flashcards = await base44.integrations.Core.InvokeLLM({
+        prompt: flashcardPrompt,
+        add_context_from_internet: false
+      });
+
+      // Generate study notes
+      const notesPrompt = `Based on this ServSafe exam performance, create focused study notes for improvement:
+
+Weak Areas: ${topWeakDomains.join(', ')}
+
+Create concise study notes that:
+- Summarize key concepts for each weak domain
+- Highlight common mistakes and misconceptions
+- Include memory aids and critical numbers
+- Reference FDA Food Code sections
+
+Keep notes clear, organized, and action-oriented.`;
+
+      const studyNotes = await base44.integrations.Core.InvokeLLM({
+        prompt: notesPrompt,
+        add_context_from_internet: false
+      });
+
+      // Store recommendations in localStorage for the results page
+      localStorage.setItem('exam_recommendations', JSON.stringify({
+        flashcards,
+        studyNotes,
+        weakDomains: topWeakDomains,
+        generated: new Date().toISOString()
+      }));
+    } catch (e) {
+      console.error('Failed to generate recommendations:', e);
+    } finally {
+      setIsGeneratingRecommendations(false);
     }
   };
 
@@ -134,10 +221,24 @@ export default function ExamSession({ questions, examType, domain, onComplete })
     const correctCount = questions.filter(q => answers[q.id] === q.correct).length;
     const score = (correctCount / questions.length) * 100;
     const passed = score >= 75;
+    const recommendations = JSON.parse(localStorage.getItem('exam_recommendations') || 'null');
 
     return (
       <div className="min-h-screen bg-sky-100 py-8">
         <div className="max-w-4xl mx-auto px-4">
+          {isGeneratingRecommendations && (
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-[#2E0854] border-4 border-black p-4 mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+            >
+              <div className="flex items-center gap-3 text-white">
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <p className="font-bold">Generating personalized study recommendations based on your performance...</p>
+              </div>
+            </motion.div>
+          )}
+
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -221,6 +322,41 @@ export default function ExamSession({ questions, examType, domain, onComplete })
               </div>
             </div>
 
+            {/* AI Recommendations */}
+            {recommendations && !isGeneratingRecommendations && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 mb-6 text-white"
+              >
+                <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                  <Brain className="w-6 h-6" />
+                  Personalized Study Recommendations
+                </h3>
+                <p className="text-white/90 text-sm mb-4">
+                  Based on your exam performance, here are AI-generated resources to help you improve:
+                </p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="bg-white/10 border-2 border-white/20 p-4">
+                    <h4 className="font-bold mb-2">📝 Targeted Flashcards</h4>
+                    <p className="text-sm text-white/80">Custom flashcards for your weak areas saved to Study Spark</p>
+                  </div>
+                  <div className="bg-white/10 border-2 border-white/20 p-4">
+                    <h4 className="font-bold mb-2">📚 Study Notes</h4>
+                    <p className="text-sm text-white/80">Focused notes on concepts you need to review</p>
+                  </div>
+                </div>
+                
+                <Link to={createPageUrl('AIAssistant')}>
+                  <Button className="w-full mt-4 bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
+                    View Recommendations in Study Spark
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </motion.div>
+            )}
+
             <div className="flex gap-4">
               <Button
                 onClick={() => setShowAnalysis(true)}
@@ -292,7 +428,7 @@ export default function ExamSession({ questions, examType, domain, onComplete })
               <h2 className="text-xl font-bold text-slate-800">{question.question}</h2>
             </div>
 
-            <div className="space-y-3 mb-8">
+            <div className="space-y-3 mb-6">
               {question.options.map((option, index) => {
                 const isSelected = answers[question.id] === index;
                 return (
@@ -317,6 +453,54 @@ export default function ExamSession({ questions, examType, domain, onComplete })
                 );
               })}
             </div>
+
+            {/* Show Explanation Button */}
+            {answers[question.id] !== undefined && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-8"
+              >
+                <Button
+                  onClick={() => setShowExplanation(!showExplanation)}
+                  variant="outline"
+                  className="w-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                >
+                  <Lightbulb className="w-4 h-4 mr-2" />
+                  {showExplanation ? 'Hide Explanation' : 'Show Explanation'}
+                </Button>
+                
+                <AnimatePresence>
+                  {showExplanation && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="mt-4 p-4 bg-sky-50 border-2 border-sky-300 overflow-hidden"
+                    >
+                      <div className="flex items-start gap-3">
+                        {answers[question.id] === question.correct ? (
+                          <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
+                        ) : (
+                          <XCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-1" />
+                        )}
+                        <div>
+                          <p className="font-bold mb-2">
+                            {answers[question.id] === question.correct ? 'Correct!' : 'Incorrect'}
+                          </p>
+                          {answers[question.id] !== question.correct && (
+                            <p className="text-sm mb-2">
+                              <span className="font-bold">Correct answer:</span> {question.options[question.correct]}
+                            </p>
+                          )}
+                          <p className="text-sm text-slate-700">{question.explanation}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            )}
 
             <div className="flex items-center justify-between">
               <Button

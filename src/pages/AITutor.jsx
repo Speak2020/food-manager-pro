@@ -9,7 +9,7 @@ import { base44 } from '@/api/base44Client';
 import { curriculumData } from '@/components/curriculum/curriculumData';
 import ReactMarkdown from 'react-markdown';
 
-const DAILY_QUERY_LIMIT = 50;
+const DAILY_QUERY_LIMIT = 25;
 
 export default function AITutor() {
   const [messages, setMessages] = useState([

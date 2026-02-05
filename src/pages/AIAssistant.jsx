@@ -16,7 +16,7 @@ import ReactMarkdown from 'react-markdown';
 import ChatInterface from '@/components/chat/ChatInterface';
 import SpacedRepetitionReview from '@/components/study/SpacedRepetitionReview';
 
-const DAILY_QUERY_LIMIT = 50;
+const DAILY_QUERY_LIMIT = 2;
 
 export default function AIAssistant() {
   const [activeMode, setActiveMode] = useState('chat');

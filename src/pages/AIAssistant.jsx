@@ -72,22 +72,108 @@ export default function AIAssistant() {
     queryFn: () => base44.entities.StudyProgress.list()
   });
 
-  const getWeakTopics = () => {
+  // Enhanced analysis of weak topics with sub-topic breakdown
+  const getDetailedWeakAreas = () => {
     const weekScores = {};
     quizScores.forEach(q => {
-      if (!weekScores[q.week_number] || weekScores[q.week_number] > q.score) {
-        weekScores[q.week_number] = q.score;
+      if (!weekScores[q.week_number]) {
+        weekScores[q.week_number] = [];
       }
+      weekScores[q.week_number].push({
+        score: q.score,
+        metadata: q.metadata || {}
+      });
     });
 
     const weakWeeks = Object.entries(weekScores)
-      .filter(([_, score]) => score < 75)
-      .map(([week]) => parseInt(week));
+      .filter(([_, scores]) => {
+        const avgScore = scores.reduce((sum, s) => sum + s.score, 0) / scores.length;
+        return avgScore < 75;
+      })
+      .map(([week, scores]) => {
+        const weekNum = parseInt(week);
+        const weekData = curriculumData.find(w => w.week === weekNum);
+        const avgScore = scores.reduce((sum, s) => sum + s.score, 0) / scores.length;
+        
+        // Identify specific subtopics based on lessons completed in that week
+        const weekLessons = weekData?.topics || [];
+        const completedLessons = studyProgress
+          .filter(p => weekLessons.some(l => l.id === p.lesson_id))
+          .map(p => {
+            const lesson = weekLessons.find(l => l.id === p.lesson_id);
+            return lesson ? lesson.title : null;
+          })
+          .filter(Boolean);
 
-    return weakWeeks.map(weekNum => {
-      const week = curriculumData.find(w => w.week === weekNum);
-      return week ? { week: weekNum, title: week.title } : null;
-    }).filter(Boolean);
+        return {
+          week: weekNum,
+          title: weekData?.title || `Week ${weekNum}`,
+          avgScore: Math.round(avgScore),
+          attempts: scores.length,
+          subtopics: weekLessons.map(l => l.title),
+          completedSubtopics: completedLessons,
+          strugglingOn: weekLessons.filter(
+            l => !completedLessons.includes(l.title)
+          ).map(l => l.title)
+        };
+      });
+
+    return weakWeeks;
+  };
+
+  const getWeakTopics = () => {
+    return getDetailedWeakAreas().map(area => ({
+      week: area.week,
+      title: area.title
+    }));
+  };
+
+  // Generate personalized study insights
+  const generateStudyInsights = () => {
+    const detailedAreas = getDetailedWeakAreas();
+    const completedLessons = studyProgress.filter(p => p.completed).length;
+    const totalLessons = curriculumData.reduce((sum, week) => sum + week.topics.length, 0);
+    const overallProgress = totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0;
+
+    let insights = [];
+
+    if (detailedAreas.length > 0) {
+      // Find the weakest area
+      const weakestArea = detailedAreas.reduce((prev, curr) => 
+        prev.avgScore < curr.avgScore ? prev : curr
+      );
+
+      insights.push({
+        type: 'priority',
+        message: `Focus on Week ${weakestArea.week}: ${weakestArea.title} (avg ${weakestArea.avgScore}%)`,
+        details: weakestArea.strugglingOn.length > 0 
+          ? `Specifically review: ${weakestArea.strugglingOn.slice(0, 2).join(', ')}`
+          : `Review all subtopics in this week`
+      });
+    }
+
+    // Check for incomplete lessons in weak areas
+    detailedAreas.forEach(area => {
+      if (area.strugglingOn.length > 0) {
+        insights.push({
+          type: 'action',
+          message: `Complete missing lessons in Week ${area.week}`,
+          details: area.strugglingOn.join(', ')
+        });
+      }
+    });
+
+    // Check exam readiness
+    const passedExams = practiceExams.filter(e => e.passed).length;
+    if (overallProgress > 70 && passedExams === 0) {
+      insights.push({
+        type: 'suggestion',
+        message: 'You\'re ready for practice exams!',
+        details: 'Test your knowledge with full-length practice tests'
+      });
+    }
+
+    return insights;
   };
 
   const generateStudyNotes = async () => {
@@ -164,9 +250,9 @@ Provide:
   const generatePersonalizedFlashcards = async () => {
     if (limitReached) return;
 
-    const weakTopics = getWeakTopics();
+    const detailedAreas = getDetailedWeakAreas();
     
-    if (weakTopics.length === 0) {
+    if (detailedAreas.length === 0) {
       setOutput('Great job! No weak areas detected. You\'re performing well across all topics!');
       return;
     }
@@ -177,26 +263,43 @@ Provide:
     try {
       await trackQuery();
 
-      const topicsText = weakTopics.map(t => `Week ${t.week}: ${t.title}`).join('\n');
+      // Build detailed context about weak areas with subtopics
+      const detailedContext = detailedAreas.map(area => {
+        let context = `Week ${area.week}: ${area.title} (Average Score: ${area.avgScore}%, ${area.attempts} attempt(s))`;
+        
+        if (area.strugglingOn.length > 0) {
+          context += `\n  Incomplete/Struggling Subtopics: ${area.strugglingOn.join(', ')}`;
+        } else if (area.completedSubtopics.length > 0) {
+          context += `\n  Needs Review: ${area.completedSubtopics.slice(0, 3).join(', ')}`;
+        }
+        
+        return context;
+      }).join('\n\n');
       
       const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022. Based on the user's weak performance in these topics, generate 10 targeted flashcards to help them improve.
+        prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022. Based on the user's detailed performance analysis, generate 10 highly targeted flashcards to address their specific weak areas.
 
 IMPORTANT: Only create flashcards based on ServSafe curriculum content. Do not include information from other sources.
 
-Weak Topics:
-${topicsText}
+Detailed Weak Areas Analysis:
+${detailedContext}
+
+Instructions:
+1. Prioritize the LOWEST scoring weeks and incomplete subtopics
+2. Focus flashcards on the specific subtopics where the user struggles
+3. Create questions that test understanding, not just memorization
+4. Include practical application scenarios when relevant
+5. Reference FDA Food Code sections where applicable
 
 For each flashcard, provide:
-- Front: A clear question or term
-- Back: A concise, accurate answer with key details
-- Reference FDA Food Code sections where applicable
+- Front: A clear, specific question or scenario related to their weak subtopics
+- Back: A concise, accurate answer with key details and context
 
 Format each as:
 **Q: [Question]**
 A: [Answer]
 
-Focus on the most critical exam-relevant information for these topics.`,
+Generate flashcards that directly address the user's specific knowledge gaps.`,
         add_context_from_internet: false
       });
       
@@ -456,6 +559,37 @@ Focus on the most critical exam-relevant information for these topics.`,
           </TabsContent>
 
           <TabsContent value="flashcards">
+            {/* Study Insights Section */}
+            {generateStudyInsights().length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-6"
+              >
+                <h3 className="font-bold text-white mb-4 flex items-center gap-2">
+                  <Brain className="w-5 h-5" />
+                  Personalized Study Insights
+                </h3>
+                <div className="space-y-3">
+                  {generateStudyInsights().map((insight, idx) => (
+                    <div 
+                      key={idx}
+                      className={`p-3 border-2 border-black ${
+                        insight.type === 'priority' ? 'bg-red-400' :
+                        insight.type === 'action' ? 'bg-amber-400' :
+                        'bg-sky-400'
+                      }`}
+                    >
+                      <p className="font-bold text-black text-sm">{insight.message}</p>
+                      {insight.details && (
+                        <p className="text-xs text-black/80 mt-1">{insight.details}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
             <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-6 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-40 h-40 opacity-10">
                 <img 
@@ -466,19 +600,42 @@ Focus on the most critical exam-relevant information for these topics.`,
               </div>
               <h2 className="font-bold text-lg mb-4 relative z-10">Personalized Flashcards</h2>
               <p className="text-slate-600 mb-6">
-                Based on your quiz scores and practice exams, I'll generate custom flashcards for topics where you need more practice.
+                Based on your detailed performance analysis, I'll generate custom flashcards targeting your specific weak subtopics.
               </p>
               
-              {getWeakTopics().length > 0 && (
-                <div className="mb-6 p-4 bg-amber-50 border-2 border-amber-300">
-                  <h3 className="font-bold mb-2">Areas for Improvement:</h3>
-                  <ul className="list-disc list-inside space-y-1">
-                    {getWeakTopics().map(topic => (
-                      <li key={topic.week} className="text-sm">
-                        Week {topic.week}: {topic.title}
-                      </li>
-                    ))}
-                  </ul>
+              {getDetailedWeakAreas().length > 0 && (
+                <div className="mb-6 space-y-4">
+                  <h3 className="font-bold text-sm">Detailed Weak Areas Analysis:</h3>
+                  {getDetailedWeakAreas().map(area => (
+                    <div key={area.week} className="p-4 bg-slate-50 border-2 border-slate-300">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-bold text-sm">Week {area.week}: {area.title}</h4>
+                        <span className={`text-xs font-bold px-2 py-1 ${
+                          area.avgScore < 60 ? 'bg-red-400' : 
+                          area.avgScore < 75 ? 'bg-amber-400' : 'bg-green-400'
+                        } border border-black`}>
+                          {area.avgScore}% avg
+                        </span>
+                      </div>
+                      {area.strugglingOn.length > 0 && (
+                        <div className="mt-2">
+                          <p className="text-xs text-red-700 font-semibold mb-1">Incomplete Lessons:</p>
+                          <ul className="list-disc list-inside text-xs text-slate-600 space-y-0.5">
+                            {area.strugglingOn.map((subtopic, idx) => (
+                              <li key={idx}>{subtopic}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {area.completedSubtopics.length > 0 && area.strugglingOn.length === 0 && (
+                        <div className="mt-2">
+                          <p className="text-xs text-amber-700 font-semibold mb-1">Needs Review:</p>
+                          <p className="text-xs text-slate-600">{area.completedSubtopics.join(', ')}</p>
+                        </div>
+                      )}
+                      <p className="text-xs text-slate-500 mt-2">{area.attempts} quiz attempt(s)</p>
+                    </div>
+                  ))}
                 </div>
               )}
 

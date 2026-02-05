@@ -9,6 +9,8 @@ import { base44 } from '@/api/base44Client';
 import { curriculumData } from '@/components/curriculum/curriculumData';
 import ReactMarkdown from 'react-markdown';
 
+const DAILY_QUERY_LIMIT = 50;
+
 export default function AITutor() {
   const [messages, setMessages] = useState([
     {
@@ -18,8 +20,29 @@ export default function AITutor() {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [dailyQueries, setDailyQueries] = useState(0);
+  const [limitReached, setLimitReached] = useState(false);
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
+
+  useEffect(() => {
+    checkDailyLimit();
+  }, []);
+
+  const checkDailyLimit = async () => {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const events = await base44.entities.AnalyticsEvent.list();
+      const todayQueries = events.filter(e => 
+        e.event_type === 'ai_query' && 
+        e.created_date.split('T')[0] === today
+      ).length;
+      setDailyQueries(todayQueries);
+      setLimitReached(todayQueries >= DAILY_QUERY_LIMIT);
+    } catch (e) {
+      console.error('Failed to check daily limit:', e);
+    }
+  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -38,7 +61,7 @@ export default function AITutor() {
   ];
 
   const handleSend = async () => {
-    if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading || limitReached) return;
 
     const userMessage = input.trim();
     setInput('');
@@ -46,6 +69,18 @@ export default function AITutor() {
     setIsLoading(true);
 
     try {
+      // Track query
+      await base44.entities.AnalyticsEvent.create({
+        event_type: 'ai_query',
+        metadata: { source: 'ai_tutor' }
+      });
+      
+      const newQueryCount = dailyQueries + 1;
+      setDailyQueries(newQueryCount);
+      if (newQueryCount >= DAILY_QUERY_LIMIT) {
+        setLimitReached(true);
+      }
+
       // Build context from curriculum
       const curriculumContext = curriculumData.map(week => 
         `Week ${week.week}: ${week.title}\n${week.topics.map(t => `- ${t.title}`).join('\n')}`
@@ -62,6 +97,8 @@ export default function AITutor() {
 - Reference specific FDA Food Code sections when relevant
 - Use analogies and mnemonics to aid learning
 - Be encouraging and patient
+- ONLY answer questions about food safety and ServSafe certification topics
+- If asked about topics outside food safety, politely redirect to food safety education
 
 Curriculum Overview:
 ${curriculumContext}
@@ -129,6 +166,35 @@ Provide a clear, educational response that helps the student understand this top
       {/* Messages Area */}
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-5xl mx-auto px-4 py-6">
+          {/* Limit Warning */}
+          {limitReached && (
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-6 bg-amber-50 border-4 border-amber-400 p-4"
+            >
+              <div className="flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-bold text-amber-900 mb-1">Daily Limit Reached</h3>
+                  <p className="text-sm text-amber-800">
+                    You've used all {DAILY_QUERY_LIMIT} AI queries for today. Your limit will reset tomorrow. 
+                    In the meantime, explore the study materials, practice exams, and flashcards!
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Query Counter */}
+          {!limitReached && dailyQueries > 0 && (
+            <div className="mb-4 text-center">
+              <p className="text-xs text-slate-500">
+                {DAILY_QUERY_LIMIT - dailyQueries} AI queries remaining today
+              </p>
+            </div>
+          )}
+
           <div className="space-y-4">
             {messages.map((message, index) => (
               <motion.div
@@ -240,8 +306,8 @@ Provide a clear, educational response that helps the student understand this top
             />
             <Button
               onClick={handleSend}
-              disabled={!input.trim() || isLoading}
-              className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold px-6"
+              disabled={!input.trim() || isLoading || limitReached}
+              className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold px-6 disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

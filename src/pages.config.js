@@ -59,6 +59,7 @@ import Flashcards from './pages/Flashcards';
 import Home from './pages/Home';
 import Intro from './pages/Intro';
 import Landing from './pages/Landing';
+import ModuleDetail from './pages/ModuleDetail';
 import PracticeExams from './pages/PracticeExams';
 import Pricing from './pages/Pricing';
 import Profile from './pages/Profile';
@@ -72,9 +73,8 @@ import StudyPath from './pages/StudyPath';
 import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
-import WeekDetail from './pages/WeekDetail';
 import TrainingModules from './pages/TrainingModules';
-import ModuleDetail from './pages/ModuleDetail';
+import WeekDetail from './pages/WeekDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -91,6 +91,7 @@ export const PAGES = {
     "Home": Home,
     "Intro": Intro,
     "Landing": Landing,
+    "ModuleDetail": ModuleDetail,
     "PracticeExams": PracticeExams,
     "Pricing": Pricing,
     "Profile": Profile,
@@ -104,9 +105,8 @@ export const PAGES = {
     "TCSTracker": TCSTracker,
     "TempChecker": TempChecker,
     "TrainingFacility": TrainingFacility,
-    "WeekDetail": WeekDetail,
     "TrainingModules": TrainingModules,
-    "ModuleDetail": ModuleDetail,
+    "WeekDetail": WeekDetail,
 }
 
 export const pagesConfig = {

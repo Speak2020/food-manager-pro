@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Sparkles, BookOpen, Brain, TrendingDown, MessageCircle,
-  Loader2, Copy, Check
+  Loader2, Copy, Check, AlertCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,12 +15,47 @@ import { curriculumData } from '@/components/curriculum/curriculumData';
 import ReactMarkdown from 'react-markdown';
 import ChatInterface from '@/components/chat/ChatInterface';
 
+const DAILY_QUERY_LIMIT = 50;
+
 export default function AIAssistant() {
   const [activeMode, setActiveMode] = useState('chat');
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [dailyQueries, setDailyQueries] = useState(0);
+  const [limitReached, setLimitReached] = useState(false);
+
+  useEffect(() => {
+    checkDailyLimit();
+  }, []);
+
+  const checkDailyLimit = async () => {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const events = await base44.entities.AnalyticsEvent.list();
+      const todayQueries = events.filter(e => 
+        e.event_type === 'ai_query' && 
+        e.created_date.split('T')[0] === today
+      ).length;
+      setDailyQueries(todayQueries);
+      setLimitReached(todayQueries >= DAILY_QUERY_LIMIT);
+    } catch (e) {
+      console.error('Failed to check daily limit:', e);
+    }
+  };
+
+  const trackQuery = async () => {
+    await base44.entities.AnalyticsEvent.create({
+      event_type: 'ai_query',
+      metadata: { source: 'ai_assistant' }
+    });
+    const newCount = dailyQueries + 1;
+    setDailyQueries(newCount);
+    if (newCount >= DAILY_QUERY_LIMIT) {
+      setLimitReached(true);
+    }
+  };
 
   const { data: quizScores = [] } = useQuery({
     queryKey: ['quizScores'],
@@ -56,16 +91,20 @@ export default function AIAssistant() {
   };
 
   const generateStudyNotes = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() || limitReached) return;
     
     setIsGenerating(true);
     setOutput('');
     
     try {
+      await trackQuery();
+
       const result = await base44.integrations.Core.InvokeLLM({
         prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022. Create comprehensive, well-organized study notes from this lesson content. Format with clear headings, bullet points, and key takeaways.
 
 You have access to the complete FDA Food Code 2022 (92 pages) which is the official source material for ServSafe certification. Reference specific sections when relevant.
+
+IMPORTANT: Only use information from the provided lesson content and FDA Food Code. Do not include information from other sources.
 
 Lesson Content:
 ${input}
@@ -89,14 +128,18 @@ Create study notes that:
   };
 
   const summarizeConcept = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() || limitReached) return;
     
     setIsGenerating(true);
     setOutput('');
     
     try {
+      await trackQuery();
+
       const result = await base44.integrations.Core.InvokeLLM({
         prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022 (92 pages). Summarize this food safety concept in a clear, concise way that's easy to remember for the exam.
+
+IMPORTANT: Only provide information based on ServSafe curriculum and FDA Food Code. Do not include information from other sources.
 
 Concept:
 ${input}
@@ -119,6 +162,8 @@ Provide:
   };
 
   const generatePersonalizedFlashcards = async () => {
+    if (limitReached) return;
+
     const weakTopics = getWeakTopics();
     
     if (weakTopics.length === 0) {
@@ -130,10 +175,14 @@ Provide:
     setOutput('');
     
     try {
+      await trackQuery();
+
       const topicsText = weakTopics.map(t => `Week ${t.week}: ${t.title}`).join('\n');
       
       const result = await base44.integrations.Core.InvokeLLM({
         prompt: `You are a ServSafe Manager Certification study assistant with access to the official FDA Food Code 2022. Based on the user's weak performance in these topics, generate 10 targeted flashcards to help them improve.
+
+IMPORTANT: Only create flashcards based on ServSafe curriculum content. Do not include information from other sources.
 
 Weak Topics:
 ${topicsText}
@@ -190,6 +239,37 @@ Focus on the most critical exam-relevant information for these topics.`,
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8">
+        {/* Limit Warning */}
+        {limitReached && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 bg-amber-50 border-4 border-amber-400 p-6"
+          >
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-bold text-amber-900 mb-2 text-lg">Daily Limit Reached</h3>
+                <p className="text-sm text-amber-800 mb-2">
+                  You've used all {DAILY_QUERY_LIMIT} AI queries for today. Your limit will reset tomorrow at midnight.
+                </p>
+                <p className="text-sm text-amber-800">
+                  In the meantime, continue studying with practice exams, flashcards, and resources!
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Query Counter */}
+        {!limitReached && dailyQueries > 0 && (
+          <div className="mb-4 text-center">
+            <p className="text-sm text-slate-600">
+              {DAILY_QUERY_LIMIT - dailyQueries} AI queries remaining today
+            </p>
+          </div>
+        )}
+
         {/* Hero Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -264,7 +344,7 @@ Focus on the most critical exam-relevant information for these topics.`,
                 />
                 <Button
                   onClick={generateStudyNotes}
-                  disabled={isGenerating || !input.trim()}
+                  disabled={isGenerating || !input.trim() || limitReached}
                   className="w-full bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
                 >
                   {isGenerating ? (
@@ -329,7 +409,7 @@ Focus on the most critical exam-relevant information for these topics.`,
                 />
                 <Button
                   onClick={summarizeConcept}
-                  disabled={isGenerating || !input.trim()}
+                  disabled={isGenerating || !input.trim() || limitReached}
                   className="w-full bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
                 >
                   {isGenerating ? (
@@ -404,7 +484,7 @@ Focus on the most critical exam-relevant information for these topics.`,
 
               <Button
                 onClick={generatePersonalizedFlashcards}
-                disabled={isGenerating}
+                disabled={isGenerating || limitReached}
                 className="w-full bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold disabled:opacity-50"
               >
                 {isGenerating ? (

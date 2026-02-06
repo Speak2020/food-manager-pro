@@ -74,6 +74,7 @@ import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import TrainingModules from './pages/TrainingModules';
 import WeekDetail from './pages/WeekDetail';
+import TestSwitcher from './pages/TestSwitcher';
 import __Layout from './Layout.jsx';
 
 
@@ -105,6 +106,7 @@ export const PAGES = {
     "TrainingFacility": TrainingFacility,
     "TrainingModules": TrainingModules,
     "WeekDetail": WeekDetail,
+    "TestSwitcher": TestSwitcher,
 }
 
 export const pagesConfig = {

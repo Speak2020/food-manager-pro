@@ -361,7 +361,7 @@ export default function Pricing() {
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">No AI tutor - you're on your own</span>
+                    <span className="text-slate-600">No structured support</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
@@ -406,7 +406,7 @@ export default function Pricing() {
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">No AI tutor available</span>
+                    <span className="text-slate-600">Limited interactivity</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
@@ -434,7 +434,7 @@ export default function Pricing() {
                     <Trophy className="w-6 h-6 text-black" />
                   </div>
                   <h3 className="text-xl font-bold">Food Manager Pro</h3>
-                  <p className="text-sm text-purple-200">Starting at $9.99/mo</p>
+                  <p className="text-sm text-purple-200">One-time $27</p>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex items-start gap-2">
@@ -450,16 +450,16 @@ export default function Pricing() {
                     <span>5-week proven curriculum</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="font-bold">24/7 AI Tutor access</span>
-                  </div>
-                  <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
                     <span>Full 40-question practice exams</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
-                    <span>Instant answers, anytime</span>
+                    <span>Interactive flashcards & quizzes</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Gamified learning experience</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
@@ -476,7 +476,7 @@ export default function Pricing() {
             {/* Bottom Banner */}
             <div className="bg-amber-400 border-t-4 border-black p-4 text-center">
               <p className="font-bold text-black">
-                💡 Bottom Line: Save 8+ weeks and pass 3x faster with our AI-powered platform for less than a single shift's pay
+                💡 Bottom Line: Save 8+ weeks and pass 3x faster with our structured training for less than a single shift's pay
               </p>
             </div>
           </div>
@@ -507,57 +507,6 @@ export default function Pricing() {
         </motion.div>
 
         {/* App Screenshots */}
-        {/* AI Tutor Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45 }}
-          className="mb-16"
-        >
-          <div className="bg-gradient-to-br from-purple-100 to-pink-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <div className="bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <span className="text-white font-bold text-sm">🚀 INDUSTRY FIRST</span>
-              </div>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-800 text-center mb-4">
-              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">AI-Powered Learning</span> - Revolutionary Experience
-            </h2>
-            <p className="text-center text-slate-700 mb-8 max-w-3xl mx-auto text-xl font-semibold">
-              We're the <strong className="text-purple-600">first and only</strong> ServSafe training platform with a real-time AI tutor. Get instant, detailed answers to any food safety question - like having a personal instructor available 24/7.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-white border-2 border-black p-4 text-center">
-                <div className="text-3xl mb-2">⚡</div>
-                <p className="font-bold text-slate-800 mb-1">Instant Answers</p>
-                <p className="text-xs text-slate-600">No waiting for replies</p>
-              </div>
-              <div className="bg-white border-2 border-black p-4 text-center">
-                <div className="text-3xl mb-2">🎯</div>
-                <p className="font-bold text-slate-800 mb-1">Tailored Examples</p>
-                <p className="text-xs text-slate-600">Real restaurant scenarios</p>
-              </div>
-              <div className="bg-white border-2 border-black p-4 text-center">
-                <div className="text-3xl mb-2">🧠</div>
-                <p className="font-bold text-slate-800 mb-1">Deep Understanding</p>
-                <p className="text-xs text-slate-600">Not just memorization</p>
-              </div>
-            </div>
-
-            <div className="bg-white border-4 border-black p-6">
-              <p className="text-sm text-slate-700 mb-4">
-                <strong className="text-[#2E0854]">Example:</strong> "Explain cross-contamination with kitchen examples"
-              </p>
-              <div className="bg-slate-50 border-2 border-slate-300 p-4 text-sm text-slate-700 italic">
-                "Cross-contamination happens when harmful bacteria transfer from one surface to another. Here's a real scenario: You cut raw chicken on a cutting board, then use the same board for lettuce without washing it. The Salmonella from the chicken now contaminates the lettuce...
-
-                <strong className="not-italic block mt-2">Prevention:</strong> Use separate color-coded boards, clean and sanitize between tasks, and remember: ready-to-eat foods should never touch raw proteins!"
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -673,7 +622,7 @@ export default function Pricing() {
                 ))}
               </div>
               <p className="text-purple-100 mb-4 italic">
-                "I failed twice with other materials. This app got me certified in 4 weeks. The AI assistant and interactive tools made all the difference!"
+                "I failed twice with other materials. This app got me certified in 4 weeks. The structured curriculum and interactive tools made all the difference!"
               </p>
               <p className="font-bold">— Marcus Johnson</p>
               <p className="text-sm text-purple-200">Kitchen Manager, Chicago</p>
@@ -725,7 +674,7 @@ export default function Pricing() {
               },
               {
                 question: "What's included in the training?",
-                answer: "Our comprehensive 5-week curriculum covers time and temperature control, preventing foodborne illness, cross-contamination, the Big 6 pathogens, managerial responsibilities, regulatory compliance, and much more. You'll get interactive flashcards, practice exams, AI assistance, and real-world tools."
+                answer: "Our comprehensive 5-week curriculum covers time and temperature control, preventing foodborne illness, cross-contamination, the Big 6 pathogens, managerial responsibilities, regulatory compliance, and much more. You'll get interactive flashcards, practice exams, and real-world tools."
               },
               {
                 question: "Can I cancel my subscription anytime?",
@@ -755,27 +704,7 @@ export default function Pricing() {
           </div>
         </motion.div>
 
-        {/* Value Proposition Banner - Bottom */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.75 }}
-          className="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
-        >
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex-1">
-              <h3 className="text-2xl font-bold text-black mb-2">🚀 Why AI-Powered Learning is Worth the Extra $20</h3>
-              <p className="text-black/80 text-lg">
-                Our <strong className="text-purple-900">AI Tutor</strong> answers 25 questions daily - that's like having a personal instructor available 24/7. Students with <strong className="text-purple-900">AI-powered learning</strong> pass <strong>2x faster</strong> and score <strong>15% higher</strong> on average.
-              </p>
-            </div>
-            <div className="bg-white border-2 border-black px-6 py-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-              <p className="text-sm text-slate-600">AI Tutor Value</p>
-              <p className="text-3xl font-bold text-[#2E0854]">$20</p>
-              <p className="text-xs text-slate-500">vs. $300+ private tutor</p>
-            </div>
-          </div>
-        </motion.div>
+
       </main>
 
       {/* Footer */}

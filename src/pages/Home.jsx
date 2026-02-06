@@ -322,12 +322,7 @@ export default function Home() {
                         Study Tools
                       </Link>
                     </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('CrisisCoach')} className="flex items-center gap-2 cursor-pointer text-red-600 font-bold">
-                    <AlertTriangle className="w-4 h-4" />
-                    🚨 Crisis Coach AI
-                  </Link>
-                </DropdownMenuItem>
+
                 <DropdownMenuItem asChild>
                   <Link to={createPageUrl('CrisisMode')} className="flex items-center gap-2 cursor-pointer">
                     <AlertTriangle className="w-4 h-4" />

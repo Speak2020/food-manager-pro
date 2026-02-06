@@ -184,26 +184,38 @@ export default function Achievements() {
               const Icon = iconMap[badge.icon] || Trophy; // Fallback icon
               const isEarned = earnedBadgeIds.has(badge.id) || badge.condition(stats);
               
-              // Map badge IDs to realistic badge images
+              // Map badge IDs to diverse realistic badge images
               const badgeImages = {
-                'first_steps': 'https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=400&q=80', // First Steps badge
-                'getting_started': 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80', // Getting Started
-                'halfway_there': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80', // Halfway
-                'graduation_day': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80', // Graduation
-                'perfect_attendance': 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80', // Perfect Attendance
-                'week_warrior': 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=80', // Week Warrior
-                'quiz_master': 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=400&q=80', // Quiz Master
-                'perfect_score': 'https://images.unsplash.com/photo-1569163139394-de4798aa62b6?w=400&q=80', // Perfect Score
-                'exam_ready': 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80', // Exam Ready
-                'flashcard_fan': 'https://images.unsplash.com/photo-1530099486328-e021101a494a?w=400&q=80', // Flashcard Fan
-                'memory_master': 'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?w=400&q=80', // Memory Master
-                'streak_starter': 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80', // Streak Starter
-                'on_fire': 'https://images.unsplash.com/photo-1525824617522-711311ef4db5?w=400&q=80', // On Fire
-                'unstoppable': 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80', // Unstoppable
-                'offline_warrior': 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=400&q=80', // Offline Warrior
-                'points_collector': 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=400&q=80', // Points Collector
-                'champion': 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&q=80' // Champion
+                'first_steps': 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=80', // Kitchen chef
+                'getting_started': 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80', // Chef preparing food
+                'halfway_there': 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=400&q=80', // Mountain halfway
+                'graduation_day': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80', // Graduation cap
+                'perfect_attendance': 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80', // Calendar check
+                'week_warrior': 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=80', // Team success
+                'quiz_master': 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=400&q=80', // Test paper
+                'perfect_score': 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=400&q=80', // Trophy gold
+                'exam_ready': 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80', // Study desk
+                'flashcard_fan': 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80', // Lightbulb idea
+                'memory_master': 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&q=80', // Brain/puzzle
+                'streak_starter': 'https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?w=400&q=80', // Fire starter
+                'on_fire': 'https://images.unsplash.com/photo-1534398079543-7ae6d016b86a?w=400&q=80', // Flames
+                'unstoppable': 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80', // Runner unstoppable
+                'offline_warrior': 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=400&q=80', // Laptop offline
+                'points_collector': 'https://images.unsplash.com/photo-1604594849809-dfedbc827105?w=400&q=80', // Coins/points
+                'champion': 'https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=400&q=80' // Gold medal
               };
+              
+              // Define varied background colors (core app colors)
+              const badgeColors = [
+                'bg-amber-400', 'bg-[#2E0854] text-white', 'bg-sky-400', 
+                'bg-green-400', 'bg-purple-400', 'bg-pink-400',
+                'bg-teal-400', 'bg-orange-400', 'bg-indigo-400',
+                'bg-rose-400', 'bg-cyan-400', 'bg-lime-400',
+                'bg-fuchsia-400', 'bg-emerald-400', 'bg-violet-400',
+                'bg-yellow-400', 'bg-red-400'
+              ];
+              
+              const bgColor = isEarned ? badgeColors[index % badgeColors.length] : 'bg-gray-200';
               
               return (
                 <motion.div
@@ -211,10 +223,10 @@ export default function Achievements() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.05 }}
-                  className={`p-4 border-4 border-black text-center relative overflow-hidden ${
+                  className={`p-4 border-4 border-black text-center relative overflow-hidden ${bgColor} ${
                     isEarned 
-                      ? 'bg-amber-400 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' 
-                      : 'bg-gray-200 opacity-60'
+                      ? 'shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' 
+                      : 'opacity-60'
                   }`}
                 >
                   <div className="w-16 h-16 mx-auto mb-3 border-2 border-black overflow-hidden relative">

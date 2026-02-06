@@ -2,18 +2,40 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { 
-  ArrowLeft, Target, TrendingUp, BookOpen, Brain, 
-  AlertCircle, CheckCircle, Zap, ArrowRight, Sparkles
+import {
+  Target, TrendingUp, Zap, BookOpen, Brain, AlertCircle,
+  CheckCircle, ArrowRight, Clock, Award, Lightbulb, ChevronRight,
+  BarChart3, ArrowLeft
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
+import { curriculumData } from '@/components/curriculum/curriculumData';
 
 export default function StudyPath() {
-  const [analysisComplete, setAnalysisComplete] = useState(false);
-  const [studyPlan, setStudyPlan] = useState(null);
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [analysis, setAnalysis] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const userData = await base44.auth.me();
+        setUser(userData);
+      } catch (e) {
+        navigate(createPageUrl('Landing'));
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchUser();
+  }, [navigate]);
+
+  const { data: studyProgress = [] } = useQuery({
+    queryKey: ['studyProgress'],
+    queryFn: () => base44.entities.StudyProgress.list()
+  });
 
   const { data: quizScores = [] } = useQuery({
     queryKey: ['quizScores'],
@@ -25,387 +47,491 @@ export default function StudyPath() {
     queryFn: () => base44.entities.PracticeExam.list()
   });
 
-  const { data: studyProgress = [] } = useQuery({
-    queryKey: ['studyProgress'],
-    queryFn: () => base44.entities.StudyProgress.list()
-  });
+  useEffect(() => {
+    if (studyProgress.length === 0 && quizScores.length === 0 && practiceExams.length === 0) {
+      return;
+    }
 
-  const { data: flashcardProgress = [] } = useQuery({
-    queryKey: ['flashcardProgress'],
-    queryFn: () => base44.entities.FlashcardProgress.list()
-  });
+    // Analyze user performance
+    const analyzePerformance = () => {
+      const completedLessons = studyProgress.filter(p => p.completed).length;
+      const totalLessons = curriculumData.reduce((sum, w) => sum + w.topics.length, 0);
+      const overallProgress = (completedLessons / totalLessons) * 100;
 
-  const analyzePerformance = () => {
-    // Analyze quiz performance by week
-    const weekPerformance = {};
-    quizScores.forEach(quiz => {
-      if (!weekPerformance[quiz.week_number]) {
-        weekPerformance[quiz.week_number] = { scores: [], avgScore: 0 };
-      }
-      weekPerformance[quiz.week_number].scores.push(quiz.score);
-    });
-
-    Object.keys(weekPerformance).forEach(week => {
-      const scores = weekPerformance[week].scores;
-      weekPerformance[week].avgScore = scores.reduce((a, b) => a + b, 0) / scores.length;
-      weekPerformance[week].status = weekPerformance[week].avgScore >= 75 ? 'strong' : 'weak';
-    });
-
-    // Analyze exam performance by domain
-    const domainPerformance = {};
-    practiceExams.forEach(exam => {
-      if (exam.domain) {
-        if (!domainPerformance[exam.domain]) {
-          domainPerformance[exam.domain] = { scores: [], avgScore: 0 };
+      // Calculate average quiz score by week
+      const weekScores = {};
+      quizScores.forEach(q => {
+        if (!weekScores[q.week_number]) {
+          weekScores[q.week_number] = [];
         }
-        domainPerformance[exam.domain].scores.push(exam.score);
-      }
-    });
+        weekScores[q.week_number].push(q.score);
+      });
 
-    Object.keys(domainPerformance).forEach(domain => {
-      const scores = domainPerformance[domain].scores;
-      domainPerformance[domain].avgScore = scores.reduce((a, b) => a + b, 0) / scores.length;
-      domainPerformance[domain].status = domainPerformance[domain].avgScore >= 75 ? 'strong' : 'weak';
-    });
-
-    // Identify weak flashcard categories
-    const categoryMastery = {};
-    Object.keys(flashcards).forEach(category => {
-      const categoryCards = flashcards[category];
-      const masteredCount = flashcardProgress.filter(
-        p => categoryCards.some(c => c.id === p.card_id) && p.mastered
-      ).length;
-      categoryMastery[category] = {
-        total: categoryCards.length,
-        mastered: masteredCount,
-        percentage: (masteredCount / categoryCards.length) * 100
-      };
-    });
-
-    // Identify incomplete lessons
-    const incompleteLessons = [];
-    curriculumData.forEach(week => {
-      week.topics.forEach(topic => {
-        const completed = studyProgress.find(
-          p => p.lesson_id === topic.id && p.completed
-        );
-        if (!completed) {
-          incompleteLessons.push({
-            weekNumber: week.week,
-            weekTitle: week.title,
-            lessonId: topic.id,
-            lessonTitle: topic.title
-          });
+      const weakWeeks = [];
+      const strongWeeks = [];
+      Object.entries(weekScores).forEach(([week, scores]) => {
+        const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+        if (avg < 75) {
+          weakWeeks.push({ week: parseInt(week), avg });
+        } else if (avg >= 90) {
+          strongWeeks.push({ week: parseInt(week), avg });
         }
       });
-    });
 
-    // Generate recommendations
-    const recommendations = {
-      priority: [],
-      suggested: [],
-      review: []
+      // Analyze practice exam performance
+      const examAnalysis = {
+        totalAttempts: practiceExams.length,
+        averageScore: practiceExams.length > 0
+          ? practiceExams.reduce((sum, e) => sum + e.score, 0) / practiceExams.length
+          : 0,
+        passRate: practiceExams.length > 0
+          ? (practiceExams.filter(e => e.passed).length / practiceExams.length) * 100
+          : 0,
+        bestScore: practiceExams.length > 0 ? Math.max(...practiceExams.map(e => e.score)) : 0
+      };
+
+      // Determine study pace
+      let studyPace = 'moderate';
+      const daysActive = studyProgress.length > 0
+        ? Math.ceil((new Date() - new Date(studyProgress[0].created_date)) / (1000 * 60 * 60 * 24))
+        : 1;
+      const lessonsPerDay = completedLessons / daysActive;
+
+      if (lessonsPerDay >= 2 && examAnalysis.averageScore >= 85) {
+        studyPace = 'advanced';
+      } else if (lessonsPerDay >= 1.5 || examAnalysis.averageScore >= 80) {
+        studyPace = 'fast';
+      } else if (lessonsPerDay < 0.5 || examAnalysis.averageScore < 70) {
+        studyPace = 'slow';
+      }
+
+      // Find next recommended lesson
+      const completedLessonIds = studyProgress.filter(p => p.completed).map(p => p.lesson_id);
+      let nextLesson = null;
+      let recommendedWeek = 1;
+
+      // Prioritize weak weeks
+      if (weakWeeks.length > 0) {
+        const weakestWeek = weakWeeks.sort((a, b) => a.avg - b.avg)[0];
+        recommendedWeek = weakestWeek.week;
+        const weekData = curriculumData.find(w => w.week === weakestWeek.week);
+        if (weekData) {
+          nextLesson = weekData.topics.find(t => !completedLessonIds.includes(t.id)) || weekData.topics[0];
+        }
+      }
+
+      // If no weak weeks, find first incomplete lesson
+      if (!nextLesson) {
+        for (const week of curriculumData) {
+          const incompleteLessons = week.topics.filter(t => !completedLessonIds.includes(t.id));
+          if (incompleteLessons.length > 0) {
+            recommendedWeek = week.week;
+            nextLesson = incompleteLessons[0];
+            break;
+          }
+        }
+      }
+
+      // Identify weak areas from exam
+      const weakAreas = [];
+      const strengths = [];
+      
+      if (weakWeeks.length > 0) {
+        weakWeeks.forEach(w => {
+          const weekData = curriculumData.find(week => week.week === w.week);
+          if (weekData) weakAreas.push(weekData.title);
+        });
+      }
+
+      if (strongWeeks.length > 0) {
+        strongWeeks.forEach(w => {
+          const weekData = curriculumData.find(week => week.week === w.week);
+          if (weekData) strengths.push(weekData.title);
+        });
+      }
+
+      // Calculate estimated days to ready
+      const remainingLessons = totalLessons - completedLessons;
+      const estimatedDays = Math.ceil(remainingLessons / Math.max(lessonsPerDay, 0.5));
+
+      // Determine next milestone
+      let nextMilestone = 'Complete Week 1';
+      if (overallProgress === 0) {
+        nextMilestone = 'Start your first lesson';
+      } else if (overallProgress < 20) {
+        nextMilestone = 'Complete Week 1';
+      } else if (overallProgress < 40) {
+        nextMilestone = 'Master Week 2 Hygiene Standards';
+      } else if (overallProgress < 60) {
+        nextMilestone = 'Complete Week 3 Flow of Food';
+      } else if (overallProgress < 80) {
+        nextMilestone = 'Finish Week 4 Cooking Temps';
+      } else if (overallProgress < 100) {
+        nextMilestone = 'Complete Week 5 Operations';
+      } else if (examAnalysis.bestScore < 75) {
+        nextMilestone = 'Pass a practice exam (75%+)';
+      } else {
+        nextMilestone = 'You\'re exam-ready! 🎉';
+      }
+
+      return {
+        overallProgress,
+        studyPace,
+        recommendedWeek,
+        nextLesson,
+        weakAreas,
+        strengths,
+        examAnalysis,
+        estimatedDays,
+        nextMilestone,
+        completedLessons,
+        totalLessons
+      };
     };
 
-    // Priority: Weak weeks with incomplete lessons
-    Object.entries(weekPerformance)
-      .filter(([_, data]) => data.status === 'weak')
-      .forEach(([week, data]) => {
-        const weekNum = parseInt(week);
-        const weekData = curriculumData.find(w => w.week === weekNum);
-        const weekLessons = incompleteLessons.filter(l => l.weekNumber === weekNum);
-        
-        if (weekLessons.length > 0) {
-          recommendations.priority.push({
-            type: 'lessons',
-            title: `Revisit Week ${weekNum}: ${weekData?.title}`,
-            reason: `Average score: ${Math.round(data.avgScore)}% - Below passing threshold`,
-            actions: weekLessons.map(l => ({
-              label: l.lessonTitle,
-              link: createPageUrl(`WeekDetail?week=${weekNum}`)
-            }))
-          });
-        }
-      });
+    setAnalysis(analyzePerformance());
+  }, [studyProgress, quizScores, practiceExams]);
 
-    // Suggested: Weak flashcard categories
-    Object.entries(categoryMastery)
-      .filter(([_, data]) => data.percentage < 50)
-      .forEach(([category, data]) => {
-        recommendations.suggested.push({
-          type: 'flashcards',
-          title: `Practice ${category.charAt(0).toUpperCase() + category.slice(1)} Flashcards`,
-          reason: `Only ${data.mastered}/${data.total} mastered (${Math.round(data.percentage)}%)`,
-          actions: [{
-            label: 'Study Flashcards',
-            link: createPageUrl('Flashcards')
-          }]
-        });
-      });
-
-    // Review: Strong areas that need maintenance
-    Object.entries(weekPerformance)
-      .filter(([_, data]) => data.status === 'strong')
-      .slice(0, 2)
-      .forEach(([week, data]) => {
-        const weekNum = parseInt(week);
-        const weekData = curriculumData.find(w => w.week === weekNum);
-        
-        recommendations.review.push({
-          type: 'review',
-          title: `Maintain Week ${weekNum} Knowledge`,
-          reason: `Current score: ${Math.round(data.avgScore)}% - Keep it fresh`,
-          actions: [{
-            label: 'Review Materials',
-            link: createPageUrl(`WeekDetail?week=${weekNum}`)
-          }]
-        });
-      });
-
-    // Add practice exams if user has weak areas
-    if (recommendations.priority.length > 0 || recommendations.suggested.length > 0) {
-      recommendations.suggested.push({
-        type: 'practice',
-        title: 'Take Targeted Practice Exams',
-        reason: 'Test your knowledge in weak areas',
-        actions: [{
-          label: 'Practice Exams',
-          link: createPageUrl('PracticeExams')
-        }]
-      });
+  const paceConfig = {
+    slow: {
+      label: 'Building Foundation',
+      color: 'bg-sky-400',
+      icon: Clock,
+      advice: 'Take your time to master each concept. Quality over speed!'
+    },
+    moderate: {
+      label: 'Steady Progress',
+      color: 'bg-teal-400',
+      icon: TrendingUp,
+      advice: 'You\'re on track! Keep up the consistent study routine.'
+    },
+    fast: {
+      label: 'Rapid Learner',
+      color: 'bg-amber-400',
+      icon: Zap,
+      advice: 'Great pace! Consider tackling practice exams soon.'
+    },
+    advanced: {
+      label: 'Accelerated Path',
+      color: 'bg-green-500',
+      icon: Award,
+      advice: 'Exceptional progress! Focus on practice exams and weak areas.'
     }
-
-    // Calculate overall readiness score
-    const allScores = [...quizScores.map(q => q.score), ...practiceExams.map(e => e.score)];
-    const readinessScore = allScores.length > 0 
-      ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length)
-      : 0;
-
-    setStudyPlan({
-      weekPerformance,
-      domainPerformance,
-      categoryMastery,
-      recommendations,
-      readinessScore,
-      totalTests: allScores.length
-    });
-
-    setAnalysisComplete(true);
   };
 
-  useEffect(() => {
-    if (quizScores.length > 0 || practiceExams.length > 0 || studyProgress.length > 0) {
-      analyzePerformance();
-    }
-  }, [quizScores, practiceExams, studyProgress, flashcardProgress]);
-
-  const getReadinessStatus = (score) => {
-    if (score >= 85) return { label: 'Exam Ready', color: 'text-green-600', bg: 'bg-green-100' };
-    if (score >= 75) return { label: 'Almost There', color: 'text-amber-600', bg: 'bg-amber-100' };
-    return { label: 'Keep Studying', color: 'text-red-600', bg: 'bg-red-100' };
-  };
-
-  if (!analysisComplete || !studyPlan) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-sky-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-black border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-slate-600">Analyzing your performance...</p>
-        </div>
+        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
-  const readinessStatus = getReadinessStatus(studyPlan.readinessScore);
+  if (!analysis) {
+    return (
+      <div className="min-h-screen bg-sky-100">
+        <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <Target className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h1 className="font-bold text-slate-800">Your Study Path</h1>
+                <p className="text-xs text-slate-500">Personalized learning recommendations</p>
+              </div>
+            </div>
+            <Button
+              onClick={() => navigate(createPageUrl('Home'))}
+              variant="outline"
+              className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+              size="sm"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
+          </div>
+        </header>
+
+        <main className="max-w-4xl mx-auto px-4 py-12">
+          <div className="bg-white border-4 border-black p-12 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <Target className="w-16 h-16 text-slate-400 mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-slate-800 mb-4">Start Your Journey</h2>
+            <p className="text-slate-600 mb-6">
+              Complete some lessons and quizzes to generate your personalized study path!
+            </p>
+            <Link to={createPageUrl('WeekDetail?week=1')}>
+              <Button className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <BookOpen className="w-4 h-4 mr-2" />
+                Start Week 1
+              </Button>
+            </Link>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  const paceInfo = paceConfig[analysis.studyPace];
+  const PaceIcon = paceInfo.icon;
 
   return (
     <div className="min-h-screen bg-sky-100">
-      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <Link 
-            to={createPageUrl('Home')}
-            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Dashboard
-          </Link>
-          
+      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <Target className="w-6 h-6 text-white" />
+            <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <Target className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">Your Personalized Study Path</h1>
-              <p className="text-sm text-slate-500">AI-powered recommendations based on your performance</p>
+              <h1 className="font-bold text-slate-800">Your Study Path</h1>
+              <p className="text-xs text-slate-500">Personalized learning recommendations</p>
             </div>
           </div>
+          <Button
+            onClick={() => navigate(createPageUrl('Home'))}
+            variant="outline"
+            className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+            size="sm"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back
+          </Button>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-8">
-        {/* Readiness Score */}
+      <main className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        {/* Study Pace Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+          className={`${paceInfo.color} border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
         >
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold mb-2">Exam Readiness Score</h2>
-              <p className="text-slate-600">Based on {studyPlan.totalTests} completed assessments</p>
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 bg-white border-2 border-black flex items-center justify-center">
+              <PaceIcon className="w-8 h-8 text-black" />
             </div>
-            <div className="text-center">
-              <div className={`text-6xl font-bold ${readinessStatus.color} mb-2`}>
-                {studyPlan.readinessScore}%
-              </div>
-              <div className={`px-4 py-2 ${readinessStatus.bg} border-2 border-black font-bold`}>
-                {readinessStatus.label}
-              </div>
+            <div className="flex-1">
+              <h2 className="text-2xl font-bold text-black mb-1">{paceInfo.label}</h2>
+              <p className="text-black/80">{paceInfo.advice}</p>
+            </div>
+            <div className="text-right">
+              <div className="text-3xl font-bold text-black">{Math.round(analysis.overallProgress)}%</div>
+              <p className="text-xs text-black/80">Complete</p>
             </div>
           </div>
         </motion.div>
 
-        {/* Priority Actions */}
-        {studyPlan.recommendations.priority.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="mb-8"
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <AlertCircle className="w-6 h-6 text-red-600" />
-              <h2 className="text-2xl font-bold text-slate-800">Priority Actions</h2>
-            </div>
-            <div className="space-y-4">
-              {studyPlan.recommendations.priority.map((rec, idx) => (
-                <div key={idx} className="bg-white border-4 border-red-500 p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-bold mb-2">{rec.title}</h3>
-                      <p className="text-slate-600">{rec.reason}</p>
-                    </div>
-                    <div className="w-10 h-10 bg-red-500 border-2 border-black flex items-center justify-center">
-                      <Zap className="w-5 h-5 text-white" />
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {rec.actions.map((action, i) => (
-                      <Link key={i} to={action.link}>
-                        <Button className="bg-red-500 hover:bg-red-600 text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold">
-                          {action.label}
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </Button>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        )}
+        {/* Next Steps */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* Recommended Lesson */}
+          {analysis.nextLesson && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="bg-gradient-to-br from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <Target className="w-6 h-6 text-amber-400" />
+                <h3 className="text-xl font-bold">Next Recommended</h3>
+              </div>
+              <div className="bg-white/10 border-2 border-white/20 p-4 mb-4">
+                <p className="text-sm text-purple-200 mb-1">Week {analysis.recommendedWeek}</p>
+                <h4 className="text-lg font-bold mb-2">{analysis.nextLesson.title}</h4>
+                <p className="text-sm text-purple-100">{analysis.nextLesson.description}</p>
+              </div>
+              <Link to={createPageUrl(`WeekDetail?week=${analysis.recommendedWeek}`)}>
+                <Button className="w-full bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                  Start Lesson
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </motion.div>
+          )}
 
-        {/* Suggested Activities */}
-        {studyPlan.recommendations.suggested.length > 0 && (
+          {/* Next Milestone */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mb-8"
+            className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
           >
-            <div className="flex items-center gap-3 mb-4">
-              <TrendingUp className="w-6 h-6 text-[#5B21B6]" />
-              <h2 className="text-2xl font-bold text-slate-800">Suggested Activities</h2>
+            <div className="flex items-center gap-2 mb-4">
+              <Award className="w-6 h-6 text-amber-600" />
+              <h3 className="text-xl font-bold text-slate-800">Next Milestone</h3>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {studyPlan.recommendations.suggested.map((rec, idx) => (
-                <div key={idx} className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="flex items-start gap-3 mb-4">
-                    <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center flex-shrink-0">
-                      {rec.type === 'flashcards' ? (
-                        <Brain className="w-5 h-5 text-white" />
-                      ) : rec.type === 'practice' ? (
-                        <Target className="w-5 h-5 text-white" />
-                      ) : (
-                        <BookOpen className="w-5 h-5 text-white" />
-                      )}
-                    </div>
-                    <div>
-                      <h3 className="font-bold mb-1">{rec.title}</h3>
-                      <p className="text-sm text-slate-600">{rec.reason}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {rec.actions.map((action, i) => (
-                      <Link key={i} to={action.link}>
-                        <Button variant="outline" size="sm" className="border-2 border-black font-bold">
-                          {action.label}
-                        </Button>
-                      </Link>
-                    ))}
-                  </div>
+            <div className="bg-amber-50 border-2 border-amber-200 p-4 mb-4">
+              <p className="text-lg font-bold text-slate-800 mb-2">{analysis.nextMilestone}</p>
+              <div className="flex items-center gap-2 text-sm text-slate-600">
+                <Clock className="w-4 h-4" />
+                <span>Est. {analysis.estimatedDays} days to exam-ready</span>
+              </div>
+            </div>
+            <div className="space-y-2 text-sm">
+              <div className="flex items-center justify-between p-2 bg-slate-50 border border-slate-200">
+                <span className="text-slate-700">Lessons Completed</span>
+                <span className="font-bold">{analysis.completedLessons}/{analysis.totalLessons}</span>
+              </div>
+              {analysis.examAnalysis.totalAttempts > 0 && (
+                <div className="flex items-center justify-between p-2 bg-slate-50 border border-slate-200">
+                  <span className="text-slate-700">Exam Average</span>
+                  <span className="font-bold">{Math.round(analysis.examAnalysis.averageScore)}%</span>
                 </div>
-              ))}
+              )}
             </div>
           </motion.div>
-        )}
+        </div>
 
-        {/* Review & Maintain */}
-        {studyPlan.recommendations.review.length > 0 && (
+        {/* Performance Analysis */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+        >
+          <div className="flex items-center gap-2 mb-6">
+            <BarChart3 className="w-6 h-6 text-[#2E0854]" />
+            <h3 className="text-xl font-bold text-slate-800">Performance Analysis</h3>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Weak Areas */}
+            <div>
+              <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-orange-500" />
+                Areas to Strengthen
+              </h4>
+              {analysis.weakAreas.length > 0 ? (
+                <div className="space-y-2">
+                  {analysis.weakAreas.map((area, idx) => (
+                    <div key={idx} className="bg-orange-50 border-2 border-orange-200 p-3">
+                      <p className="text-sm font-medium text-slate-800">{area}</p>
+                      <p className="text-xs text-slate-600 mt-1">Review and practice this topic</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-green-50 border-2 border-green-200 p-4 text-center">
+                  <CheckCircle className="w-8 h-8 text-green-600 mx-auto mb-2" />
+                  <p className="text-sm font-bold text-green-800">No weak areas identified!</p>
+                  <p className="text-xs text-green-600">Keep up the excellent work</p>
+                </div>
+              )}
+            </div>
+
+            {/* Strengths */}
+            <div>
+              <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-green-600" />
+                Your Strengths
+              </h4>
+              {analysis.strengths.length > 0 ? (
+                <div className="space-y-2">
+                  {analysis.strengths.map((strength, idx) => (
+                    <div key={idx} className="bg-green-50 border-2 border-green-200 p-3">
+                      <p className="text-sm font-medium text-slate-800">{strength}</p>
+                      <p className="text-xs text-slate-600 mt-1">Excellent understanding!</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-slate-50 border-2 border-slate-200 p-4 text-center">
+                  <Lightbulb className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+                  <p className="text-sm text-slate-600">Complete more quizzes to identify strengths</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Practice Exam Stats */}
+        {analysis.examAnalysis.totalAttempts > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+            transition={{ delay: 0.4 }}
+            className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
           >
-            <div className="flex items-center gap-3 mb-4">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-              <h2 className="text-2xl font-bold text-slate-800">Review & Maintain</h2>
+            <div className="flex items-center gap-2 mb-6">
+              <Brain className="w-6 h-6 text-[#2E0854]" />
+              <h3 className="text-xl font-bold text-slate-800">Practice Exam Performance</h3>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {studyPlan.recommendations.review.map((rec, idx) => (
-                <div key={idx} className="bg-white border-4 border-green-500 p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="flex items-start gap-3 mb-4">
-                    <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
-                    <div>
-                      <h3 className="font-bold mb-1">{rec.title}</h3>
-                      <p className="text-sm text-slate-600">{rec.reason}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {rec.actions.map((action, i) => (
-                      <Link key={i} to={action.link}>
-                        <Button variant="outline" size="sm" className="border-2 border-black font-bold">
-                          {action.label}
-                        </Button>
-                      </Link>
-                    ))}
-                  </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="bg-slate-50 border-2 border-slate-200 p-4 text-center">
+                <p className="text-3xl font-bold text-slate-800">{analysis.examAnalysis.totalAttempts}</p>
+                <p className="text-sm text-slate-600 mt-1">Attempts</p>
+              </div>
+              <div className="bg-sky-50 border-2 border-sky-200 p-4 text-center">
+                <p className="text-3xl font-bold text-sky-600">{Math.round(analysis.examAnalysis.averageScore)}%</p>
+                <p className="text-sm text-slate-600 mt-1">Average Score</p>
+              </div>
+              <div className="bg-green-50 border-2 border-green-200 p-4 text-center">
+                <p className="text-3xl font-bold text-green-600">{Math.round(analysis.examAnalysis.passRate)}%</p>
+                <p className="text-sm text-slate-600 mt-1">Pass Rate</p>
+              </div>
+              <div className="bg-amber-50 border-2 border-amber-200 p-4 text-center">
+                <p className="text-3xl font-bold text-amber-600">{Math.round(analysis.examAnalysis.bestScore)}%</p>
+                <p className="text-sm text-slate-600 mt-1">Best Score</p>
+              </div>
+            </div>
+
+            {analysis.examAnalysis.bestScore >= 75 ? (
+              <div className="mt-4 bg-green-50 border-2 border-green-300 p-4 flex items-start gap-3">
+                <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-green-800">You're Exam-Ready! 🎉</p>
+                  <p className="text-sm text-green-700 mt-1">
+                    You're scoring above the 75% passing threshold. Consider scheduling your official exam!
+                  </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="mt-4 bg-sky-50 border-2 border-sky-300 p-4 flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-sky-800">Keep Practicing</p>
+                  <p className="text-sm text-sky-700 mt-1">
+                    Aim for consistent 75%+ scores on practice exams before scheduling your official test.
+                  </p>
+                </div>
+              </div>
+            )}
           </motion.div>
         )}
 
-        {/* No Data State */}
-        {studyPlan.totalTests === 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-white border-4 border-black p-12 text-center shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
-          >
-            <Sparkles className="w-16 h-16 mx-auto mb-4 text-[#5B21B6]" />
-            <h2 className="text-2xl font-bold mb-4">Start Your Learning Journey</h2>
-            <p className="text-slate-600 mb-6">
-              Complete some lessons and quizzes to get personalized study recommendations
-            </p>
-            <Link to={createPageUrl('Home')}>
-              <Button className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold">
-                Go to Dashboard
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </Link>
-          </motion.div>
-        )}
+        {/* Quick Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="grid md:grid-cols-3 gap-4"
+        >
+          <Link to={createPageUrl('PracticeExams')} className="block">
+            <div className="bg-white border-4 border-black p-4 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">
+              <Brain className="w-8 h-8 text-[#2E0854] mb-2" />
+              <h4 className="font-bold text-slate-800 mb-1">Take Practice Exam</h4>
+              <p className="text-sm text-slate-600">Test your knowledge</p>
+            </div>
+          </Link>
+
+          <Link to={createPageUrl('Flashcards')} className="block">
+            <div className="bg-white border-4 border-black p-4 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">
+              <BookOpen className="w-8 h-8 text-[#2E0854] mb-2" />
+              <h4 className="font-bold text-slate-800 mb-1">Study Flashcards</h4>
+              <p className="text-sm text-slate-600">Quick review session</p>
+            </div>
+          </Link>
+
+          <Link to={createPageUrl('Home')} className="block">
+            <div className="bg-white border-4 border-black p-4 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">
+              <ChevronRight className="w-8 h-8 text-[#2E0854] mb-2" />
+              <h4 className="font-bold text-slate-800 mb-1">Continue Curriculum</h4>
+              <p className="text-sm text-slate-600">Back to lessons</p>
+            </div>
+          </Link>
+        </motion.div>
       </main>
     </div>
   );

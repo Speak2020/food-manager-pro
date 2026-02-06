@@ -389,7 +389,7 @@ export default function Pricing() {
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">No crisis management tools</span>
+                    <span className="text-slate-600">No emergency protocols</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
@@ -434,7 +434,7 @@ export default function Pricing() {
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">No crisis management tools</span>
+                    <span className="text-slate-600">No emergency protocols</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />

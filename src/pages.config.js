@@ -77,6 +77,7 @@ import WeekDetail from './pages/WeekDetail';
 import TestSwitcher from './pages/TestSwitcher';
 import TestSubscriptions from './pages/TestSubscriptions';
 import FraudMonitor from './pages/FraudMonitor';
+import UserManagement from './pages/UserManagement';
 import __Layout from './Layout.jsx';
 
 
@@ -111,6 +112,7 @@ export const PAGES = {
     "TestSwitcher": TestSwitcher,
     "TestSubscriptions": TestSubscriptions,
     "FraudMonitor": FraudMonitor,
+    "UserManagement": UserManagement,
 }
 
 export const pagesConfig = {

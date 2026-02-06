@@ -187,15 +187,25 @@ export default function AdminDashboard() {
             </div>
           </div>
           
-          <Button
-            onClick={() => navigate(createPageUrl('Home'))}
-            variant="outline"
-            className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-            size="sm"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Home
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              onClick={() => navigate(createPageUrl('UserManagement'))}
+              className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+              size="sm"
+            >
+              <Users className="w-4 h-4 mr-2" />
+              Manage Users
+            </Button>
+            <Button
+              onClick={() => navigate(createPageUrl('Home'))}
+              variant="outline"
+              className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+              size="sm"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Home
+            </Button>
+          </div>
         </div>
       </header>
 

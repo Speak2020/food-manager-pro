@@ -383,6 +383,12 @@ export default function Home() {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('UserManagement')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <Users className="w-4 h-4" />
+                        User Management
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link to={createPageUrl('FraudMonitor')} className="flex items-center gap-2 cursor-pointer text-red-600">
                         <AlertTriangle className="w-4 h-4" />
                         Fraud Monitor

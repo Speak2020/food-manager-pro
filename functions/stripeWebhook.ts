@@ -32,15 +32,24 @@ Deno.serve(async (req) => {
         const plan = session.metadata.plan;
 
         if (plan === 'lifetime') {
-          // One-time payment completed
+          // One-time payment completed - lifetime premium
           await base44.asServiceRole.entities.User.update(userId, {
-            subscription_status: 'active_lifetime',
+            subscription_status: 'active',
+            subscription_plan: 'lifetime',
+            stripe_customer_id: session.customer
+          });
+        } else if (plan === 'lifetime_basic') {
+          // One-time payment completed - lifetime basic
+          await base44.asServiceRole.entities.User.update(userId, {
+            subscription_status: 'active',
+            subscription_plan: 'lifetime_basic',
             stripe_customer_id: session.customer
           });
         } else if (plan === 'monthly') {
           // Monthly subscription started
           await base44.asServiceRole.entities.User.update(userId, {
-            subscription_status: 'active_monthly',
+            subscription_status: 'active',
+            subscription_plan: 'monthly',
             stripe_customer_id: session.customer,
             stripe_subscription_id: session.subscription
           });
@@ -62,7 +71,8 @@ Deno.serve(async (req) => {
           
           if (subscription.status === 'active') {
             await base44.asServiceRole.entities.User.update(user.id, {
-              subscription_status: 'active_monthly'
+              subscription_status: 'active',
+              subscription_plan: 'monthly'
             });
           } else if (subscription.status === 'canceled' || subscription.status === 'incomplete_expired') {
             await base44.asServiceRole.entities.User.update(user.id, {

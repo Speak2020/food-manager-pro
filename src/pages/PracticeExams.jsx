@@ -24,8 +24,9 @@ export default function PracticeExams() {
     const checkAccess = async () => {
       try {
         const user = await base44.auth.me();
-        const status = user?.data?.subscription_status;
-        const isPaid = status === 'active' || status === 'lifetime';
+        const status = user?.subscription_status || user?.data?.subscription_status;
+        const plan = user?.subscription_plan || user?.data?.subscription_plan;
+        const isPaid = status === 'active' && (plan === 'lifetime' || plan === 'lifetime_basic' || plan === 'monthly');
         const isTrialUser = status === 'trial';
         
         setHasAccess(isPaid);

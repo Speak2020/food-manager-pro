@@ -45,8 +45,8 @@ export default function Home() {
         setCurrentStreak(streak);
         setLongestStreak(longest);
       } catch (e) {
-        // Redirect to pricing if not authenticated
-        window.location.href = createPageUrl('Pricing');
+        // Redirect to landing if not authenticated
+        window.location.href = createPageUrl('Landing');
       } finally {
         setIsLoading(false);
       }

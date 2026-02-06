@@ -334,8 +334,8 @@ Generate flashcards that directly address the user's specific knowledge gaps.`,
   // Check if user has premium access
   const hasPremiumAccess = () => {
     if (!user) return false;
-    const status = user.subscription_status;
-    const plan = user.subscription_plan;
+    const status = user.subscription_status || user.data?.subscription_status;
+    const plan = user.subscription_plan || user.data?.subscription_plan;
     
     // Premium users: lifetime premium, monthly subscribers, or active trial
     return (

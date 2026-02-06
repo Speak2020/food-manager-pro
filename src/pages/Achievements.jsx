@@ -184,22 +184,50 @@ export default function Achievements() {
               const Icon = iconMap[badge.icon] || Trophy; // Fallback icon
               const isEarned = earnedBadgeIds.has(badge.id) || badge.condition(stats);
               
+              // Map badge IDs to realistic badge images
+              const badgeImages = {
+                'first_steps': 'https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=400&q=80', // First Steps badge
+                'getting_started': 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80', // Getting Started
+                'halfway_there': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80', // Halfway
+                'graduation_day': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80', // Graduation
+                'perfect_attendance': 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80', // Perfect Attendance
+                'week_warrior': 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=80', // Week Warrior
+                'quiz_master': 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=400&q=80', // Quiz Master
+                'perfect_score': 'https://images.unsplash.com/photo-1569163139394-de4798aa62b6?w=400&q=80', // Perfect Score
+                'exam_ready': 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80', // Exam Ready
+                'flashcard_fan': 'https://images.unsplash.com/photo-1530099486328-e021101a494a?w=400&q=80', // Flashcard Fan
+                'memory_master': 'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?w=400&q=80', // Memory Master
+                'streak_starter': 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80', // Streak Starter
+                'on_fire': 'https://images.unsplash.com/photo-1525824617522-711311ef4db5?w=400&q=80', // On Fire
+                'unstoppable': 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80', // Unstoppable
+                'offline_warrior': 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=400&q=80', // Offline Warrior
+                'points_collector': 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=400&q=80', // Points Collector
+                'champion': 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&q=80' // Champion
+              };
+              
               return (
                 <motion.div
                   key={badge.id}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.05 }}
-                  className={`p-4 border-4 border-black text-center ${
+                  className={`p-4 border-4 border-black text-center relative overflow-hidden ${
                     isEarned 
                       ? 'bg-amber-400 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' 
                       : 'bg-gray-200 opacity-60'
                   }`}
                 >
-                  <div className={`w-16 h-16 mx-auto mb-3 border-2 border-black flex items-center justify-center ${
-                    isEarned ? 'bg-white' : 'bg-gray-300'
-                  }`}>
-                    <Icon className={`w-8 h-8 ${isEarned ? 'text-amber-600' : 'text-gray-400'}`} />
+                  <div className="w-16 h-16 mx-auto mb-3 border-2 border-black overflow-hidden relative">
+                    <img 
+                      src={badgeImages[badge.id] || 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80'}
+                      alt={badge.name}
+                      className={`w-full h-full object-cover ${!isEarned ? 'grayscale opacity-50' : ''}`}
+                    />
+                    {!isEarned && (
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <span className="text-white text-2xl">🔒</span>
+                      </div>
+                    )}
                   </div>
                   <h3 className="font-bold text-sm mb-1">{badge.name}</h3>
                   <p className="text-xs text-slate-600">{badge.description}</p>

@@ -47,6 +47,8 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
+import AIAssistant from './pages/AIAssistant';
+import AITutor from './pages/AITutor';
 import Achievements from './pages/Achievements';
 import AdminAnalytics from './pages/AdminAnalytics';
 import AdminDashboard from './pages/AdminDashboard';
@@ -73,12 +75,12 @@ import TempChecker from './pages/TempChecker';
 import TrainingFacility from './pages/TrainingFacility';
 import TrainingModules from './pages/TrainingModules';
 import WeekDetail from './pages/WeekDetail';
-import AIAssistant from './pages/AIAssistant';
-import AITutor from './pages/AITutor';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
+    "AIAssistant": AIAssistant,
+    "AITutor": AITutor,
     "Achievements": Achievements,
     "AdminAnalytics": AdminAnalytics,
     "AdminDashboard": AdminDashboard,
@@ -105,8 +107,6 @@ export const PAGES = {
     "TrainingFacility": TrainingFacility,
     "TrainingModules": TrainingModules,
     "WeekDetail": WeekDetail,
-    "AIAssistant": AIAssistant,
-    "AITutor": AITutor,
 }
 
 export const pagesConfig = {

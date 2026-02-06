@@ -50,7 +50,7 @@ export default function Pricing() {
       }
 
       const now = new Date();
-      const trialEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      const trialEnd = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
 
       await base44.auth.updateMe({
         subscription_status: 'trial',
@@ -104,9 +104,9 @@ export default function Pricing() {
   const plans = [
     {
       id: 'trial',
-      name: '7-Day Free Trial',
+      name: '3-Day Free Trial',
       price: '$0',
-      period: 'for 7 days',
+      period: 'for 3 days',
       description: 'Perfect for getting started',
       icon: Clock,
       color: 'sky',
@@ -793,8 +793,8 @@ export default function Pricing() {
                 answer: "Yes! Our training prepares you for the Food Protection Manager Certification Exam, which is equivalent to ServSafe (National Restaurant Association), NRFSP, and other approved provider programs."
               },
               {
-                question: "What happens after my 7-day trial?",
-                answer: "After your 7-day free trial, you can choose to upgrade to either lifetime access for a one-time payment of $27, or continue with a monthly subscription at $9.99/month. You'll maintain full access to all features during your trial period."
+                question: "What happens after my 3-day trial?",
+                answer: "After your 3-day free trial, you can choose to upgrade to either lifetime access for a one-time payment of $27, or continue with a monthly subscription at $9.99/month. You'll maintain full access to all features during your trial period."
               },
               {
                 question: "What's included in the training?",

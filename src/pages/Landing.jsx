@@ -258,7 +258,7 @@ export default function Landing() {
               </div>
               <h3 className="text-xl font-bold text-slate-800 mb-3">Sign Up Free</h3>
               <p className="text-slate-600">
-                Create your account in 30 seconds. No credit card required. Start with 7 days completely free.
+                Create your account in 30 seconds. No credit card required. Start with 3 days completely free.
               </p>
             </motion.div>
 
@@ -709,7 +709,7 @@ export default function Landing() {
               <div className="text-center mb-6">
                 <h3 className="text-2xl font-bold text-slate-800 mb-2">Free Trial</h3>
                 <div className="text-4xl font-bold text-[#2E0854] mb-2">$0</div>
-                <p className="text-sm text-slate-600">First 2 weeks free</p>
+                <p className="text-sm text-slate-600">First 3 days free</p>
               </div>
               <ul className="space-y-3 mb-6">
                 <li className="flex items-start gap-2">
@@ -966,7 +966,7 @@ export default function Landing() {
             transition={{ delay: 0.8 }}
           >
             <div className="inline-block mb-6 px-4 py-2 bg-amber-400 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-              <p className="font-bold text-black">🔥 Limited Time: 7-Day Free Trial</p>
+              <p className="font-bold text-black">🔥 Limited Time: 3-Day Free Trial</p>
             </div>
             
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">

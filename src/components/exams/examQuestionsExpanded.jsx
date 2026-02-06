@@ -1871,6 +1871,155 @@ export const expandedExamQuestions = [
     ],
     correct: 3,
     explanation: 'Floor-mounted equipment must be sealed to floor OR elevated at least 6 inches (15 cm) to allow cleaning underneath.'
+  },
+  
+  // NEW 9th Edition Questions - Vomit/Diarrhea Incidents
+  {
+    id: 'q201',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Per 9th Edition, what should be the FIRST action when vomit or diarrhea occurs in the dining area?',
+    options: [
+      'Clean it up immediately',
+      'Evacuate the area and block it off',
+      'Call the health department',
+      'Disinfect all surfaces'
+    ],
+    correct: 1,
+    explanation: 'Per 2022 FDA Code/9th Edition, immediately evacuate and block off the contaminated area before cleanup.'
+  },
+  {
+    id: 'q202',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What concentration of chlorine solution should be used to disinfect after vomit incidents per 9th Edition?',
+    options: ['100 ppm', '500 ppm', '5,000 ppm', '10,000 ppm'],
+    correct: 2,
+    explanation: 'Vomit and diarrhea cleanup requires 5,000 ppm chlorine disinfectant solution for effective pathogen elimination.'
+  },
+  {
+    id: 'q203',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'After a vomit incident, food within what distance should be discarded?',
+    options: ['10 feet', '15 feet', '25 feet', '50 feet'],
+    correct: 2,
+    explanation: 'Any food within 25 feet of vomit/diarrhea incident must be discarded due to potential aerosolized contamination.'
+  },
+  
+  // NEW 9th Edition Questions - Animals on Premises
+  {
+    id: 'q204',
+    domain: 'Management & Training',
+    question: 'Per 9th Edition, service animals are permitted in:',
+    options: [
+      'All areas of the restaurant including kitchen',
+      'Dining areas only, not food prep areas',
+      'Nowhere in the establishment',
+      'Only outdoor seating areas'
+    ],
+    correct: 1,
+    explanation: 'Service animals are permitted in dining areas but prohibited from food prep, storage, and warewashing areas.'
+  },
+  {
+    id: 'q205',
+    domain: 'Management & Training',
+    question: 'What questions can staff legally ask about service animals per 9th Edition?',
+    options: [
+      'Request documentation of disability',
+      'Ask for proof of service animal certification',
+      'Ask if it is a service animal and what task it performs',
+      'No questions are allowed'
+    ],
+    correct: 2,
+    explanation: 'Staff may ask two questions: (1) Is this a service animal? (2) What task is it trained to perform? Cannot request documentation.'
+  },
+  {
+    id: 'q206',
+    domain: 'Management & Training',
+    question: 'Emotional support animals in food establishments are:',
+    options: [
+      'Allowed in all areas',
+      'Allowed in dining areas only',
+      'Not permitted in food prep or storage areas',
+      'Treated the same as service animals'
+    ],
+    correct: 2,
+    explanation: 'Emotional support animals do not have the same rights as service animals and are generally prohibited in food establishments.'
+  },
+  
+  // NEW 9th Edition Questions - Employee Training
+  {
+    id: 'q207',
+    domain: 'Management & Training',
+    question: 'Per 9th Edition, employee training records should include:',
+    options: [
+      'Only employee name',
+      'Date, topics covered, trainer name, and employee signatures',
+      'Just the date of training',
+      'Training is not required to be documented'
+    ],
+    correct: 1,
+    explanation: 'Complete training documentation includes date, topics covered, trainer name, and employee signatures for verification.'
+  },
+  {
+    id: 'q208',
+    domain: 'Management & Training',
+    question: 'How often should refresher food safety training be conducted per 9th Edition?',
+    options: [
+      'Only once at hire',
+      'Every 6 months',
+      'At least annually',
+      'Only when violations occur'
+    ],
+    correct: 2,
+    explanation: 'Ongoing refresher training should be conducted at least annually to maintain food safety knowledge.'
+  },
+  {
+    id: 'q209',
+    domain: 'Management & Training',
+    question: 'Additional training should be provided when:',
+    options: [
+      'Introducing new equipment or procedures',
+      'After food safety violations',
+      'When adding new menu items',
+      'All of the above'
+    ],
+    correct: 3,
+    explanation: 'Enhanced 9th Edition guidance requires training when introducing new procedures, equipment, menu items, or after incidents.'
+  },
+  
+  // Enhanced Chemical Safety Questions
+  {
+    id: 'q210',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Per 9th Edition, Safety Data Sheets (SDS) must be:',
+    options: [
+      'Kept in manager office only',
+      'Accessible to all employees',
+      'Filed away in storage',
+      'Not required for common cleaners'
+    ],
+    correct: 1,
+    explanation: 'SDS must be readily accessible to ALL employees for every chemical used in the establishment.'
+  },
+  {
+    id: 'q211',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'Disinfectants should be used on:',
+    options: [
+      'Food contact surfaces like cutting boards',
+      'Non-food contact surfaces like floors and restrooms',
+      'Fresh produce before serving',
+      'Hands before food handling'
+    ],
+    correct: 1,
+    explanation: '9th Edition clarifies: disinfectants for non-food surfaces (floors, restrooms); sanitizers for food-contact surfaces.'
+  },
+  {
+    id: 'q212',
+    domain: 'Facilities, Cleaning & Sanitizing',
+    question: 'What is the minimum contact time typically required for EPA-registered disinfectants?',
+    options: ['30 seconds', '1 minute', '5-10 minutes', '30 minutes'],
+    correct: 2,
+    explanation: 'Most EPA-registered disinfectants require 5-10 minutes contact time per label instructions.'
   }
 ];
 

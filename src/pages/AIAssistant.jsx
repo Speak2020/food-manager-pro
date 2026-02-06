@@ -337,6 +337,10 @@ Generate flashcards that directly address the user's specific knowledge gaps.`,
   // Check if user has premium access
   const hasPremiumAccess = () => {
     if (!user) return false;
+    
+    // Grant access to admins for testing
+    if (user.role === 'admin') return true;
+    
     const status = user.subscription_status || user.data?.subscription_status;
     const plan = user.subscription_plan || user.data?.subscription_plan;
     

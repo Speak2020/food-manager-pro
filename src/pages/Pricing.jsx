@@ -111,6 +111,7 @@ export default function Pricing() {
       icon: ChefHat,
       color: 'amber',
       features: [
+        { text: '✓ 9th Edition & 2022 FDA Code aligned', highlight: true },
         { text: 'Full 5-week curriculum' },
         { text: 'Full 40-question practice exams' },
         { text: 'Interactive flashcards & quizzes' },
@@ -201,6 +202,9 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
+          <div className="inline-flex items-center gap-2 bg-green-500 border-2 border-black px-4 py-2 mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <span className="text-black font-bold text-sm">✓ 9th Edition • 2022 FDA Food Code Aligned</span>
+          </div>
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-4">
             Pass Your ServSafe Exam<br />
             <span className="text-[#2E0854]">Complete Training for $27</span>

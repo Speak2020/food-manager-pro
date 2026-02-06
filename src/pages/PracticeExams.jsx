@@ -438,7 +438,7 @@ export default function PracticeExams() {
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-slate-800">Full Practice Exam</h2>
-                <p className="text-slate-600">2022 FDA Code & 9th Edition - 40 questions from 90-question pool</p>
+                <p className="text-slate-600">✓ 9th Edition ServSafe & 2022 FDA Food Code - 40 questions from 90-question pool</p>
               </div>
             </div>
           </div>

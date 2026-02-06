@@ -8,17 +8,21 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
   // Ensure dailyGoal is within valid range (5-30 minutes)
   const validGoal = Math.max(5, Math.min(30, dailyGoal));
+  const [sessionDuration, setSessionDuration] = useState(validGoal * 60);
   const [timeLeft, setTimeLeft] = useState(validGoal * 60);
   const [isRunning, setIsRunning] = useState(false);
   const [sessionStartTime, setSessionStartTime] = useState(null);
+  const [alarmSounded, setAlarmSounded] = useState(false);
   const queryClient = useQueryClient();
 
-  // Update timeLeft when dailyGoal changes
+  // Update sessionDuration and timeLeft when dailyGoal changes
   useEffect(() => {
     if (!isRunning && !sessionStartTime) {
+      setSessionDuration(validGoal * 60);
       setTimeLeft(validGoal * 60);
+      setAlarmSounded(false);
     }
-  }, [validGoal]);
+  }, [validGoal, isRunning, sessionStartTime]);
 
   const saveSessionMutation = useMutation({
     mutationFn: async (minutes) => {
@@ -48,10 +52,16 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
         setTimeLeft(prev => Math.max(0, prev - 1));
       }, 1000);
       return () => clearInterval(timer);
-    } else if (timeLeft === 0 && sessionStartTime) {
-      handleComplete();
+    } else if (timeLeft === 0 && sessionStartTime && !alarmSounded) {
+      // Alarm when time runs out
+      try {
+        new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj==').play().catch(() => {});
+      } catch (e) {}
+      alert('⏰ Time is up! Would you like to:\n\n✅ Continue (Add 5 more minutes)\n❌ Stop');
+      setAlarmSounded(true);
+      setIsRunning(false);
     }
-  }, [isRunning, timeLeft]);
+  }, [isRunning, timeLeft, sessionStartTime, alarmSounded]);
 
   const handleStart = () => {
     if (!isRunning) {
@@ -66,13 +76,15 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
 
   const handleReset = () => {
     setIsRunning(false);
-    setTimeLeft(validGoal * 60);
+    setTimeLeft(sessionDuration);
     setSessionStartTime(null);
+    setAlarmSounded(false);
   };
 
   const handleComplete = async () => {
     setIsRunning(false);
-    const minutesStudied = Math.round((validGoal * 60 - timeLeft) / 60);
+    setAlarmSounded(false);
+    const minutesStudied = Math.round((sessionDuration - timeLeft) / 60);
     if (minutesStudied > 0) {
       await saveSessionMutation.mutateAsync(minutesStudied);
     }
@@ -81,10 +93,18 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
 
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
-  const progress = ((validGoal * 60 - timeLeft) / (validGoal * 60)) * 100;
-  const totalToday = todayMinutes + Math.round((validGoal * 60 - timeLeft) / 60);
+  const progress = ((sessionDuration - timeLeft) / sessionDuration) * 100;
+  const totalToday = todayMinutes + Math.round((sessionDuration - timeLeft) / 60);
   const goalMet = totalToday >= validGoal;
   const progressPercent = Math.min((totalToday / validGoal) * 100, 100);
+
+  const adjustTime = (amount) => {
+    const newDuration = Math.max(5 * 60, sessionDuration + amount);
+    setSessionDuration(newDuration);
+    if (!isRunning) {
+      setTimeLeft(newDuration);
+    }
+  };
 
   return (
     <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -108,6 +128,27 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
           <span className={goalMet ? 'text-green-700 font-bold' : 'text-slate-600'}>
             {totalToday}/{validGoal} min today
           </span>
+        </div>
+
+        <div className="flex justify-center gap-2 mt-3">
+          <Button
+            onClick={() => adjustTime(-300)}
+            variant="outline"
+            size="sm"
+            className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs font-bold"
+            disabled={isRunning || sessionDuration <= 5 * 60}
+          >
+            -5 min
+          </Button>
+          <Button
+            onClick={() => adjustTime(300)}
+            variant="outline"
+            size="sm"
+            className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs font-bold"
+            disabled={isRunning}
+          >
+            +5 min
+          </Button>
         </div>
       </div>
 

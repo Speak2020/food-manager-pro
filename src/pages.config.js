@@ -76,6 +76,8 @@ import TrainingFacility from './pages/TrainingFacility';
 import TrainingModules from './pages/TrainingModules';
 import UserManagement from './pages/UserManagement';
 import WeekDetail from './pages/WeekDetail';
+import TermsOfService from './pages/TermsOfService';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import __Layout from './Layout.jsx';
 
 
@@ -109,6 +111,8 @@ export const PAGES = {
     "TrainingModules": TrainingModules,
     "UserManagement": UserManagement,
     "WeekDetail": WeekDetail,
+    "TermsOfService": TermsOfService,
+    "PrivacyPolicy": PrivacyPolicy,
 }
 
 export const pagesConfig = {

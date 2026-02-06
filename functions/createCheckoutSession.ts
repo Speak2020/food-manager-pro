@@ -40,9 +40,19 @@ Deno.serve(async (req) => {
     }
 
     // Determine price ID based on plan
-    const priceId = plan === 'lifetime' 
-      ? Deno.env.get('STRIPE_PRICE_ID_LIFETIME')
-      : Deno.env.get('STRIPE_PRICE_ID_MONTHLY');
+    let priceId;
+    let mode;
+    
+    if (plan === 'lifetime') {
+      priceId = Deno.env.get('STRIPE_PRICE_ID_LIFETIME');
+      mode = 'payment';
+    } else if (plan === 'lifetime_basic') {
+      priceId = Deno.env.get('STRIPE_PRICE_ID_LIFETIME_BASIC');
+      mode = 'payment';
+    } else if (plan === 'monthly') {
+      priceId = Deno.env.get('STRIPE_PRICE_ID_MONTHLY');
+      mode = 'subscription';
+    }
 
     if (!priceId) {
       return Response.json({ error: 'Price ID not configured' }, { status: 500 });
@@ -55,7 +65,7 @@ Deno.serve(async (req) => {
         price: priceId,
         quantity: 1
       }],
-      mode: plan === 'lifetime' ? 'payment' : 'subscription',
+      mode: mode,
       success_url: `${req.headers.get('origin')}/Home?payment=success`,
       cancel_url: `${req.headers.get('origin')}/Pricing?payment=cancelled`,
       metadata: {

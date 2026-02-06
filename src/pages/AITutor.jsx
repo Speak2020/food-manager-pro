@@ -12,6 +12,8 @@ import ReactMarkdown from 'react-markdown';
 const DAILY_QUERY_LIMIT = 25;
 
 export default function AITutor() {
+  const [user, setUser] = useState(null);
+  const [isLoadingUser, setIsLoadingUser] = useState(true);
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
@@ -26,6 +28,17 @@ export default function AITutor() {
   const textareaRef = useRef(null);
 
   useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const userData = await base44.auth.me();
+        setUser(userData);
+      } catch (e) {
+        console.error('Error fetching user:', e);
+      } finally {
+        setIsLoadingUser(false);
+      }
+    };
+    fetchUser();
     checkDailyLimit();
   }, []);
 
@@ -137,6 +150,107 @@ Provide a clear, educational response that helps the student understand this top
     setInput(question);
     textareaRef.current?.focus();
   };
+
+  // Check if user has premium access
+  const hasPremiumAccess = () => {
+    if (!user) return false;
+    const status = user.subscription_status;
+    const plan = user.subscription_plan;
+    
+    // Premium users: lifetime premium, monthly subscribers, or active trial
+    return (
+      (status === 'active' && plan === 'lifetime') ||
+      (status === 'active' && plan === 'monthly') ||
+      status === 'trial'
+    );
+  };
+
+  if (isLoadingUser) {
+    return (
+      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  // Show upgrade prompt for basic users
+  if (!hasPremiumAccess()) {
+    return (
+      <div className="min-h-screen bg-sky-100">
+        <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <div className="max-w-5xl mx-auto px-4 py-4">
+            <Link 
+              to={createPageUrl('Home')}
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Dashboard
+            </Link>
+          </div>
+        </header>
+
+        <div className="max-w-4xl mx-auto px-4 py-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-center"
+          >
+            <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 border-4 border-black mx-auto mb-6 flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <Sparkles className="w-10 h-10 text-white" />
+            </div>
+            
+            <h1 className="text-3xl font-bold text-slate-800 mb-4">
+              Unlock 24/7 AI Tutor Access
+            </h1>
+            
+            <p className="text-lg text-slate-600 mb-6">
+              The AI Tutor is a <strong>premium feature</strong> available with Lifetime Premium or Monthly plans. Get instant answers to any food safety question, personalized explanations, and study 2x faster.
+            </p>
+
+            <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-300 p-6 mb-6 text-left">
+              <h3 className="font-bold text-slate-800 mb-3 text-lg">What you'll get:</h3>
+              <ul className="space-y-2 text-slate-700">
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600 font-bold">✓</span>
+                  <span>25 AI questions per day (worth $300+ in tutoring)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600 font-bold">✓</span>
+                  <span>Instant, personalized explanations 24/7</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600 font-bold">✓</span>
+                  <span>Real-world examples tailored to your questions</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600 font-bold">✓</span>
+                  <span>Study 2x faster than with basic materials alone</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to={createPageUrl('Pricing')}>
+                <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-lg px-8 py-6">
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Upgrade to Premium - $47
+                </Button>
+              </Link>
+              <Link to={createPageUrl('Home')}>
+                <Button variant="outline" className="border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold px-8 py-6">
+                  Back to Dashboard
+                </Button>
+              </Link>
+            </div>
+
+            <p className="text-sm text-slate-500 mt-6">
+              Already have Premium? <Link to={createPageUrl('Profile')} className="text-[#2E0854] font-bold underline">Check your subscription status</Link>
+            </p>
+          </motion.div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-sky-100 flex flex-col">

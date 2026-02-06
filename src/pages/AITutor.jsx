@@ -83,17 +83,17 @@ export default function AITutor() {
     setIsLoading(true);
 
     try {
-      // Track query
-      await base44.entities.AnalyticsEvent.create({
-        event_type: 'ai_query',
-        metadata: { source: 'ai_tutor' }
-      });
-      
+      // Track query first and update limit immediately to prevent race condition
       const newQueryCount = dailyQueries + 1;
       setDailyQueries(newQueryCount);
       if (newQueryCount >= DAILY_QUERY_LIMIT) {
         setLimitReached(true);
       }
+      
+      await base44.entities.AnalyticsEvent.create({
+        event_type: 'ai_query',
+        metadata: { source: 'ai_tutor' }
+      });
 
       // Build context from curriculum
       const curriculumContext = curriculumData.map(week => 

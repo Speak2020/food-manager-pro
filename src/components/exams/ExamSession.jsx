@@ -108,9 +108,16 @@ export default function ExamSession({ questions, examType, domain, onComplete })
       }
     }).catch(e => console.error('Failed to track:', e));
 
-    // Generate AI recommendations for weak areas if score < 85%
+    // Generate AI recommendations for weak areas if score < 85% (only for premium users)
     if (score < 85 && incorrectQuestions.length > 0) {
-      generateStudyRecommendations(incorrectQuestions, weakDomains);
+      const user = await base44.auth.me();
+      const status = user?.subscription_status || user?.data?.subscription_status;
+      const plan = user?.subscription_plan || user?.data?.subscription_plan;
+      const hasPremium = (status === 'active' && plan === 'lifetime') || (status === 'active' && plan === 'monthly') || status === 'trial';
+      
+      if (hasPremium) {
+        generateStudyRecommendations(incorrectQuestions, weakDomains);
+      }
     }
 
     setShowResults(true);

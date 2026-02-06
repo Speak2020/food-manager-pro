@@ -61,15 +61,17 @@ export default function AIAssistant() {
   };
 
   const trackQuery = async () => {
-    await base44.entities.AnalyticsEvent.create({
-      event_type: 'ai_query',
-      metadata: { source: 'ai_assistant' }
-    });
+    // Update limit first to prevent race condition
     const newCount = dailyQueries + 1;
     setDailyQueries(newCount);
     if (newCount >= DAILY_QUERY_LIMIT) {
       setLimitReached(true);
     }
+    
+    await base44.entities.AnalyticsEvent.create({
+      event_type: 'ai_query',
+      metadata: { source: 'ai_assistant' }
+    });
   };
 
   const { data: quizScores = [] } = useQuery({

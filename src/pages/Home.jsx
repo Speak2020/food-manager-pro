@@ -323,12 +323,7 @@ export default function Home() {
                       </Link>
                     </DropdownMenuItem>
 
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('CrisisMode')} className="flex items-center gap-2 cursor-pointer">
-                    <AlertTriangle className="w-4 h-4" />
-                    Crisis Training
-                  </Link>
-                </DropdownMenuItem>
+
                 <DropdownMenuItem asChild>
                   <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
                     <UserX className="w-4 h-4" />

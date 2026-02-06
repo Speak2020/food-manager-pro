@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import ExamSession from '@/components/exams/ExamSession';
 import { getFullExam, getDomainExam, domains } from '@/components/exams/examQuestionsExpanded';
+import { PracticeExamSkeleton } from '@/components/ui/skeleton-screens';
 
 export default function PracticeExams() {
   const [activeExam, setActiveExam] = useState(null);

@@ -277,28 +277,6 @@ export default function Pricing() {
           )}
         </motion.div>
 
-        {/* Value Proposition Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 border-4 border-black p-6 mb-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
-        >
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex-1">
-              <h3 className="text-2xl font-bold text-black mb-2">🚀 Why Premium is Worth the Extra $20</h3>
-              <p className="text-black/80 text-lg">
-                Our AI Tutor answers 25 questions daily - that's like having a personal instructor available 24/7. Students with AI access pass <strong>2x faster</strong> and score <strong>15% higher</strong> on average.
-              </p>
-            </div>
-            <div className="bg-white border-2 border-black px-6 py-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-              <p className="text-sm text-slate-600">AI Tutor Value</p>
-              <p className="text-3xl font-bold text-[#2E0854]">$20</p>
-              <p className="text-xs text-slate-500">vs. $300+ private tutor</p>
-            </div>
-          </div>
-        </motion.div>
-
         {/* Pricing Cards */}
         <div className="grid md:grid-cols-4 gap-6 mb-12">
           {plans.map((plan, index) => {
@@ -815,6 +793,28 @@ export default function Pricing() {
                 </p>
               </div>
             ))}
+          </div>
+        </motion.div>
+
+        {/* Value Proposition Banner - Bottom */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.75 }}
+          className="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+        >
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex-1">
+              <h3 className="text-2xl font-bold text-black mb-2">🚀 Why Premium is Worth the Extra $20</h3>
+              <p className="text-black/80 text-lg">
+                Our AI Tutor answers 25 questions daily - that's like having a personal instructor available 24/7. Students with AI access pass <strong>2x faster</strong> and score <strong>15% higher</strong> on average.
+              </p>
+            </div>
+            <div className="bg-white border-2 border-black px-6 py-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+              <p className="text-sm text-slate-600">AI Tutor Value</p>
+              <p className="text-3xl font-bold text-[#2E0854]">$20</p>
+              <p className="text-xs text-slate-500">vs. $300+ private tutor</p>
+            </div>
           </div>
         </motion.div>
       </main>

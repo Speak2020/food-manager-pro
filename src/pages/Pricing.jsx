@@ -160,10 +160,10 @@ export default function Pricing() {
   return (
     <div className="min-h-screen bg-sky-100">
       {/* Header */}
-      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+      <header className="bg-white border-b-2 sm:border-b-4 border-black sticky top-0 z-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg" 
                 alt="Food Manager Pro Logo" 
@@ -171,48 +171,49 @@ export default function Pricing() {
               />
             </div>
             <div>
-              <h1 className="font-bold text-base text-slate-800">Food Manager Pro</h1>
-              <p className="text-xs text-slate-500">Food Safety Training</p>
+              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
+              <p className="text-xs text-slate-500 hidden xs:block">Food Safety Training</p>
             </div>
           </div>
           
           {user ? (
             <Link to={createPageUrl('Home')}>
-              <Button variant="outline" className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
-                <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
-                Back to Dashboard
+              <Button variant="outline" size="sm" className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs sm:text-sm px-3 sm:px-4">
+                <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 rotate-180" />
+                <span className="hidden xs:inline">Back to </span>Dashboard
               </Button>
             </Link>
           ) : (
             <Button 
               onClick={() => base44.auth.redirectToLogin(createPageUrl('Home'))}
-              className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+              size="sm"
+              className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-xs sm:text-sm px-3 sm:px-4"
             >
-              <LogIn className="w-4 h-4 mr-2" />
+              <LogIn className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
               Log In
             </Button>
           )}
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-12">
+      <main className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-12">
         {/* Hero Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-green-500 border-2 border-black px-4 py-2 mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <span className="text-black font-bold text-sm">✓ 9th Edition • 2022 FDA Food Code Aligned</span>
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-green-500 border-2 border-black px-3 sm:px-4 py-1.5 sm:py-2 mb-3 sm:mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <span className="text-black font-bold text-xs sm:text-sm">✓ 9th Edition • 2022 FDA Food Code Aligned</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-4">
+          <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-3 sm:mb-4 leading-tight px-2">
             Pass Your ServSafe Exam<br />
             <span className="text-[#2E0854]">Complete Training for $27</span>
           </h1>
-          <p className="text-lg sm:text-xl text-slate-600 mb-2">
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-2 px-4">
             Everything you need to pass your ServSafe Manager certification
           </p>
-          <p className="text-base sm:text-lg text-slate-500 mb-6">
+          <p className="text-sm sm:text-base md:text-lg text-slate-500 mb-4 sm:mb-6 px-4">
             One-time payment • Lifetime access • No subscriptions
           </p>
           

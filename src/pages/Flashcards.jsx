@@ -173,30 +173,30 @@ export default function Flashcards() {
 
   return (
     <div className="min-h-screen bg-sky-100">
-      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="max-w-4xl mx-auto px-4 py-4">
+      <header className="bg-white border-b-2 sm:border-b-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
           <Link 
             to={createPageUrl('Home')}
-            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-3 sm:mb-4 text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Dashboard
           </Link>
           
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <Brain className="w-6 h-6 text-white" />
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <Brain className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">Flashcards</h1>
-              <p className="text-sm text-slate-500">Master key concepts through practice</p>
+              <h1 className="text-lg sm:text-xl font-bold text-slate-800">Flashcards</h1>
+              <p className="text-xs sm:text-sm text-slate-500">Master key concepts through practice</p>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <main className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           {categories.map((category, index) => {
             const cards = flashcards[category.id] || [];
             const mastered = getMasteredCount(category.id);
@@ -210,29 +210,30 @@ export default function Flashcards() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`p-6 ${style.border} ${style.bg} text-left hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
+                className={`p-4 sm:p-6 ${style.border} ${style.bg} text-left hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
               >
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`w-12 h-12 bg-white flex items-center justify-center border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]`}>
-                    <category.icon className={`w-6 h-6 text-black`} />
+                <div className="flex items-start justify-between mb-3 sm:mb-4">
+                  <div className={`w-10 h-10 sm:w-12 sm:h-12 bg-white flex items-center justify-center border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]`}>
+                    <category.icon className={`w-5 h-5 sm:w-6 sm:h-6 text-black`} />
                   </div>
                   {progress === 100 && (
-                    <Badge className="bg-sky-400 text-black border-2 border-black font-bold">
+                    <Badge className="bg-sky-400 text-black border-2 border-black font-bold text-xs">
                       <CheckCircle className="w-3 h-3 mr-1" />
-                      Mastered
+                      <span className="hidden xs:inline">Mastered</span>
+                      <span className="xs:hidden">✓</span>
                     </Badge>
                   )}
                 </div>
 
-                <h3 className={`text-lg font-bold mb-1 ${style.text}`}>{category.name}</h3>
-                <p className={`text-sm mb-4 ${style.text}`}>{cards.length} cards</p>
+                <h3 className={`text-base sm:text-lg font-bold mb-1 ${style.text} leading-tight`}>{category.name}</h3>
+                <p className={`text-xs sm:text-sm mb-3 sm:mb-4 ${style.text}`}>{cards.length} cards</p>
 
-                <div className="flex items-center justify-between">
-                  <div className="text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs sm:text-sm">
                     <span className={`font-medium ${style.text}`}>{mastered}</span>
-                    <span className="text-slate-400"> / {cards.length} mastered</span>
+                    <span className="text-slate-400"> / {cards.length}</span>
                   </div>
-                  <div className="w-16 h-2 bg-white rounded-full overflow-hidden">
+                  <div className="w-12 sm:w-16 h-1.5 sm:h-2 bg-white rounded-full overflow-hidden">
                     <div 
                       className={`h-full ${style.text.replace('text', 'bg')}`}
                       style={{ width: `${progress}%` }}
@@ -249,39 +250,39 @@ export default function Flashcards() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="mt-8 p-6 bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+          className="mt-6 sm:mt-8 p-4 sm:p-6 bg-white border-2 sm:border-4 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
         >
-          <h3 className="font-bold text-slate-800 mb-4">Overall Progress</h3>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <div className="text-center p-4 bg-green-100 border-2 border-black">
-              <div className="text-3xl font-bold text-green-700">
+          <h3 className="font-bold text-slate-800 mb-3 sm:mb-4 text-sm sm:text-base">Overall Progress</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-4">
+            <div className="text-center p-3 sm:p-4 bg-green-100 border-2 border-black">
+              <div className="text-2xl sm:text-3xl font-bold text-green-700">
                 {flashcardProgress.filter(p => p.mastery_level === 'known' || p.mastered).length}
               </div>
-              <div className="text-sm text-slate-600 font-bold">Known</div>
+              <div className="text-xs sm:text-sm text-slate-600 font-bold">Known</div>
             </div>
-            <div className="text-center p-4 bg-amber-100 border-2 border-black">
-              <div className="text-3xl font-bold text-amber-700">
+            <div className="text-center p-3 sm:p-4 bg-amber-100 border-2 border-black">
+              <div className="text-2xl sm:text-3xl font-bold text-amber-700">
                 {flashcardProgress.filter(p => p.mastery_level === 'learning').length}
               </div>
-              <div className="text-sm text-slate-600 font-bold">Learning</div>
+              <div className="text-xs sm:text-sm text-slate-600 font-bold">Learning</div>
             </div>
-            <div className="text-center p-4 bg-red-100 border-2 border-black">
-              <div className="text-3xl font-bold text-red-700">
+            <div className="text-center p-3 sm:p-4 bg-red-100 border-2 border-black">
+              <div className="text-2xl sm:text-3xl font-bold text-red-700">
                 {Object.values(flashcards).flat().length - flashcardProgress.filter(p => p.mastery_level === 'known' || p.mastery_level === 'learning' || p.mastered).length}
               </div>
-              <div className="text-sm text-slate-600 font-bold">Need Review</div>
+              <div className="text-xs sm:text-sm text-slate-600 font-bold">Need Review</div>
             </div>
-            <div className="text-center p-4 bg-slate-100 border-2 border-black">
-              <div className="text-3xl font-bold text-slate-800">
+            <div className="text-center p-3 sm:p-4 bg-slate-100 border-2 border-black col-span-2 sm:col-span-1">
+              <div className="text-2xl sm:text-3xl font-bold text-slate-800">
                 {Object.values(flashcards).flat().length}
               </div>
-              <div className="text-sm text-slate-600 font-bold">Total Cards</div>
+              <div className="text-xs sm:text-sm text-slate-600 font-bold">Total Cards</div>
             </div>
-            <div className="text-center p-4 bg-sky-100 border-2 border-black">
-              <div className="text-3xl font-bold text-sky-700">
+            <div className="text-center p-3 sm:p-4 bg-sky-100 border-2 border-black col-span-2 sm:col-span-1 md:col-span-1">
+              <div className="text-2xl sm:text-3xl font-bold text-sky-700">
                 {flashcardProgress.reduce((sum, p) => sum + (p.times_reviewed || 0), 0)}
               </div>
-              <div className="text-sm text-slate-600 font-bold">Total Reviews</div>
+              <div className="text-xs sm:text-sm text-slate-600 font-bold">Total Reviews</div>
             </div>
           </div>
         </motion.div>

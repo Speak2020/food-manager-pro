@@ -97,39 +97,39 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
       animate={{ opacity: 1, y: 0 }}
       className="mb-6"
     >
-      <div className={`${nextStep.color} border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden`}>
-        <div className="p-6 text-white">
-          <div className="flex items-start justify-between gap-4 mb-4">
-            <div className="flex-1">
-              <div className="inline-flex items-center gap-2 bg-black/20 backdrop-blur-sm border-2 border-white/30 px-3 py-1 mb-3">
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-                <span className="text-xs font-bold uppercase tracking-wide">Your Next Step</span>
+      <div className={`${nextStep.color} border-2 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden`}>
+        <div className="p-4 sm:p-6 text-white">
+          <div className="flex items-start justify-between gap-3 sm:gap-4 mb-3 sm:mb-4">
+            <div className="flex-1 min-w-0">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-black/20 backdrop-blur-sm border border-white/30 sm:border-2 px-2 sm:px-3 py-1 mb-2 sm:mb-3">
+                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wide">Next Step</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold mb-2">{nextStep.title}</h2>
-              <p className="text-white/90 text-base md:text-lg mb-3">{nextStep.description}</p>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 leading-tight">{nextStep.title}</h2>
+              <p className="text-white/90 text-sm sm:text-base md:text-lg mb-2 sm:mb-3">{nextStep.description}</p>
               {nextStep.weekInfo && (
-                <p className="text-white/80 text-sm mb-4">{nextStep.weekInfo}</p>
+                <p className="text-white/80 text-xs sm:text-sm mb-3 sm:mb-4">{nextStep.weekInfo}</p>
               )}
               <Link to={nextStep.link}>
-                <Button className="bg-white hover:bg-white/90 text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold transition-all min-h-11 text-base">
+                <Button className="bg-white hover:bg-white/90 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold transition-all min-h-10 sm:min-h-11 text-sm sm:text-base px-4 sm:px-6">
                   {nextStep.action}
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                  <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
                 </Button>
               </Link>
             </div>
-            <div className="hidden md:flex items-center justify-center w-24 h-24 bg-white/10 backdrop-blur-sm border-2 border-white/30 rounded-lg">
-              <Icon className="w-12 h-12 text-white" />
+            <div className="hidden lg:flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 bg-white/10 backdrop-blur-sm border-2 border-white/30 rounded-lg flex-shrink-0">
+              <Icon className="w-10 h-10 sm:w-12 sm:h-12 text-white" />
             </div>
           </div>
           
           {/* Progress bar */}
           {nextStep.progress > 0 && nextStep.progress < 100 && (
-            <div className="mt-4">
-              <div className="flex items-center justify-between mb-2">
+            <div className="mt-3 sm:mt-4">
+              <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                 <span className="text-xs text-white/80 font-medium">Overall Progress</span>
                 <span className="text-xs text-white/80 font-bold">{nextStep.progress}%</span>
               </div>
-              <div className="w-full h-2 bg-black/20 border border-white/30 rounded-full overflow-hidden">
+              <div className="w-full h-1.5 sm:h-2 bg-black/20 border border-white/30 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-white transition-all duration-500"
                   style={{ width: `${nextStep.progress}%` }}

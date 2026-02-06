@@ -127,73 +127,50 @@ export default function WeekDetail() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="max-w-4xl mx-auto px-4 py-6 relative z-10">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 relative z-10">
           <Link 
             to={createPageUrl('Home')}
-            className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-3 sm:mb-4 text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Dashboard
           </Link>
           
-          <div className="flex items-start justify-between">
-            <div>
-              <div className="text-sm font-medium text-white/70 mb-1">Week {weekData.week}</div>
-              <h1 className="text-2xl md:text-3xl font-bold mb-2">{weekData.title}</h1>
-              <p className="text-white/80">{weekData.goal}</p>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex-1 min-w-0">
+              <div className="text-xs sm:text-sm font-medium text-white/70 mb-1">Week {weekData.week}</div>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2 leading-tight">{weekData.title}</h1>
+              <p className="text-white/80 text-sm sm:text-base">{weekData.goal}</p>
             </div>
             
-            <div className="text-right">
-              <div className="text-3xl font-bold">{Math.round(progress)}%</div>
-              <div className="text-sm text-white/70">{completedCount}/{totalCount} lessons</div>
+            <div className="text-right flex-shrink-0">
+              <div className="text-2xl sm:text-3xl font-bold">{Math.round(progress)}%</div>
+              <div className="text-xs sm:text-sm text-white/70 whitespace-nowrap">{completedCount}/{totalCount} lessons</div>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 py-8">
-        {/* AI Tutor Quick Access */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-6 bg-gradient-to-r from-purple-500 to-pink-500 border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white border-2 border-black flex items-center justify-center">
-                <Bot className="w-5 h-5 text-purple-500" />
-              </div>
-              <div>
-                <p className="text-white font-bold">AI Tutor Available</p>
-                <p className="text-white/80 text-sm">Click the AI button on any lesson to get instant help</p>
-              </div>
-            </div>
-            <Link to={createPageUrl('AITutor')}>
-              <Button variant="outline" className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
-                Open Full Tutor
-              </Button>
-            </Link>
-          </div>
-        </motion.div>
-
+      <main className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            <TabsTrigger value="lessons" className="flex items-center gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">
-              <BookOpen className="w-4 h-4" />
-              Lessons
+          <TabsList className="w-full justify-start mb-4 sm:mb-6 bg-white p-1 border-2 sm:border-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex-wrap gap-1">
+            <TabsTrigger value="lessons" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2">
+              <BookOpen className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span>Lessons</span>
             </TabsTrigger>
-            <TabsTrigger value="quiz" className="flex items-center gap-2 data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold">
-              <ClipboardList className="w-4 h-4" />
-              Quiz
+            <TabsTrigger value="quiz" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2">
+              <ClipboardList className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span>Quiz</span>
               {bestQuizScore !== null && (
-                <span className="ml-1 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                <span className="hidden sm:inline ml-1 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
                   Best: {bestQuizScore}%
                 </span>
               )}
             </TabsTrigger>
-            <TabsTrigger value="infographic" className="flex items-center gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">
-              <Image className="w-4 h-4" />
-              Infographic
+            <TabsTrigger value="infographic" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2">
+              <Image className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span className="hidden xs:inline">Infographic</span>
+              <span className="xs:hidden">Visual</span>
             </TabsTrigger>
           </TabsList>
 
@@ -233,7 +210,7 @@ export default function WeekDetail() {
           </TabsContent>
 
           <TabsContent value="quiz">
-            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <QuizComponent
                 questions={weekData.quizQuestions}
                 weekNumber={weekNum}
@@ -255,12 +232,12 @@ export default function WeekDetail() {
         </Tabs>
 
         {/* Navigation */}
-        <div className="mt-8 flex justify-between">
+        <div className="mt-6 sm:mt-8 flex justify-between gap-2 sm:gap-3">
           {weekNum > 1 && (
             <Link to={createPageUrl(`WeekDetail?week=${weekNum - 1}`)}>
-              <Button variant="outline">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Week {weekNum - 1}
+              <Button variant="outline" size="sm" className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs sm:text-sm">
+                <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                <span className="hidden xs:inline">Week </span>{weekNum - 1}
               </Button>
             </Link>
           )}
@@ -269,9 +246,9 @@ export default function WeekDetail() {
           
           {weekNum < 5 && (
             <Link to={createPageUrl(`WeekDetail?week=${weekNum + 1}`)}>
-              <Button className={`${colorStyles[weekData.color]} ${weekData.color === 'blue' || weekData.color === 'orange' ? 'text-black' : 'text-white'} border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold`}>
-                Week {weekNum + 1}
-                <ChevronRight className="w-4 h-4 ml-2" />
+              <Button size="sm" className={`${colorStyles[weekData.color]} ${weekData.color === 'blue' || weekData.color === 'orange' ? 'text-black' : 'text-white'} border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-xs sm:text-sm`}>
+                <span className="hidden xs:inline">Week </span>{weekNum + 1}
+                <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1 sm:ml-2" />
               </Button>
             </Link>
           )}

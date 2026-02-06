@@ -322,7 +322,7 @@ export default function PracticeExams() {
 
   return (
     <div className="min-h-screen bg-sky-100">
-      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+      <header className="bg-white border-b-2 sm:border-b-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <img 
             src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80" 
@@ -330,67 +330,67 @@ export default function PracticeExams() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="max-w-6xl mx-auto px-4 py-4 relative z-10">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 relative z-10">
           <Link 
             to={createPageUrl('Home')}
-            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-3 sm:mb-4 text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Dashboard
           </Link>
           
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <ClipboardList className="w-6 h-6 text-white" />
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <ClipboardList className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">Practice Exams</h1>
-              <p className="text-sm text-slate-500">Mock ServSafe certification tests</p>
+              <h1 className="text-lg sm:text-xl font-bold text-slate-800">Practice Exams</h1>
+              <p className="text-xs sm:text-sm text-slate-500">Mock ServSafe certification tests</p>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-8">
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
         {/* Stats */}
         {fullExamHistory.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             >
-              <div className="flex items-center gap-3 mb-2">
-                <Trophy className="w-6 h-6 text-amber-500" />
-                <h3 className="font-bold">Best Score</h3>
+              <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+                <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-amber-500" />
+                <h3 className="font-bold text-sm sm:text-base">Best Score</h3>
               </div>
-              <p className="text-3xl font-bold text-slate-800">{Math.round(bestScore)}%</p>
+              <p className="text-2xl sm:text-3xl font-bold text-slate-800">{Math.round(bestScore)}%</p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             >
-              <div className="flex items-center gap-3 mb-2">
-                <TrendingUp className="w-6 h-6 text-green-500" />
-                <h3 className="font-bold">Pass Rate</h3>
+              <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+                <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-green-500" />
+                <h3 className="font-bold text-sm sm:text-base">Pass Rate</h3>
               </div>
-              <p className="text-3xl font-bold text-slate-800">{Math.round(passRate)}%</p>
+              <p className="text-2xl sm:text-3xl font-bold text-slate-800">{Math.round(passRate)}%</p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             >
-              <div className="flex items-center gap-3 mb-2">
-                <ClipboardList className="w-6 h-6 text-[#5B21B6]" />
-                <h3 className="font-bold">Attempts</h3>
+              <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+                <ClipboardList className="w-5 h-5 sm:w-6 sm:h-6 text-[#5B21B6]" />
+                <h3 className="font-bold text-sm sm:text-base">Attempts</h3>
               </div>
-              <p className="text-3xl font-bold text-slate-800">{fullExamHistory.length}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-slate-800">{fullExamHistory.length}</p>
             </motion.div>
           </div>
         )}
@@ -429,39 +429,39 @@ export default function PracticeExams() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white border-4 border-black p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-8"
+          className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 md:p-8 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-6 sm:mb-8"
         >
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 bg-[#5B21B6] border-2 border-black flex items-center justify-center">
-                <Award className="w-8 h-8 text-white" />
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-4 sm:mb-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#5B21B6] border-2 border-black flex items-center justify-center flex-shrink-0">
+                <Award className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-slate-800">Full Practice Exam</h2>
-                <p className="text-slate-600">✓ 9th Edition ServSafe & 2022 FDA Food Code - 40 questions from 90-question pool</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-800 leading-tight mb-1 sm:mb-2">Full Practice Exam</h2>
+                <p className="text-slate-600 text-sm sm:text-base">✓ 9th Edition ServSafe & 2022 FDA Food Code - 40 questions from 90-question pool</p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 p-4 bg-sky-50 border-2 border-black">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6 p-3 sm:p-4 bg-sky-50 border-2 border-black">
             <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#5B21B6]" />
+              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#5B21B6]" />
               <div>
-                <p className="text-sm font-bold">Duration</p>
+                <p className="text-xs sm:text-sm font-bold">Duration</p>
                 <p className="text-xs text-slate-600">90 minutes</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <ClipboardList className="w-5 h-5 text-[#5B21B6]" />
+              <ClipboardList className="w-4 h-4 sm:w-5 sm:h-5 text-[#5B21B6]" />
               <div>
-                <p className="text-sm font-bold">Questions</p>
+                <p className="text-xs sm:text-sm font-bold">Questions</p>
                 <p className="text-xs text-slate-600">40 total</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-[#5B21B6]" />
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#5B21B6]" />
               <div>
-                <p className="text-sm font-bold">Passing</p>
+                <p className="text-xs sm:text-sm font-bold">Passing</p>
                 <p className="text-xs text-slate-600">75% required</p>
               </div>
             </div>
@@ -469,9 +469,9 @@ export default function PracticeExams() {
 
           <Button
             onClick={() => handleStartExam('full')}
-            className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-lg py-6"
+            className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-base sm:text-lg py-4 sm:py-6 min-h-12 sm:min-h-14"
           >
-            <Play className="w-5 h-5 mr-2" />
+            <Play className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             Start Full Practice Exam
           </Button>
         </motion.div>
@@ -482,30 +482,30 @@ export default function PracticeExams() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <div className="flex items-center gap-3 mb-6">
-            <Target className="w-6 h-6 text-[#5B21B6]" />
+          <div className="flex items-start gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <Target className="w-5 h-5 sm:w-6 sm:h-6 text-[#5B21B6] flex-shrink-0 mt-1" />
             <div>
-              <h2 className="text-xl font-bold text-slate-800">Domain-Specific Practice</h2>
-              <p className="text-sm text-slate-500">Master each of the 6 ServSafe domains individually</p>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-800">Domain-Specific Practice</h2>
+              <p className="text-xs sm:text-sm text-slate-500">Master each of the 6 ServSafe domains individually</p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {domains.map((domain, index) => (
               <motion.div
                 key={domain}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 + index * 0.05 }}
-                className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all"
+                className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all"
               >
-                <h3 className="text-lg font-bold text-slate-800 mb-3 leading-tight">{domain}</h3>
-                <div className="flex items-center gap-2 mb-4 text-sm text-slate-600">
-                  <ClipboardList className="w-4 h-4" />
+                <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-2 sm:mb-3 leading-tight">{domain}</h3>
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4 text-xs sm:text-sm text-slate-600">
+                  <ClipboardList className="w-3 h-3 sm:w-4 sm:h-4" />
                   <span>10-18 questions</span>
                   <span>•</span>
-                  <Clock className="w-4 h-4" />
-                  <span>15 minutes</span>
+                  <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <span>15 min</span>
                 </div>
                 <Button
                   onClick={() => handleStartExam('domain_specific', domain)}

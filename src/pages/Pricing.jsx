@@ -103,35 +103,13 @@ export default function Pricing() {
 
   const plans = [
     {
-      id: 'trial',
-      name: '3-Day Free Trial',
-      price: '$0',
-      period: 'for 3 days',
-      description: 'Perfect for getting started',
-      icon: Clock,
-      color: 'sky',
-      features: [
-        { text: '🤖 AI Tutor (3 questions/day)', highlight: true },
-        { text: 'Full access to all 5-week curriculum' },
-        { text: 'Interactive flashcards & quizzes' },
-        { text: 'Sample practice questions' },
-        { text: 'Smart tools (Temp Checker, Fridge)' },
-        { text: 'Progress tracking & badges' },
-        { text: 'Offline study mode' }
-      ],
-      cta: 'Start Free Trial',
-      popular: false,
-      action: handleStartTrial,
-      badge: null
-      },
-    {
       id: 'lifetime_basic',
-      name: 'Lifetime Basic',
+      name: 'Lifetime Access',
       price: '$27',
       period: 'one-time',
-      description: 'Core training, no AI assistance',
+      description: 'Complete ServSafe Manager training',
       icon: ChefHat,
-      color: 'sky',
+      color: 'amber',
       features: [
         { text: 'Full 5-week curriculum' },
         { text: 'Full 40-question practice exams' },
@@ -139,56 +117,13 @@ export default function Pricing() {
         { text: 'Smart kitchen tools' },
         { text: 'Progress tracking & badges' },
         { text: 'Lifetime access - no recurring fees' },
-        { text: 'All future updates included' }
-      ],
-      cta: 'Get Basic Access',
-      popular: false,
-      action: () => handleCheckout('lifetime_basic'),
-      badge: null
-      },
-    {
-      id: 'lifetime',
-      name: 'Lifetime Premium',
-      price: '$47',
-      period: 'one-time',
-      description: 'AI-powered learning - study 2x faster',
-      icon: Crown,
-      color: 'amber',
-      features: [
-        { text: '🤖 AI Tutor (25 questions/day)', highlight: true },
-        { text: '✨ AI Study Assistant (personalized help)', highlight: true },
-        { text: 'Everything in Basic' },
-        { text: 'Personalized study recommendations' },
-        { text: 'Advanced progress analytics' },
-        { text: 'Priority email support' },
+        { text: 'All future updates included' },
         { text: 'Downloadable certificates' }
       ],
-      cta: 'Get Premium Access',
+      cta: 'Get Lifetime Access',
       popular: true,
-      action: () => handleCheckout('lifetime'),
-      badge: '🚀 MOST EFFECTIVE'
-      },
-    {
-      id: 'monthly',
-      name: 'Monthly Subscription',
-      price: '$9.99',
-      period: 'per month',
-      description: 'Flexible monthly option',
-      icon: Sparkles,
-      color: 'purple',
-      features: [
-        { text: '🤖 AI Tutor (25 questions/day)', highlight: true },
-        { text: 'Everything in Free Trial' },
-        { text: 'Full 40-question practice exams' },
-        { text: 'Cancel anytime' },
-        { text: 'Email support' },
-        { text: 'Downloadable certificates' },
-        { text: 'Regular content updates' }
-      ],
-      cta: 'Start Monthly Plan',
-      popular: false,
-      action: () => handleCheckout('monthly'),
-      badge: null
+      action: () => handleCheckout('lifetime_basic'),
+      badge: '🎯 BEST VALUE'
       }
   ];
 
@@ -266,24 +201,16 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-4 border-black px-6 py-3 mb-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] animate-pulse">
-              <Sparkles className="w-6 h-6 text-white animate-spin" />
-              <span className="font-bold text-base text-white">🚀 AI-POWERED LEARNING - INDUSTRY EXCLUSIVE</span>
-            </div>
-              <div className="inline-flex items-center gap-2 bg-white border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-                <span className="font-bold text-sm text-slate-800">BASIC: Full curriculum without AI - Still highly effective</span>
-              </div>
-
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-4">
-              Pass Your ServSafe Exam<br />
-              <span className="text-[#2E0854]">Choose Your Learning Path</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-slate-600 mb-2">
-              Core curriculum for $27 or add AI-powered tutoring for 2x faster results
-            </p>
-            <p className="text-base sm:text-lg text-slate-500 mb-6">
-              Start with basics or accelerate with 24/7 AI assistance
-            </p>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-4">
+            Pass Your ServSafe Exam<br />
+            <span className="text-[#2E0854]">Complete Training for $27</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-slate-600 mb-2">
+            Everything you need to pass your ServSafe Manager certification
+          </p>
+          <p className="text-base sm:text-lg text-slate-500 mb-6">
+            One-time payment • Lifetime access • No subscriptions
+          </p>
           
           {!user && (
             <div className="inline-flex items-center gap-2 text-sm text-slate-600">
@@ -299,7 +226,7 @@ export default function Pricing() {
         </motion.div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-4 gap-6 mb-12">
+        <div className="max-w-2xl mx-auto mb-12">
           {plans.map((plan, index) => {
             const Icon = plan.icon;
             const colors = colorMap[plan.color];

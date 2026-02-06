@@ -47,8 +47,6 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import AIAssistant from './pages/AIAssistant';
-import AITutor from './pages/AITutor';
 import Achievements from './pages/Achievements';
 import AdminAnalytics from './pages/AdminAnalytics';
 import AdminDashboard from './pages/AdminDashboard';
@@ -82,8 +80,6 @@ import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "AIAssistant": AIAssistant,
-    "AITutor": AITutor,
     "Achievements": Achievements,
     "AdminAnalytics": AdminAnalytics,
     "AdminDashboard": AdminDashboard,

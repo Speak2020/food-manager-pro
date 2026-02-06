@@ -325,20 +325,6 @@ export default function Home() {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                      <Link to={createPageUrl('AITutor')} className="flex items-center gap-2 cursor-pointer">
-                        <Zap className="w-4 h-4" />
-                        AI Tutor
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl('AIAssistant')} className="flex items-center gap-2 cursor-pointer">
-                        <Lightbulb className="w-4 h-4" />
-                        Study Tools
-                      </Link>
-                    </DropdownMenuItem>
-
-
-                <DropdownMenuItem asChild>
                   <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
                     <UserX className="w-4 h-4" />
                     Staff Health

@@ -48,7 +48,8 @@ export default function AITutor() {
       const events = await base44.entities.AnalyticsEvent.list();
       const todayQueries = events.filter(e => 
         e.event_type === 'ai_query' && 
-        e.created_date.split('T')[0] === today
+        e.created_date?.split('T')[0] === today &&
+        e.created_by === user?.email
       ).length;
       setDailyQueries(todayQueries);
       setLimitReached(todayQueries >= DAILY_QUERY_LIMIT);

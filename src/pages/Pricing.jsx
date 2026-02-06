@@ -31,6 +31,13 @@ export default function Pricing() {
       return;
     }
 
+    // Prevent restarting trial if already had one or has active subscription
+    const currentStatus = user.subscription_status || user.data?.subscription_status;
+    if (currentStatus === 'trial' || currentStatus === 'active' || user.trial_start_date || user.data?.trial_start_date) {
+      alert('You already have an active subscription or have used your trial. Please choose a paid plan.');
+      return;
+    }
+
     setProcessingPlan('trial');
     try {
       const now = new Date();
@@ -38,6 +45,7 @@ export default function Pricing() {
 
       await base44.auth.updateMe({
         subscription_status: 'trial',
+        subscription_plan: null,
         trial_start_date: now.toISOString(),
         trial_end_date: trialEnd.toISOString()
       });

@@ -90,13 +90,13 @@ export default function Pricing() {
       icon: Clock,
       color: 'sky',
       features: [
-        '🤖 AI Tutor (3 questions/day)',
-        'Full access to all 5-week curriculum',
-        'Interactive flashcards & quizzes',
-        'Sample practice questions',
-        'Smart tools (Temp Checker, Fridge)',
-        'Progress tracking & badges',
-        'Offline study mode'
+        { text: '🤖 AI Tutor (3 questions/day)', highlight: true },
+        { text: 'Full access to all 5-week curriculum' },
+        { text: 'Interactive flashcards & quizzes' },
+        { text: 'Sample practice questions' },
+        { text: 'Smart tools (Temp Checker, Fridge)' },
+        { text: 'Progress tracking & badges' },
+        { text: 'Offline study mode' }
       ],
       cta: 'Start Free Trial',
       popular: false,
@@ -112,13 +112,13 @@ export default function Pricing() {
       icon: ChefHat,
       color: 'sky',
       features: [
-        'Full 5-week curriculum',
-        'Full 40-question practice exams',
-        'Interactive flashcards & quizzes',
-        'Smart kitchen tools',
-        'Progress tracking & badges',
-        'Lifetime access - no recurring fees',
-        'All future updates included'
+        { text: 'Full 5-week curriculum' },
+        { text: 'Full 40-question practice exams' },
+        { text: 'Interactive flashcards & quizzes' },
+        { text: 'Smart kitchen tools' },
+        { text: 'Progress tracking & badges' },
+        { text: 'Lifetime access - no recurring fees' },
+        { text: 'All future updates included' }
       ],
       cta: 'Get Basic Access',
       popular: false,
@@ -134,13 +134,13 @@ export default function Pricing() {
       icon: Crown,
       color: 'amber',
       features: [
-        '🤖 AI Tutor (25 questions/day)',
-        '✨ AI Study Assistant (personalized help)',
-        'Everything in Basic',
-        'Personalized study recommendations',
-        'Advanced progress analytics',
-        'Priority email support',
-        'Downloadable certificates'
+        { text: '🤖 AI Tutor (25 questions/day)', highlight: true },
+        { text: '✨ AI Study Assistant (personalized help)', highlight: true },
+        { text: 'Everything in Basic' },
+        { text: 'Personalized study recommendations' },
+        { text: 'Advanced progress analytics' },
+        { text: 'Priority email support' },
+        { text: 'Downloadable certificates' }
       ],
       cta: 'Get Premium Access',
       popular: true,
@@ -156,13 +156,13 @@ export default function Pricing() {
       icon: Sparkles,
       color: 'purple',
       features: [
-        '🤖 AI Tutor (25 questions/day)',
-        'Everything in Free Trial',
-        'Full 40-question practice exams',
-        'Cancel anytime',
-        'Email support',
-        'Downloadable certificates',
-        'Regular content updates'
+        { text: '🤖 AI Tutor (25 questions/day)', highlight: true },
+        { text: 'Everything in Free Trial' },
+        { text: 'Full 40-question practice exams' },
+        { text: 'Cancel anytime' },
+        { text: 'Email support' },
+        { text: 'Downloadable certificates' },
+        { text: 'Regular content updates' }
       ],
       cta: 'Start Monthly Plan',
       popular: false,
@@ -245,10 +245,10 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 mb-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] animate-pulse">
-                <Sparkles className="w-5 h-5 text-white" />
-                <span className="font-bold text-sm text-white">PREMIUM: 24/7 AI TUTOR - NO COMPETITOR HAS THIS</span>
-              </div>
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-4 border-black px-6 py-3 mb-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] animate-pulse">
+              <Sparkles className="w-6 h-6 text-white animate-spin" />
+              <span className="font-bold text-base text-white">🚀 AI-POWERED LEARNING - INDUSTRY EXCLUSIVE</span>
+            </div>
               <div className="inline-flex items-center gap-2 bg-white border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                 <span className="font-bold text-sm text-slate-800">BASIC: Full curriculum without AI - Still highly effective</span>
               </div>
@@ -335,12 +335,23 @@ export default function Pricing() {
                   </Button>
 
                   <div className="space-y-3">
-                    {plan.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-start gap-2">
-                        <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-sm text-slate-700">{feature}</span>
-                      </div>
-                    ))}
+                    {plan.features.map((feature, idx) => {
+                      const isHighlight = typeof feature === 'object' && feature.highlight;
+                      const featureText = typeof feature === 'object' ? feature.text : feature;
+                      
+                      return (
+                        <div key={idx} className={`flex items-start gap-2 ${isHighlight ? 'bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-300 p-2 -mx-2 rounded' : ''}`}>
+                          {isHighlight ? (
+                            <Sparkles className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5 animate-pulse" />
+                          ) : (
+                            <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                          )}
+                          <span className={`text-sm ${isHighlight ? 'font-bold text-purple-900' : 'text-slate-700'}`}>
+                            {featureText}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </motion.div>
@@ -561,11 +572,11 @@ export default function Pricing() {
                 <span className="text-white font-bold text-sm">🚀 INDUSTRY FIRST</span>
               </div>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 text-center mb-4">
-              AI Tutor - Revolutionary Learning Experience
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-800 text-center mb-4">
+              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">AI-Powered Learning</span> - Revolutionary Experience
             </h2>
-            <p className="text-center text-slate-700 mb-8 max-w-3xl mx-auto text-lg">
-              We're the <strong>first and only</strong> ServSafe training platform with a real-time AI tutor. Get instant, detailed answers to any food safety question - like having a personal instructor available 24/7.
+            <p className="text-center text-slate-700 mb-8 max-w-3xl mx-auto text-xl font-semibold">
+              We're the <strong className="text-purple-600">first and only</strong> ServSafe training platform with a real-time AI tutor. Get instant, detailed answers to any food safety question - like having a personal instructor available 24/7.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -805,9 +816,9 @@ export default function Pricing() {
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex-1">
-              <h3 className="text-2xl font-bold text-black mb-2">🚀 Why Premium is Worth the Extra $20</h3>
+              <h3 className="text-2xl font-bold text-black mb-2">🚀 Why AI-Powered Learning is Worth the Extra $20</h3>
               <p className="text-black/80 text-lg">
-                Our AI Tutor answers 25 questions daily - that's like having a personal instructor available 24/7. Students with AI access pass <strong>2x faster</strong> and score <strong>15% higher</strong> on average.
+                Our <strong className="text-purple-900">AI Tutor</strong> answers 25 questions daily - that's like having a personal instructor available 24/7. Students with <strong className="text-purple-900">AI-powered learning</strong> pass <strong>2x faster</strong> and score <strong>15% higher</strong> on average.
               </p>
             </div>
             <div className="bg-white border-2 border-black px-6 py-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">

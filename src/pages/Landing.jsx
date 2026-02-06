@@ -90,8 +90,8 @@ export default function Landing() {
     },
     {
       icon: Shield,
-      title: 'Crisis Ready',
-      description: 'Decision trees for staff illness, outbreak protocols, and emergency checklists when seconds matter.'
+      title: 'Emergency Ready',
+      description: 'Quick reference guides for staff illness, outbreak protocols, and emergency response procedures.'
     }
   ];
 
@@ -99,7 +99,7 @@ export default function Landing() {
     'Interactive Temperature Checker with instant validation',
     'Smart Fridge tool prevents cross-contamination',
     'TCS Food Tracker automates 7-day expiration rule',
-    'Crisis Mode for outbreak response protocols',
+    'Emergency protocols for outbreak response',
     'Staff Health Decision Tree for exclude/restrict decisions',
     'Sanitation Station with 3-compartment sink guide'
   ];

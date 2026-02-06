@@ -123,7 +123,7 @@ export default function Pricing() {
       cta: 'Get Lifetime Access',
       popular: true,
       action: () => handleCheckout('lifetime'),
-      badge: '🚨 Crisis Coach Included'
+      badge: null
       },
     {
       id: 'monthly',
@@ -223,13 +223,9 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 border-2 border-black px-4 py-2 mb-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] animate-pulse">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] animate-pulse">
                 <Sparkles className="w-5 h-5 text-white" />
-                <span className="font-bold text-sm text-white">NEW: CRISIS COACH AI - REAL-TIME EMERGENCY GUIDANCE</span>
-              </div>
-              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 border-2 border-black px-4 py-2 mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-                <Sparkles className="w-5 h-5 text-white" />
-                <span className="font-bold text-sm text-white">AI TUTOR + CRISIS COACH - NO COMPETITOR HAS THIS</span>
+                <span className="font-bold text-sm text-white">24/7 AI TUTOR - NO COMPETITOR HAS THIS</span>
               </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-4">
@@ -471,7 +467,7 @@ export default function Pricing() {
                   </div>
                   <div className="flex items-start gap-2">
                     <Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="font-bold">24/7 AI Tutor + Crisis Coach</span>
+                    <span className="font-bold">24/7 AI Tutor access</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
@@ -483,7 +479,7 @@ export default function Pricing() {
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
-                    <span>Real-time crisis management</span>
+                    <span>Emergency response protocols</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />

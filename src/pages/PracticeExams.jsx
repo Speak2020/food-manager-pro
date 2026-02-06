@@ -499,7 +499,7 @@ export default function PracticeExams() {
                 transition={{ delay: 0.4 + index * 0.05 }}
                 className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all"
               >
-                <h3 className="text-lg font-bold text-slate-800 mb-3">{domain}</h3>
+                <h3 className="text-lg font-bold text-slate-800 mb-3 leading-tight">{domain}</h3>
                 <div className="flex items-center gap-2 mb-4 text-sm text-slate-600">
                   <ClipboardList className="w-4 h-4" />
                   <span>10-18 questions</span>
@@ -509,10 +509,10 @@ export default function PracticeExams() {
                 </div>
                 <Button
                   onClick={() => handleStartExam('domain_specific', domain)}
-                  className="w-full bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                  className="w-full bg-sky-400 hover:bg-sky-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-sm leading-tight py-3 h-auto whitespace-normal"
                 >
-                  <Play className="w-4 h-4 mr-2" />
-                  Practice {domain}
+                  <Play className="w-4 h-4 mr-2 flex-shrink-0" />
+                  <span className="break-words">Practice {domain}</span>
                 </Button>
               </motion.div>
             ))}

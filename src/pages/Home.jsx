@@ -375,12 +375,20 @@ export default function Home() {
                   </Link>
                 </DropdownMenuItem>
                 {user?.role === 'admin' && (
-                  <DropdownMenuItem asChild>
-                    <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
-                      <ChefHat className="w-4 h-4" />
-                      Admin Dashboard
-                    </Link>
-                  </DropdownMenuItem>
+                  <>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <ChefHat className="w-4 h-4" />
+                        Admin Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('FraudMonitor')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <AlertTriangle className="w-4 h-4" />
+                        Fraud Monitor
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
                 )}
                 <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
                   Logout

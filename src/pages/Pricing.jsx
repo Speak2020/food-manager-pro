@@ -31,15 +31,24 @@ export default function Pricing() {
       return;
     }
 
-    // Prevent restarting trial if already had one or has active subscription
-    const currentStatus = user.subscription_status || user.data?.subscription_status;
-    if (currentStatus === 'trial' || currentStatus === 'active' || user.trial_start_date || user.data?.trial_start_date) {
-      alert('You already have an active subscription or have used your trial. Please choose a paid plan.');
-      return;
-    }
-
     setProcessingPlan('trial');
     try {
+      // Get user IP address for fraud detection
+      const ipResponse = await fetch('https://api.ipify.org?format=json');
+      const { ip } = await ipResponse.json();
+
+      // Check eligibility with fraud detection
+      const eligibilityCheck = await base44.functions.invoke('checkTrialEligibility', {
+        email: user.email,
+        ip_address: ip
+      });
+
+      if (!eligibilityCheck.data.eligible) {
+        alert(eligibilityCheck.data.message);
+        setProcessingPlan(null);
+        return;
+      }
+
       const now = new Date();
       const trialEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
 
@@ -50,15 +59,19 @@ export default function Pricing() {
         trial_end_date: trialEnd.toISOString()
       });
 
-      // Track trial start
+      // Track trial start with IP for fraud monitoring
       await base44.entities.AnalyticsEvent.create({
         event_type: 'trial_started',
-        metadata: { timestamp: now.toISOString() }
+        metadata: { 
+          timestamp: now.toISOString(),
+          ip_address: ip,
+          email: user.email
+        }
       });
 
       window.location.href = createPageUrl('Home');
     } catch (error) {
-      alert('Failed to start trial. Please try again.');
+      alert(error.response?.data?.message || 'Failed to start trial. Please try again.');
     } finally {
       setProcessingPlan(null);
     }

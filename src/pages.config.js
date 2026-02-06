@@ -55,6 +55,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import Analytics from './pages/Analytics';
 import CrisisMode from './pages/CrisisMode';
 import Flashcards from './pages/Flashcards';
+import FraudMonitor from './pages/FraudMonitor';
 import Home from './pages/Home';
 import Intro from './pages/Intro';
 import Landing from './pages/Landing';
@@ -71,13 +72,12 @@ import StaffHealth from './pages/StaffHealth';
 import StudyPath from './pages/StudyPath';
 import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
+import TestSubscriptions from './pages/TestSubscriptions';
+import TestSwitcher from './pages/TestSwitcher';
 import TrainingFacility from './pages/TrainingFacility';
 import TrainingModules from './pages/TrainingModules';
-import WeekDetail from './pages/WeekDetail';
-import TestSwitcher from './pages/TestSwitcher';
-import TestSubscriptions from './pages/TestSubscriptions';
-import FraudMonitor from './pages/FraudMonitor';
 import UserManagement from './pages/UserManagement';
+import WeekDetail from './pages/WeekDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -90,6 +90,7 @@ export const PAGES = {
     "Analytics": Analytics,
     "CrisisMode": CrisisMode,
     "Flashcards": Flashcards,
+    "FraudMonitor": FraudMonitor,
     "Home": Home,
     "Intro": Intro,
     "Landing": Landing,
@@ -106,13 +107,12 @@ export const PAGES = {
     "StudyPath": StudyPath,
     "TCSTracker": TCSTracker,
     "TempChecker": TempChecker,
+    "TestSubscriptions": TestSubscriptions,
+    "TestSwitcher": TestSwitcher,
     "TrainingFacility": TrainingFacility,
     "TrainingModules": TrainingModules,
-    "WeekDetail": WeekDetail,
-    "TestSwitcher": TestSwitcher,
-    "TestSubscriptions": TestSubscriptions,
-    "FraudMonitor": FraudMonitor,
     "UserManagement": UserManagement,
+    "WeekDetail": WeekDetail,
 }
 
 export const pagesConfig = {

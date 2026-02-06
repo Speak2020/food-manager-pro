@@ -719,9 +719,18 @@ export default function Pricing() {
             alt="Speak Life Learning Academy"
             className="h-8 w-auto mx-auto mb-2"
           />
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-600 mb-2">
             Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
           </p>
+          <div className="flex items-center justify-center gap-4 text-xs text-slate-500">
+            <Link to={createPageUrl('PrivacyPolicy')} className="hover:text-slate-800 underline">
+              Privacy Policy
+            </Link>
+            <span>•</span>
+            <Link to={createPageUrl('TermsOfService')} className="hover:text-slate-800 underline">
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </footer>
     </div>

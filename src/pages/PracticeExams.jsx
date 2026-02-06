@@ -30,8 +30,9 @@ export default function PracticeExams() {
         const isPaid = status === 'active' && (plan === 'lifetime' || plan === 'lifetime_basic' || plan === 'monthly');
         const isTrialUser = status === 'trial';
         
-        setHasAccess(isPaid);
-        setIsTrial(isTrialUser);
+        // Grant full access to admins
+        setHasAccess(isPaid || user?.role === 'admin');
+        setIsTrial(isTrialUser && user?.role !== 'admin');
         
         // Count how many full exams the user has taken
         if (isTrialUser) {

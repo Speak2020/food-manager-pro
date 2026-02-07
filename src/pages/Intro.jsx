@@ -59,6 +59,12 @@ export default function Intro() {
   return (
     <div className="bg-violet-950 p-4 min-h-screen from-[#5B21B6] via-purple-600 to-[#5B21B6] flex items-center justify-center">
       <div className="max-w-5xl w-full">
+        {/* Offline Manager - Only show if user explicitly requests it */}
+        {showOfflineManager && (
+          <div className="mb-6">
+            <OfflineDownloadManager />
+          </div>
+        )}
         {/* Welcome Screen - Only show on first step */}
         {currentStep === 0 &&
         <motion.div

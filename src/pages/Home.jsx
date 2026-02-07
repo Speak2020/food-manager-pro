@@ -8,6 +8,8 @@ import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, Thermom
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
+import PWAInstallPrompt from '@/components/PWAInstallPrompt';
+import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
 
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
@@ -28,6 +30,10 @@ export default function Home() {
   const [longestStreak, setLongestStreak] = useState(0);
 
   useEffect(() => {
+    // Register service worker for PWA
+    registerServiceWorker();
+    requestPersistentStorage();
+
     const fetchUser = async () => {
       try {
         const userData = await base44.auth.me();
@@ -207,6 +213,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-sky-100">
       <OfflineIndicator />
+      <PWAInstallPrompt />
       
       {/* Header */}
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">

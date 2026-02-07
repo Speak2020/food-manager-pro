@@ -9,7 +9,9 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
+import ContentCacher from '@/components/offline/ContentCacher';
 import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
+import { initOfflineSync } from '@/components/utils/offlineSync';
 
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
@@ -33,6 +35,9 @@ export default function Home() {
     // Register service worker for PWA
     registerServiceWorker();
     requestPersistentStorage();
+    
+    // Initialize offline sync
+    initOfflineSync();
 
     const fetchUser = async () => {
       try {
@@ -379,6 +384,9 @@ export default function Home() {
       </header>
 
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
+        {/* Content Cacher */}
+        <ContentCacher />
+
         {/* Continue Card */}
         <ContinueCard 
           studyProgress={studyProgress}

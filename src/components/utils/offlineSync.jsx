@@ -1,4 +1,10 @@
 import { base44 } from '@/api/base44Client';
+import { 
+  initDB, 
+  addToSyncQueue as addToIndexedDB, 
+  getSyncQueue as getIndexedDBQueue,
+  removeFromSyncQueue
+} from './indexedDBStorage';
 
 const SYNC_QUEUE_KEY = 'servsafe_sync_queue';
 const OFFLINE_DATA_KEY = 'servsafe_offline_data';
@@ -6,16 +12,33 @@ const OFFLINE_DATA_KEY = 'servsafe_offline_data';
 /**
  * Queue a mutation to be synced when online
  */
-export function queueMutation(entity, operation, data) {
-  const queue = getSyncQueue();
-  queue.push({
-    id: `${Date.now()}_${Math.random()}`,
-    entity,
-    operation, // 'create', 'update', 'delete'
-    data,
-    timestamp: Date.now()
-  });
-  localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(queue));
+export async function queueMutation(entity, operation, data) {
+  try {
+    // Use IndexedDB for better reliability
+    await addToIndexedDB(entity, operation, data);
+  } catch (e) {
+    console.warn('IndexedDB unavailable, falling back to localStorage:', e);
+    // Fallback to localStorage
+    const queue = getSyncQueue();
+    queue.push({
+      id: `${Date.now()}_${Math.random()}`,
+      entity,
+      operation,
+      data,
+      timestamp: Date.now()
+    });
+    localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(queue));
+  }
+
+  // Register background sync if available
+  if ('serviceWorker' in navigator && 'sync' in ServiceWorkerRegistration.prototype) {
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.sync.register('sync-offline-data');
+    } catch (e) {
+      console.warn('Background sync not available:', e);
+    }
+  }
 }
 
 /**
@@ -41,6 +64,19 @@ export function clearSyncQueue() {
  * Sync all queued mutations
  */
 export async function syncQueuedMutations() {
+  try {
+    // Try IndexedDB first
+    await initDB();
+    const indexedQueue = await getIndexedDBQueue();
+    
+    if (indexedQueue.length > 0) {
+      return await syncFromIndexedDB(indexedQueue);
+    }
+  } catch (e) {
+    console.warn('IndexedDB sync failed, using localStorage:', e);
+  }
+
+  // Fallback to localStorage
   const queue = getSyncQueue();
   if (queue.length === 0) return { success: true, synced: 0 };
 
@@ -63,8 +99,37 @@ export async function syncQueuedMutations() {
     }
   }
 
-  // Keep only failed items in queue
   localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(failed));
+
+  return {
+    success: failed.length === 0,
+    synced: results.length,
+    failed: failed.length
+  };
+}
+
+async function syncFromIndexedDB(queue) {
+  const results = [];
+  const failed = [];
+
+  for (const item of queue) {
+    try {
+      if (item.operation === 'create') {
+        await base44.entities[item.entity].create(item.data);
+      } else if (item.operation === 'update') {
+        await base44.entities[item.entity].update(item.data.id, item.data);
+      } else if (item.operation === 'delete') {
+        await base44.entities[item.entity].delete(item.data.id);
+      }
+      
+      // Remove from IndexedDB on success
+      await removeFromSyncQueue(item.id);
+      results.push(item.id);
+    } catch (e) {
+      console.error('Failed to sync mutation:', item, e);
+      failed.push(item);
+    }
+  }
 
   return {
     success: failed.length === 0,

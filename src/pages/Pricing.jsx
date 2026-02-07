@@ -25,57 +25,7 @@ export default function Pricing() {
     fetchUser();
   }, []);
 
-  const handleStartTrial = async () => {
-    if (!user) {
-      base44.auth.redirectToLogin(createPageUrl('Home'));
-      return;
-    }
 
-    setProcessingPlan('trial');
-    try {
-      // Get user IP address for fraud detection
-      const ipResponse = await fetch('https://api.ipify.org?format=json');
-      const { ip } = await ipResponse.json();
-
-      // Check eligibility with fraud detection
-      const eligibilityCheck = await base44.functions.invoke('checkTrialEligibility', {
-        email: user.email,
-        ip_address: ip
-      });
-
-      if (!eligibilityCheck.data.eligible) {
-        alert(eligibilityCheck.data.message);
-        setProcessingPlan(null);
-        return;
-      }
-
-      const now = new Date();
-      const trialEnd = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
-
-      await base44.auth.updateMe({
-        subscription_status: 'trial',
-        subscription_plan: null,
-        trial_start_date: now.toISOString(),
-        trial_end_date: trialEnd.toISOString()
-      });
-
-      // Track trial start with IP for fraud monitoring
-      await base44.entities.AnalyticsEvent.create({
-        event_type: 'trial_started',
-        metadata: { 
-          timestamp: now.toISOString(),
-          ip_address: ip,
-          email: user.email
-        }
-      });
-
-      window.location.href = createPageUrl('Home');
-    } catch (error) {
-      alert(error.response?.data?.message || 'Failed to start trial. Please try again.');
-    } finally {
-      setProcessingPlan(null);
-    }
-  };
 
   const handleCheckout = async (plan) => {
     if (!user) {
@@ -213,21 +163,9 @@ export default function Pricing() {
           <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-2 px-4">
             Everything you need to pass your ServSafe Manager certification
           </p>
-          <p className="text-sm sm:text-base md:text-lg text-slate-500 mb-4 sm:mb-6 px-4">
+          <p className="text-sm sm:text-base md:text-lg text-slate-500 mb-6 sm:mb-8 px-4">
             One-time payment • Lifetime access • No subscriptions
           </p>
-          
-          {!user && (
-            <div className="inline-flex items-center gap-2 text-sm text-slate-600">
-              <span>Already have an account?</span>
-              <button
-                onClick={() => base44.auth.redirectToLogin(createPageUrl('Home'))}
-                className="text-[#2E0854] font-bold underline hover:text-[#1e1b4b]"
-              >
-                Log in here →
-              </button>
-            </div>
-          )}
         </motion.div>
 
         {/* Pricing Cards */}

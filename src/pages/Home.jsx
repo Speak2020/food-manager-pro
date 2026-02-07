@@ -31,20 +31,6 @@ export default function Home() {
     const fetchUser = async () => {
       try {
         const userData = await base44.auth.me();
-        
-        // Check for expired trial
-        const status = userData.subscription_status || userData.data?.subscription_status;
-        const trialEnd = userData.trial_end_date || userData.data?.trial_end_date;
-        if (status === 'trial' && trialEnd) {
-          const now = new Date();
-          const trialEndDate = new Date(trialEnd);
-          if (now > trialEndDate) {
-            // Trial expired - update status
-            await base44.auth.updateMe({ subscription_status: 'expired' });
-            userData.subscription_status = 'expired';
-          }
-        }
-        
         setUser(userData);
         
         // Check if user needs onboarding

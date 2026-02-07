@@ -60,6 +60,7 @@ import Landing from './pages/Landing';
 import ModuleDetail from './pages/ModuleDetail';
 import PracticeExams from './pages/PracticeExams';
 import Pricing from './pages/Pricing';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import Profile from './pages/Profile';
 import Resources from './pages/Resources';
 import SanitationStation from './pages/SanitationStation';
@@ -70,14 +71,13 @@ import StaffHealth from './pages/StaffHealth';
 import StudyPath from './pages/StudyPath';
 import TCSTracker from './pages/TCSTracker';
 import TempChecker from './pages/TempChecker';
+import TermsOfService from './pages/TermsOfService';
 import TestSubscriptions from './pages/TestSubscriptions';
 import TestSwitcher from './pages/TestSwitcher';
 import TrainingFacility from './pages/TrainingFacility';
 import TrainingModules from './pages/TrainingModules';
 import UserManagement from './pages/UserManagement';
 import WeekDetail from './pages/WeekDetail';
-import TermsOfService from './pages/TermsOfService';
-import PrivacyPolicy from './pages/PrivacyPolicy';
 import __Layout from './Layout.jsx';
 
 
@@ -95,6 +95,7 @@ export const PAGES = {
     "ModuleDetail": ModuleDetail,
     "PracticeExams": PracticeExams,
     "Pricing": Pricing,
+    "PrivacyPolicy": PrivacyPolicy,
     "Profile": Profile,
     "Resources": Resources,
     "SanitationStation": SanitationStation,
@@ -105,14 +106,13 @@ export const PAGES = {
     "StudyPath": StudyPath,
     "TCSTracker": TCSTracker,
     "TempChecker": TempChecker,
+    "TermsOfService": TermsOfService,
     "TestSubscriptions": TestSubscriptions,
     "TestSwitcher": TestSwitcher,
     "TrainingFacility": TrainingFacility,
     "TrainingModules": TrainingModules,
     "UserManagement": UserManagement,
     "WeekDetail": WeekDetail,
-    "TermsOfService": TermsOfService,
-    "PrivacyPolicy": PrivacyPolicy,
 }
 
 export const pagesConfig = {

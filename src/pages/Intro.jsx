@@ -63,13 +63,9 @@ export default function Intro() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }} className="bg-violet-900 mb-8 text-center">
 
+          <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
 
-            <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-              <ChefHat className="bg-slate-50 text-[#5B21B6] lucide lucide-chef-hat w-10 h-10" />
-            </div>
-            <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
-
-          </h1>
+        </h1>
             <p className="text-xl text-purple-100 mb-2">
               Your complete certification training platform
             </p>
@@ -92,7 +88,7 @@ export default function Intro() {
             <img
               src={step.image}
               alt={step.title}
-              className="w-full h-full object-cover object-top" />
+              className="w-full h-full object-cover" />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">

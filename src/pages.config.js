@@ -53,7 +53,6 @@ import AdminDashboard from './pages/AdminDashboard';
 import Analytics from './pages/Analytics';
 import CrisisMode from './pages/CrisisMode';
 import Flashcards from './pages/Flashcards';
-import FraudMonitor from './pages/FraudMonitor';
 import Home from './pages/Home';
 import Intro from './pages/Intro';
 import Landing from './pages/Landing';
@@ -88,7 +87,6 @@ export const PAGES = {
     "Analytics": Analytics,
     "CrisisMode": CrisisMode,
     "Flashcards": Flashcards,
-    "FraudMonitor": FraudMonitor,
     "Home": Home,
     "Intro": Intro,
     "Landing": Landing,

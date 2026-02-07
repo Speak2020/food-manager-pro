@@ -611,10 +611,7 @@ export default function Pricing() {
                 question: "Is this equivalent to ServSafe?",
                 answer: "Yes! Our training prepares you for the Food Protection Manager Certification Exam, which is equivalent to ServSafe (National Restaurant Association), NRFSP, and other approved provider programs."
               },
-              {
-                question: "What happens after my 3-day trial?",
-                answer: "After your 3-day free trial, you can choose to upgrade to either lifetime access for a one-time payment of $27, or continue with a monthly subscription at $9.99/month. You'll maintain full access to all features during your trial period."
-              },
+
               {
                 question: "What's included in the training?",
                 answer: "Our comprehensive 5-week curriculum covers time and temperature control, preventing foodborne illness, cross-contamination, the Big 6 pathogens, managerial responsibilities, regulatory compliance, and much more. You'll get interactive flashcards, practice exams, and real-world tools."

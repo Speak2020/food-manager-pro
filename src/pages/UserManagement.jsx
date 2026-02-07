@@ -182,7 +182,6 @@ export default function UserManagement() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Users</SelectItem>
-                <SelectItem value="trial">Trial</SelectItem>
                 <SelectItem value="active">Active Paid</SelectItem>
                 <SelectItem value="expired">Expired</SelectItem>
                 <SelectItem value="cancelled">Cancelled</SelectItem>
@@ -202,7 +201,6 @@ export default function UserManagement() {
             const isBanned = u.disabled || u.data?.disabled;
 
             const statusConfig = {
-              trial: { color: 'bg-sky-400', label: 'Trial' },
               active: { color: 'bg-green-500', label: 'Active' },
               expired: { color: 'bg-orange-500', label: 'Expired' },
               cancelled: { color: 'bg-red-500', label: 'Cancelled' }
@@ -339,7 +337,6 @@ export default function UserManagement() {
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  <SelectItem value="trial">Trial</SelectItem>
                                   <SelectItem value="active">Active</SelectItem>
                                   <SelectItem value="expired">Expired</SelectItem>
                                   <SelectItem value="cancelled">Cancelled</SelectItem>
@@ -405,14 +402,7 @@ export default function UserManagement() {
                                 {plan ? plan.replace('_', ' ').toUpperCase() : 'None'}
                               </span>
                             </div>
-                            {u.trial_end_date && (
-                              <div className="flex items-center justify-between p-2 bg-slate-50 border border-slate-300">
-                                <span className="text-sm font-medium">Trial Ends:</span>
-                                <span className="text-sm font-bold">
-                                  {new Date(u.trial_end_date).toLocaleDateString()}
-                                </span>
-                              </div>
-                            )}
+
                             {u.stripe_customer_id && (
                               <div className="flex items-center justify-between p-2 bg-slate-50 border border-slate-300">
                                 <span className="text-sm font-medium">Stripe ID:</span>
@@ -498,28 +488,7 @@ export default function UserManagement() {
                         </Dialog>
                       </div>
 
-                      {/* Trial Info */}
-                      {status === 'trial' && u.trial_end_date && (
-                        <div className="bg-sky-50 border-2 border-sky-300 p-4">
-                          <p className="text-sm font-bold text-sky-900 mb-2">Trial Information</p>
-                          <div className="grid grid-cols-2 gap-2 text-xs">
-                            <div>
-                              <span className="text-slate-600">Started:</span>
-                              <p className="font-bold">{new Date(u.trial_start_date).toLocaleDateString()}</p>
-                            </div>
-                            <div>
-                              <span className="text-slate-600">Ends:</span>
-                              <p className="font-bold">{new Date(u.trial_end_date).toLocaleDateString()}</p>
-                            </div>
-                            <div className="col-span-2">
-                              <span className="text-slate-600">Days Remaining:</span>
-                              <p className="font-bold">
-                                {Math.max(0, Math.ceil((new Date(u.trial_end_date) - new Date()) / (1000 * 60 * 60 * 24)))}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      )}
+
                     </div>
                   </motion.div>
                 )}

@@ -56,6 +56,7 @@ export default function Pricing() {
       id: 'lifetime_basic',
       name: 'Lifetime Access',
       price: '$27',
+      originalPrice: '$49.99',
       period: 'one-time',
       description: 'Complete ServSafe Manager training',
       icon: ChefHat,
@@ -74,7 +75,8 @@ export default function Pricing() {
       cta: 'Get Lifetime Access',
       popular: true,
       action: () => handleCheckout('lifetime_basic'),
-      badge: '🎯 BEST VALUE'
+      badge: '⚡ LIMITED TIME',
+      discount: '45% OFF'
       }
   ];
 
@@ -153,12 +155,12 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8 sm:mb-16"
         >
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-green-500 border-2 border-black px-3 sm:px-4 py-1.5 sm:py-2 mb-3 sm:mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <span className="text-black font-bold text-xs sm:text-sm">✓ 9th Edition • 2022 FDA Food Code Aligned</span>
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-red-600 border-2 border-black px-3 sm:px-4 py-1.5 sm:py-2 mb-3 sm:mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] animate-pulse">
+            <span className="text-white font-bold text-xs sm:text-sm">⚡ LIMITED TIME: 45% OFF - Normally $49.99</span>
           </div>
           <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-3 sm:mb-4 leading-tight px-2">
             Pass Your ServSafe Exam<br />
-            <span className="text-[#2E0854]">Complete Training for $27</span>
+            <span className="text-[#2E0854]">Now Just $27 <span className="text-slate-400 line-through text-2xl sm:text-3xl md:text-4xl">$49.99</span></span>
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-2 px-4">
             Everything you need to pass your ServSafe Manager certification
@@ -190,8 +192,13 @@ export default function Pricing() {
                   </div>
                 )}
                 {plan.badge && (
-                  <div className="absolute -top-4 right-4 bg-red-600 text-white px-3 py-1 border-2 border-black font-bold text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="absolute -top-4 right-4 bg-red-600 text-white px-3 py-1 border-2 border-black font-bold text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] animate-pulse">
                     {plan.badge}
+                  </div>
+                )}
+                {plan.discount && (
+                  <div className="absolute -top-4 left-4 bg-amber-400 text-black px-3 py-1 border-2 border-black font-bold text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    {plan.discount}
                   </div>
                 )}
 
@@ -204,10 +211,18 @@ export default function Pricing() {
                   <p className="text-sm sm:text-base text-slate-600 mb-4">{plan.description}</p>
                   
                   <div className="mb-6">
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex items-baseline gap-2 mb-1">
                       <span className="text-3xl sm:text-4xl font-bold text-slate-800">{plan.price}</span>
                       <span className="text-sm sm:text-base text-slate-600">{plan.period}</span>
                     </div>
+                    {plan.originalPrice && (
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg text-slate-400 line-through">{plan.originalPrice}</span>
+                        <span className="bg-red-600 text-white px-2 py-0.5 text-xs font-bold border border-black">
+                          SAVE $22.99
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   <Button

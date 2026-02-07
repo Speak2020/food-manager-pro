@@ -181,20 +181,20 @@ export default function ExamReadinessScore({
       </div>
 
       {/* Breakdown */}
-      <div className="bg-slate-50 p-6 space-y-4">
-        <h4 className="font-bold text-slate-800 mb-3">Score Breakdown</h4>
+      <div className="bg-slate-50 p-4 sm:p-6 space-y-3 sm:space-y-4">
+        <h4 className="font-bold text-slate-800 mb-2 sm:mb-3 text-sm sm:text-base">Score Breakdown</h4>
         {factors.map((factor, index) =>
         <div key={index}>
-            <div className="flex items-center justify-between mb-1">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-slate-700">{factor.label}</span>
-                <span className="text-xs text-slate-500">({factor.weight})</span>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+              <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+                <span className="text-xs sm:text-sm font-medium text-slate-700 truncate">{factor.label}</span>
+                <span className="text-xs text-slate-500 flex-shrink-0">({factor.weight})</span>
               </div>
-              <div className="text-right">
-                <span className={`text-sm font-bold ${factor.score >= 75 ? 'text-green-600' : 'text-slate-600'}`}>
+              <div className="flex items-center gap-2 text-right">
+                <span className={`text-xs sm:text-sm font-bold ${factor.score >= 75 ? 'text-green-600' : 'text-slate-600'}`}>
                   {factor.score}%
                 </span>
-                <span className="text-xs text-slate-500 ml-2">{factor.detail}</span>
+                <span className="text-xs text-slate-500">{factor.detail}</span>
               </div>
             </div>
             <div className="w-full h-2 bg-slate-200 border border-black">

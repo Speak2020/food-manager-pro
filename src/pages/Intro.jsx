@@ -19,19 +19,19 @@ const TOUR_STEPS = [
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/0bbbf0f05_image_20260207_food_managercooking_restaurant_1.jpg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/c478b5b86_image_20260207_cooking_restaurants_-_Yahoo_Se_1.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/61e53b7e2_firsttime.jpg"
 }];
 
 
@@ -63,9 +63,13 @@ export default function Intro() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }} className="bg-violet-900 mb-8 text-center">
 
-          <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
 
-        </h1>
+            <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <ChefHat className="bg-slate-50 text-[#5B21B6] lucide lucide-chef-hat w-10 h-10" />
+            </div>
+            <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
+
+          </h1>
             <p className="text-xl text-purple-100 mb-2">
               Your complete certification training platform
             </p>

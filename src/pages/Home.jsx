@@ -358,6 +358,12 @@ export default function Home() {
                     Resources
                   </Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('InteractiveLab')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Interactive Lab
+                  </Link>
+                </DropdownMenuItem>
                 {user?.role === 'admin' && (
                   <>
                     <DropdownMenuItem asChild>

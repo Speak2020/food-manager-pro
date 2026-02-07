@@ -77,6 +77,7 @@ import TrainingFacility from './pages/TrainingFacility';
 import TrainingModules from './pages/TrainingModules';
 import UserManagement from './pages/UserManagement';
 import WeekDetail from './pages/WeekDetail';
+import InteractiveLab from './pages/InteractiveLab';
 import __Layout from './Layout.jsx';
 
 
@@ -111,6 +112,7 @@ export const PAGES = {
     "TrainingModules": TrainingModules,
     "UserManagement": UserManagement,
     "WeekDetail": WeekDetail,
+    "InteractiveLab": InteractiveLab,
 }
 
 export const pagesConfig = {

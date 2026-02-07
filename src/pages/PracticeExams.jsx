@@ -65,12 +65,6 @@ export default function PracticeExams() {
       questions = getDomainExam(domain);
     }
     
-    // Randomize question order
-    questions = questions
-      .map(q => ({ ...q, sort: Math.random() }))
-      .sort((a, b) => a.sort - b.sort)
-      .map(({ sort, ...q }) => q);
-    
     setActiveExam({ questions, type, domain });
     setExamType(type);
     setExamTestType(testType);

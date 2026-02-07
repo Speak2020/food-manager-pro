@@ -25,7 +25,7 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
 
     // If curriculum complete, focus on practice exams
     if (overallProgress === 100) {
-      const passedExams = practiceExams.filter(e => e.passed).length;
+      const passedExams = practiceExams.filter((e) => e.passed).length;
       if (passedExams === 0) {
         return {
           title: "Time for Practice Exams!",
@@ -51,18 +51,18 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
 
     // Find current week and next incomplete lesson
     for (let i = 1; i <= 5; i++) {
-      const weekData = curriculumData.find(w => w.week === i);
+      const weekData = curriculumData.find((w) => w.week === i);
       if (!weekData) continue;
 
-      const weekLessons = weekData.topics.map(t => t.id);
+      const weekLessons = weekData.topics.map((t) => t.id);
       const incompleteLessons = weekLessons.filter(
-        lessonId => !studyProgress.find(p => p.lesson_id === lessonId && p.completed)
+        (lessonId) => !studyProgress.find((p) => p.lesson_id === lessonId && p.completed)
       );
 
       if (incompleteLessons.length > 0) {
         // Find the specific lesson
-        const nextLesson = weekData.topics.find(t => t.id === incompleteLessons[0]);
-        const weekProgress = ((weekLessons.length - incompleteLessons.length) / weekLessons.length) * 100;
+        const nextLesson = weekData.topics.find((t) => t.id === incompleteLessons[0]);
+        const weekProgress = (weekLessons.length - incompleteLessons.length) / weekLessons.length * 100;
 
         return {
           title: `Continue Week ${i}`,
@@ -97,18 +97,18 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-6"
-      >
+        className="mb-6">
+
         <OfflineDownloadManager />
       </motion.div>
       
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-6"
-      >
+        className="mb-6">
+
         <div className={`${nextStep.color} border-2 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden`}>
-        <div className="p-4 sm:p-6 text-white">
+        <div className="bg-gradient-to-r from-[#5956E9] to-[#7C9FF5] text-white p-4 sm:p-6">
           <div className="flex items-start justify-between gap-3 sm:gap-4 mb-3 sm:mb-4">
             <div className="flex-1 min-w-0">
               <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-black/20 backdrop-blur-sm border border-white/30 sm:border-2 px-2 sm:px-3 py-1 mb-2 sm:mb-3">
@@ -117,9 +117,9 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
               </div>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 leading-tight">{nextStep.title}</h2>
               <p className="text-white/90 text-sm sm:text-base md:text-lg mb-2 sm:mb-3">{nextStep.description}</p>
-              {nextStep.weekInfo && (
+              {nextStep.weekInfo &&
                 <p className="text-white/80 text-xs sm:text-sm mb-3 sm:mb-4">{nextStep.weekInfo}</p>
-              )}
+                }
               <Link to={nextStep.link}>
                 <Button className="bg-white hover:bg-white/90 text-black border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold transition-all min-h-10 sm:min-h-11 text-sm sm:text-base px-4 sm:px-6">
                   {nextStep.action}
@@ -133,23 +133,23 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
           </div>
           
           {/* Progress bar */}
-          {nextStep.progress > 0 && nextStep.progress < 100 && (
+          {nextStep.progress > 0 && nextStep.progress < 100 &&
             <div className="mt-3 sm:mt-4">
               <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                 <span className="text-xs text-white/80 font-medium">Overall Progress</span>
                 <span className="text-xs text-white/80 font-bold">{nextStep.progress}%</span>
               </div>
               <div className="w-full h-1.5 sm:h-2 bg-black/20 border border-white/30 rounded-full overflow-hidden">
-                <div 
+                <div
                   className="h-full bg-white transition-all duration-500"
-                  style={{ width: `${nextStep.progress}%` }}
-                />
+                  style={{ width: `${nextStep.progress}%` }} />
+
               </div>
             </div>
-          )}
+            }
         </div>
       </div>
     </motion.div>
-    </>
-  );
+    </>);
+
 }

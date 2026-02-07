@@ -35,7 +35,7 @@ export default function Home() {
     // Register service worker for PWA
     registerServiceWorker();
     requestPersistentStorage();
-    
+
     // Initialize offline sync
     initOfflineSync();
 
@@ -43,13 +43,13 @@ export default function Home() {
       try {
         const userData = await base44.auth.me();
         setUser(userData);
-        
+
         // Check if user needs onboarding
         if (!userData.onboarding_completed && !userData.data?.onboarding_completed) {
           window.location.href = createPageUrl('Intro');
           return;
         }
-        
+
         // Fetch streaks
         const streak = await calculateCurrentStreak();
         const longest = await getLongestStreak();
@@ -63,23 +63,23 @@ export default function Home() {
       }
     };
     fetchUser();
-    
+
     // Cache critical data for offline use
     const cacheOfflineData = async () => {
       try {
         localStorage.setItem('servsafe_curriculum', JSON.stringify(curriculumData));
         localStorage.setItem('servsafe_flashcards', JSON.stringify(flashcards));
         localStorage.setItem('servsafe_last_sync', new Date().toISOString());
-        
+
         // Cache user progress data
         if (navigator.onLine) {
           const [progress, quizzes, flashcardProg, exams] = await Promise.all([
-            base44.entities.StudyProgress.list(),
-            base44.entities.QuizScore.list(),
-            base44.entities.FlashcardProgress.list(),
-            base44.entities.PracticeExam.list()
-          ]);
-          
+          base44.entities.StudyProgress.list(),
+          base44.entities.QuizScore.list(),
+          base44.entities.FlashcardProgress.list(),
+          base44.entities.PracticeExam.list()]
+          );
+
           localStorage.setItem('servsafe_study_progress', JSON.stringify(progress));
           localStorage.setItem('servsafe_quiz_scores', JSON.stringify(quizzes));
           localStorage.setItem('servsafe_flashcard_progress', JSON.stringify(flashcardProg));
@@ -89,7 +89,7 @@ export default function Home() {
         console.error('Failed to cache offline data:', e);
       }
     };
-    
+
     cacheOfflineData();
   }, []);
 
@@ -154,18 +154,18 @@ export default function Home() {
 
   // Calculate overall progress
   const totalLessons = curriculumData.reduce((acc, week) => acc + week.topics.length, 0);
-  const completedLessons = studyProgress.filter(p => p.completed).length;
-  const overallProgress = totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0;
+  const completedLessons = studyProgress.filter((p) => p.completed).length;
+  const overallProgress = totalLessons > 0 ? completedLessons / totalLessons * 100 : 0;
 
   // Calculate week progress
   const getWeekProgress = (weekNum) => {
-    const weekData = curriculumData.find(w => w.week === weekNum);
+    const weekData = curriculumData.find((w) => w.week === weekNum);
     if (!weekData) return 0;
-    const weekLessons = weekData.topics.map(t => t.id);
+    const weekLessons = weekData.topics.map((t) => t.id);
     const completedWeekLessons = studyProgress.filter(
-      p => weekLessons.includes(p.lesson_id) && p.completed
+      (p) => weekLessons.includes(p.lesson_id) && p.completed
     ).length;
-    return weekData.topics.length > 0 ? (completedWeekLessons / weekData.topics.length) * 100 : 0;
+    return weekData.topics.length > 0 ? completedWeekLessons / weekData.topics.length * 100 : 0;
   };
 
   // Find current week
@@ -178,25 +178,25 @@ export default function Home() {
 
   // Stats
   const totalCards = Object.values(flashcards).flat().length;
-  const masteredCards = flashcardProgress.filter(p => p.mastered).length;
-  const bestScore = quizScores.length > 0 
-    ? Math.max(...quizScores.map(s => s.score))
-    : null;
+  const masteredCards = flashcardProgress.filter((p) => p.mastered).length;
+  const bestScore = quizScores.length > 0 ?
+  Math.max(...quizScores.map((s) => s.score)) :
+  null;
 
   const totalPoints = userPoints.reduce((sum, p) => sum + p.points_earned, 0);
-  const recentBadges = earnedBadges
-    .sort((a, b) => new Date(b.created_date) - new Date(a.created_date))
-    .slice(0, 3);
-  
+  const recentBadges = earnedBadges.
+  sort((a, b) => new Date(b.created_date) - new Date(a.created_date)).
+  slice(0, 3);
+
   const iconMap = {
     BookOpen, Trophy, Award, Brain, Lightbulb, Zap
   };
 
   // Calculate today's study minutes
   const today = new Date().toISOString().split('T')[0];
-  const todayMinutes = studySessions
-    .filter(s => s.session_date === today)
-    .reduce((sum, s) => sum + s.duration_minutes, 0);
+  const todayMinutes = studySessions.
+  filter((s) => s.session_date === today).
+  reduce((sum, s) => sum + s.duration_minutes, 0);
 
   const stats = {
     lessonsCompleted: completedLessons,
@@ -216,7 +216,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-[#E8E5F5]">
       <OfflineIndicator />
       <PWAInstallPrompt />
       
@@ -224,12 +224,12 @@ export default function Home() {
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-              <img 
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg" 
-                alt="Food Manager Pro Logo" 
-                className="w-full h-full object-cover"
-              />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#221638] to-[#5956E9] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+              <img
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                alt="Food Manager Pro Logo"
+                className="w-full h-full object-cover" />
+
             </div>
             <div className="hidden xs:block sm:block">
               <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
@@ -246,37 +246,37 @@ export default function Home() {
               <Button
                 variant="outline"
                 className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
-                size="sm"
-              >
-                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
-                  {user?.avatar ? (
-                    user.avatar.startsWith('emoji:') ? (
-                      <span className="text-sm">
+                size="sm">
+
+                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-br from-[#221638] to-[#5956E9] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                  {user?.avatar ?
+                  user.avatar.startsWith('emoji:') ?
+                  <span className="text-sm">
                         {(() => {
-                          const emojiId = user.avatar.replace('emoji:', '');
-                          const avatars = [
-                            { id: 'chef', emoji: '👨‍🍳' },
-                            { id: 'chef-woman', emoji: '👩‍🍳' },
-                            { id: 'cook', emoji: '🧑‍🍳' },
-                            { id: 'food', emoji: '🍽️' },
-                            { id: 'hat', emoji: '👨‍🎓' },
-                            { id: 'hat-woman', emoji: '👩‍🎓' },
-                            { id: 'book', emoji: '📚' },
-                            { id: 'star', emoji: '⭐' },
-                            { id: 'trophy', emoji: '🏆' },
-                            { id: 'fire', emoji: '🔥' },
-                            { id: 'rocket', emoji: '🚀' },
-                            { id: 'brain', emoji: '🧠' }
-                          ];
-                          return avatars.find(a => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
-                        })()}
-                      </span>
-                    ) : (
-                      <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                    )
-                  ) : (
-                    user?.full_name?.[0] || 'U'
-                  )}
+                      const emojiId = user.avatar.replace('emoji:', '');
+                      const avatars = [
+                      { id: 'chef', emoji: '👨‍🍳' },
+                      { id: 'chef-woman', emoji: '👩‍🍳' },
+                      { id: 'cook', emoji: '🧑‍🍳' },
+                      { id: 'food', emoji: '🍽️' },
+                      { id: 'hat', emoji: '👨‍🎓' },
+                      { id: 'hat-woman', emoji: '👩‍🎓' },
+                      { id: 'book', emoji: '📚' },
+                      { id: 'star', emoji: '⭐' },
+                      { id: 'trophy', emoji: '🏆' },
+                      { id: 'fire', emoji: '🔥' },
+                      { id: 'rocket', emoji: '🚀' },
+                      { id: 'brain', emoji: '🧠' }];
+
+                      return avatars.find((a) => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
+                    })()}
+                      </span> :
+
+                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" /> :
+
+
+                  user?.full_name?.[0] || 'U'
+                  }
                 </div>
               </Button>
             </Link>
@@ -285,15 +285,15 @@ export default function Home() {
               onClick={handleLogout}
               variant="outline"
               className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden md:flex text-xs sm:text-sm"
-              size="sm"
-            >
+              size="sm">
+
               Logout
             </Button>
 
             {/* Navigation Menu Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
+                <Button className="bg-gradient-to-r from-[#221638] to-[#5956E9] hover:opacity-90 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
                   <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
                 </Button>
               </DropdownMenuTrigger>
@@ -364,8 +364,8 @@ export default function Home() {
                     Interactive Lab
                   </Link>
                 </DropdownMenuItem>
-                {user?.role === 'admin' && (
-                  <>
+                {user?.role === 'admin' &&
+                <>
                     <DropdownMenuItem asChild>
                       <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
                         <ChefHat className="w-4 h-4" />
@@ -379,7 +379,7 @@ export default function Home() {
                       </Link>
                     </DropdownMenuItem>
                   </>
-                )}
+                }
                 <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
                   Logout
                 </DropdownMenuItem>
@@ -394,23 +394,23 @@ export default function Home() {
         <ContentCacher />
 
         {/* Continue Card */}
-        <ContinueCard 
+        <ContinueCard
           studyProgress={studyProgress}
           practiceExams={practiceExams}
-          overallProgress={overallProgress}
-        />
+          overallProgress={overallProgress} />
+
 
         {/* Welcome Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-4 sm:mb-6 md:mb-8"
-        >
+          className="mb-4 sm:mb-6 md:mb-8">
+
           <div className="bg-white border-2 sm:border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {/* Content Side */}
-              <div className="relative bg-cover bg-center p-4 sm:p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)'}}>
-                <div className="absolute inset-0 bg-gradient-to-br from-[#2E0854]/95 to-[#1e1b4b]/95" />
+              <div className="relative bg-cover bg-center p-4 sm:p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)' }}>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#221638]/95 to-[#3D3573]/95" />
                 <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-4 sm:mb-6">
                   <ProgressRing progress={overallProgress} size={80} strokeWidth={6} color="teal" className="sm:w-[100px]" />
                   <div className="text-center sm:text-left flex-1">
@@ -418,32 +418,32 @@ export default function Home() {
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-white">
                       {user?.full_name || 'Manager'}
                     </h2>
-                    {overallProgress === 0 ? (
-                      <div className="bg-sky-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    {overallProgress === 0 ?
+                    <div className="bg-[#7C9FF5] border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                         <p className="text-black font-bold text-sm">🚀 Ready to begin? Start with Week 1, Lesson 1</p>
-                      </div>
-                    ) : overallProgress === 100 ? (
-                      <div className="bg-green-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                      </div> :
+                    overallProgress === 100 ?
+                    <div className="bg-green-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                         <p className="text-black font-bold text-sm">🎉 Curriculum complete! Ready for practice exams?</p>
-                      </div>
-                    ) : (
-                      <div className="space-y-2">
+                      </div> :
+
+                    <div className="space-y-2">
                         <div className="flex items-center gap-2 text-purple-100">
-                          <div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse" />
+                          <div className="w-2 h-2 bg-[#7C9FF5] rounded-full animate-pulse" />
                           <p className="text-sm">
-                            Your next step: <span className="font-bold text-sky-300">
+                            Your next step: <span className="font-bold text-[#B8C5F8]">
                               {(() => {
-                                const currentWeek = getCurrentWeek();
-                                const weekData = curriculumData.find(w => w.week === currentWeek);
-                                if (!weekData) return "Continue your journey";
-                                const incompleteLessons = weekData.topics.filter(
-                                  topic => !studyProgress.find(p => p.lesson_id === topic.id && p.completed)
-                                );
-                                if (incompleteLessons.length > 0) {
-                                  return `Week ${currentWeek}, ${incompleteLessons[0].title}`;
-                                }
-                                return `Start Week ${currentWeek + 1}`;
-                              })()}
+                              const currentWeek = getCurrentWeek();
+                              const weekData = curriculumData.find((w) => w.week === currentWeek);
+                              if (!weekData) return "Continue your journey";
+                              const incompleteLessons = weekData.topics.filter(
+                                (topic) => !studyProgress.find((p) => p.lesson_id === topic.id && p.completed)
+                              );
+                              if (incompleteLessons.length > 0) {
+                                return `Week ${currentWeek}, ${incompleteLessons[0].title}`;
+                              }
+                              return `Start Week ${currentWeek + 1}`;
+                            })()}
                             </span>
                           </p>
                         </div>
@@ -451,65 +451,65 @@ export default function Home() {
                           {Math.round(overallProgress)}% complete • {completedLessons} of {totalLessons} lessons done
                         </p>
                       </div>
-                    )}
+                    }
                   </div>
                 </div>
                 
                 <p className="relative z-10 text-purple-100 text-sm sm:text-base mb-4 sm:mb-6 text-center sm:text-left">
-                  {overallProgress === 0 
-                      ? "Your complete ServSafe Manager certification training starts here. Let's master food safety together, one lesson at a time."
-                      : overallProgress === 100
-                      ? "Outstanding! All curriculum complete. Now solidify your knowledge with practice exams before the real test."
-                      : "Keep up the great work! You're making excellent progress towards ServSafe Manager certification."}
+                  {overallProgress === 0 ?
+                  "Your complete ServSafe Manager certification training starts here. Let's master food safety together, one lesson at a time." :
+                  overallProgress === 100 ?
+                  "Outstanding! All curriculum complete. Now solidify your knowledge with practice exams before the real test." :
+                  "Keep up the great work! You're making excellent progress towards ServSafe Manager certification."}
                 </p>
 
                 <div className="relative z-10 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 items-center sm:items-start">
-                  {overallProgress === 100 ? (
-                    <>
+                  {overallProgress === 100 ?
+                  <>
                       <Link to={createPageUrl('PracticeExams')} className="w-full sm:w-auto">
                         <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
                           Take Practice Exam
                           <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
                         </Button>
                       </Link>
-                      <Button 
-                        onClick={handleDownloadCertificate}
-                        disabled={isDownloadingCert}
-                        className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto min-h-11"
-                        size="sm"
-                      >
-                        {isDownloadingCert ? (
-                          <>
+                      <Button
+                      onClick={handleDownloadCertificate}
+                      disabled={isDownloadingCert}
+                      className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto min-h-11"
+                      size="sm">
+
+                        {isDownloadingCert ?
+                      <>
                             <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2" />
                             Generating...
-                          </>
-                        ) : (
-                          <>
+                          </> :
+
+                      <>
                             <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                             Download Certificate
                           </>
-                        )}
+                      }
                       </Button>
-                    </>
-                  ) : (
-                    <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
-                      <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
+                    </> :
+
+                  <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
+                      <Button className="bg-gradient-to-r from-[#221638] to-[#5956E9] text-white hover:opacity-90 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
                         {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
                         <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
                       </Button>
                     </Link>
-                  )}
+                  }
                 </div>
               </div>
 
               {/* Image Side */}
               <div className="relative h-64 md:h-auto order-1 md:order-2">
-                <img 
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/663c735fe_blue.png" 
+                <img
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/663c735fe_blue.png"
                   alt="Professional chef in commercial kitchen"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/30 to-transparent" />
+                  className="w-full h-full object-cover" />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#221638]/30 to-transparent" />
               </div>
             </div>
           </div>
@@ -520,10 +520,10 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mb-4 sm:mb-6 md:mb-8"
-        >
-          {overallProgress === 0 ? (
-            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          className="mb-4 sm:mb-6 md:mb-8">
+
+          {overallProgress === 0 ?
+          <div className="bg-[#B8C5F8] p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-xl font-bold text-slate-800 mb-3">🚀 Ready to Start Your Journey?</h3>
               <p className="text-slate-600 mb-4">
                 You're about to begin a 5-week program that will prepare you for ServSafe Manager certification. Here's what to expect:
@@ -544,9 +544,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
-          ) : overallProgress === 100 ? (
-            <div className="bg-gradient-to-br from-green-400 to-emerald-500 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            </div> :
+          overallProgress === 100 ?
+          <div className="bg-gradient-to-br from-green-400 to-emerald-500 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-2xl font-bold text-black mb-2">🎉 Curriculum Complete!</h3>
               <p className="text-black/80 mb-4">
                 You've completed all {stats.totalLessons} lessons and mastered the material. You're ready for the exam!
@@ -558,16 +558,16 @@ export default function Home() {
                 <div className="bg-white border-2 border-black px-3 py-1">
                   <span className="text-sm font-bold text-slate-800">✓ {stats.cardsMastered}/{stats.totalCards} Cards Mastered</span>
                 </div>
-                {stats.bestScore && stats.bestScore >= 75 && (
-                  <div className="bg-white border-2 border-black px-3 py-1">
+                {stats.bestScore && stats.bestScore >= 75 &&
+              <div className="bg-white border-2 border-black px-3 py-1">
                     <span className="text-sm font-bold text-slate-800">✓ Passing Score Achieved</span>
                   </div>
-                )}
+              }
               </div>
-            </div>
-          ) : (
-            <QuickStats stats={stats} />
-          )}
+            </div> :
+
+          <QuickStats stats={stats} />
+          }
         </motion.div>
 
         {/* Exam Readiness Score */}
@@ -575,16 +575,16 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12 }}
-          className="mb-6 sm:mb-8"
-        >
+          className="mb-6 sm:mb-8">
+
           <ExamReadinessScore
             lessonsCompleted={completedLessons}
             totalLessons={totalLessons}
             cardsMastered={masteredCards}
             totalCards={totalCards}
             practiceExams={practiceExams}
-            currentStreak={currentStreak}
-          />
+            currentStreak={currentStreak} />
+
         </motion.div>
 
         {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
@@ -592,8 +592,8 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative"
-        >
+          className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative">
+
           {/* Decorative corner accent */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 opacity-20 rounded-bl-full" />
 
@@ -629,27 +629,27 @@ export default function Home() {
                   <span className="text-slate-800 font-semibold">Prove your food safety expertise</span>
                 </div>
               </div>
-              {overallProgress > 0 && overallProgress < 100 && (
-                <div className="bg-white border-3 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+              {overallProgress > 0 && overallProgress < 100 &&
+              <div className="bg-white border-3 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-bold text-slate-700">Your Progress to Certification</span>
                     <span className="text-2xl font-bold text-amber-600">{Math.round(overallProgress)}%</span>
                   </div>
                   <div className="w-full h-3 bg-slate-200 border-2 border-black">
-                    <div 
-                      className="h-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-500"
-                      style={{ width: `${overallProgress}%` }}
-                    />
+                    <div
+                    className="h-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-500"
+                    style={{ width: `${overallProgress}%` }} />
+
                   </div>
                 </div>
-              )}
+              }
             </div>
             <div className="md:col-span-2 relative h-64 md:h-auto">
-              <img 
+              <img
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg"
                 alt="ServSafe Manager Certification"
-                className="w-full h-full object-cover"
-              />
+                className="w-full h-full object-cover" />
+
               <div className="absolute inset-0 bg-gradient-to-t from-amber-900/40 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 bg-black/80 border-2 border-amber-400 p-3 backdrop-blur-sm">
                 <p className="text-amber-400 font-bold text-sm text-center">
@@ -665,18 +665,18 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8"
-        >
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
+
           {/* Study Timer */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <StudyTimer 
+            <StudyTimer
               dailyGoal={user?.daily_study_goal_minutes || 15}
-              todayMinutes={todayMinutes}
-            />
+              todayMinutes={todayMinutes} />
+
           </div>
 
           {/* Streak Widget */}
-          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-gradient-to-br from-[#7C9FF5] to-[#5956E9] border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between mb-2 sm:mb-3">
               <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               <div className="text-right">
@@ -685,18 +685,18 @@ export default function Home() {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-white/90 mb-1 sm:mb-2">
-              {overallProgress === 0
-                ? "🌟 Complete your first lesson to start!"
-                : currentStreak === 0 
-                ? "Start your streak today!" 
-                : currentStreak >= longestStreak
-                ? "🔥 New record! Keep it up!"
-                : `Best: ${longestStreak} days`}
+              {overallProgress === 0 ?
+              "🌟 Complete your first lesson to start!" :
+              currentStreak === 0 ?
+              "Start your streak today!" :
+              currentStreak >= longestStreak ?
+              "🔥 New record! Keep it up!" :
+              `Best: ${longestStreak} days`}
             </p>
             <div className="text-xs text-white/70">
-              {overallProgress === 0 
-                ? "Build consistency with daily study"
-                : "Study daily to maintain your streak"}
+              {overallProgress === 0 ?
+              "Build consistency with daily study" :
+              "Study daily to maintain your streak"}
             </div>
           </div>
 
@@ -708,29 +708,29 @@ export default function Home() {
                 {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
               </h3>
             </div>
-            {recentBadges.length > 0 ? (
-              <div className="space-y-2">
-                {recentBadges.map(badge => {
-                  const badgeConfig = BADGES.find(b => b.id === badge.badge_id);
-                  const Icon = badgeConfig ? iconMap[badgeConfig.icon] || Award : Award;
-                  return (
-                    <div key={badge.id} className="flex items-center gap-2 p-2 bg-amber-50 border-2 border-amber-200">
+            {recentBadges.length > 0 ?
+            <div className="space-y-2">
+                {recentBadges.map((badge) => {
+                const badgeConfig = BADGES.find((b) => b.id === badge.badge_id);
+                const Icon = badgeConfig ? iconMap[badgeConfig.icon] || Award : Award;
+                return (
+                  <div key={badge.id} className="flex items-center gap-2 p-2 bg-amber-50 border-2 border-amber-200">
                       <div className="w-8 h-8 bg-amber-400 border-2 border-black flex items-center justify-center">
                         <Icon className="w-4 h-4 text-black" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-bold text-slate-800 truncate">{badge.badge_name}</p>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="space-y-2">
+                    </div>);
+
+              })}
+              </div> :
+
+            <div className="space-y-2">
                 <p className="text-xs text-slate-600 mb-3">
-                  {overallProgress === 0 
-                    ? "🏆 Start earning badges now!"
-                    : "Keep going to unlock more badges!"}
+                  {overallProgress === 0 ?
+                "🏆 Start earning badges now!" :
+                "Keep going to unlock more badges!"}
                 </p>
                 {/* Preview Badges */}
                 <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
@@ -747,15 +747,15 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">
-                    <div 
-                      className="h-full bg-slate-400 transition-all"
-                      style={{ width: `${Math.min((completedLessons / 1) * 100, 100)}%` }}
-                    />
+                    <div
+                    className="h-full bg-slate-400 transition-all"
+                    style={{ width: `${Math.min(completedLessons / 1 * 100, 100)}%` }} />
+
                   </div>
                 </div>
 
-                {completedLessons < 5 && (
-                  <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
+                {completedLessons < 5 &&
+              <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center relative">
                         <Zap className="w-4 h-4 text-slate-600" />
@@ -769,15 +769,15 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">
-                      <div 
-                        className="h-full bg-slate-400 transition-all"
-                        style={{ width: `${Math.min((completedLessons / 5) * 100, 100)}%` }}
-                      />
+                      <div
+                    className="h-full bg-slate-400 transition-all"
+                    style={{ width: `${Math.min(completedLessons / 5 * 100, 100)}%` }} />
+
                     </div>
                   </div>
-                )}
+              }
               </div>
-            )}
+            }
             <Link to={createPageUrl('Achievements')}>
               <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
                 {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
@@ -788,11 +788,11 @@ export default function Home() {
           {/* Personal Progress */}
           <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-[#5956E9]" />
               <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
             </div>
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-[#E8E5F5] border-2 border-[#5956E9]">
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-slate-700" />
                   <span className="text-sm font-medium">Lessons</span>
@@ -826,8 +826,8 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
+          transition={{ delay: 0.2 }}>
+
           <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
             <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
@@ -837,11 +837,11 @@ export default function Home() {
                 {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
-                {overallProgress === 0 
-                  ? 'Begin with Week 1 to master food safety basics' 
-                  : overallProgress === 100 
-                  ? 'All weeks complete - review anytime'
-                  : `Week ${stats.currentWeek} of 5 in progress`}
+                {overallProgress === 0 ?
+                'Begin with Week 1 to master food safety basics' :
+                overallProgress === 100 ?
+                'All weeks complete - review anytime' :
+                `Week ${stats.currentWeek} of 5 in progress`}
               </p>
             </div>
           </div>
@@ -858,10 +858,10 @@ export default function Home() {
                     week={week}
                     progress={progress}
                     isUnlocked={isUnlocked}
-                    index={index}
-                  />
-                </div>
-              );
+                    index={index} />
+
+                </div>);
+
             })}
           </div>
         </motion.div>
@@ -871,16 +871,16 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
-        >
+          className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+
           <Link to={createPageUrl('Flashcards')}>
               <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
               <div className="relative h-32 sm:h-40 overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80" 
+                <img
+                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
                   alt="Study flashcards"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                />
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
                   <div className="flex items-center gap-2 text-white">
@@ -889,7 +889,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="p-3 sm:p-4 bg-[#2E0854] text-white">
+              <div className="p-3 sm:p-4 bg-gradient-to-r from-[#221638] to-[#5956E9] text-white">
                 <p className="text-xs sm:text-sm text-purple-100">
                   {totalCards} cards across 4 categories
                 </p>
@@ -900,11 +900,11 @@ export default function Home() {
           <Link to={createPageUrl('Resources')}>
               <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
               <div className="relative h-32 sm:h-40 overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80" 
+                <img
+                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80"
                   alt="Note taking and studying"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                />
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
                   <div className="flex items-center gap-2 text-white">
@@ -913,7 +913,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="p-3 sm:p-4 bg-sky-400 text-black">
+              <div className="p-3 sm:p-4 bg-[#7C9FF5] text-black">
                 <p className="text-xs sm:text-sm text-black/80">
                   Infographics, checklists, and quick references
                 </p>
@@ -927,17 +927,17 @@ export default function Home() {
         <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
           <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
             <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
-              <img 
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
-                alt="Speak Life Learning Academy"
-                className="h-6 sm:h-8 w-auto"
-              />
+              <img
+              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+              alt="Speak Life Learning Academy"
+              className="h-6 sm:h-8 w-auto" />
+
               <p className="text-xs sm:text-sm text-slate-600">
                 Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
               </p>
             </div>
           </div>
         </footer>
-        </div>
-        );
-        }
+        </div>);
+
+}

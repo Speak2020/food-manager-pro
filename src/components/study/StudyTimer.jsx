@@ -32,7 +32,7 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
         session_date: today,
         completed: true
       });
-      
+
       // Award points for study session
       await base44.entities.UserPoints.create({
         action_type: 'lesson_complete',
@@ -49,7 +49,7 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
   useEffect(() => {
     if (isRunning && timeLeft > 0) {
       const timer = setInterval(() => {
-        setTimeLeft(prev => Math.max(0, prev - 1));
+        setTimeLeft((prev) => Math.max(0, prev - 1));
       }, 1000);
       return () => clearInterval(timer);
     } else if (timeLeft === 0 && sessionStartTime && !alarmSounded) {
@@ -93,10 +93,10 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
 
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
-  const progress = ((sessionDuration - timeLeft) / sessionDuration) * 100;
+  const progress = (sessionDuration - timeLeft) / sessionDuration * 100;
   const totalToday = todayMinutes + Math.round((sessionDuration - timeLeft) / 60);
   const goalMet = totalToday >= validGoal;
-  const progressPercent = Math.min((totalToday / validGoal) * 100, 100);
+  const progressPercent = Math.min(totalToday / validGoal * 100, 100);
 
   const adjustTime = (amount) => {
     const newDuration = Math.max(5 * 60, sessionDuration + amount);
@@ -107,17 +107,17 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
   };
 
   return (
-    <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+    <div className="bg-white p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <Clock className="w-5 h-5 text-slate-700" />
+      <div className="flex items-center gap-2">
+        <Clock className="w-5 h-5 text-[#5956E9]" />
           <h3 className="font-bold text-lg text-slate-800">Daily Study Goal</h3>
         </div>
-        {goalMet && (
-          <div className="bg-green-400 border-2 border-black px-2 py-1">
+        {goalMet &&
+        <div className="bg-green-400 border-2 border-black px-2 py-1">
             <span className="text-xs font-bold text-black">✓ COMPLETE</span>
           </div>
-        )}
+        }
       </div>
 
       <div className="text-center mb-4">
@@ -136,8 +136,8 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
             variant="outline"
             size="sm"
             className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs font-bold"
-            disabled={isRunning || sessionDuration <= 5 * 60}
-          >
+            disabled={isRunning || sessionDuration <= 5 * 60}>
+
             -5 min
           </Button>
           <Button
@@ -145,8 +145,8 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
             variant="outline"
             size="sm"
             className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs font-bold"
-            disabled={isRunning}
-          >
+            disabled={isRunning}>
+
             +5 min
           </Button>
         </div>
@@ -159,11 +159,11 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
         </div>
         <div className="h-2 bg-slate-200 border-2 border-black overflow-hidden mb-3">
           <motion.div
-            className="h-full bg-sky-400"
+            className="h-full bg-[#7C9FF5]"
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(progress, 100)}%` }}
-            transition={{ duration: 0.3 }}
-          />
+            transition={{ duration: 0.3 }} />
+
         </div>
         
         <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
@@ -175,64 +175,64 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
             className={`h-full ${goalMet ? 'bg-green-500' : 'bg-amber-400'}`}
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
-            transition={{ duration: 0.5 }}
-          />
+            transition={{ duration: 0.5 }} />
+
         </div>
       </div>
 
       <div className="flex gap-2">
-        {!isRunning ? (
-          <Button
-            onClick={handleStart}
-            className="flex-1 bg-[#2E0854] text-white hover:bg-[#4C1D95] border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-          >
+        {!isRunning ?
+        <Button
+          onClick={handleStart}
+          className="flex-1 bg-gradient-to-r from-[#221638] to-[#5956E9] text-white hover:opacity-90 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+
             <Play className="w-4 h-4 mr-2" />
             {timeLeft === dailyGoal * 60 ? 'Start' : 'Resume'}
-          </Button>
-        ) : (
-          <Button
-            onClick={handlePause}
-            className="flex-1 bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-          >
+          </Button> :
+
+        <Button
+          onClick={handlePause}
+          className="flex-1 bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+
             <Pause className="w-4 h-4 mr-2" />
             Pause
           </Button>
-        )}
+        }
         
         <Button
           onClick={handleReset}
           variant="outline"
-          className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-        >
+          className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+
           <RotateCcw className="w-4 h-4" />
         </Button>
         
-        {sessionStartTime && (
-          <Button
-            onClick={handleComplete}
-            disabled={saveSessionMutation.isPending}
-            className="bg-green-500 text-white hover:bg-green-600 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-          >
+        {sessionStartTime &&
+        <Button
+          onClick={handleComplete}
+          disabled={saveSessionMutation.isPending}
+          className="bg-green-500 text-white hover:bg-green-600 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+
             <CheckCircle className="w-4 h-4" />
           </Button>
-        )}
+        }
       </div>
 
-      {goalMet && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="mt-4 bg-green-400 border-2 border-black p-3 text-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-        >
+      {goalMet &&
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="mt-4 bg-green-400 border-2 border-black p-3 text-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+
           <p className="text-sm font-bold text-black">🎉 Daily goal achieved! Keep up the great work!</p>
         </motion.div>
-      )}
+      }
       
-      {!goalMet && totalToday > 0 && (
-        <p className="mt-4 text-xs text-center text-slate-500">
+      {!goalMet && totalToday > 0 &&
+      <p className="mt-4 text-xs text-center text-slate-500">
           {validGoal - totalToday} min remaining to reach your goal
         </p>
-      )}
-    </div>
-  );
+      }
+    </div>);
+
 }

@@ -13,25 +13,25 @@ const TOUR_STEPS = [
   icon: BookOpen,
   title: "5-Week Curriculum",
   description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
-  image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/c2dc70df2_IMG_25461.PNG"
 }];
 
 

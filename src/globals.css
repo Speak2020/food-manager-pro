@@ -1,3 +1,4 @@
+css
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,32 +6,32 @@
 @layer base {
   :root {
     /* Galaxy Twilight & Soft Blue Palette */
-    --midnight-purple: 220 75% 16%;
-    --galaxy-blue: 252 77% 45%;
-    --deep-space: 252 95% 12%;
-    --nebula-glow: 213 94% 68%;
-    --celestial-gray: 240 11% 91%;
-    --cosmic-accent: 280 88% 58%;
+    --midnight-purple: 250 55% 16%;
+    --galaxy-blue: 247 76% 62%;
+    --deep-space: 250 55% 16%;
+    --nebula-glow: 225 88% 73%;
+    --celestial-gray: 240 25% 94%;
+    --cosmic-accent: 247 76% 62%;
     
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 240 25% 94%;
+    --foreground: 250 55% 16%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 250 55% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 252 77% 45%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 213 94% 68%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 240 11% 91%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 280 88% 58%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 250 55% 16%;
+    --primary: 247 76% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 88% 73%;
+    --secondary-foreground: 250 55% 16%;
+    --muted: 240 25% 94%;
+    --muted-foreground: 250 20% 40%;
+    --accent: 247 76% 62%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 252 77% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 25% 80%;
+    --input: 250 25% 85%;
+    --ring: 247 76% 62%;
     --radius: 0.375rem;
   }
 }

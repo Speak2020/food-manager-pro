@@ -360,12 +360,6 @@ export default function Home() {
                         User Management
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl('FraudMonitor')} className="flex items-center gap-2 cursor-pointer text-red-600">
-                        <AlertTriangle className="w-4 h-4" />
-                        Fraud Monitor
-                      </Link>
-                    </DropdownMenuItem>
                   </>
                 )}
                 <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">

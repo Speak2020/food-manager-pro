@@ -98,22 +98,7 @@ export default function OfflineDownloadManager() {
   };
 
   if (!hasAccess) {
-    return (
-      <div className="bg-amber-50 border-4 border-amber-600 p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="flex items-start gap-3">
-          <Download className="w-6 h-6 text-amber-700 flex-shrink-0 mt-1" />
-          <div>
-            <h3 className="font-bold text-amber-900 mb-2">Offline Mode - Premium Feature</h3>
-            <p className="text-sm text-amber-800 mb-3">
-              Download all lessons, flashcards, and quizzes to study without internet. Your progress syncs automatically when you're back online.
-            </p>
-            <p className="text-sm text-amber-800">
-              <strong>Upgrade to a paid plan</strong> to unlock offline mode. Trial users don't have access to this feature.
-            </p>
-          </div>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   const pendingSync = offlineService.getPendingSync();

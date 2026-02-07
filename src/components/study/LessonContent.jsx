@@ -8,6 +8,7 @@ import { awardPointsSafely } from '@/components/gamification/pointsService';
 import { createWithOfflineSupport } from '@/components/utils/offlineSync';
 import { recordStudyActivity } from '@/components/gamification/streakService';
 import AITutorButton from './AITutorButton';
+import InteractiveLearning from '@/components/interactive/InteractiveLearning';
 
 export default function LessonContent({ topic, isCompleted, onComplete }) {
   const [showContent, setShowContent] = useState(true);
@@ -96,6 +97,17 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
             <div className="prose prose-slate prose-sm max-w-none">
               <ReactMarkdown>{topic.content}</ReactMarkdown>
             </div>
+
+            {/* Interactive Learning Module */}
+            {topic.interactive && (
+              <div className="mt-6">
+                <InteractiveLearning 
+                  customQuiz={topic.interactive.quiz}
+                  customHazards={topic.interactive.hazards}
+                  customScenario={topic.interactive.scenario}
+                />
+              </div>
+            )}
 
             <AITutorButton topic={topic} />
 

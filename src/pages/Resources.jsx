@@ -199,9 +199,13 @@ export default function Resources() {
               <AlertTriangle className="w-4 h-4 mr-2" />
               Emergency
             </TabsTrigger>
+            <TabsTrigger value="help">
+              <Lightbulb className="w-4 h-4 mr-2" />
+              Help Guide
+            </TabsTrigger>
             <TabsTrigger value="offline">
               <Wifi className="w-4 h-4 mr-2" />
-              Offline
+              Offline Mode
             </TabsTrigger>
             <TabsTrigger value="infographics">Infographics</TabsTrigger>
             <TabsTrigger value="quick-ref">Quick Reference</TabsTrigger>
@@ -443,8 +447,315 @@ export default function Resources() {
             </div>
           </TabsContent>
 
+          <TabsContent value="help">
+            <div className="space-y-6">
+              {/* Introduction */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-gradient-to-br from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] text-white"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <Lightbulb className="w-8 h-8" />
+                  <h2 className="text-2xl font-bold">App Features Guide</h2>
+                </div>
+                <p className="text-purple-100">
+                  Welcome to Food Manager Pro! This guide explains all the features available to help you master ServSafe Manager certification.
+                </p>
+              </motion.div>
+
+              {/* Learning Features */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-sky-400 px-6 py-4 border-b-4 border-black">
+                  <h3 className="font-bold text-lg text-black">📚 Learning Features</h3>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="border-l-4 border-sky-400 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">5-Week Curriculum</h4>
+                    <p className="text-sm text-slate-600">
+                      Complete training program covering all ServSafe Manager topics. Each week focuses on a specific domain with lessons, quizzes, and infographics. Progress is tracked automatically.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-sky-400 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Interactive Lab</h4>
+                    <p className="text-sm text-slate-600">
+                      Hands-on learning modules with mini-quizzes, drag-and-drop hazard identification exercises, and scenario-based simulations to reinforce your knowledge.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-sky-400 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">AI Tutor</h4>
+                    <p className="text-sm text-slate-600">
+                      Ask questions about any lesson topic and get instant, personalized explanations. Available within each lesson for immediate help when you're stuck.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-sky-400 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Flashcards</h4>
+                    <p className="text-sm text-slate-600">
+                      Master key concepts with spaced repetition flashcards. Categories include pathogens, temperatures, procedures, and definitions. Track your mastery level for each card.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Practice & Assessment */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 }}
+                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-amber-400 px-6 py-4 border-b-4 border-black">
+                  <h3 className="font-bold text-lg text-black">✅ Practice & Assessment</h3>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="border-l-4 border-amber-400 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Practice Exams</h4>
+                    <p className="text-sm text-slate-600">
+                      Take full 40-question practice exams or domain-specific tests. Choose from Standard (40Q), Extended (80Q), or Comprehensive (200Q) formats. Instant feedback with explanations and AI-generated study recommendations for weak areas.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-amber-400 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Exam Readiness Score</h4>
+                    <p className="text-sm text-slate-600">
+                      Real-time assessment of your readiness based on lessons completed, flashcards mastered, practice exam scores, and study consistency. Get personalized recommendations.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-amber-400 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Study Path</h4>
+                    <p className="text-sm text-slate-600">
+                      Personalized learning recommendations based on your performance. Identifies weak areas, suggests next steps, and estimates days until exam-ready.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Real-World Tools */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-green-500 px-6 py-4 border-b-4 border-black">
+                  <h3 className="font-bold text-lg text-white">🔧 Real-World Tools</h3>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="border-l-4 border-green-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Temp Checker</h4>
+                    <p className="text-sm text-slate-600">
+                      Instant temperature safety verification tool. Enter food type and temperature to check if it meets safety standards with detailed guidance.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-green-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Smart Fridge</h4>
+                    <p className="text-sm text-slate-600">
+                      Virtual walk-in cooler simulator. Practice proper food storage hierarchy, manage inventory, and learn correct placement to prevent cross-contamination.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-green-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Staff Health Tracker</h4>
+                    <p className="text-sm text-slate-600">
+                      Track employee illness symptoms and get instant recommendations on whether to exclude or restrict from work based on Big 6 criteria.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-green-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Sanitation Station</h4>
+                    <p className="text-sm text-slate-600">
+                      Calculate correct sanitizer concentrations for chlorine, quaternary ammonium, and iodine solutions. Includes test strip verification guidance.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-green-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Scenarios</h4>
+                    <p className="text-sm text-slate-600">
+                      Practice real-world food safety situations with interactive scenarios. Make decisions and receive immediate feedback on your choices.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Gamification & Progress */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 }}
+                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-purple-500 px-6 py-4 border-b-4 border-black">
+                  <h3 className="font-bold text-lg text-white">🏆 Gamification & Progress</h3>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="border-l-4 border-purple-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Points System</h4>
+                    <p className="text-sm text-slate-600">
+                      Earn points for completing lessons (50pts), mastering flashcards (10pts), passing quizzes (100pts), and completing practice exams (200pts). Track your total on every page.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-purple-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Badges & Achievements</h4>
+                    <p className="text-sm text-slate-600">
+                      Unlock badges for milestones like "First Steps" (1 lesson), "Speed Learner" (5 lessons in 1 day), "Week Warrior" (complete a full week), and more. View all achievements in your profile.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-purple-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Study Streaks</h4>
+                    <p className="text-sm text-slate-600">
+                      Build daily study habits. Complete any lesson or quiz to maintain your streak. Earn bonus points for 3-day, 7-day, and 30-day streaks.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-purple-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Study Timer</h4>
+                    <p className="text-sm text-slate-600">
+                      Set daily study goals and track your time. Visual progress indicator shows how close you are to your daily target. Default is 15 minutes per day.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Study Resources */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-orange-500 px-6 py-4 border-b-4 border-black">
+                  <h3 className="font-bold text-lg text-white">📖 Study Resources</h3>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="border-l-4 border-orange-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Infographics</h4>
+                    <p className="text-sm text-slate-600">
+                      Visual guides for key concepts: Temperature Danger Zone, Fridge Pyramid, Handwashing Steps, Sink Success (3-compartment), and Outbreak Cost. Available for each week.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-orange-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Quick Reference Cards</h4>
+                    <p className="text-sm text-slate-600">
+                      At-a-glance tables for cooking temperatures, storage temperatures, time rules, and sanitizer concentrations. Perfect for quick review before exams.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-orange-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Downloadable Forms</h4>
+                    <p className="text-sm text-slate-600">
+                      Professional PDF forms for your restaurant: TCS Food Date Marking Log, Temperature Logs, Pest Control Log, Equipment Maintenance, and Employee Illness Reporting.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-orange-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Video Content</h4>
+                    <p className="text-sm text-slate-600">
+                      Curated YouTube videos covering ServSafe courses, practice tests, handwashing, temperature control, and more. Includes official ServSafe playlists.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-orange-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Emergency Protocols</h4>
+                    <p className="text-sm text-slate-600">
+                      Quick-action guides for emergencies: Health inspector arrivals, employee illness, power outages, refrigeration failure, suspected outbreaks, and more. Critical contact numbers included.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-orange-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Offline Study Mode</h4>
+                    <p className="text-sm text-slate-600">
+                      Download all study materials to your device. Access curriculum, flashcards, and resources even without internet connection. Perfect for studying on the go.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Exam Preparation */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-red-500 px-6 py-4 border-b-4 border-black">
+                  <h3 className="font-bold text-lg text-white">🎯 Exam Preparation</h3>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="border-l-4 border-red-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Schedule Exam</h4>
+                    <p className="text-sm text-slate-600">
+                      Find official ServSafe testing centers near you and schedule your certification exam. Direct links to registration and preparation resources.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-red-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">Certificate Download</h4>
+                    <p className="text-sm text-slate-600">
+                      Upon completing all curriculum and passing practice exams, download your personalized certificate of completion to showcase your achievement.
+                    </p>
+                  </div>
+                  <div className="border-l-4 border-red-500 pl-4">
+                    <h4 className="font-bold text-slate-800 mb-2">FDA Food Code 2022</h4>
+                    <p className="text-sm text-slate-600">
+                      Access the complete, official FDA Food Code document - the source material for the ServSafe exam. Includes all 8 chapters and supplemental materials.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Getting Started Tips */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="bg-gradient-to-br from-teal-500 to-teal-600 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] text-white"
+              >
+                <h3 className="font-bold text-lg mb-3">💡 Getting Started Tips</h3>
+                <ul className="space-y-2 text-sm">
+                  <li>• <strong>Start with Week 1</strong> - Build a strong foundation with the basics of food safety</li>
+                  <li>• <strong>Use the Study Timer</strong> - Aim for at least 15 minutes daily to build consistency</li>
+                  <li>• <strong>Practice Flashcards</strong> - Review cards regularly using spaced repetition for long-term retention</li>
+                  <li>• <strong>Take Practice Exams</strong> - Test yourself weekly to identify weak areas</li>
+                  <li>• <strong>Leverage AI Tutor</strong> - Don't hesitate to ask questions when concepts are unclear</li>
+                  <li>• <strong>Track Your Progress</strong> - Check your Exam Readiness Score and Study Path regularly</li>
+                  <li>• <strong>Use Real-World Tools</strong> - Apply concepts with Temp Checker, Smart Fridge, and Scenarios</li>
+                  <li>• <strong>Download for Offline</strong> - Study anywhere by enabling offline mode</li>
+                </ul>
+              </motion.div>
+            </div>
+          </TabsContent>
+
           <TabsContent value="offline">
-            <OfflineDownloadManager />
+            <div className="space-y-6">
+              {/* Offline Mode Header */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-gradient-to-br from-sky-500 to-blue-600 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] text-white"
+              >
+                <div className="flex items-center gap-4 mb-3">
+                  <Wifi className="w-10 h-10" />
+                  <div>
+                    <h2 className="text-2xl font-bold">Offline Study Mode</h2>
+                    <p className="text-sky-100">Study anywhere, even without internet!</p>
+                  </div>
+                </div>
+                <p className="text-white/90 mb-4">
+                  Download all study materials to your device for offline access. Perfect for studying during commutes, breaks, or anywhere without reliable internet.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                  <div className="bg-white/20 backdrop-blur-sm p-3 rounded border-2 border-white/30">
+                    <p className="font-bold mb-1">📚 Full Curriculum</p>
+                    <p className="text-xs text-white/80">All lessons & content</p>
+                  </div>
+                  <div className="bg-white/20 backdrop-blur-sm p-3 rounded border-2 border-white/30">
+                    <p className="font-bold mb-1">🎴 Flashcards</p>
+                    <p className="text-xs text-white/80">Complete card collection</p>
+                  </div>
+                  <div className="bg-white/20 backdrop-blur-sm p-3 rounded border-2 border-white/30">
+                    <p className="font-bold mb-1">📊 Progress Syncs</p>
+                    <p className="text-xs text-white/80">Auto-sync when online</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <OfflineDownloadManager />
+            </div>
           </TabsContent>
 
           <TabsContent value="infographics">

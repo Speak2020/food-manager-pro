@@ -39,6 +39,7 @@ const TOUR_STEPS = [
 export default function Intro() {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
+  const [showOfflineManager, setShowOfflineManager] = useState(false);
 
   const handleNext = () => {
     if (currentStep < TOUR_STEPS.length - 1) {

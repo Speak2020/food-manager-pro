@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { curriculumData } from '@/components/curriculum/curriculumData';
+import PersonalizedRecommendations from '@/components/study/PersonalizedRecommendations';
 
 export default function StudyPath() {
   const navigate = useNavigate();
@@ -301,10 +302,22 @@ export default function StudyPath() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        {/* Personalized Recommendations Based on Exams */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <PersonalizedRecommendations 
+            practiceExams={practiceExams}
+            studyProgress={studyProgress}
+          />
+        </motion.div>
+
         {/* Study Pace Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
           className={`${paceInfo.color} border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
         >
           <div className="flex items-center gap-4">
@@ -329,7 +342,7 @@ export default function StudyPath() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ delay: 0.2 }}
               className="bg-gradient-to-br from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             >
               <div className="flex items-center gap-2 mb-4">
@@ -354,7 +367,7 @@ export default function StudyPath() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.3 }}
             className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
           >
             <div className="flex items-center gap-2 mb-4">
@@ -387,7 +400,7 @@ export default function StudyPath() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.4 }}
           className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
         >
           <div className="flex items-center gap-2 mb-6">
@@ -450,7 +463,7 @@ export default function StudyPath() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.5 }}
             className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
           >
             <div className="flex items-center gap-2 mb-6">
@@ -505,7 +518,7 @@ export default function StudyPath() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.6 }}
           className="grid md:grid-cols-3 gap-4"
         >
           <Link to={createPageUrl('PracticeExams')} className="block">

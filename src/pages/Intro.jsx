@@ -31,7 +31,7 @@ const TOUR_STEPS = [
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/c2dc70df2_IMG_25461.PNG"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 
@@ -92,7 +92,7 @@ export default function Intro() {
             <img
               src={step.image}
               alt={step.title}
-              className="w-full h-full object-cover" />
+              className="w-full h-full object-cover object-top" />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">

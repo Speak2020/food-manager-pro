@@ -903,10 +903,92 @@ export default function Resources() {
 
           <TabsContent value="video-content">
             <div className="space-y-6">
+              {/* ServSafe Full Course */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <Video className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">ServSafe Manager Full Course (Chapters 1 & 2)</h3>
+                      <p className="text-sm text-purple-200">Complete training video series</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="aspect-video w-full mb-4">
+                    <iframe
+                      src="https://www.youtube.com/embed/fxtSPcPuqvk"
+                      title="ServSafe Manager Certification Ch 1 & 2"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-4 border-black"
+                    ></iframe>
+                  </div>
+                  <p className="text-sm text-slate-700 mb-2">
+                    Comprehensive training covering foodborne illness, contaminants, and managerial responsibilities from the official ServSafe coursebook.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/watch?v=fxtSPcPuqvk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    Watch on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* ServSafe Practice Test 2026 */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.05 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">ServSafe Practice Test 2026</h3>
+                      <p className="text-sm text-green-100">Certification exam study guide</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="aspect-video w-full mb-4">
+                    <iframe
+                      src="https://www.youtube.com/embed/ibf3PW3rxT0"
+                      title="ServSafe Manager Practice Test 2026"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-4 border-black"
+                    ></iframe>
+                  </div>
+                  <p className="text-sm text-slate-700 mb-2">
+                    Practice test with detailed explanations to help you prepare for the ServSafe Manager certification exam.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/watch?v=ibf3PW3rxT0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    Watch on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
               {/* Handwashing Video */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
                 className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
               >
                 <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-4 border-b-4 border-black">
@@ -943,11 +1025,52 @@ export default function Resources() {
                 </div>
               </motion.div>
 
+              {/* Temperature Control Video */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <ThermometerSun className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Time & Temperature Control</h3>
+                      <p className="text-sm text-red-100">Critical food safety management</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="aspect-video w-full mb-4">
+                    <iframe
+                      src="https://www.youtube.com/embed/SgG9KYwUmyA"
+                      title="Food Safety Time and Temperature Management"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-4 border-black"
+                    ></iframe>
+                  </div>
+                  <p className="text-sm text-slate-700 mb-2">
+                    Master time and temperature management for potentially hazardous foods - one of the most critical aspects of food safety.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/watch?v=SgG9KYwUmyA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    Watch on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
               {/* Cooling Methods Video */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
+                transition={{ delay: 0.2 }}
                 className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
               >
                 <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-4 border-b-4 border-black">
@@ -974,6 +1097,184 @@ export default function Resources() {
                   </p>
                   <a
                     href="https://www.youtube.com/watch?v=Vfv5CiD_QXM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    Watch on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Basic Temperature Control */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-sky-400 to-sky-500 text-black px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <ThermometerSun className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Basic Temperature Control</h3>
+                      <p className="text-sm">Chapter 3: Avoiding cross-contamination</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="aspect-video w-full mb-4">
+                    <iframe
+                      src="https://www.youtube.com/embed/JpjfvDMsLmc"
+                      title="Basic Food Safety Temperature Control"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-4 border-black"
+                    ></iframe>
+                  </div>
+                  <p className="text-sm text-slate-700 mb-2">
+                    Part of a 6-part series covering basic food safety essentials, focusing on temperature control and cross-contamination prevention.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/watch?v=JpjfvDMsLmc"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    Watch on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* ServSafe 7th Edition */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <BookOpen className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">ServSafe 7th Edition - Complete Series</h3>
+                      <p className="text-sm text-purple-100">YouTube playlist with all chapters</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Complete video series covering all ServSafe Manager topics including bacteria control, cross-contamination, and regulatory compliance.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/playlist?list=PLwgd9pysYX2QVehFf0NnXa49Spphjhz56"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-3 bg-purple-500 hover:bg-purple-600 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                  >
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    View Full Playlist on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* ServSafe Manager Training Playlist */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-black px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <Video className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">ServSafe Manager Training Playlist</h3>
+                      <p className="text-sm">Complete coursebook video series</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Full training series based on the ServSafe 7th Edition Coursebook. Perfect for high school students and new food service professionals.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/playlist?list=PLEvxZQqjO8EBCA87GR97iw4MEzfjcN70a"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-3 bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                  >
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    View Full Playlist on YouTube
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Official ServSafe Channel */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Official ServSafe YouTube Channel</h3>
+                      <p className="text-sm text-green-100">Industry leader in food safety training</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <p className="text-sm text-slate-700 mb-4">
+                    Access the official ServSafe playlist with best practices in food safety. Over 8 million professionals certified worldwide.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/playlist?list=PLWyMTadJPB0-xuEJKqzk7VkAG4OxTC0Pr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-3 bg-green-600 hover:bg-green-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+                  >
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
+                    View Official Channel
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* User-Submitted Video */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <div className="bg-gradient-to-r from-teal-500 to-teal-600 text-white px-6 py-4 border-b-4 border-black">
+                  <div className="flex items-center gap-3">
+                    <Video className="w-6 h-6" />
+                    <div>
+                      <h3 className="font-bold">Food Safety Training Resource</h3>
+                      <p className="text-sm text-teal-100">Additional study material</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="aspect-video w-full mb-4">
+                    <iframe
+                      src="https://www.youtube.com/embed/71bKF2lE37E"
+                      title="Food Safety Training"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-4 border-black"
+                    ></iframe>
+                  </div>
+                  <p className="text-sm text-slate-700 mb-2">
+                    Supplemental food safety training video covering essential concepts for food service professionals.
+                  </p>
+                  <a
+                    href="https://www.youtube.com/watch?v=71bKF2lE37E"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"

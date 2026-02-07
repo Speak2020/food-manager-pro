@@ -1,4 +1,8 @@
 // Comprehensive ServSafe Practice Exam Questions
+import { diagnosticTestQuestions } from './diagnosticTestQuestions';
+import { training360Questions } from './training360Questions';
+
+// Original 40-question exam bank
 export const examQuestions = [
   // Pathogens & Foodborne Illness (Week 1)
   {
@@ -395,4 +399,59 @@ export const domains = [
   'Holding',
   'Sanitation',
   'Facility'
+];
+
+// Combined question banks
+export const allExamQuestions = [
+  ...examQuestions,
+  ...diagnosticTestQuestions,
+  ...training360Questions
+];
+
+// Get questions by test type
+export const getExamByType = (testType) => {
+  switch(testType) {
+    case 'standard':
+      return examQuestions;
+    case 'diagnostic':
+      return diagnosticTestQuestions;
+    case '360training':
+      return training360Questions;
+    case 'comprehensive':
+      return allExamQuestions;
+    default:
+      return examQuestions;
+  }
+};
+
+// Exam type configurations
+export const examTypes = [
+  {
+    id: 'standard',
+    name: 'Standard Practice Exam',
+    description: '40 core questions covering all domains',
+    questionCount: 40,
+    color: 'sky'
+  },
+  {
+    id: 'diagnostic',
+    name: 'ServSafe Diagnostic Test',
+    description: 'Official 80-question diagnostic (7th Edition)',
+    questionCount: 80,
+    color: 'purple'
+  },
+  {
+    id: '360training',
+    name: '360 Training Practice Exam',
+    description: '80-question comprehensive food handler exam',
+    questionCount: 80,
+    color: 'green'
+  },
+  {
+    id: 'comprehensive',
+    name: 'Mega Practice Exam',
+    description: 'All 200 questions - ultimate challenge',
+    questionCount: 200,
+    color: 'amber'
+  }
 ];

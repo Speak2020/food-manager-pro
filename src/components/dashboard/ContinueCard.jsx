@@ -5,6 +5,7 @@ import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, BookOpen, Target, Trophy, CheckCircle } from 'lucide-react';
 import { curriculumData } from '@/components/curriculum/curriculumData';
+import OfflineDownloadManager from '@/components/offline/OfflineDownloadManager';
 
 export default function ContinueCard({ studyProgress, practiceExams, overallProgress }) {
   // Determine next step based on progress
@@ -92,12 +93,21 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
   const Icon = nextStep.icon;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="mb-6"
-    >
-      <div className={`${nextStep.color} border-2 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden`}>
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-6"
+      >
+        <OfflineDownloadManager />
+      </motion.div>
+      
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-6"
+      >
+        <div className={`${nextStep.color} border-2 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden`}>
         <div className="p-4 sm:p-6 text-white">
           <div className="flex items-start justify-between gap-3 sm:gap-4 mb-3 sm:mb-4">
             <div className="flex-1 min-w-0">
@@ -140,5 +150,6 @@ export default function ContinueCard({ studyProgress, practiceExams, overallProg
         </div>
       </div>
     </motion.div>
+    </>
   );
 }

@@ -13,25 +13,25 @@ const TOUR_STEPS = [
   icon: BookOpen,
   title: "5-Week Curriculum",
   description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
-  video: "https://cdn.pixabay.com/video/2021/05/01/72893-546598227_large.mp4"
+  image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  video: "https://cdn.pixabay.com/video/2020/08/11/47270-449598668_large.mp4"
+  image: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1200&q=80"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  video: "https://cdn.pixabay.com/video/2022/04/12/114528-698836656_large.mp4"
+  image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  video: "https://cdn.pixabay.com/video/2020/02/14/31936-392248195_large.mp4"
+  image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80"
 }];
 
 
@@ -87,18 +87,17 @@ export default function Intro() {
           exit={{ opacity: 0, x: -50 }}
           className="bg-white border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
 
-          {/* Video Section */}
-          <div className="relative h-64 md:h-80 overflow-hidden border-b-4 border-black bg-slate-900">
-            <video
-              key={step.video}
-              autoPlay
-              loop
-              muted
-              playsInline
+          {/* Image Section with Animation */}
+          <div className="relative h-64 md:h-80 overflow-hidden border-b-4 border-black">
+            <motion.img
+              key={currentStep}
+              initial={{ scale: 1.2, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              src={step.image}
+              alt={step.title}
               className="w-full h-full object-cover"
-            >
-              <source src={step.video} type="video/mp4" />
-            </video>
+            />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">

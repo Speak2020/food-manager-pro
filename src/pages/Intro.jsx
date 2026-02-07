@@ -193,8 +193,9 @@ export default function Intro() {
             <div className="text-center mt-6 text-sm text-slate-500">
               Step {currentStep + 1} of {TOUR_STEPS.length}
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </motion.div>
+      </AnimatePresence>
 
         {/* Footer Note */}
         <motion.p

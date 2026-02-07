@@ -10,12 +10,13 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ExamSession from '@/components/exams/ExamSession';
-import { getFullExam, getDomainExam, domains } from '@/components/exams/examQuestionsExpanded';
+import { getFullExam, getDomainExam, domains, examTypes, getExamByType } from '@/components/exams/examQuestionsExpanded';
 import { PracticeExamSkeleton } from '@/components/ui/skeleton-screens';
 
 export default function PracticeExams() {
   const [activeExam, setActiveExam] = useState(null);
   const [examType, setExamType] = useState(null);
+  const [examTestType, setExamTestType] = useState('standard');
   const [hasAccess, setHasAccess] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -51,8 +52,18 @@ export default function PracticeExams() {
     ? (fullExamHistory.filter(e => e.passed).length / fullExamHistory.length) * 100
     : null;
 
-  const handleStartExam = (type, domain = null) => {
-    let questions = type === 'full' ? getFullExam() : getDomainExam(domain);
+  const handleStartExam = (type, testTypeOrDomain = null) => {
+    let questions;
+    let domain = null;
+    let testType = 'standard';
+    
+    if (type === 'full') {
+      testType = testTypeOrDomain || 'standard';
+      questions = getExamByType(testType);
+    } else {
+      domain = testTypeOrDomain;
+      questions = getDomainExam(domain);
+    }
     
     // Randomize question order
     questions = questions
@@ -62,6 +73,7 @@ export default function PracticeExams() {
     
     setActiveExam({ questions, type, domain });
     setExamType(type);
+    setExamTestType(testType);
   };
 
   const handleExamComplete = () => {
@@ -250,56 +262,61 @@ export default function PracticeExams() {
         )}
 
 
-        {/* Full Practice Exam */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 md:p-8 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-6 sm:mb-8"
-        >
-          <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-4 sm:mb-6">
-            <div className="flex items-start gap-3 sm:gap-4">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#5B21B6] border-2 border-black flex items-center justify-center flex-shrink-0">
-                <Award className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-800 leading-tight mb-1 sm:mb-2">Full Practice Exam</h2>
-                <p className="text-slate-600 text-sm sm:text-base">✓ 9th Edition ServSafe & 2022 FDA Food Code - 40 questions from 90-question pool</p>
-              </div>
-            </div>
+        {/* Practice Exam Options */}
+        <div className="flex items-start gap-2 sm:gap-3 mb-4 sm:mb-6">
+          <Award className="w-5 h-5 sm:w-6 sm:h-6 text-[#5B21B6] flex-shrink-0 mt-1" />
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-800">Practice Exams</h2>
+            <p className="text-xs sm:text-sm text-slate-500">Choose your test format - 200+ total questions available</p>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6 p-3 sm:p-4 bg-sky-50 border-2 border-black">
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#5B21B6]" />
-              <div>
-                <p className="text-xs sm:text-sm font-bold">Duration</p>
-                <p className="text-xs text-slate-600">90 minutes</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <ClipboardList className="w-4 h-4 sm:w-5 sm:h-5 text-[#5B21B6]" />
-              <div>
-                <p className="text-xs sm:text-sm font-bold">Questions</p>
-                <p className="text-xs text-slate-600">40 total</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#5B21B6]" />
-              <div>
-                <p className="text-xs sm:text-sm font-bold">Passing</p>
-                <p className="text-xs text-slate-600">75% required</p>
-              </div>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          {examTypes.map((type, index) => {
+            const colorMap = {
+              sky: { bg: 'from-sky-400 to-blue-500', button: 'bg-sky-400 hover:bg-sky-500' },
+              purple: { bg: 'from-purple-500 to-indigo-600', button: 'bg-purple-500 hover:bg-purple-600' },
+              green: { bg: 'from-green-500 to-emerald-600', button: 'bg-green-500 hover:bg-green-600' },
+              amber: { bg: 'from-amber-400 to-orange-500', button: 'bg-amber-400 hover:bg-amber-500' }
+            };
 
-          <Button
-            onClick={() => handleStartExam('full')}
-            className="w-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-base sm:text-lg py-4 sm:py-6 min-h-12 sm:min-h-14"
-          >
-            <Play className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-            Start Full Practice Exam
-          </Button>
-        </motion.div>
+            return (
+              <motion.div
+                key={type.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * index }}
+                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all"
+              >
+                <div className={`bg-gradient-to-r ${colorMap[type.color].bg} p-4 border-b-4 border-black`}>
+                  <h3 className="text-lg font-bold text-white mb-1">{type.name}</h3>
+                  <p className="text-sm text-white/90">{type.questionCount} Questions</p>
+                </div>
+
+                <div className="p-4">
+                  <p className="text-sm text-slate-600 mb-4">{type.description}</p>
+                  
+                  <div className="flex items-center gap-2 mb-4 text-xs text-slate-600">
+                    <Clock className="w-4 h-4" />
+                    <span>{type.questionCount === 40 ? '90 min' : type.questionCount === 80 ? '2.5 hours' : '4 hours'}</span>
+                    <span>•</span>
+                    <Target className="w-4 h-4" />
+                    <span>75% to pass</span>
+                  </div>
+
+                  <Button
+                    onClick={() => handleStartExam('full', type.id)}
+                    className={`w-full ${colorMap[type.color].button} text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold`}
+                    size="sm"
+                  >
+                    <Play className="w-4 h-4 mr-2" />
+                    Start Exam
+                  </Button>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
         {/* Domain-Specific Practice */}
         <motion.div

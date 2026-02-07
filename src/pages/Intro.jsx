@@ -13,25 +13,25 @@ const TOUR_STEPS = [
   icon: BookOpen,
   title: "5-Week Curriculum",
   description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
-  image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1200&q=80"
+  image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=80"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80"
+  image: "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&q=80"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 
@@ -87,19 +87,14 @@ export default function Intro() {
           exit={{ opacity: 0, x: -50 }}
           className="bg-white border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
 
-          {/* Image Section with Animation */}
+          {/* Image Section */}
           <div className="relative h-64 md:h-80 overflow-hidden border-b-4 border-black">
-            <motion.img
-              key={currentStep}
-              initial={{ scale: 1.2, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
+            <img
               src={step.image}
               alt={step.title}
-              className="w-full h-full object-cover"
-            />
+              className="w-full h-full object-cover" />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <div className="inline-flex items-center gap-3 bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                 <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center">

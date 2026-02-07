@@ -61,7 +61,7 @@ export default function Intro() {
         {currentStep === 0 &&
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }} className="bg-violet-900 mb-8 text-center">
+          animate={{ opacity: 1, scale: 1 }} className="mb-8 text-center">
 
 
             <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">

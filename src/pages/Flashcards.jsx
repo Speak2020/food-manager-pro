@@ -23,10 +23,10 @@ const categories = [
 ];
 
 const colorStyles = {
-  red: { bg: 'bg-[#5B21B6]', text: 'text-white', border: 'border-black border-4' },
-  orange: { bg: 'bg-sky-400', text: 'text-black', border: 'border-black border-4' },
-  blue: { bg: 'bg-sky-400', text: 'text-black', border: 'border-black border-4' },
-  purple: { bg: 'bg-[#5B21B6]', text: 'text-white', border: 'border-black border-4' }
+  red: { bg: 'bg-[hsl(var(--midnight-purple))]', text: 'text-white', border: 'border-black border-4' },
+  orange: { bg: 'bg-[hsl(var(--galaxy-blue))]', text: 'text-white', border: 'border-black border-4' },
+  blue: { bg: 'bg-[hsl(var(--nebula-glow))]', text: 'text-black', border: 'border-black border-4' },
+  purple: { bg: 'bg-[hsl(var(--midnight-purple))]', text: 'text-white', border: 'border-black border-4' }
 };
 
 export default function Flashcards() {
@@ -108,7 +108,7 @@ export default function Flashcards() {
     const category = categories.find(c => c.id === selectedCategory);
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50">
+      <div className="min-h-screen bg-gradient-to-br from-[hsl(var(--celestial-gray))] via-white to-[#ddd6fe]">
         <header className="bg-white border-b border-slate-100">
           <div className="max-w-4xl mx-auto px-4 py-4">
             <button 
@@ -172,7 +172,7 @@ export default function Flashcards() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-[hsl(var(--celestial-gray))]">
       <header className="bg-white border-b-2 sm:border-b-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
           <Link 
@@ -184,7 +184,7 @@ export default function Flashcards() {
           </Link>
           
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[hsl(var(--midnight-purple))] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <Brain className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
@@ -217,7 +217,7 @@ export default function Flashcards() {
                     <category.icon className={`w-5 h-5 sm:w-6 sm:h-6 text-black`} />
                   </div>
                   {progress === 100 && (
-                    <Badge className="bg-sky-400 text-black border-2 border-black font-bold text-xs">
+                    <Badge className="bg-[hsl(var(--galaxy-blue))] text-white border-2 border-black font-bold text-xs">
                       <CheckCircle className="w-3 h-3 mr-1" />
                       <span className="hidden xs:inline">Mastered</span>
                       <span className="xs:hidden">✓</span>
@@ -278,8 +278,8 @@ export default function Flashcards() {
               </div>
               <div className="text-xs sm:text-sm text-slate-600 font-bold">Total Cards</div>
             </div>
-            <div className="text-center p-3 sm:p-4 bg-sky-100 border-2 border-black col-span-2 sm:col-span-1 md:col-span-1">
-              <div className="text-2xl sm:text-3xl font-bold text-sky-700">
+            <div className="text-center p-3 sm:p-4 bg-[hsl(var(--celestial-gray))] border-2 border-black col-span-2 sm:col-span-1 md:col-span-1">
+              <div className="text-2xl sm:text-3xl font-bold text-[hsl(var(--galaxy-blue))]">
                 {flashcardProgress.reduce((sum, p) => sum + (p.times_reviewed || 0), 0)}
               </div>
               <div className="text-xs sm:text-sm text-slate-600 font-bold">Total Reviews</div>

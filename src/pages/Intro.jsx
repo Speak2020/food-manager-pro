@@ -13,25 +13,25 @@ const TOUR_STEPS = [
   icon: BookOpen,
   title: "5-Week Curriculum",
   description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/1c8c6893f_firsttime.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/11cf0f885_image_20260207_food_managercooking_restaurant_1.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/f63592450_image_20260207_cooking_restaurants_-_Yahoo_Se_1.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/788835c3b_image_20260208_food_manager_-_Yahoo_Search_Re_11.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 
@@ -55,13 +55,13 @@ export default function Intro() {
   const Icon = step.icon;
 
   return (
-    <div className="bg-gradient-to-br from-[hsl(var(--midnight-purple))] via-[hsl(var(--galaxy-blue))] to-[hsl(var(--midnight-purple))] p-4 min-h-screen flex items-center justify-center">
+    <div className="bg-violet-950 p-4 min-h-screen from-[#5B21B6] via-purple-600 to-[#5B21B6] flex items-center justify-center">
       <div className="max-w-5xl w-full">
         {/* Welcome Screen - Only show on first step */}
         {currentStep === 0 &&
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }} className="bg-violet-900 mb-8 text-center">
+          animate={{ opacity: 1, scale: 1 }} className="bg-violet-950 mb-8 text-center">
 
 
             <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
@@ -97,7 +97,7 @@ export default function Intro() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <div className="inline-flex items-center gap-3 bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                <div className="w-10 h-10 bg-[hsl(var(--midnight-purple))] border-2 border-black flex items-center justify-center">
+                <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center">
                   <Icon className="w-5 h-5 text-white" />
                 </div>
                 <span className="font-bold text-slate-800">{step.title}</span>
@@ -119,9 +119,9 @@ export default function Intro() {
                 onClick={() => setCurrentStep(index)}
                 className={`w-3 h-3 rounded-full border-2 border-black transition-all ${
                 index === currentStep ?
-                'bg-[hsl(var(--galaxy-blue))] w-8' :
+                'bg-[#5B21B6] w-8' :
                 index < currentStep ?
-                'bg-[hsl(var(--nebula-glow))]' :
+                'bg-sky-400' :
                 'bg-white'}`
                 } />
 
@@ -135,20 +135,20 @@ export default function Intro() {
               animate={{ opacity: 1, y: 0 }}
               className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
 
-                <div className="text-center p-3 bg-[hsl(var(--nebula-glow))]/20 border-2 border-black">
-                  <BookOpen className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
+                <div className="text-center p-3 bg-sky-100 border-2 border-black">
+                  <BookOpen className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
                   <p className="text-xs font-bold">15 Lessons</p>
                 </div>
-                <div className="text-center p-3 bg-[hsl(var(--nebula-glow))]/20 border-2 border-black">
-                  <Brain className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
+                <div className="text-center p-3 bg-sky-100 border-2 border-black">
+                  <Brain className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
                   <p className="text-xs font-bold">100+ Flashcards</p>
                 </div>
-                <div className="text-center p-3 bg-[hsl(var(--nebula-glow))]/20 border-2 border-black">
-                  <Zap className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
+                <div className="text-center p-3 bg-sky-100 border-2 border-black">
+                  <Zap className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
                   <p className="text-xs font-bold">Works Offline</p>
                 </div>
-                <div className="text-center p-3 bg-[hsl(var(--nebula-glow))]/20 border-2 border-black">
-                  <Trophy className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
+                <div className="text-center p-3 bg-sky-100 border-2 border-black">
+                  <Trophy className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
                   <p className="text-xs font-bold">10 Badges</p>
                 </div>
               </motion.div>

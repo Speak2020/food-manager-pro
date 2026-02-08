@@ -19,19 +19,19 @@ const TOUR_STEPS = [
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/0bbbf0f05_image_20260207_food_managercooking_restaurant_1.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/c478b5b86_image_20260207_cooking_restaurants_-_Yahoo_Se_1.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/61e53b7e2_firsttime.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 
@@ -67,13 +67,13 @@ export default function Intro() {
             <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <ChefHat className="bg-slate-50 text-[#5B21B6] lucide lucide-chef-hat w-10 h-10" />
             </div>
-            <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
+            <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl break-words">Welcome to ServSafe Manager
 
           </h1>
-            <p className="text-xl text-purple-100 mb-2">
+            <p className="text-xl text-purple-100 mb-2 break-words">
               Your complete certification training platform
             </p>
-            <p className="text-purple-200">
+            <p className="text-purple-200 break-words">
               Let's take a quick tour of what you can do
             </p>
           </motion.div>
@@ -96,18 +96,18 @@ export default function Intro() {
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
-              <div className="inline-flex items-center gap-3 bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center">
+              <div className="inline-flex items-center gap-3 bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-w-full">
+                <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center flex-shrink-0">
                   <Icon className="w-5 h-5 text-white" />
                 </div>
-                <span className="font-bold text-slate-800">{step.title}</span>
+                <span className="font-bold text-slate-800 break-words">{step.title}</span>
               </div>
             </div>
           </div>
 
           {/* Content Section */}
           <div className="p-8 md:p-12">
-            <p className="text-lg text-slate-700 mb-8 leading-relaxed">
+            <p className="text-lg text-slate-700 mb-8 leading-relaxed break-words">
               {step.description}
             </p>
 
@@ -136,20 +136,20 @@ export default function Intro() {
               className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
 
                 <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <BookOpen className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
-                  <p className="text-xs font-bold">15 Lessons</p>
+                  <BookOpen className="w-6 h-6 mx-auto mb-1 text-[#5B21B6] flex-shrink-0" />
+                  <p className="text-xs font-bold break-words">15 Lessons</p>
                 </div>
                 <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <Brain className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
-                  <p className="text-xs font-bold">100+ Flashcards</p>
+                  <Brain className="w-6 h-6 mx-auto mb-1 text-[#5B21B6] flex-shrink-0" />
+                  <p className="text-xs font-bold break-words">100+ Flashcards</p>
                 </div>
                 <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <Zap className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
-                  <p className="text-xs font-bold">Works Offline</p>
+                  <Zap className="w-6 h-6 mx-auto mb-1 text-[#5B21B6] flex-shrink-0" />
+                  <p className="text-xs font-bold break-words">Works Offline</p>
                 </div>
                 <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <Trophy className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
-                  <p className="text-xs font-bold">10 Badges</p>
+                  <Trophy className="w-6 h-6 mx-auto mb-1 text-[#5B21B6] flex-shrink-0" />
+                  <p className="text-xs font-bold break-words">10 Badges</p>
                 </div>
               </motion.div>
             }

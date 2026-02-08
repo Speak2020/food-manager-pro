@@ -76,6 +76,62 @@ css
     --input: 250 35% 30%;
     --ring: 247 76% 62%;
   }
+
+  /* Override page backgrounds for dark mode */
+  body {
+    @apply bg-slate-900;
+  }
+
+  /* Ensure text remains readable in dark mode */
+  .text-slate-800,
+  .text-slate-900 {
+    @apply text-slate-100;
+  }
+
+  .text-slate-700 {
+    @apply text-slate-200;
+  }
+
+  .text-slate-600 {
+    @apply text-slate-300;
+  }
+
+  .text-slate-500 {
+    @apply text-slate-400;
+  }
+
+  /* Background overrides */
+  .bg-sky-100,
+  .bg-sky-50 {
+    @apply bg-slate-900;
+  }
+
+  .bg-white {
+    @apply bg-slate-800;
+  }
+
+  .bg-slate-50 {
+    @apply bg-slate-800;
+  }
+
+  .bg-slate-100 {
+    @apply bg-slate-700;
+  }
+
+  /* Border visibility */
+  .border-slate-200,
+  .border-slate-300 {
+    @apply border-slate-600;
+  }
+
+  /* Preserve button and important backgrounds */
+  .bg-\[\#2E0854\],
+  .bg-amber-400,
+  .bg-green-500,
+  .bg-red-500,
+  .bg-sky-400 {
+    /* Keep original colors for important UI elements */
+  }
 }
 
 /* Neobrutalist Enhancements */

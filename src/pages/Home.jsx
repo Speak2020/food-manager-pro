@@ -30,6 +30,8 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [touchStart, setTouchStart] = useState(0);
 
   useEffect(() => {
     // Register service worker for PWA
@@ -91,6 +93,33 @@ export default function Home() {
     };
 
     cacheOfflineData();
+
+    // Pull-to-refresh setup
+    let startY = 0;
+    const handleTouchStart = (e) => {
+      if (window.scrollY === 0) {
+        startY = e.touches[0].clientY;
+        setTouchStart(startY);
+      }
+    };
+
+    const handleTouchMove = (e) => {
+      if (isRefreshing) return;
+      const currentY = e.touches[0].clientY;
+      const diff = currentY - startY;
+      
+      if (diff > 80 && window.scrollY === 0) {
+        handleRefresh();
+      }
+    };
+
+    document.addEventListener('touchstart', handleTouchStart);
+    document.addEventListener('touchmove', handleTouchMove);
+
+    return () => {
+      document.removeEventListener('touchstart', handleTouchStart);
+      document.removeEventListener('touchmove', handleTouchMove);
+    };
   }, []);
 
   const { data: studyProgress = [] } = useQuery({
@@ -123,10 +152,31 @@ export default function Home() {
     queryFn: () => base44.entities.PracticeExam.list()
   });
 
-  const { data: earnedBadges = [] } = useQuery({
+  const { data: earnedBadges = [], refetch: refetchBadges } = useQuery({
     queryKey: ['userBadges'],
     queryFn: () => base44.entities.UserBadge.list()
   });
+
+  const handleRefresh = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    
+    try {
+      // Refetch all data
+      await Promise.all([
+        refetchBadges(),
+        base44.auth.me().then(userData => {
+          setUser(userData);
+          calculateCurrentStreak().then(setCurrentStreak);
+          getLongestStreak().then(setLongestStreak);
+        })
+      ]);
+    } catch (error) {
+      console.error('Refresh failed:', error);
+    } finally {
+      setTimeout(() => setIsRefreshing(false), 500);
+    }
+  };
 
 
 
@@ -216,10 +266,187 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-sky-100 dark:bg-slate-900">
+      {isRefreshing && (
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-white dark:bg-slate-800 border-2 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+            <span className="text-sm font-bold text-slate-800 dark:text-slate-100">Refreshing...</span>
+          </div>
+        </div>
+      )}
       <OfflineIndicator />
       <PWAInstallPrompt />
       
+      {/* Header */}
+      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+              <img
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                alt="Food Manager Pro Logo"
+                className="w-full h-full object-cover" />
+
+            </div>
+            <div className="hidden xs:block sm:block">
+              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
+              <p className="text-xs text-slate-500 hidden sm:block">Food Safety Training</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link to={createPageUrl('Achievements')} data-tour="points">
+              <PointsDisplay points={totalPoints} />
+            </Link>
+
+            <Link to={createPageUrl('Profile')}>
+              <Button
+                variant="outline"
+                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
+                size="sm">
+
+                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                  {user?.avatar ?
+                  user.avatar.startsWith('emoji:') ?
+                  <span className="text-sm">
+                        {(() => {
+                      const emojiId = user.avatar.replace('emoji:', '');
+                      const avatars = [
+                      { id: 'chef', emoji: '👨‍🍳' },
+                      { id: 'chef-woman', emoji: '👩‍🍳' },
+                      { id: 'cook', emoji: '🧑‍🍳' },
+                      { id: 'food', emoji: '🍽️' },
+                      { id: 'hat', emoji: '👨‍🎓' },
+                      { id: 'hat-woman', emoji: '👩‍🎓' },
+                      { id: 'book', emoji: '📚' },
+                      { id: 'star', emoji: '⭐' },
+                      { id: 'trophy', emoji: '🏆' },
+                      { id: 'fire', emoji: '🔥' },
+                      { id: 'rocket', emoji: '🚀' },
+                      { id: 'brain', emoji: '🧠' }];
+
+                      return avatars.find((a) => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
+                    })()}
+                      </span> :
+
+                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" /> :
+
+
+                  user?.full_name?.[0] || 'U'
+                  }
+                </div>
+              </Button>
+            </Link>
+
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden md:flex text-xs sm:text-sm"
+              size="sm">
+
+              Logout
+            </Button>
+
+            {/* Navigation Menu Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
+                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
+                    <BookOpen className="w-4 h-4" />
+                    Practice Exams
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer">
+                    <Calendar className="w-4 h-4" />
+                    Schedule Exam
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Scenarios')} className="flex items-center gap-2 cursor-pointer">
+                    <ChefHat className="w-4 h-4" />
+                    Scenarios
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer">
+                    <Target className="w-4 h-4" />
+                    Study Path
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
+                    <UserX className="w-4 h-4" />
+                    Staff Health
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer">
+                    <Droplets className="w-4 h-4" />
+                    Sanitation
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer">
+                    <Refrigerator className="w-4 h-4" />
+                    Smart Fridge
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer">
+                    <ThermometerSun className="w-4 h-4" />
+                    Temp Checker
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Flashcards
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer">
+                    <Lightbulb className="w-4 h-4" />
+                    Resources
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('InteractiveLab')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Interactive Lab
+                  </Link>
+                </DropdownMenuItem>
+                {user?.role === 'admin' &&
+                <>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <ChefHat className="w-4 h-4" />
+                        Admin Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('UserManagement')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <Users className="w-4 h-4" />
+                        User Management
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
+                }
+                <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </header>
+
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
         {/* Content Cacher */}
         <ContentCacher />

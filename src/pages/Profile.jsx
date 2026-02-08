@@ -211,15 +211,15 @@ export default function Profile() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-sky-100 dark:bg-slate-900">
       {/* Header */}
-      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+      <header className="bg-white dark:bg-slate-800 border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-[#2E0854] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <User className="w-5 h-5 text-white" />
             </div>
-            <h1 className="font-bold text-slate-800">My Profile</h1>
+            <h1 className="font-bold text-slate-800 dark:text-slate-100">My Profile</h1>
           </div>
           
           <Button
@@ -238,7 +238,7 @@ export default function Profile() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8"
+          className="bg-white dark:bg-slate-800 border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8"
         >
           {/* Current Avatar Preview */}
           <div className="text-center mb-8">
@@ -246,13 +246,13 @@ export default function Profile() {
               <div className="w-32 h-32 bg-[#2E0854] border-4 border-black flex items-center justify-center text-6xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-3 overflow-hidden">
                 {getAvatarDisplay(selectedAvatar)}
               </div>
-              <p className="text-sm text-slate-600">Current Avatar</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">Current Avatar</p>
             </div>
           </div>
 
           {/* Name */}
           <div className="mb-8">
-            <label className="block text-sm font-bold text-slate-800 mb-2">
+            <label className="block text-sm font-bold text-slate-800 dark:text-slate-100 mb-2">
               Full Name
             </label>
             <Input
@@ -265,7 +265,7 @@ export default function Profile() {
 
           {/* Preset Avatars */}
           <div className="mb-8">
-            <h3 className="text-lg font-bold text-slate-800 mb-4">Choose an Avatar</h3>
+            <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4">Choose an Avatar</h3>
             <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
               {DEFAULT_AVATARS.map((avatar) => (
                 <button
@@ -288,7 +288,7 @@ export default function Profile() {
 
           {/* Upload Custom Avatar */}
           <div className="mb-8">
-            <h3 className="text-lg font-bold text-slate-800 mb-4">Or Upload Your Own</h3>
+            <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4">Or Upload Your Own</h3>
             <div className="border-4 border-dashed border-slate-300 p-8 text-center">
               <input
                 type="file"
@@ -333,7 +333,7 @@ export default function Profile() {
           <div className="mb-8">
             <div className="flex items-center gap-2 mb-4">
               <Clock className="w-5 h-5 text-slate-700" />
-              <h3 className="text-lg font-bold text-slate-800">Daily Study Goal</h3>
+              <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">Daily Study Goal</h3>
             </div>
             <p className="text-sm text-slate-600 mb-4">
               Set your daily study target (5-30 minutes) to build consistency
@@ -398,7 +398,7 @@ export default function Profile() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white border-4 border-red-500 shadow-[8px_8px_0px_0px_rgba(239,68,68,1)] p-8 mt-8"
+          className="bg-white dark:bg-slate-800 border-4 border-red-500 shadow-[8px_8px_0px_0px_rgba(239,68,68,1)] p-8 mt-8"
         >
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 bg-red-500 border-2 border-black flex items-center justify-center">

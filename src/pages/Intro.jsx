@@ -19,19 +19,19 @@ const TOUR_STEPS = [
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/0bbbf0f05_image_20260207_food_managercooking_restaurant_1.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/c478b5b86_image_20260207_cooking_restaurants_-_Yahoo_Se_1.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/61e53b7e2_firsttime.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 
@@ -67,13 +67,13 @@ export default function Intro() {
             <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <ChefHat className="bg-slate-50 text-[#5B21B6] lucide lucide-chef-hat w-10 h-10" />
             </div>
-            <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
+            <h1 className="text-zinc-100 mb-4 text-3xl sm:text-4xl md:text-5xl font-bold break-words px-4">Welcome to ServSafe Manager
 
           </h1>
-            <p className="text-xl text-purple-100 mb-2">
+            <p className="text-lg sm:text-xl text-purple-100 mb-2 break-words px-4">
               Your complete certification training platform
             </p>
-            <p className="text-purple-200">
+            <p className="text-base sm:text-lg text-purple-200 break-words px-4">
               Let's take a quick tour of what you can do
             </p>
           </motion.div>
@@ -107,7 +107,7 @@ export default function Intro() {
 
           {/* Content Section */}
           <div className="p-8 md:p-12">
-            <p className="text-lg text-slate-700 mb-8 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-700 mb-8 leading-relaxed break-words">
               {step.description}
             </p>
 

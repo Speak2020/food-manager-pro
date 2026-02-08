@@ -61,7 +61,7 @@ export default function Intro() {
         {currentStep === 0 &&
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }} className="bg-violet-950 mb-8 text-center">
+          animate={{ opacity: 1, scale: 1 }} className="bg-violet-900 mb-8 text-center">
 
 
             <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
@@ -87,21 +87,13 @@ export default function Intro() {
           exit={{ opacity: 0, x: -50 }}
           className="bg-white border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
 
-          {/* Image Section */}
-          <div className="relative h-64 md:h-80 overflow-hidden border-b-4 border-black">
-            <img
-              src={step.image}
-              alt={step.title}
-              className="w-full h-full object-cover" />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <div className="inline-flex items-center gap-3 bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-white" />
-                </div>
-                <span className="font-bold text-slate-800">{step.title}</span>
+          {/* Header Section */}
+          <div className="relative bg-gradient-to-r from-[#5B21B6] to-purple-600 border-b-4 border-black p-8 md:p-12">
+            <div className="flex flex-col items-center justify-center text-center">
+              <div className="w-16 h-16 bg-white border-4 border-black flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-4">
+                <Icon className="w-8 h-8 text-[#5B21B6]" />
               </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-white">{step.title}</h2>
             </div>
           </div>
 

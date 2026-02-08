@@ -42,13 +42,20 @@ export default function PrivacyPolicy() {
             
             <h3 className="text-xl font-bold text-slate-800 mb-3 mt-6">Personal Information</h3>
             <p className="text-slate-600 mb-4">
-              When you register for our Service, we collect:
+              When you register for our Service, we collect the minimum information necessary to provide you with a functional, personalized learning experience:
             </p>
             <ul className="list-disc pl-6 text-slate-600 mb-6 space-y-2">
-              <li><strong>Account Information:</strong> Full name, email address, password</li>
-              <li><strong>Profile Information:</strong> Avatar, study preferences, daily goals</li>
+              <li><strong>Email Address:</strong> Required for account login, password recovery, and important notifications</li>
+              <li><strong>Password:</strong> Required for secure account access. Your password is encrypted and never stored in plain text</li>
+              <li><strong>Full Name:</strong> Used to personalize your learning experience (e.g., "Welcome back, [Your Name]") and generate your completion certificates</li>
+              <li><strong>Profile Information:</strong> Optional avatar, study preferences, and daily goals to enhance your experience</li>
               <li><strong>Payment Information:</strong> Processed securely through Stripe (we do not store credit card details)</li>
             </ul>
+            <div className="bg-blue-50 border-2 border-blue-600 p-4 mb-6">
+              <p className="text-sm text-slate-700">
+                <strong className="text-blue-900">Why we collect this information:</strong> We only collect the data necessary to create your account, secure your access, personalize your learning journey, and issue certificates upon completion. We do not collect any unnecessary personal information.
+              </p>
+            </div>
 
             <h3 className="text-xl font-bold text-slate-800 mb-3 mt-6">Usage Information</h3>
             <p className="text-slate-600 mb-4">

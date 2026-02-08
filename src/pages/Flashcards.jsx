@@ -172,7 +172,7 @@ export default function Flashcards() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-[hsl(var(--celestial-gray))]">
       <header className="bg-white border-b-2 sm:border-b-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
           <Link 

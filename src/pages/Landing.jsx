@@ -750,27 +750,27 @@ export default function Landing() {
               </div>
               <ul className="space-y-3 mb-6 text-white">
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[hsl(var(--nebula-glow))] flex-shrink-0 mt-0.5" />
                   <span>Full 5-week curriculum</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[hsl(var(--nebula-glow))] flex-shrink-0 mt-0.5" />
                   <span>Unlimited practice exams</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[hsl(var(--nebula-glow))] flex-shrink-0 mt-0.5" />
                   <span>AI Study Assistant</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[hsl(var(--nebula-glow))] flex-shrink-0 mt-0.5" />
                   <span>Personalized study path</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[hsl(var(--nebula-glow))] flex-shrink-0 mt-0.5" />
                   <span>Certificate generator</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[hsl(var(--nebula-glow))] flex-shrink-0 mt-0.5" />
                   <span>Priority support</span>
                 </li>
               </ul>

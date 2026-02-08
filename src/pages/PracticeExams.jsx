@@ -181,7 +181,7 @@ export default function PracticeExams() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-[hsl(var(--celestial-gray))]">
       <header className="bg-white border-b-2 sm:border-b-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <img 

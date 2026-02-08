@@ -194,7 +194,7 @@ export default function Resources() {
 
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Tabs defaultValue="emergency">
-          <TabsList className="mb-6 flex-wrap">
+          <TabsList className="mb-6 flex-wrap h-auto gap-2">
             <TabsTrigger value="emergency">
               <AlertTriangle className="w-4 h-4 mr-2" />
               Emergency

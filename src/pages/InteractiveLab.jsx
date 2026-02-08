@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Brain, ArrowLeft, Zap, Trophy, Target } from 'lucide-react';
+import { Brain, ArrowLeft, Zap, Trophy, Target, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import InteractiveLearning from '@/components/interactive/InteractiveLearning';
 

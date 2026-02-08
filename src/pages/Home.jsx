@@ -216,7 +216,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-[#E8E5F5]">
       <OfflineIndicator />
       <PWAInstallPrompt />
       
@@ -224,7 +224,7 @@ export default function Home() {
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#221638] to-[#5956E9] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
               <img
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
                 alt="Food Manager Pro Logo"
@@ -248,7 +248,7 @@ export default function Home() {
                 className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
                 size="sm">
 
-                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-br from-[#221638] to-[#5956E9] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
                   {user?.avatar ?
                   user.avatar.startsWith('emoji:') ?
                   <span className="text-sm">
@@ -293,11 +293,11 @@ export default function Home() {
             {/* Navigation Menu Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
+                <Button className="bg-gradient-to-r from-[#221638] to-[#5956E9] hover:opacity-90 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
                   <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[70vh] overflow-y-auto z-50">
+              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
                 <DropdownMenuItem asChild>
                   <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
                     <BookOpen className="w-4 h-4" />
@@ -410,7 +410,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {/* Content Side */}
               <div className="relative bg-cover bg-center p-4 sm:p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)' }}>
-                <div className="absolute inset-0 bg-gradient-to-br from-[#2E0854]/95 to-[#1e1b4b]/95" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#221638]/95 to-[#3D3573]/95" />
                 <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-4 sm:mb-6">
                   <ProgressRing progress={overallProgress} size={80} strokeWidth={6} color="teal" className="sm:w-[100px]" />
                   <div className="text-center sm:text-left flex-1">
@@ -419,7 +419,7 @@ export default function Home() {
                       {user?.full_name || 'Manager'}
                     </h2>
                     {overallProgress === 0 ?
-                    <div className="bg-sky-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <div className="bg-[#7C9FF5] border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                         <p className="text-black font-bold text-sm">🚀 Ready to begin? Start with Week 1, Lesson 1</p>
                       </div> :
                     overallProgress === 100 ?
@@ -429,9 +429,9 @@ export default function Home() {
 
                     <div className="space-y-2">
                         <div className="flex items-center gap-2 text-purple-100">
-                          <div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse" />
+                          <div className="w-2 h-2 bg-[#7C9FF5] rounded-full animate-pulse" />
                           <p className="text-sm">
-                            Your next step: <span className="font-bold text-sky-300">
+                            Your next step: <span className="font-bold text-[#B8C5F8]">
                               {(() => {
                               const currentWeek = getCurrentWeek();
                               const weekData = curriculumData.find((w) => w.week === currentWeek);
@@ -493,7 +493,7 @@ export default function Home() {
                     </> :
 
                   <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
-                      <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
+                      <Button className="bg-gradient-to-r from-[#221638] to-[#5956E9] text-white hover:opacity-90 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
                         {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
                         <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
                       </Button>
@@ -509,7 +509,7 @@ export default function Home() {
                   alt="Professional chef in commercial kitchen"
                   className="w-full h-full object-cover" />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#221638]/30 to-transparent" />
               </div>
             </div>
           </div>
@@ -523,7 +523,7 @@ export default function Home() {
           className="mb-4 sm:mb-6 md:mb-8">
 
           {overallProgress === 0 ?
-          <div className="bg-sky-300 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-[#B8C5F8] p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-xl font-bold text-slate-800 mb-3">🚀 Ready to Start Your Journey?</h3>
               <p className="text-slate-600 mb-4">
                 You're about to begin a 5-week program that will prepare you for ServSafe Manager certification. Here's what to expect:
@@ -676,7 +676,7 @@ export default function Home() {
           </div>
 
           {/* Streak Widget */}
-          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-gradient-to-br from-[#7C9FF5] to-[#5956E9] border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between mb-2 sm:mb-3">
               <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               <div className="text-right">
@@ -788,11 +788,11 @@ export default function Home() {
           {/* Personal Progress */}
           <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-[#5956E9]" />
               <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
             </div>
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-[#E8E5F5] border-2 border-[#5956E9]">
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-slate-700" />
                   <span className="text-sm font-medium">Lessons</span>
@@ -889,7 +889,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="p-3 sm:p-4 bg-[#2E0854] text-white">
+              <div className="p-3 sm:p-4 bg-gradient-to-r from-[#221638] to-[#5956E9] text-white">
                 <p className="text-xs sm:text-sm text-purple-100">
                   {totalCards} cards across 4 categories
                 </p>
@@ -913,7 +913,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="p-3 sm:p-4 bg-sky-400 text-black">
+              <div className="p-3 sm:p-4 bg-[#7C9FF5] text-black">
                 <p className="text-xs sm:text-sm text-black/80">
                   Infographics, checklists, and quick references
                 </p>

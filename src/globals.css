@@ -42,11 +42,6 @@ css
   }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
-    word-wrap: break-word;
-  }
-  img {
-    @apply max-w-full h-auto;
   }
 }
 

@@ -115,11 +115,11 @@ export default function WeekCard({ week, progress, isUnlocked = true, index }) {
                     )}
                   </div>
                   
-                  <h3 className="font-semibold text-slate-800 text-lg mb-1 truncate">
+                  <h3 className="font-semibold text-slate-800 text-base sm:text-lg mb-1 break-words">
                     {week.title}
                   </h3>
                   
-                  <p className="text-sm text-slate-500 line-clamp-2">
+                  <p className="text-sm text-slate-500 line-clamp-2 break-words">
                     {week.goal}
                   </p>
                   

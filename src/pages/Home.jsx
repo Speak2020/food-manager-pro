@@ -216,178 +216,9 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[hsl(var(--celestial-gray))]">
+    <div className="min-h-screen bg-sky-100">
       <OfflineIndicator />
       <PWAInstallPrompt />
-      
-      {/* Header */}
-      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-              <img
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
-                alt="Food Manager Pro Logo"
-                className="w-full h-full object-cover" />
-
-            </div>
-            <div className="hidden xs:block sm:block">
-              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
-              <p className="text-xs text-slate-500 hidden sm:block">Food Safety Training</p>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <Link to={createPageUrl('Achievements')} data-tour="points">
-              <PointsDisplay points={totalPoints} />
-            </Link>
-
-            <Link to={createPageUrl('Profile')}>
-              <Button
-                variant="outline"
-                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
-                size="sm">
-
-                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
-                  {user?.avatar ?
-                  user.avatar.startsWith('emoji:') ?
-                  <span className="text-sm">
-                        {(() => {
-                      const emojiId = user.avatar.replace('emoji:', '');
-                      const avatars = [
-                      { id: 'chef', emoji: '👨‍🍳' },
-                      { id: 'chef-woman', emoji: '👩‍🍳' },
-                      { id: 'cook', emoji: '🧑‍🍳' },
-                      { id: 'food', emoji: '🍽️' },
-                      { id: 'hat', emoji: '👨‍🎓' },
-                      { id: 'hat-woman', emoji: '👩‍🎓' },
-                      { id: 'book', emoji: '📚' },
-                      { id: 'star', emoji: '⭐' },
-                      { id: 'trophy', emoji: '🏆' },
-                      { id: 'fire', emoji: '🔥' },
-                      { id: 'rocket', emoji: '🚀' },
-                      { id: 'brain', emoji: '🧠' }];
-
-                      return avatars.find((a) => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
-                    })()}
-                      </span> :
-
-                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" /> :
-
-
-                  user?.full_name?.[0] || 'U'
-                  }
-                </div>
-              </Button>
-            </Link>
-
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden md:flex text-xs sm:text-sm"
-              size="sm">
-
-              Logout
-            </Button>
-
-            {/* Navigation Menu Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
-                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
-                    <BookOpen className="w-4 h-4" />
-                    Practice Exams
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer">
-                    <Calendar className="w-4 h-4" />
-                    Schedule Exam
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Scenarios')} className="flex items-center gap-2 cursor-pointer">
-                    <ChefHat className="w-4 h-4" />
-                    Scenarios
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer">
-                    <Target className="w-4 h-4" />
-                    Study Path
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
-                    <UserX className="w-4 h-4" />
-                    Staff Health
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer">
-                    <Droplets className="w-4 h-4" />
-                    Sanitation
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer">
-                    <Refrigerator className="w-4 h-4" />
-                    Smart Fridge
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer">
-                    <ThermometerSun className="w-4 h-4" />
-                    Temp Checker
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer">
-                    <Brain className="w-4 h-4" />
-                    Flashcards
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer">
-                    <Lightbulb className="w-4 h-4" />
-                    Resources
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('InteractiveLab')} className="flex items-center gap-2 cursor-pointer">
-                    <Brain className="w-4 h-4" />
-                    Interactive Lab
-                  </Link>
-                </DropdownMenuItem>
-                {user?.role === 'admin' &&
-                <>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
-                        <ChefHat className="w-4 h-4" />
-                        Admin Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl('UserManagement')} className="flex items-center gap-2 cursor-pointer text-red-600">
-                        <Users className="w-4 h-4" />
-                        User Management
-                      </Link>
-                    </DropdownMenuItem>
-                  </>
-                }
-                <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
-                  Logout
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-      </header>
 
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
         {/* Content Cacher */}
@@ -419,7 +250,7 @@ export default function Home() {
                       {user?.full_name || 'Manager'}
                     </h2>
                     {overallProgress === 0 ?
-                    <div className="bg-[hsl(var(--nebula-glow))] border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <div className="bg-sky-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                         <p className="text-black font-bold text-sm">🚀 Ready to begin? Start with Week 1, Lesson 1</p>
                       </div> :
                     overallProgress === 100 ?
@@ -429,9 +260,9 @@ export default function Home() {
 
                     <div className="space-y-2">
                         <div className="flex items-center gap-2 text-purple-100">
-                          <div className="w-2 h-2 bg-[hsl(var(--nebula-glow))] rounded-full animate-pulse" />
+                          <div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse" />
                           <p className="text-sm">
-                            Your next step: <span className="font-bold text-[hsl(var(--nebula-glow))]">
+                            Your next step: <span className="font-bold text-sky-300">
                               {(() => {
                               const currentWeek = getCurrentWeek();
                               const weekData = curriculumData.find((w) => w.week === currentWeek);
@@ -523,7 +354,7 @@ export default function Home() {
           className="mb-4 sm:mb-6 md:mb-8">
 
           {overallProgress === 0 ?
-          <div className="bg-[hsl(var(--nebula-glow))]/30 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-sky-300 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-xl font-bold text-slate-800 mb-3">🚀 Ready to Start Your Journey?</h3>
               <p className="text-slate-600 mb-4">
                 You're about to begin a 5-week program that will prepare you for ServSafe Manager certification. Here's what to expect:
@@ -623,7 +454,7 @@ export default function Home() {
                   <span className="text-slate-800 font-semibold">Open doors to management positions</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm sm:text-base">
-                  <div className="w-8 h-8 bg-[hsl(var(--galaxy-blue))] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="w-8 h-8 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                     <Target className="w-5 h-5 text-black" />
                   </div>
                   <span className="text-slate-800 font-semibold">Prove your food safety expertise</span>
@@ -913,7 +744,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="p-3 sm:p-4 bg-[hsl(var(--galaxy-blue))] text-black">
+              <div className="p-3 sm:p-4 bg-sky-400 text-black">
                 <p className="text-xs sm:text-sm text-black/80">
                   Infographics, checklists, and quick references
                 </p>

@@ -106,14 +106,14 @@ export default function Landing() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[hsl(var(--celestial-gray))] flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-[hsl(var(--celestial-gray))]">
       {/* Navigation */}
       <nav className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -161,10 +161,10 @@ export default function Landing() {
             
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-6 break-words px-4">
               Pass ServSafe Manager in 5 Weeks<br />
-              <span className="text-sky-400">Or Your Money Back</span>
+              <span className="text-[hsl(var(--nebula-glow))]">Or Your Money Back</span>
             </h1>
             
-            <p className="text-lg sm:text-xl text-teal-100 mb-4 max-w-2xl mx-auto break-words px-4">
+            <p className="text-lg sm:text-xl text-purple-100 mb-4 max-w-2xl mx-auto break-words px-4">
               The #1 rated ServSafe Manager study app used by 10,000+ aspiring managers. 94% pass rate on first attempt.
             </p>
             
@@ -173,7 +173,7 @@ export default function Landing() {
                 <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
               ))}
               <span className="ml-2 text-white font-bold">4.9/5</span>
-              <span className="text-teal-100 ml-1">(1,243 reviews)</span>
+              <span className="text-purple-100 ml-1">(1,243 reviews)</span>
             </div>
             
             {!emailSubmitted ? (
@@ -196,7 +196,7 @@ export default function Landing() {
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
-                <p className="text-sm text-teal-100 mt-3">🔒 No credit card required • Cancel anytime</p>
+                <p className="text-sm text-purple-100 mt-3">🔒 No credit card required • Cancel anytime</p>
               </form>
             ) : (
               <div className="bg-green-500 border-4 border-black p-4 max-w-md mx-auto mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -206,15 +206,15 @@ export default function Landing() {
             
             <div className="flex flex-wrap items-center justify-center gap-6 mb-8 text-white text-sm">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-sky-400" />
+                <CheckCircle className="w-4 h-4 text-[hsl(var(--nebula-glow))]" />
                 <span>94% Pass Rate</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-sky-400" />
+                <CheckCircle className="w-4 h-4 text-[hsl(var(--nebula-glow))]" />
                 <span>Works 100% Offline</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-sky-400" />
+                <CheckCircle className="w-4 h-4 text-[hsl(var(--nebula-glow))]" />
                 <span>Join 10,000+ Managers</span>
               </div>
             </div>
@@ -224,7 +224,7 @@ export default function Landing() {
                 onClick={handleLogin}
                 size="sm"
                 variant="ghost"
-                className="text-white hover:text-sky-400 font-bold"
+                className="text-white hover:text-[hsl(var(--nebula-glow))] font-bold"
               >
                 Already have an account? Log In →
               </Button>
@@ -250,7 +250,7 @@ export default function Landing() {
               transition={{ delay: 0.2 }}
               className="text-center"
             >
-              <div className="relative mx-auto w-24 h-24 bg-sky-400 border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="relative mx-auto w-24 h-24 bg-[hsl(var(--galaxy-blue))] border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                 <span className="text-4xl font-bold text-black">1</span>
                 <div className="hidden md:block absolute -right-8 top-1/2 -translate-y-1/2">
                   <ArrowRight className="w-6 h-6 text-slate-400" />
@@ -325,7 +325,7 @@ export default function Landing() {
                 transition={{ delay: 0.3 + index * 0.1 }}
                 className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all"
               >
-                <div className="w-12 h-12 bg-sky-400 border-2 border-black flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-[hsl(var(--galaxy-blue))] border-2 border-black flex items-center justify-center mb-4">
                   <Icon className="w-6 h-6 text-black" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-2 break-words">{benefit.title}</h3>
@@ -419,7 +419,7 @@ export default function Landing() {
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
               </div>
-              <p className="text-teal-100 mb-4 italic">
+              <p className="text-purple-100 mb-4 italic">
                 "I failed twice with other study materials. This app got me certified in 4 weeks. The gamification kept me engaged!"
               </p>
               <p className="font-bold">— Maria Rodriguez</p>
@@ -443,7 +443,7 @@ export default function Landing() {
       </section>
 
       {/* Comparison Section */}
-      <section className="bg-gradient-to-br from-sky-200 via-[#ddd6fe] to-teal-100 border-b-4 border-black py-16">
+      <section className="bg-gradient-to-br from-[hsl(var(--celestial-gray))] via-[hsl(var(--nebula-glow))]/20 to-[hsl(var(--galaxy-blue))]/10 border-b-4 border-black py-16">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center break-words px-4">
             Traditional Study vs. This App
@@ -527,7 +527,7 @@ export default function Landing() {
       </section>
 
       {/* App Screenshots Demo */}
-      <section className="bg-gradient-to-br from-[#f5f3ff] to-sky-50 border-y-4 border-black py-16">
+      <section className="bg-gradient-to-br from-[hsl(var(--celestial-gray))] to-white border-y-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4">
             See The App In Action
@@ -557,7 +557,7 @@ export default function Landing() {
             </div>
 
             <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-              <div className="bg-sky-400 p-4 border-b-4 border-black">
+              <div className="bg-[hsl(var(--galaxy-blue))] p-4 border-b-4 border-black">
                 <h3 className="text-black font-bold flex items-center gap-2">
                   <ClipboardList className="w-5 h-5" />
                   Timed Practice Exams
@@ -617,7 +617,7 @@ export default function Landing() {
       </section>
 
       {/* Visual Tools Showcase */}
-      <section className="bg-gradient-to-br from-sky-100 to-[#ddd6fe] border-b-4 border-black py-16">
+      <section className="bg-gradient-to-br from-[hsl(var(--celestial-gray))] to-[hsl(var(--nebula-glow))]/20 border-b-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-12">
             Real Kitchen, Real Tools
@@ -663,7 +663,7 @@ export default function Landing() {
       {/* Features Details */}
       <section className="bg-white border-y-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="bg-sky-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-[hsl(var(--celestial-gray))] border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
             <div className="space-y-6">
               <div className="bg-white border-2 border-black p-4">
                 <div className="flex items-center gap-3 mb-2">
@@ -823,7 +823,7 @@ export default function Landing() {
       </section>
 
       {/* FAQ Section */}
-      <section className="bg-sky-50 border-y-4 border-black py-16">
+      <section className="bg-[hsl(var(--celestial-gray))] border-y-4 border-black py-16">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4 break-words px-4">
             Frequently Asked Questions
@@ -972,7 +972,7 @@ export default function Landing() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-6 break-words px-4">
               Join 10,000+ Certified Managers
             </h2>
-            <p className="text-lg sm:text-xl text-teal-100 mb-10 break-words px-4">
+            <p className="text-lg sm:text-xl text-purple-100 mb-10 break-words px-4">
               Start free. No credit card needed. Pass guaranteed or full refund.
             </p>
             
@@ -996,7 +996,7 @@ export default function Landing() {
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
-                <p className="text-sm text-teal-100 mt-4">
+                <p className="text-sm text-purple-100 mt-4">
                   ✓ Cancel anytime • ✓ No credit card required • ✓ 94% pass rate
                 </p>
               </form>

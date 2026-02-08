@@ -52,9 +52,7 @@ import AdminAnalytics from './pages/AdminAnalytics';
 import AdminDashboard from './pages/AdminDashboard';
 import Analytics from './pages/Analytics';
 import CrisisMode from './pages/CrisisMode';
-import Flashcards from './pages/Flashcards';
 import InteractiveLab from './pages/InteractiveLab';
-import Landing from './pages/Landing';
 import ModuleDetail from './pages/ModuleDetail';
 import PracticeExams from './pages/PracticeExams';
 import Pricing from './pages/Pricing';
@@ -76,8 +74,10 @@ import TrainingFacility from './pages/TrainingFacility';
 import TrainingModules from './pages/TrainingModules';
 import UserManagement from './pages/UserManagement';
 import WeekDetail from './pages/WeekDetail';
+import Flashcards from './pages/Flashcards';
 import Home from './pages/Home';
 import Intro from './pages/Intro';
+import Landing from './pages/Landing';
 import __Layout from './Layout.jsx';
 
 
@@ -87,9 +87,7 @@ export const PAGES = {
     "AdminDashboard": AdminDashboard,
     "Analytics": Analytics,
     "CrisisMode": CrisisMode,
-    "Flashcards": Flashcards,
     "InteractiveLab": InteractiveLab,
-    "Landing": Landing,
     "ModuleDetail": ModuleDetail,
     "PracticeExams": PracticeExams,
     "Pricing": Pricing,
@@ -111,8 +109,10 @@ export const PAGES = {
     "TrainingModules": TrainingModules,
     "UserManagement": UserManagement,
     "WeekDetail": WeekDetail,
+    "Flashcards": Flashcards,
     "Home": Home,
     "Intro": Intro,
+    "Landing": Landing,
 }
 
 export const pagesConfig = {

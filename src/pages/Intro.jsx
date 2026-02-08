@@ -12,22 +12,26 @@ const TOUR_STEPS = [
 {
   icon: BookOpen,
   title: "5-Week Curriculum",
-  description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control."
+  description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/1c8c6893f_firsttime.jpg"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
-  description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way."
+  description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/11cf0f885_image_20260207_food_managercooking_restaurant_1.jpg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
-  description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions."
+  description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/f63592450_image_20260207_cooking_restaurants_-_Yahoo_Se_1.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
-  description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun."
+  description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/788835c3b_image_20260208_food_manager_-_Yahoo_Search_Re_11.jpg"
 }];
 
 
@@ -83,13 +87,21 @@ export default function Intro() {
           exit={{ opacity: 0, x: -50 }}
           className="bg-white border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
 
-          {/* Icon Header Section */}
-          <div className="relative bg-gradient-to-r from-[hsl(var(--midnight-purple))] to-[hsl(var(--galaxy-blue))] border-b-4 border-black p-12">
-            <div className="flex flex-col items-center justify-center text-center">
-              <div className="w-20 h-20 bg-white border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] mb-4">
-                <Icon className="w-10 h-10 text-[hsl(var(--midnight-purple))]" />
+          {/* Image Section */}
+          <div className="relative h-64 md:h-80 overflow-hidden border-b-4 border-black">
+            <img
+              src={step.image}
+              alt={step.title}
+              className="w-full h-full object-cover" />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <div className="inline-flex items-center gap-3 bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="w-10 h-10 bg-[hsl(var(--midnight-purple))] border-2 border-black flex items-center justify-center">
+                  <Icon className="w-5 h-5 text-white" />
+                </div>
+                <span className="font-bold text-slate-800">{step.title}</span>
               </div>
-              <h2 className="text-3xl font-bold text-white">{step.title}</h2>
             </div>
           </div>
 

@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { Menu, BookOpen, Calendar, ChefHat, Target, UserX, Droplets, Refrigerator, ThermometerSun, Brain, Lightbulb, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import BottomNav from '@/components/navigation/BottomNav';
 
 export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(null);
@@ -68,7 +69,7 @@ export default function Layout({ children, currentPageName }) {
   return (
     <>
       {!hideNav && user && (
-        <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] safe-area-top">
           <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <Link to={createPageUrl('Home')} className="flex items-center gap-2 sm:gap-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
@@ -175,7 +176,10 @@ export default function Layout({ children, currentPageName }) {
           </div>
         </header>
       )}
-      {children}
+      <div className="pb-safe-mobile">
+        {children}
+      </div>
+      {!hideNav && user && <BottomNav />}
     </>
   );
 }

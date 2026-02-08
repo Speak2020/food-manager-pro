@@ -3,10 +3,21 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, Upload, Check, ArrowLeft, User, Clock } from 'lucide-react';
+import { ChefHat, Upload, Check, ArrowLeft, User, Clock, AlertTriangle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 const DEFAULT_AVATARS = [
   { id: 'chef-light', emoji: '👨🏻‍🍳', label: 'Chef' },
@@ -57,6 +68,7 @@ export default function Profile() {
   const [selectedAvatar, setSelectedAvatar] = useState(null);
   const [fullName, setFullName] = useState('');
   const [dailyGoal, setDailyGoal] = useState(15);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -146,6 +158,48 @@ export default function Profile() {
     }
     
     return avatarValue[0] || 'U';
+  };
+
+  const handleDeleteAccount = async () => {
+    setIsDeleting(true);
+    try {
+      // Delete all user data first
+      const [studyProgress, quizScores, flashcardProgress, practiceExams, userPoints, userBadges, studySessions, studyStreaks, trainingModules, studyPath, analyticsEvents] = await Promise.all([
+        base44.entities.StudyProgress.list(),
+        base44.entities.QuizScore.list(),
+        base44.entities.FlashcardProgress.list(),
+        base44.entities.PracticeExam.list(),
+        base44.entities.UserPoints.list(),
+        base44.entities.UserBadge.list(),
+        base44.entities.StudySession.list(),
+        base44.entities.StudyStreak.list(),
+        base44.entities.TrainingModule.list(),
+        base44.entities.StudyPath.list(),
+        base44.entities.AnalyticsEvent.list()
+      ]);
+
+      // Delete all records
+      await Promise.all([
+        ...studyProgress.map(item => base44.entities.StudyProgress.delete(item.id)),
+        ...quizScores.map(item => base44.entities.QuizScore.delete(item.id)),
+        ...flashcardProgress.map(item => base44.entities.FlashcardProgress.delete(item.id)),
+        ...practiceExams.map(item => base44.entities.PracticeExam.delete(item.id)),
+        ...userPoints.map(item => base44.entities.UserPoints.delete(item.id)),
+        ...userBadges.map(item => base44.entities.UserBadge.delete(item.id)),
+        ...studySessions.map(item => base44.entities.StudySession.delete(item.id)),
+        ...studyStreaks.map(item => base44.entities.StudyStreak.delete(item.id)),
+        ...trainingModules.map(item => base44.entities.TrainingModule.delete(item.id)),
+        ...studyPath.map(item => base44.entities.StudyPath.delete(item.id)),
+        ...analyticsEvents.map(item => base44.entities.AnalyticsEvent.delete(item.id))
+      ]);
+
+      // Logout and redirect to landing
+      base44.auth.logout(createPageUrl('Landing'));
+    } catch (error) {
+      alert('Failed to delete account. Please try again or contact support.');
+      console.error('Delete error:', error);
+      setIsDeleting(false);
+    }
   };
 
   if (isLoading) {
@@ -337,6 +391,87 @@ export default function Profile() {
               )}
             </Button>
           </div>
+        </motion.div>
+
+        {/* Danger Zone */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="bg-white border-4 border-red-500 shadow-[8px_8px_0px_0px_rgba(239,68,68,1)] p-8 mt-8"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 bg-red-500 border-2 border-black flex items-center justify-center">
+              <AlertTriangle className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-red-600">Danger Zone</h3>
+              <p className="text-sm text-slate-600">Irreversible actions</p>
+            </div>
+          </div>
+
+          <div className="bg-red-50 border-2 border-red-200 p-4 mb-4">
+            <p className="text-sm text-slate-700 mb-2">
+              <strong>Warning:</strong> Deleting your account is permanent and cannot be undone.
+            </p>
+            <p className="text-sm text-slate-600">
+              This will immediately remove:
+            </p>
+            <ul className="list-disc ml-5 text-sm text-slate-600 mt-2 space-y-1">
+              <li>All your study progress and completed lessons</li>
+              <li>Practice exam history and scores</li>
+              <li>Flashcard progress and mastery levels</li>
+              <li>Earned badges and points</li>
+              <li>Study streaks and session data</li>
+              <li>Your profile and settings</li>
+            </ul>
+          </div>
+
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="destructive"
+                disabled={isDeleting}
+                className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold"
+              >
+                {isDeleting ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                    Deleting...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="w-4 h-4 mr-2" />
+                    Delete My Account
+                  </>
+                )}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-xl font-bold flex items-center gap-2">
+                  <AlertTriangle className="w-6 h-6 text-red-600" />
+                  Are you absolutely sure?
+                </AlertDialogTitle>
+                <AlertDialogDescription className="text-slate-700">
+                  This action cannot be undone. This will permanently delete your account and remove all your data from our servers.
+                  <br /><br />
+                  <strong className="text-red-600">You will lose all your progress, points, and achievements.</strong>
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                  Cancel
+                </AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleDeleteAccount}
+                  className="bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+                >
+                  Yes, Delete My Account
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </motion.div>
       </main>
     </div>

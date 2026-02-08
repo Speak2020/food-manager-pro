@@ -30,6 +30,9 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [pullDistance, setPullDistance] = useState(0);
+  const [startY, setStartY] = useState(0);
 
   useEffect(() => {
     // Register service worker for PWA
@@ -91,6 +94,66 @@ export default function Home() {
     };
 
     cacheOfflineData();
+
+    // Pull-to-refresh handlers
+    const handleTouchStart = (e) => {
+      if (window.scrollY === 0) {
+        setStartY(e.touches[0].clientY);
+      }
+    };
+
+    const handleTouchMove = (e) => {
+      if (startY === 0 || window.scrollY > 0) return;
+      
+      const currentY = e.touches[0].clientY;
+      const distance = currentY - startY;
+      
+      if (distance > 0 && distance < 100) {
+        setPullDistance(distance);
+      }
+    };
+
+    const handleTouchEnd = async () => {
+      if (pullDistance > 60) {
+        setIsRefreshing(true);
+        
+        // Refresh data
+        try {
+          await Promise.all([
+            base44.auth.me(),
+            base44.entities.StudyProgress.list(),
+            base44.entities.StudySession.list(),
+            base44.entities.QuizScore.list(),
+            base44.entities.FlashcardProgress.list(),
+            base44.entities.UserPoints.list(),
+            base44.entities.PracticeExam.list(),
+            base44.entities.UserBadge.list()
+          ]);
+          
+          // Force a small delay for smooth animation
+          await new Promise(resolve => setTimeout(resolve, 500));
+          
+          window.location.reload();
+        } catch (error) {
+          console.error('Refresh failed:', error);
+        } finally {
+          setIsRefreshing(false);
+        }
+      }
+      
+      setPullDistance(0);
+      setStartY(0);
+    };
+
+    document.addEventListener('touchstart', handleTouchStart, { passive: true });
+    document.addEventListener('touchmove', handleTouchMove, { passive: true });
+    document.addEventListener('touchend', handleTouchEnd);
+
+    return () => {
+      document.removeEventListener('touchstart', handleTouchStart);
+      document.removeEventListener('touchmove', handleTouchMove);
+      document.removeEventListener('touchend', handleTouchEnd);
+    };
   }, []);
 
   const { data: studyProgress = [] } = useQuery({
@@ -216,9 +279,206 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-sky-100 relative">
+      {/* Pull-to-Refresh Indicator */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 z-40 flex items-center justify-center"
+        initial={{ opacity: 0 }}
+        animate={{ 
+          opacity: pullDistance > 0 ? 1 : 0,
+          y: Math.min(pullDistance - 20, 50)
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      >
+        <div className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] px-6 py-3 flex items-center gap-3">
+          <motion.div
+            animate={{ 
+              rotate: isRefreshing ? 360 : pullDistance > 60 ? 180 : 0
+            }}
+            transition={{ 
+              duration: isRefreshing ? 1 : 0.3,
+              repeat: isRefreshing ? Infinity : 0,
+              ease: "linear"
+            }}
+            className="w-6 h-6 border-3 border-[#2E0854] border-t-transparent rounded-full"
+          />
+          <span className="text-sm font-bold text-slate-800">
+            {isRefreshing ? 'Refreshing...' : pullDistance > 60 ? 'Release to refresh' : 'Pull to refresh'}
+          </span>
+        </div>
+      </motion.div>
+
       <OfflineIndicator />
       <PWAInstallPrompt />
+      
+      {/* Header */}
+      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+              <img
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                alt="Food Manager Pro Logo"
+                className="w-full h-full object-cover" />
+
+            </div>
+            <div className="hidden xs:block sm:block">
+              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
+              <p className="text-xs text-slate-500 hidden sm:block">Food Safety Training</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link to={createPageUrl('Achievements')} data-tour="points">
+              <PointsDisplay points={totalPoints} />
+            </Link>
+
+            <Link to={createPageUrl('Profile')}>
+              <Button
+                variant="outline"
+                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
+                size="sm">
+
+                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                  {user?.avatar ?
+                  user.avatar.startsWith('emoji:') ?
+                  <span className="text-sm">
+                        {(() => {
+                      const emojiId = user.avatar.replace('emoji:', '');
+                      const avatars = [
+                      { id: 'chef', emoji: '👨‍🍳' },
+                      { id: 'chef-woman', emoji: '👩‍🍳' },
+                      { id: 'cook', emoji: '🧑‍🍳' },
+                      { id: 'food', emoji: '🍽️' },
+                      { id: 'hat', emoji: '👨‍🎓' },
+                      { id: 'hat-woman', emoji: '👩‍🎓' },
+                      { id: 'book', emoji: '📚' },
+                      { id: 'star', emoji: '⭐' },
+                      { id: 'trophy', emoji: '🏆' },
+                      { id: 'fire', emoji: '🔥' },
+                      { id: 'rocket', emoji: '🚀' },
+                      { id: 'brain', emoji: '🧠' }];
+
+                      return avatars.find((a) => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
+                    })()}
+                      </span> :
+
+                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" /> :
+
+
+                  user?.full_name?.[0] || 'U'
+                  }
+                </div>
+              </Button>
+            </Link>
+
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden md:flex text-xs sm:text-sm"
+              size="sm">
+
+              Logout
+            </Button>
+
+            {/* Navigation Menu Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
+                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
+                    <BookOpen className="w-4 h-4" />
+                    Practice Exams
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer">
+                    <Calendar className="w-4 h-4" />
+                    Schedule Exam
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Scenarios')} className="flex items-center gap-2 cursor-pointer">
+                    <ChefHat className="w-4 h-4" />
+                    Scenarios
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer">
+                    <Target className="w-4 h-4" />
+                    Study Path
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
+                    <UserX className="w-4 h-4" />
+                    Staff Health
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer">
+                    <Droplets className="w-4 h-4" />
+                    Sanitation
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer">
+                    <Refrigerator className="w-4 h-4" />
+                    Smart Fridge
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer">
+                    <ThermometerSun className="w-4 h-4" />
+                    Temp Checker
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Flashcards
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer">
+                    <Lightbulb className="w-4 h-4" />
+                    Resources
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('InteractiveLab')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Interactive Lab
+                  </Link>
+                </DropdownMenuItem>
+                {user?.role === 'admin' &&
+                <>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <ChefHat className="w-4 h-4" />
+                        Admin Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('UserManagement')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <Users className="w-4 h-4" />
+                        User Management
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
+                }
+                <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </header>
 
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
         {/* Content Cacher */}

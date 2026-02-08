@@ -42,6 +42,39 @@ css
   }
   body {
     @apply bg-background text-foreground;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  button, [role="button"], nav, nav *, .icon, svg {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 250 55% 16%;
+    --foreground: 240 25% 94%;
+    --card: 250 45% 20%;
+    --card-foreground: 240 25% 94%;
+    --popover: 250 45% 20%;
+    --popover-foreground: 240 25% 94%;
+    --primary: 247 76% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 88% 73%;
+    --secondary-foreground: 250 55% 16%;
+    --muted: 250 35% 25%;
+    --muted-foreground: 240 25% 70%;
+    --accent: 247 76% 62%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 35% 30%;
+    --input: 250 35% 30%;
+    --ring: 247 76% 62%;
   }
 }
 
@@ -74,4 +107,23 @@ css
 
 .cosmic-glow {
   box-shadow: 0 0 30px hsla(var(--cosmic-accent), 0.4);
+}
+
+/* Safe Area Support for Mobile */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pb-safe-mobile {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .pb-safe-mobile {
+    padding-bottom: 0;
+  }
 }

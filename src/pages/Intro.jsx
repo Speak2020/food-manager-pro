@@ -55,7 +55,7 @@ export default function Intro() {
   const Icon = step.icon;
 
   return (
-    <div className="bg-violet-950 p-4 min-h-screen from-[#5B21B6] via-purple-600 to-[#5B21B6] flex items-center justify-center">
+    <div className="bg-[hsl(var(--midnight-purple))] p-4 min-h-screen flex items-center justify-center">
       <div className="max-w-5xl w-full">
         {/* Welcome Screen - Only show on first step */}
         {currentStep === 0 &&
@@ -64,16 +64,16 @@ export default function Intro() {
           animate={{ opacity: 1, scale: 1 }} className="bg-violet-900 mb-8 text-center">
 
 
-            <div className="bg-slate-100 mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-              <ChefHat className="bg-slate-50 text-[#5B21B6] lucide lucide-chef-hat w-10 h-10" />
+            <div className="bg-[hsl(var(--celestial-gray))] mb-6 mx-auto w-20 h-20 border-4 border-black flex items-center justify-center shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <ChefHat className="text-[hsl(var(--midnight-purple))] w-10 h-10" />
             </div>
-            <h1 className="text-zinc-100 mb-4 text-3xl sm:text-4xl md:text-5xl font-bold break-words px-4">Welcome to ServSafe Manager
+            <h1 className="text-zinc-100 mb-4 text-4xl font-bold md:text-5xl">Welcome to ServSafe Manager
 
           </h1>
-            <p className="text-lg sm:text-xl text-purple-100 mb-2 break-words px-4">
+            <p className="text-xl text-purple-100 mb-2">
               Your complete certification training platform
             </p>
-            <p className="text-base sm:text-lg text-purple-200 break-words px-4">
+            <p className="text-purple-200">
               Let's take a quick tour of what you can do
             </p>
           </motion.div>
@@ -97,7 +97,7 @@ export default function Intro() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <div className="inline-flex items-center gap-3 bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                <div className="w-10 h-10 bg-[#5B21B6] border-2 border-black flex items-center justify-center">
+                <div className="w-10 h-10 bg-[hsl(var(--midnight-purple))] border-2 border-black flex items-center justify-center">
                   <Icon className="w-5 h-5 text-white" />
                 </div>
                 <span className="font-bold text-slate-800">{step.title}</span>
@@ -107,7 +107,7 @@ export default function Intro() {
 
           {/* Content Section */}
           <div className="p-8 md:p-12">
-            <p className="text-base sm:text-lg text-slate-700 mb-8 leading-relaxed break-words">
+            <p className="text-lg text-slate-700 mb-8 leading-relaxed">
               {step.description}
             </p>
 
@@ -135,20 +135,20 @@ export default function Intro() {
               animate={{ opacity: 1, y: 0 }}
               className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
 
-                <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <BookOpen className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
+                <div className="text-center p-3 bg-[hsl(var(--celestial-gray))] border-2 border-black">
+                  <BookOpen className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
                   <p className="text-xs font-bold">15 Lessons</p>
                 </div>
-                <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <Brain className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
+                <div className="text-center p-3 bg-[hsl(var(--celestial-gray))] border-2 border-black">
+                  <Brain className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
                   <p className="text-xs font-bold">100+ Flashcards</p>
                 </div>
-                <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <Zap className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
+                <div className="text-center p-3 bg-[hsl(var(--celestial-gray))] border-2 border-black">
+                  <Zap className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
                   <p className="text-xs font-bold">Works Offline</p>
                 </div>
-                <div className="text-center p-3 bg-sky-100 border-2 border-black">
-                  <Trophy className="w-6 h-6 mx-auto mb-1 text-[#5B21B6]" />
+                <div className="text-center p-3 bg-[hsl(var(--celestial-gray))] border-2 border-black">
+                  <Trophy className="w-6 h-6 mx-auto mb-1 text-[hsl(var(--midnight-purple))]" />
                   <p className="text-xs font-bold">10 Badges</p>
                 </div>
               </motion.div>
@@ -158,7 +158,7 @@ export default function Intro() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 onClick={handleNext}
-                className="flex-1 bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-lg py-6">
+                className="flex-1 bg-[hsl(var(--midnight-purple))] hover:bg-[hsl(var(--deep-space))] text-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-lg py-6">
 
                 {currentStep === TOUR_STEPS.length - 1 ?
                 <>

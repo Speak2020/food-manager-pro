@@ -113,7 +113,7 @@ export default function Landing() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-[hsl(var(--celestial-gray))]">
       {/* Navigation */}
       <nav className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -161,10 +161,10 @@ export default function Landing() {
             
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-6 break-words px-4">
               Pass ServSafe Manager in 5 Weeks<br />
-              <span className="text-sky-400">Or Your Money Back</span>
+              <span className="text-[hsl(var(--nebula-glow))]">Or Your Money Back</span>
             </h1>
             
-            <p className="text-lg sm:text-xl text-teal-100 mb-4 max-w-2xl mx-auto break-words px-4">
+            <p className="text-lg sm:text-xl text-[hsl(var(--nebula-glow))] mb-4 max-w-2xl mx-auto break-words px-4">
               The #1 rated ServSafe Manager study app used by 10,000+ aspiring managers. 94% pass rate on first attempt.
             </p>
             
@@ -196,7 +196,7 @@ export default function Landing() {
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
-                <p className="text-sm text-teal-100 mt-3">🔒 No credit card required • Cancel anytime</p>
+                <p className="text-sm text-[hsl(var(--nebula-glow))] mt-3">🔒 No credit card required • Cancel anytime</p>
               </form>
             ) : (
               <div className="bg-green-500 border-4 border-black p-4 max-w-md mx-auto mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -206,15 +206,15 @@ export default function Landing() {
             
             <div className="flex flex-wrap items-center justify-center gap-6 mb-8 text-white text-sm">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-sky-400" />
+                <CheckCircle className="w-4 h-4 text-[hsl(var(--nebula-glow))]" />
                 <span>94% Pass Rate</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-sky-400" />
+                <CheckCircle className="w-4 h-4 text-[hsl(var(--nebula-glow))]" />
                 <span>Works 100% Offline</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-sky-400" />
+                <CheckCircle className="w-4 h-4 text-[hsl(var(--nebula-glow))]" />
                 <span>Join 10,000+ Managers</span>
               </div>
             </div>
@@ -250,7 +250,7 @@ export default function Landing() {
               transition={{ delay: 0.2 }}
               className="text-center"
             >
-              <div className="relative mx-auto w-24 h-24 bg-sky-400 border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="relative mx-auto w-24 h-24 bg-[hsl(var(--galaxy-blue))] border-4 border-black flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                 <span className="text-4xl font-bold text-black">1</span>
                 <div className="hidden md:block absolute -right-8 top-1/2 -translate-y-1/2">
                   <ArrowRight className="w-6 h-6 text-slate-400" />
@@ -325,7 +325,7 @@ export default function Landing() {
                 transition={{ delay: 0.3 + index * 0.1 }}
                 className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all"
               >
-                <div className="w-12 h-12 bg-sky-400 border-2 border-black flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-[hsl(var(--galaxy-blue))] border-2 border-black flex items-center justify-center mb-4">
                   <Icon className="w-6 h-6 text-black" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-2 break-words">{benefit.title}</h3>
@@ -617,7 +617,7 @@ export default function Landing() {
       </section>
 
       {/* Visual Tools Showcase */}
-      <section className="bg-gradient-to-br from-sky-100 to-[#ddd6fe] border-b-4 border-black py-16">
+      <section className="bg-gradient-to-br from-[hsl(var(--celestial-gray))] to-[#ddd6fe] border-b-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-12">
             Real Kitchen, Real Tools
@@ -663,7 +663,7 @@ export default function Landing() {
       {/* Features Details */}
       <section className="bg-white border-y-4 border-black py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="bg-sky-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-[hsl(var(--celestial-gray))] border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
             <div className="space-y-6">
               <div className="bg-white border-2 border-black p-4">
                 <div className="flex items-center gap-3 mb-2">
@@ -823,7 +823,7 @@ export default function Landing() {
       </section>
 
       {/* FAQ Section */}
-      <section className="bg-sky-50 border-y-4 border-black py-16">
+      <section className="bg-[hsl(var(--celestial-gray))] border-y-4 border-black py-16">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4 break-words px-4">
             Frequently Asked Questions
@@ -972,7 +972,7 @@ export default function Landing() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-6 break-words px-4">
               Join 10,000+ Certified Managers
             </h2>
-            <p className="text-lg sm:text-xl text-teal-100 mb-10 break-words px-4">
+            <p className="text-lg sm:text-xl text-[hsl(var(--nebula-glow))] mb-10 break-words px-4">
               Start free. No credit card needed. Pass guaranteed or full refund.
             </p>
             
@@ -996,7 +996,7 @@ export default function Landing() {
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
-                <p className="text-sm text-teal-100 mt-4">
+                <p className="text-sm text-[hsl(var(--nebula-glow))] mt-4">
                   ✓ Cancel anytime • ✓ No credit card required • ✓ 94% pass rate
                 </p>
               </form>

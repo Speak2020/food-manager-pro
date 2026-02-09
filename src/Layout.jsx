@@ -201,10 +201,10 @@ export default function Layout({ children, currentPageName }) {
           </div>
         </header>
       )}
-      <div className="pb-safe-mobile">
+      <div className={hideNav ? '' : 'pb-safe-mobile'}>
         {children}
       </div>
-      {!hideNav && user && <BottomNav />}
+      {!hideNav && user && currentPageName !== 'Home' && <BottomNav />}
     </>
   );
 }

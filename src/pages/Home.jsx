@@ -4,10 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Menu, Lock, TrendingUp, Users } from 'lucide-react';
+import { BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import PointsDisplay from '@/components/gamification/PointsDisplay';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 import ContentCacher from '@/components/offline/ContentCacher';
 import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
@@ -24,6 +22,7 @@ import { DashboardSkeleton } from '@/components/ui/skeleton-screens';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
 import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
+import BottomNav from '@/components/navigation/BottomNav';
 
 export default function Home() {
   const [user, setUser] = useState(null);
@@ -207,206 +206,33 @@ export default function Home() {
     currentWeek: getCurrentWeek()
   };
 
-  const handleLogout = () => {
-    base44.auth.logout(createPageUrl('Landing'));
-  };
+
 
   if (isLoading) {
     return <DashboardSkeleton />;
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <>
       <OfflineIndicator />
       <PWAInstallPrompt />
-      
-      {/* Header */}
-      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-              <img
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
-                alt="Food Manager Pro Logo"
-                className="w-full h-full object-cover" />
+      <ContentCacher />
 
-            </div>
-            <div className="hidden xs:block sm:block">
-              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
-              <p className="text-xs text-slate-500 hidden sm:block">Food Safety Training</p>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <Link to={createPageUrl('Achievements')} data-tour="points">
-              <PointsDisplay points={totalPoints} />
-            </Link>
-
-            <Link to={createPageUrl('Profile')}>
-              <Button
-                variant="outline"
-                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
-                size="sm">
-
-                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
-                  {user?.avatar ?
-                  user.avatar.startsWith('emoji:') ?
-                  <span className="text-sm">
-                        {(() => {
-                      const emojiId = user.avatar.replace('emoji:', '');
-                      const avatars = [
-                      { id: 'chef', emoji: '👨‍🍳' },
-                      { id: 'chef-woman', emoji: '👩‍🍳' },
-                      { id: 'cook', emoji: '🧑‍🍳' },
-                      { id: 'food', emoji: '🍽️' },
-                      { id: 'hat', emoji: '👨‍🎓' },
-                      { id: 'hat-woman', emoji: '👩‍🎓' },
-                      { id: 'book', emoji: '📚' },
-                      { id: 'star', emoji: '⭐' },
-                      { id: 'trophy', emoji: '🏆' },
-                      { id: 'fire', emoji: '🔥' },
-                      { id: 'rocket', emoji: '🚀' },
-                      { id: 'brain', emoji: '🧠' }];
-
-                      return avatars.find((a) => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
-                    })()}
-                      </span> :
-
-                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" /> :
+      {/* Continue Card */}
+      <ContinueCard
+        studyProgress={studyProgress}
+        practiceExams={practiceExams}
+        overallProgress={overallProgress}
+      />
 
 
-                  user?.full_name?.[0] || 'U'
-                  }
-                </div>
-              </Button>
-            </Link>
+      {/* Welcome Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-4 sm:mb-6 md:mb-8">
 
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden md:flex text-xs sm:text-sm"
-              size="sm">
-
-              Logout
-            </Button>
-
-            {/* Navigation Menu Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
-                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
-                    <BookOpen className="w-4 h-4" />
-                    Practice Exams
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer">
-                    <Calendar className="w-4 h-4" />
-                    Schedule Exam
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Scenarios')} className="flex items-center gap-2 cursor-pointer">
-                    <ChefHat className="w-4 h-4" />
-                    Scenarios
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer">
-                    <Target className="w-4 h-4" />
-                    Study Path
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
-                    <UserX className="w-4 h-4" />
-                    Staff Health
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer">
-                    <Droplets className="w-4 h-4" />
-                    Sanitation
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer">
-                    <Refrigerator className="w-4 h-4" />
-                    Smart Fridge
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer">
-                    <ThermometerSun className="w-4 h-4" />
-                    Temp Checker
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer">
-                    <Brain className="w-4 h-4" />
-                    Flashcards
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer">
-                    <Lightbulb className="w-4 h-4" />
-                    Resources
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('InteractiveLab')} className="flex items-center gap-2 cursor-pointer">
-                    <Brain className="w-4 h-4" />
-                    Interactive Lab
-                  </Link>
-                </DropdownMenuItem>
-                {user?.role === 'admin' &&
-                <>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
-                        <ChefHat className="w-4 h-4" />
-                        Admin Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl('UserManagement')} className="flex items-center gap-2 cursor-pointer text-red-600">
-                        <Users className="w-4 h-4" />
-                        User Management
-                      </Link>
-                    </DropdownMenuItem>
-                  </>
-                }
-                <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
-                  Logout
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
-        {/* Content Cacher */}
-        <ContentCacher />
-
-        {/* Continue Card */}
-        <ContinueCard
-          studyProgress={studyProgress}
-          practiceExams={practiceExams}
-          overallProgress={overallProgress} />
-
-
-        {/* Welcome Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-4 sm:mb-6 md:mb-8">
-
-          <div className="bg-white border-2 sm:border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+          <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {/* Content Side */}
               <div className="relative bg-cover bg-center p-4 sm:p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)' }}>
@@ -510,17 +336,17 @@ export default function Home() {
                   className="w-full h-full object-cover" />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/30 to-transparent" />
-              </div>
             </div>
           </div>
-        </motion.div>
+      </div>
+      </motion.div>
 
-        {/* Quick Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-4 sm:mb-6 md:mb-8">
+      {/* Quick Stats */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="mb-4 sm:mb-6 md:mb-8">
 
           {overallProgress === 0 ?
           <div className="bg-sky-300 dark:bg-slate-700 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -660,54 +486,54 @@ export default function Home() {
           </div>
         </motion.div>
 
-        {/* Gamification Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.18 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
+      {/* Gamification Row */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.18 }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
 
-          {/* Study Timer */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <StudyTimer
-              dailyGoal={user?.daily_study_goal_minutes || 15}
-              todayMinutes={todayMinutes} />
+        {/* Study Timer */}
+        <div className="sm:col-span-2 lg:col-span-1">
+          <StudyTimer
+            dailyGoal={user?.daily_study_goal_minutes || 15}
+            todayMinutes={todayMinutes}
+          />
+        </div>
 
-          </div>
-
-          {/* Streak Widget */}
-          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center justify-between mb-2 sm:mb-3">
-              <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
-              <div className="text-right">
-                <div className="text-2xl sm:text-3xl font-bold text-white">{currentStreak}</div>
-                <div className="text-xs text-white/80">day streak</div>
-              </div>
-            </div>
-            <p className="text-xs sm:text-sm text-white/90 mb-1 sm:mb-2">
-              {overallProgress === 0 ?
-              "🌟 Complete your first lesson to start!" :
-              currentStreak === 0 ?
-              "Start your streak today!" :
-              currentStreak >= longestStreak ?
-              "🔥 New record! Keep it up!" :
-              `Best: ${longestStreak} days`}
-            </p>
-            <div className="text-xs text-white/70">
-              {overallProgress === 0 ?
-              "Build consistency with daily study" :
-              "Study daily to maintain your streak"}
+        {/* Streak Widget */}
+        <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="flex items-center justify-between mb-2 sm:mb-3">
+            <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
+            <div className="text-right">
+              <div className="text-2xl sm:text-3xl font-bold text-white">{currentStreak}</div>
+              <div className="text-xs text-white/80">day streak</div>
             </div>
           </div>
+          <p className="text-xs sm:text-sm text-white/90 mb-1 sm:mb-2">
+            {overallProgress === 0 ?
+            "🌟 Complete your first lesson to start!" :
+            currentStreak === 0 ?
+            "Start your streak today!" :
+            currentStreak >= longestStreak ?
+            "🔥 New record! Keep it up!" :
+            `Best: ${longestStreak} days`}
+          </p>
+          <div className="text-xs text-white/70">
+            {overallProgress === 0 ?
+            "Build consistency with daily study" :
+            "Study daily to maintain your streak"}
+          </div>
+        </div>
 
-          {/* Recent Badges */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">
-                {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
-              </h3>
-            </div>
+        {/* Recent Badges */}
+        <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="flex items-center gap-2 mb-2 sm:mb-3">
+            <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
+            <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
+              {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
+            </h3>
+          </div>
             {recentBadges.length > 0 ?
             <div className="space-y-2">
                 {recentBadges.map((badge) => {
@@ -778,19 +604,19 @@ export default function Home() {
               }
               </div>
             }
-            <Link to={createPageUrl('Achievements')}>
-              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-                {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
-              </Button>
-            </Link>
-          </div>
+          <Link to={createPageUrl('Achievements')}>
+            <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+              {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
+            </Button>
+          </Link>
+        </div>
 
-          {/* Personal Progress */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
-            </div>
+        {/* Personal Progress */}
+        <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
+          <div className="flex items-center gap-2 mb-2 sm:mb-3">
+            <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
+            <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">My Progress</h3>
+          </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-600 border-2 border-slate-200 dark:border-slate-500">
                 <div className="flex items-center gap-2">
@@ -814,130 +640,134 @@ export default function Home() {
                 <span className="text-lg font-bold text-slate-700 dark:text-white">{earnedBadges.length}</span>
               </div>
             </div>
-            <Link to={createPageUrl('Achievements')}>
-              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-                View All Achievements
-              </Button>
-            </Link>
+          <Link to={createPageUrl('Achievements')}>
+            <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+              View All Achievements
+            </Button>
+          </Link>
+        </div>
+      </motion.div>
+
+      {/* Weekly Modules */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}>
+
+        <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </div>
-        </motion.div>
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
+              {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              {overallProgress === 0 ?
+              'Begin with Week 1 to master food safety basics' :
+              overallProgress === 100 ?
+              'All weeks complete - review anytime' :
+              `Week ${stats.currentWeek} of 5 in progress`}
+            </p>
+          </div>
+        </div>
 
-        {/* Weekly Modules */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}>
+        <div className="grid gap-4">
+          {curriculumData.map((week, index) => {
+            const progress = getWeekProgress(week.week);
+            const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
+            const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
 
-          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+            return (
+              <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
+                <WeekCard
+                  week={week}
+                  progress={progress}
+                  isUnlocked={isUnlocked}
+                  index={index}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </motion.div>
+
+      {/* Quick Actions */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+
+        <Link to={createPageUrl('Flashcards')}>
+          <div className="relative bg-white dark:bg-slate-800 border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+            <div className="relative h-32 sm:h-40 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
+                alt="Study flashcards"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
+                <div className="flex items-center gap-2 text-white">
+                  <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
+                </div>
+              </div>
             </div>
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-slate-800">
-                {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
-                {overallProgress === 0 ?
-                'Begin with Week 1 to master food safety basics' :
-                overallProgress === 100 ?
-                'All weeks complete - review anytime' :
-                `Week ${stats.currentWeek} of 5 in progress`}
+            <div className="p-3 sm:p-4 bg-[#2E0854] dark:bg-slate-900 text-white">
+              <p className="text-xs sm:text-sm text-purple-100 dark:text-slate-200">
+                {totalCards} cards across 4 categories
               </p>
             </div>
           </div>
+        </Link>
 
-          <div className="grid gap-4">
-            {curriculumData.map((week, index) => {
-              const progress = getWeekProgress(week.week);
-              const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
-              const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
-
-              return (
-                <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
-                  <WeekCard
-                    week={week}
-                    progress={progress}
-                    isUnlocked={isUnlocked}
-                    index={index} />
-
-                </div>);
-
-            })}
-          </div>
-        </motion.div>
-
-        {/* Quick Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-
-          <Link to={createPageUrl('Flashcards')}>
-              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-              <div className="relative h-32 sm:h-40 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
-                  alt="Study flashcards"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
-                  <div className="flex items-center gap-2 text-white">
-                    <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 sm:p-4 bg-[#2E0854] dark:bg-slate-900 text-white">
-                <p className="text-xs sm:text-sm text-purple-100 dark:text-slate-200">
-                  {totalCards} cards across 4 categories
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link to={createPageUrl('Resources')}>
-              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-              <div className="relative h-32 sm:h-40 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80"
-                  alt="Note taking and studying"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
-                  <div className="flex items-center gap-2 text-white">
-                    <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <h3 className="text-base sm:text-lg font-bold">Study Resources</h3>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 sm:p-4 bg-sky-400 dark:bg-slate-900 text-black dark:text-white">
-                <p className="text-xs sm:text-sm text-black/80 dark:text-slate-200">
-                  Infographics, checklists, and quick references
-                </p>
-              </div>
-            </div>
-          </Link>
-        </motion.div>
-        </main>
-
-        {/* Footer with Branding */}
-        <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
-          <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
-            <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+        <Link to={createPageUrl('Resources')}>
+          <div className="relative bg-white dark:bg-slate-800 border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+            <div className="relative h-32 sm:h-40 overflow-hidden">
               <img
+                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80"
+                alt="Note taking and studying"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
+                <div className="flex items-center gap-2 text-white">
+                  <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <h3 className="text-base sm:text-lg font-bold">Study Resources</h3>
+                </div>
+              </div>
+            </div>
+            <div className="p-3 sm:p-4 bg-sky-400 dark:bg-slate-900 text-black dark:text-white">
+              <p className="text-xs sm:text-sm text-black/80 dark:text-slate-200">
+                Infographics, checklists, and quick references
+              </p>
+            </div>
+          </div>
+        </Link>
+      </motion.div>
+
+      {/* Bottom Navigation - Mobile Only */}
+      <div className="mt-8 mb-8 md:hidden">
+        <BottomNav />
+      </div>
+
+      {/* Footer with Branding */}
+      <footer className="bg-white dark:bg-slate-800 border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
+          <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+            <img
               src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
               alt="Speak Life Learning Academy"
-              className="h-6 sm:h-8 w-auto" />
-
-              <p className="text-xs sm:text-sm text-slate-600">
-                Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
-              </p>
-            </div>
+              className="h-6 sm:h-8 w-auto"
+            />
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Powered by <span className="font-bold text-slate-800 dark:text-slate-100">Speak Life Learning Academy</span>
+            </p>
           </div>
-        </footer>
-        </div>);
-
+        </div>
+      </footer>
+    </>
+  );
 }

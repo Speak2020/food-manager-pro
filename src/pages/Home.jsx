@@ -4,12 +4,15 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Lock } from 'lucide-react';
+import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Menu, Lock, TrendingUp, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import PointsDisplay from '@/components/gamification/PointsDisplay';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 import ContentCacher from '@/components/offline/ContentCacher';
 import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
 import { initOfflineSync } from '@/components/utils/offlineSync';
+
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
@@ -21,7 +24,6 @@ import { DashboardSkeleton } from '@/components/ui/skeleton-screens';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
 import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
-import BottomNav from '@/components/navigation/BottomNav';
 
 export default function Home() {
   const [user, setUser] = useState(null);
@@ -205,28 +207,204 @@ export default function Home() {
     currentWeek: getCurrentWeek()
   };
 
+  const handleLogout = () => {
+    base44.auth.logout(createPageUrl('Landing'));
+  };
+
   if (isLoading) {
     return <DashboardSkeleton />;
   }
 
   return (
-    <>
+    <div className="min-h-screen bg-sky-100">
       <OfflineIndicator />
       <PWAInstallPrompt />
-      <ContentCacher />
+      
+      {/* Header */}
+      <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+              <img
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                alt="Food Manager Pro Logo"
+                className="w-full h-full object-cover" />
 
-      {/* Continue Card */}
-      <ContinueCard
-        studyProgress={studyProgress}
-        practiceExams={practiceExams}
-        overallProgress={overallProgress}
-      />
+            </div>
+            <div className="hidden xs:block sm:block">
+              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
+              <p className="text-xs text-slate-500 hidden sm:block">Food Safety Training</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link to={createPageUrl('Achievements')} data-tour="points">
+              <PointsDisplay points={totalPoints} />
+            </Link>
 
-      {/* Welcome Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-4 sm:mb-6 md:mb-8">
+            <Link to={createPageUrl('Profile')}>
+              <Button
+                variant="outline"
+                className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1 sm:p-2"
+                size="sm">
+
+                <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#2E0854] border-2 border-black flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+                  {user?.avatar ?
+                  user.avatar.startsWith('emoji:') ?
+                  <span className="text-sm">
+                        {(() => {
+                      const emojiId = user.avatar.replace('emoji:', '');
+                      const avatars = [
+                      { id: 'chef', emoji: '👨‍🍳' },
+                      { id: 'chef-woman', emoji: '👩‍🍳' },
+                      { id: 'cook', emoji: '🧑‍🍳' },
+                      { id: 'food', emoji: '🍽️' },
+                      { id: 'hat', emoji: '👨‍🎓' },
+                      { id: 'hat-woman', emoji: '👩‍🎓' },
+                      { id: 'book', emoji: '📚' },
+                      { id: 'star', emoji: '⭐' },
+                      { id: 'trophy', emoji: '🏆' },
+                      { id: 'fire', emoji: '🔥' },
+                      { id: 'rocket', emoji: '🚀' },
+                      { id: 'brain', emoji: '🧠' }];
+
+                      return avatars.find((a) => a.id === emojiId)?.emoji || user.full_name?.[0] || 'U';
+                    })()}
+                      </span> :
+
+                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" /> :
+
+
+                  user?.full_name?.[0] || 'U'
+                  }
+                </div>
+              </Button>
+            </Link>
+
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="bg-white hover:bg-gray-100 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold hidden md:flex text-xs sm:text-sm"
+              size="sm">
+
+              Logout
+            </Button>
+
+            {/* Navigation Menu Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-1.5 sm:p-2" size="sm">
+                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[400px] overflow-y-auto">
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
+                    <BookOpen className="w-4 h-4" />
+                    Practice Exams
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer">
+                    <Calendar className="w-4 h-4" />
+                    Schedule Exam
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Scenarios')} className="flex items-center gap-2 cursor-pointer">
+                    <ChefHat className="w-4 h-4" />
+                    Scenarios
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer">
+                    <Target className="w-4 h-4" />
+                    Study Path
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
+                    <UserX className="w-4 h-4" />
+                    Staff Health
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer">
+                    <Droplets className="w-4 h-4" />
+                    Sanitation
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer">
+                    <Refrigerator className="w-4 h-4" />
+                    Smart Fridge
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer">
+                    <ThermometerSun className="w-4 h-4" />
+                    Temp Checker
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Flashcards
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer">
+                    <Lightbulb className="w-4 h-4" />
+                    Resources
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('InteractiveLab')} className="flex items-center gap-2 cursor-pointer">
+                    <Brain className="w-4 h-4" />
+                    Interactive Lab
+                  </Link>
+                </DropdownMenuItem>
+                {user?.role === 'admin' &&
+                <>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('AdminDashboard')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <ChefHat className="w-4 h-4" />
+                        Admin Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl('UserManagement')} className="flex items-center gap-2 cursor-pointer text-red-600">
+                        <Users className="w-4 h-4" />
+                        User Management
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
+                }
+                <DropdownMenuItem onClick={handleLogout} className="sm:hidden flex items-center gap-2 cursor-pointer text-red-600">
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
+        {/* Content Cacher */}
+        <ContentCacher />
+
+        {/* Continue Card */}
+        <ContinueCard
+          studyProgress={studyProgress}
+          practiceExams={practiceExams}
+          overallProgress={overallProgress} />
+
+
+        {/* Welcome Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-4 sm:mb-6 md:mb-8">
 
           <div className="bg-white border-2 sm:border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
@@ -236,8 +414,8 @@ export default function Home() {
                 <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-4 sm:mb-6">
                   <ProgressRing progress={overallProgress} size={80} strokeWidth={6} color="teal" className="sm:w-[100px]" />
                   <div className="text-center sm:text-left flex-1">
-                    <p className="text-purple-200 text-sm sm:text-base mb-2">Welcome back,</p>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-white">
+                    <p className="text-purple-200 dark:text-purple-300 text-sm sm:text-base mb-2">Welcome back,</p>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-white dark:text-white">
                       {user?.full_name || 'Manager'}
                     </h2>
                     {overallProgress === 0 ?
@@ -277,7 +455,7 @@ export default function Home() {
                   </div>
                 </div>
                 
-                <p className="relative z-10 text-purple-100 text-sm sm:text-base mb-4 sm:mb-6 text-center sm:text-left">
+                <p className="relative z-10 text-purple-100 dark:text-purple-200 text-sm sm:text-base mb-4 sm:mb-6 text-center sm:text-left">
                   {overallProgress === 0 ?
                   "Your complete ServSafe Manager certification training starts here. Let's master food safety together, one lesson at a time." :
                   overallProgress === 100 ?
@@ -334,130 +512,130 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/30 to-transparent" />
               </div>
             </div>
-        </div>
-      </motion.div>
+          </div>
+        </motion.div>
 
-      {/* Quick Stats */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="mb-4 sm:mb-6 md:mb-8">
+        {/* Quick Stats */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="mb-4 sm:mb-6 md:mb-8">
 
           {overallProgress === 0 ?
-          <div className="bg-sky-300 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <h3 className="text-xl font-bold text-slate-800 mb-3">🚀 Ready to Start Your Journey?</h3>
-              <p className="text-slate-600 mb-4">
+          <div className="bg-sky-300 dark:bg-slate-700 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-3">🚀 Ready to Start Your Journey?</h3>
+              <p className="text-slate-600 dark:text-slate-200 mb-4">
                 You're about to begin a 5-week program that will prepare you for ServSafe Manager certification. Here's what to expect:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex items-center gap-3 p-3 bg-slate-50 border-2 border-slate-200">
-                  <BookOpen className="w-5 h-5 text-slate-700" />
+                <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-600 border-2 border-slate-200 dark:border-slate-500">
+                  <BookOpen className="w-5 h-5 text-slate-700 dark:text-slate-200" />
                   <div>
-                    <p className="font-bold text-slate-800">{stats.totalLessons} Lessons</p>
-                    <p className="text-xs text-slate-600">Complete at your pace</p>
+                    <p className="font-bold text-slate-800 dark:text-white">{stats.totalLessons} Lessons</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">Complete at your pace</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 p-3 bg-slate-50 border-2 border-slate-200">
-                  <Brain className="w-5 h-5 text-slate-700" />
+                <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-600 border-2 border-slate-200 dark:border-slate-500">
+                  <Brain className="w-5 h-5 text-slate-700 dark:text-slate-200" />
                   <div>
-                    <p className="font-bold text-slate-800">{stats.totalCards} Flashcards</p>
-                    <p className="text-xs text-slate-600">Master key concepts</p>
+                    <p className="font-bold text-slate-800 dark:text-white">{stats.totalCards} Flashcards</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">Master key concepts</p>
                   </div>
                 </div>
               </div>
             </div> :
           overallProgress === 100 ?
-          <div className="bg-gradient-to-br from-green-400 to-emerald-500 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <h3 className="text-2xl font-bold text-black mb-2">🎉 Curriculum Complete!</h3>
-              <p className="text-black/80 mb-4">
+          <div className="bg-gradient-to-br from-green-400 to-emerald-500 dark:from-green-600 dark:to-emerald-700 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 className="text-2xl font-bold text-black dark:text-white mb-2">🎉 Curriculum Complete!</h3>
+              <p className="text-black/80 dark:text-white/90 mb-4">
                 You've completed all {stats.totalLessons} lessons and mastered the material. You're ready for the exam!
               </p>
               <div className="flex flex-wrap gap-2">
-                <div className="bg-white border-2 border-black px-3 py-1">
-                  <span className="text-sm font-bold text-slate-800">✓ All Lessons Done</span>
+                <div className="bg-white dark:bg-slate-800 border-2 border-black px-3 py-1">
+                  <span className="text-sm font-bold text-slate-800 dark:text-white">✓ All Lessons Done</span>
                 </div>
-                <div className="bg-white border-2 border-black px-3 py-1">
-                  <span className="text-sm font-bold text-slate-800">✓ {stats.cardsMastered}/{stats.totalCards} Cards Mastered</span>
+                <div className="bg-white dark:bg-slate-800 border-2 border-black px-3 py-1">
+                  <span className="text-sm font-bold text-slate-800 dark:text-white">✓ {stats.cardsMastered}/{stats.totalCards} Cards Mastered</span>
                 </div>
                 {stats.bestScore && stats.bestScore >= 75 &&
-              <div className="bg-white border-2 border-black px-3 py-1">
-                    <span className="text-sm font-bold text-slate-800">✓ Passing Score Achieved</span>
+              <div className="bg-white dark:bg-slate-800 border-2 border-black px-3 py-1">
+                    <span className="text-sm font-bold text-slate-800 dark:text-white">✓ Passing Score Achieved</span>
                   </div>
               }
               </div>
             </div> :
 
-        <QuickStats stats={stats} />
-        }
-      </motion.div>
+          <QuickStats stats={stats} />
+          }
+        </motion.div>
 
-      {/* Exam Readiness Score */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.12 }}
-        className="mb-6 sm:mb-8">
+        {/* Exam Readiness Score */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12 }}
+          className="mb-6 sm:mb-8">
 
-        <ExamReadinessScore
-          lessonsCompleted={completedLessons}
-          totalLessons={totalLessons}
-          cardsMastered={masteredCards}
-          totalCards={totalCards}
-          practiceExams={practiceExams}
-          currentStreak={currentStreak}
-        />
-      </motion.div>
+          <ExamReadinessScore
+            lessonsCompleted={completedLessons}
+            totalLessons={totalLessons}
+            cardsMastered={masteredCards}
+            totalCards={totalCards}
+            practiceExams={practiceExams}
+            currentStreak={currentStreak} />
 
-      {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15 }}
-        className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative">
+        </motion.div>
 
-        {/* Decorative corner accent */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 opacity-20 rounded-bl-full" />
+        {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative">
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-0">
+          {/* Decorative corner accent */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 opacity-20 rounded-bl-full" />
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-0">
             <div className="md:col-span-3 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
-              <div className="inline-flex items-center gap-2 bg-black text-amber-400 border-4 border-black px-4 py-2 mb-4 sm:mb-6 w-fit shadow-[4px_4px_0px_0px_rgba(251,191,36,1)] animate-pulse">
+              <div className="inline-flex items-center gap-2 bg-black dark:bg-amber-400 text-amber-400 dark:text-black border-4 border-black px-4 py-2 mb-4 sm:mb-6 w-fit shadow-[4px_4px_0px_0px_rgba(251,191,36,1)] animate-pulse">
                 <Trophy className="w-5 h-5 sm:w-6 sm:h-6" />
                 <span className="text-sm sm:text-base font-bold tracking-wide">YOUR ULTIMATE GOAL</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-3 sm:mb-4 leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4 leading-tight">
                 ServSafe Manager<br />Certification
               </h2>
-              <p className="text-base sm:text-lg md:text-xl text-slate-700 mb-4 sm:mb-6 leading-relaxed font-medium">
-                Complete the 5-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. <span className="text-amber-700 font-bold">This is what you're working towards!</span>
+              <p className="text-base sm:text-lg md:text-xl text-slate-700 dark:text-slate-200 mb-4 sm:mb-6 leading-relaxed font-medium">
+                Complete the 5-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. <span className="text-amber-700 dark:text-amber-400 font-bold">This is what you're working towards!</span>
               </p>
               <div className="space-y-3 mb-6">
                 <div className="flex items-center gap-3 text-sm sm:text-base">
                   <div className="w-8 h-8 bg-green-500 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                     <CheckCircle className="w-5 h-5 text-white" />
                   </div>
-                  <span className="text-slate-800 font-semibold">Nationally recognized credential</span>
+                  <span className="text-slate-800 dark:text-white font-semibold">Nationally recognized credential</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm sm:text-base">
                   <div className="w-8 h-8 bg-amber-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                     <Award className="w-5 h-5 text-black" />
                   </div>
-                  <span className="text-slate-800 font-semibold">Open doors to management positions</span>
+                  <span className="text-slate-800 dark:text-white font-semibold">Open doors to management positions</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm sm:text-base">
                   <div className="w-8 h-8 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                     <Target className="w-5 h-5 text-black" />
                   </div>
-                  <span className="text-slate-800 font-semibold">Prove your food safety expertise</span>
+                  <span className="text-slate-800 dark:text-white font-semibold">Prove your food safety expertise</span>
                 </div>
               </div>
               {overallProgress > 0 && overallProgress < 100 &&
-              <div className="bg-white border-3 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-white dark:bg-slate-600 border-3 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-bold text-slate-700">Your Progress to Certification</span>
-                    <span className="text-2xl font-bold text-amber-600">{Math.round(overallProgress)}%</span>
+                    <span className="text-sm font-bold text-slate-700 dark:text-white">Your Progress to Certification</span>
+                    <span className="text-2xl font-bold text-amber-600 dark:text-amber-400">{Math.round(overallProgress)}%</span>
                   </div>
-                  <div className="w-full h-3 bg-slate-200 border-2 border-black">
+                  <div className="w-full h-3 bg-slate-200 dark:bg-slate-700 border-2 border-black">
                     <div
                     className="h-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-500"
                     style={{ width: `${overallProgress}%` }} />
@@ -472,33 +650,33 @@ export default function Home() {
                 alt="ServSafe Manager Certification"
                 className="w-full h-full object-cover" />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-amber-900/40 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 bg-black/80 border-2 border-amber-400 p-3 backdrop-blur-sm">
-                <p className="text-amber-400 font-bold text-sm text-center">
+              <div className="absolute inset-0 bg-gradient-to-t from-amber-900/40 dark:from-black/60 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 bg-black/80 dark:bg-amber-400/90 border-2 border-amber-400 dark:border-black p-3 backdrop-blur-sm">
+                <p className="text-amber-400 dark:text-black font-bold text-sm text-center">
                   ⭐ Achieve Your Professional Certification ⭐
                 </p>
               </div>
+            </div>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
 
-      {/* Gamification Row */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.18 }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
+        {/* Gamification Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.18 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
 
-        {/* Study Timer */}
-        <div className="sm:col-span-2 lg:col-span-1">
-          <StudyTimer
-            dailyGoal={user?.daily_study_goal_minutes || 15}
-            todayMinutes={todayMinutes}
-          />
-        </div>
+          {/* Study Timer */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <StudyTimer
+              dailyGoal={user?.daily_study_goal_minutes || 15}
+              todayMinutes={todayMinutes} />
 
-        {/* Streak Widget */}
-        <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          </div>
+
+          {/* Streak Widget */}
+          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between mb-2 sm:mb-3">
               <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               <div className="text-right">
@@ -515,21 +693,21 @@ export default function Home() {
               "🔥 New record! Keep it up!" :
               `Best: ${longestStreak} days`}
             </p>
-          <div className="text-xs text-white/70">
-            {overallProgress === 0 ?
-            "Build consistency with daily study" :
-            "Study daily to maintain your streak"}
+            <div className="text-xs text-white/70">
+              {overallProgress === 0 ?
+              "Build consistency with daily study" :
+              "Study daily to maintain your streak"}
+            </div>
           </div>
-        </div>
 
-        {/* Recent Badges */}
-        <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-          <div className="flex items-center gap-2 mb-2 sm:mb-3">
-            <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
-            <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
-              {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
-            </h3>
-          </div>
+          {/* Recent Badges */}
+          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center gap-2 mb-2 sm:mb-3">
+              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+              <h3 className="font-bold text-sm sm:text-base text-slate-800">
+                {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
+              </h3>
+            </div>
             {recentBadges.length > 0 ?
             <div className="space-y-2">
                 {recentBadges.map((badge) => {
@@ -600,127 +778,127 @@ export default function Home() {
               }
               </div>
             }
-          <Link to={createPageUrl('Achievements')}>
-            <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-              {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
-            </Button>
-          </Link>
-        </div>
-
-        {/* Personal Progress */}
-        <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
-          <div className="flex items-center gap-2 mb-2 sm:mb-3">
-            <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
-            <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">My Progress</h3>
+            <Link to={createPageUrl('Achievements')}>
+              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+                {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
+              </Button>
+            </Link>
           </div>
+
+          {/* Personal Progress */}
+          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-2 mb-2 sm:mb-3">
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+              <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
+            </div>
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-600 border-2 border-slate-200 dark:border-slate-500">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-slate-700" />
-                  <span className="text-sm font-medium">Lessons</span>
+                  <BookOpen className="w-4 h-4 text-slate-700 dark:text-slate-200" />
+                  <span className="text-sm font-medium text-slate-800 dark:text-white">Lessons</span>
                 </div>
-                <span className="text-lg font-bold text-slate-700">{completedLessons}</span>
+                <span className="text-lg font-bold text-slate-700 dark:text-white">{completedLessons}</span>
               </div>
-              <div className="flex items-center justify-between p-3 bg-amber-50 border-2 border-amber-200">
+              <div className="flex items-center justify-between p-3 bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-200 dark:border-amber-700">
                 <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-amber-600" />
-                  <span className="text-sm font-medium">Streak</span>
+                  <Flame className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <span className="text-sm font-medium text-slate-800 dark:text-white">Streak</span>
                 </div>
-                <span className="text-lg font-bold text-amber-600">{currentStreak} days</span>
+                <span className="text-lg font-bold text-amber-600 dark:text-amber-400">{currentStreak} days</span>
               </div>
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-600 border-2 border-slate-200 dark:border-slate-500">
                 <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-slate-700" />
-                  <span className="text-sm font-medium">Badges</span>
+                  <Award className="w-4 h-4 text-slate-700 dark:text-slate-200" />
+                  <span className="text-sm font-medium text-slate-800 dark:text-white">Badges</span>
                 </div>
-                <span className="text-lg font-bold text-slate-700">{earnedBadges.length}</span>
-              </div>
-          </div>
-          <Link to={createPageUrl('Achievements')}>
-            <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-              View All Achievements
-            </Button>
-          </Link>
-        </div>
-      </motion.div>
-
-      {/* Weekly Modules */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}>
-
-        <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-          </div>
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
-              {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              {overallProgress === 0 ?
-              'Begin with Week 1 to master food safety basics' :
-              overallProgress === 100 ?
-              'All weeks complete - review anytime' :
-              `Week ${stats.currentWeek} of 5 in progress`}
-            </p>
-          </div>
-        </div>
-
-        <div className="grid gap-4">
-          {curriculumData.map((week, index) => {
-            const progress = getWeekProgress(week.week);
-            const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
-            const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
-
-            return (
-              <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
-                <WeekCard
-                  week={week}
-                  progress={progress}
-                  isUnlocked={isUnlocked}
-                  index={index}
-                />
-              </div>
-            );
-          })}
-        </div>
-      </motion.div>
-
-      {/* Quick Actions */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-
-        <Link to={createPageUrl('Flashcards')}>
-          <div className="relative bg-white dark:bg-slate-800 border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-            <div className="relative h-32 sm:h-40 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
-                alt="Study flashcards"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
-                <div className="flex items-center gap-2 text-white">
-                  <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
-                  <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
-                </div>
+                <span className="text-lg font-bold text-slate-700 dark:text-white">{earnedBadges.length}</span>
               </div>
             </div>
-            <div className="p-3 sm:p-4 bg-[#2E0854] text-white">
-              <p className="text-xs sm:text-sm text-purple-100">
-                {totalCards} cards across 4 categories
+            <Link to={createPageUrl('Achievements')}>
+              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+                View All Achievements
+              </Button>
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* Weekly Modules */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}>
+
+          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+            </div>
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-800">
+                {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500">
+                {overallProgress === 0 ?
+                'Begin with Week 1 to master food safety basics' :
+                overallProgress === 100 ?
+                'All weeks complete - review anytime' :
+                `Week ${stats.currentWeek} of 5 in progress`}
               </p>
             </div>
           </div>
-        </Link>
 
-        <Link to={createPageUrl('Resources')}>
-          <div className="relative bg-white dark:bg-slate-800 border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+          <div className="grid gap-4">
+            {curriculumData.map((week, index) => {
+              const progress = getWeekProgress(week.week);
+              const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
+              const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
+
+              return (
+                <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
+                  <WeekCard
+                    week={week}
+                    progress={progress}
+                    isUnlocked={isUnlocked}
+                    index={index} />
+
+                </div>);
+
+            })}
+          </div>
+        </motion.div>
+
+        {/* Quick Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+
+          <Link to={createPageUrl('Flashcards')}>
+              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+              <div className="relative h-32 sm:h-40 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
+                  alt="Study flashcards"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
+                  <div className="flex items-center gap-2 text-white">
+                    <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
+                  </div>
+                </div>
+              </div>
+              <div className="p-3 sm:p-4 bg-[#2E0854] dark:bg-slate-900 text-white">
+                <p className="text-xs sm:text-sm text-purple-100 dark:text-slate-200">
+                  {totalCards} cards across 4 categories
+                </p>
+              </div>
+            </div>
+          </Link>
+
+          <Link to={createPageUrl('Resources')}>
+              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
               <div className="relative h-32 sm:h-40 overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80"
@@ -735,35 +913,31 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="p-3 sm:p-4 bg-sky-400 text-black">
-                <p className="text-xs sm:text-sm text-black/80">
+              <div className="p-3 sm:p-4 bg-sky-400 dark:bg-slate-900 text-black dark:text-white">
+                <p className="text-xs sm:text-sm text-black/80 dark:text-slate-200">
                   Infographics, checklists, and quick references
                 </p>
               </div>
             </div>
-        </Link>
-      </motion.div>
+          </Link>
+        </motion.div>
+        </main>
 
-      {/* Bottom Navigation - Mobile Only */}
-      <div className="mt-8 mb-8 md:hidden">
-        <BottomNav />
-      </div>
-
-      {/* Footer with Branding */}
-      <footer className="bg-white dark:bg-slate-800 border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
-        <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
-          <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
-            <img
+        {/* Footer with Branding */}
+        <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
+          <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
+            <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+              <img
               src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
               alt="Speak Life Learning Academy"
-              className="h-6 sm:h-8 w-auto"
-            />
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Powered by <span className="font-bold text-slate-800 dark:text-slate-100">Speak Life Learning Academy</span>
-            </p>
+              className="h-6 sm:h-8 w-auto" />
+
+              <p className="text-xs sm:text-sm text-slate-600">
+                Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
+              </p>
+            </div>
           </div>
-        </div>
-      </footer>
-    </>
-  );
+        </footer>
+        </div>);
+
 }

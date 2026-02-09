@@ -273,22 +273,22 @@ export default function TempChecker() {
 
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Tabs defaultValue="danger-zone">
-          <TabsList className="w-full justify-start mb-6 bg-white dark:bg-slate-700 p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            <TabsTrigger value="danger-zone" className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">
-              <AlertTriangle className="w-4 h-4 mr-2" />
-              Danger Zone
+          <TabsList className="w-full justify-start mb-6 bg-white dark:bg-slate-700 p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex-wrap h-auto gap-1">
+            <TabsTrigger value="danger-zone" className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold flex-shrink-0 text-xs sm:text-sm">
+              <AlertTriangle className="w-4 h-4 mr-1 sm:mr-2" />
+              <span className="whitespace-nowrap">Danger Zone</span>
             </TabsTrigger>
-            <TabsTrigger value="cooking" className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">
-              <Flame className="w-4 h-4 mr-2" />
-              Cooking
+            <TabsTrigger value="cooking" className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold flex-shrink-0 text-xs sm:text-sm">
+              <Flame className="w-4 h-4 mr-1 sm:mr-2" />
+              <span className="whitespace-nowrap">Cooking</span>
             </TabsTrigger>
-            <TabsTrigger value="holding" className="data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold">
-              <ThermometerSun className="w-4 h-4 mr-2" />
-              Holding
+            <TabsTrigger value="holding" className="data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold flex-shrink-0 text-xs sm:text-sm">
+              <ThermometerSun className="w-4 h-4 mr-1 sm:mr-2" />
+              <span className="whitespace-nowrap">Holding</span>
             </TabsTrigger>
-            <TabsTrigger value="cooling" className="data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold">
-              <Snowflake className="w-4 h-4 mr-2" />
-              Cooling
+            <TabsTrigger value="cooling" className="data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold flex-shrink-0 text-xs sm:text-sm">
+              <Snowflake className="w-4 h-4 mr-1 sm:mr-2" />
+              <span className="whitespace-nowrap">Cooling</span>
             </TabsTrigger>
           </TabsList>
 

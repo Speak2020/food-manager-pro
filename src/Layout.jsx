@@ -116,63 +116,63 @@ export default function Layout({ children, currentPageName }) {
                   <Menu className="w-5 h-5" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[80vh] overflow-y-auto z-[60]">
+              <DropdownMenuContent align="end" className="w-56 bg-white dark:bg-slate-800 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-h-[80vh] overflow-y-auto z-[60]">
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Home')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('Home')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <ChefHat className="w-4 h-4" />
                     Dashboard
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('PracticeExams')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <BookOpen className="w-4 h-4" />
                     Practice Exams
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('Flashcards')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <Brain className="w-4 h-4" />
                     Flashcards
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('ScheduleExam')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <Calendar className="w-4 h-4" />
                     Schedule Exam
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('StudyPath')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <Target className="w-4 h-4" />
                     Study Path
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('StaffHealth')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <UserX className="w-4 h-4" />
                     Staff Health
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('SanitationStation')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <Droplets className="w-4 h-4" />
                     Sanitation
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('SmartFridge')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <Refrigerator className="w-4 h-4" />
                     Smart Fridge
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('TempChecker')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <ThermometerSun className="w-4 h-4" />
                     Temp Checker
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer">
+                  <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <Lightbulb className="w-4 h-4" />
                     Resources
                   </Link>

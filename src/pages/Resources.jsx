@@ -234,21 +234,21 @@ export default function Resources() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Health Inspector Arrived */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <Wifi className="w-6 h-6 text-red-600" />
-                    <h4 className="font-bold text-lg">Health Inspector Arrived</h4>
+                    <Wifi className="w-6 h-6 text-red-600 dark:text-red-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Health Inspector Arrived</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-red-600">First 60 Seconds:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-red-600 dark:text-red-400">First 60 Seconds:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Greet inspector professionally</li>
                       <li>Ask for identification</li>
                       <li>Designate employee to accompany</li>
                       <li>Alert all staff quietly</li>
                     </ul>
-                    <p className="font-bold text-red-600 mt-3">Documents Needed:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-red-600 dark:text-red-400 mt-3">Documents Needed:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Valid permit displayed</li>
                       <li>Temperature logs</li>
                       <li>Employee health records</li>
@@ -258,21 +258,21 @@ export default function Resources() {
                 </div>
 
                 {/* Employee Illness */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <AlertTriangle className="w-6 h-6 text-orange-600" />
-                    <h4 className="font-bold text-lg">Employee Vomited / Ill</h4>
+                    <AlertTriangle className="w-6 h-6 text-orange-600 dark:text-orange-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Employee Vomited / Ill</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-orange-600">Immediate Action:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-orange-600 dark:text-orange-400">Immediate Action:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Remove employee from food area</li>
                       <li>Clean and sanitize affected areas</li>
                       <li>Document time and symptoms</li>
                       <li>Check for Big 6 symptoms</li>
                     </ul>
-                    <p className="font-bold text-orange-600 mt-3">Exclude If:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-orange-600 dark:text-orange-400 mt-3">Exclude If:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Vomiting or diarrhea</li>
                       <li>Jaundice</li>
                       <li>Diagnosed with Big 6</li>
@@ -282,21 +282,21 @@ export default function Resources() {
                 </div>
 
                 {/* Power Outage */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <Sparkles className="w-6 h-6 text-amber-600" />
-                    <h4 className="font-bold text-lg">Power Outage</h4>
+                    <Sparkles className="w-6 h-6 text-amber-600 dark:text-amber-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Power Outage</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-amber-600">Immediate Actions:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-amber-600 dark:text-amber-400">Immediate Actions:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Keep cooler/freezer doors closed</li>
                       <li>Begin temperature monitoring</li>
                       <li>Stop accepting new orders</li>
                       <li>Note time of outage</li>
                     </ul>
-                    <p className="font-bold text-amber-600 mt-3">Food Safety Timeline:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-amber-600 dark:text-amber-400 mt-3">Food Safety Timeline:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Freezer: Safe 48 hours if full, 24 if half-full (doors closed)</li>
                       <li>Refrigerator: Safe 4 hours (doors closed)</li>
                       <li>Discard if temp exceeds 41°F for 4+ hours</li>
@@ -306,21 +306,21 @@ export default function Resources() {
                 </div>
 
                 {/* Refrigeration Failure */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <Refrigerator className="w-6 h-6 text-blue-600" />
-                    <h4 className="font-bold text-lg">Walk-in Cooler Failure</h4>
+                    <Refrigerator className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Walk-in Cooler Failure</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-blue-600">Decision Criteria:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-blue-600 dark:text-blue-400">Decision Criteria:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Check temp logs - when did failure start?</li>
                       <li>If under 41°F: Repair ASAP, monitor closely</li>
                       <li>If 41-70°F for under 4 hours: Move to backup</li>
                       <li>If above 70°F or 4+ hours: Discard TCS foods</li>
                     </ul>
-                    <p className="font-bold text-blue-600 mt-3">Emergency Actions:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-blue-600 dark:text-blue-400 mt-3">Emergency Actions:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Transfer food to backup units</li>
                       <li>Add ice to maintain temp</li>
                       <li>86 menu items you can't safely store</li>
@@ -330,21 +330,21 @@ export default function Resources() {
                 </div>
 
                 {/* Suspected Outbreak */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <AlertTriangle className="w-6 h-6 text-red-700" />
-                    <h4 className="font-bold text-lg">Suspected Foodborne Outbreak</h4>
+                    <AlertTriangle className="w-6 h-6 text-red-700 dark:text-red-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Suspected Foodborne Outbreak</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-red-700">Critical First Steps:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-red-700 dark:text-red-400">Critical First Steps:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Contact local health department immediately</li>
                       <li>Preserve suspect foods (do not discard yet)</li>
                       <li>Collect customer contact information</li>
                       <li>Document all details: dates, times, menu items</li>
                     </ul>
-                    <p className="font-bold text-red-700 mt-3">Do NOT:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-red-700 dark:text-red-400 mt-3">Do NOT:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Admit fault or liability</li>
                       <li>Speak to media without legal counsel</li>
                       <li>Discard evidence before health dept arrival</li>
@@ -354,21 +354,21 @@ export default function Resources() {
                 </div>
 
                 {/* Sewage Backup */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <AlertTriangle className="w-6 h-6 text-purple-700" />
-                    <h4 className="font-bold text-lg">Sewage Backup / Contamination</h4>
+                    <AlertTriangle className="w-6 h-6 text-purple-700 dark:text-purple-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Sewage Backup / Contamination</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-purple-700">IMMEDIATE CLOSURE REQUIRED</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-purple-700 dark:text-purple-400">IMMEDIATE CLOSURE REQUIRED</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Stop all operations immediately</li>
                       <li>Evacuate staff from contaminated areas</li>
                       <li>Call licensed plumber</li>
                       <li>Notify health department</li>
                     </ul>
-                    <p className="font-bold text-purple-700 mt-3">Before Reopening:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-purple-700 dark:text-purple-400 mt-3">Before Reopening:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Professional cleaning and sanitizing required</li>
                       <li>Discard all exposed food and single-use items</li>
                       <li>Health department inspection required</li>
@@ -378,21 +378,21 @@ export default function Resources() {
                 </div>
 
                 {/* Customer Complaint */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <AlertOctagon className="w-6 h-6 text-orange-700" />
-                    <h4 className="font-bold text-lg">Customer Illness Complaint</h4>
+                    <AlertOctagon className="w-6 h-6 text-orange-700 dark:text-orange-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Customer Illness Complaint</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-orange-700">What to Say:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-orange-700 dark:text-orange-400">What to Say:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>"I'm sorry to hear you're not feeling well"</li>
                       <li>"Can you tell me when you visited and what you ate?"</li>
                       <li>"May I have your contact information?"</li>
                       <li>"We take this very seriously and will investigate"</li>
                     </ul>
-                    <p className="font-bold text-orange-700 mt-3">What NOT to Say:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-orange-700 dark:text-orange-400 mt-3">What NOT to Say:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>"It wasn't our food" - Never blame customer</li>
                       <li>"We'll pay your medical bills" - Legal liability</li>
                       <li>"No one else got sick" - Dismissive</li>
@@ -402,21 +402,21 @@ export default function Resources() {
                 </div>
 
                 {/* Fire/Smoke Damage */}
-                <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <AlertTriangle className="w-6 h-6 text-red-800" />
-                    <h4 className="font-bold text-lg">Kitchen Fire / Smoke Damage</h4>
+                    <AlertTriangle className="w-6 h-6 text-red-800 dark:text-red-400" />
+                    <h4 className="font-bold text-lg text-slate-800 dark:text-slate-100">Kitchen Fire / Smoke Damage</h4>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <p className="font-bold text-red-800">Post-Fire Protocol:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-red-800 dark:text-red-400">Post-Fire Protocol:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Do not resume operations until cleared</li>
                       <li>Discard all exposed food (smoke contamination)</li>
                       <li>Inspect suppression system before reuse</li>
                       <li>Document damage for insurance</li>
                     </ul>
-                    <p className="font-bold text-red-800 mt-3">Required Inspections:</p>
-                    <ul className="list-disc ml-5 space-y-1">
+                    <p className="font-bold text-red-800 dark:text-red-400 mt-3">Required Inspections:</p>
+                    <ul className="list-disc ml-5 space-y-1 text-slate-700 dark:text-slate-300">
                       <li>Fire marshal clearance</li>
                       <li>Building inspector (structural)</li>
                       <li>Health department approval</li>

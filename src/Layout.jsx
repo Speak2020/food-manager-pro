@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import { Menu, BookOpen, Calendar, ChefHat, Target, UserX, Droplets, Refrigerator, ThermometerSun, Brain, Lightbulb, Users, Moon, Sun } from 'lucide-react';
+import { Menu, BookOpen, Calendar, ChefHat, Target, UserX, Droplets, Refrigerator, ThermometerSun, Brain, Lightbulb, Users, Moon, Sun, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import BottomNav from '@/components/navigation/BottomNav';
+import RouteTransition from '@/components/mobile/RouteTransition';
+import { navStackManager } from '@/components/mobile/NavigationStackManager';
 
 export default function Layout({ children, currentPageName }) {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -81,25 +84,69 @@ export default function Layout({ children, currentPageName }) {
 
   // Don't show nav on Landing, Pricing, or Intro pages
   const hideNav = ['Landing', 'Pricing', 'Intro'].includes(currentPageName);
+  
+  // Root pages for bottom nav tabs
+  const rootPages = ['Home', 'PracticeExams', 'Flashcards', 'Resources'];
+  const isRootPage = rootPages.includes(currentPageName);
+
+  const handleBackClick = () => {
+    const currentTab = navStackManager.getCurrentTab();
+    const canGoBack = navStackManager.canGoBack(currentTab);
+    
+    if (canGoBack) {
+      const previousPage = navStackManager.pop(currentTab);
+      navigate(createPageUrl(previousPage));
+    } else {
+      navigate(-1);
+    }
+  };
 
   return (
     <>
       {!hideNav && user && (
-        <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] safe-area-top">
+        <header className="bg-white dark:bg-slate-800 border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] safe-area-top">
           <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <Link to={createPageUrl('Home')} className="flex items-center gap-2 sm:gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-                <img
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
-                  alt="Food Manager Pro"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="hidden sm:block">
-                <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
-                <p className="text-xs text-slate-500">Food Safety Training</p>
-              </div>
+            {/* Mobile: Show back button on child pages, logo on root pages */}
+            {isRootPage ? (
+              <Link to={createPageUrl('Home')} className="flex items-center gap-2 sm:gap-3">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+                  <img
+                    src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                    alt="Food Manager Pro"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="hidden sm:block">
+                  <h1 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">Food Manager Pro</h1>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Food Safety Training</p>
+                </div>
               </Link>
+            ) : (
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Button
+                  onClick={handleBackClick}
+                  variant="ghost"
+                  size="sm"
+                  className="md:hidden p-2 -ml-2"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </Button>
+                <Link to={createPageUrl('Home')} className="hidden md:flex items-center gap-2 sm:gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+                    <img
+                      src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
+                      alt="Food Manager Pro"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h1 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">Food Manager Pro</h1>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Food Safety Training</p>
+                  </div>
+                </Link>
+                <h1 className="md:hidden font-bold text-sm text-slate-800 dark:text-slate-100">{currentPageName}</h1>
+              </div>
+            )}
 
               <Button
               onClick={() => setDarkMode(!darkMode)}
@@ -201,10 +248,12 @@ export default function Layout({ children, currentPageName }) {
           </div>
         </header>
       )}
-      <div className={hideNav ? '' : 'pb-safe-mobile'}>
-        {children}
-      </div>
-      {!hideNav && user && currentPageName !== 'Home' && <BottomNav />}
+      <RouteTransition>
+        <div className={hideNav ? '' : 'pb-safe-mobile'}>
+          {children}
+        </div>
+      </RouteTransition>
+      {!hideNav && user && <BottomNav />}
     </>
   );
 }

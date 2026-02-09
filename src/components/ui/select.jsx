@@ -5,12 +5,89 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer"
+import { Button } from "@/components/ui/button"
 
 const Select = SelectPrimitive.Root
 
 const SelectGroup = SelectPrimitive.Group
 
 const SelectValue = SelectPrimitive.Value
+
+// Mobile-aware Select Wrapper
+export function MobileAwareSelect({ children, value, onValueChange, ...props }) {
+  const [open, setOpen] = React.useState(false);
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  if (isMobile) {
+    const items = [];
+    React.Children.forEach(children, (child) => {
+      if (child?.type === SelectContent) {
+        React.Children.forEach(child.props.children, (item) => {
+          if (item?.type === SelectItem) {
+            items.push(item);
+          }
+        });
+      }
+    });
+
+    const selectedItem = items.find(item => item.props.value === value);
+
+    return (
+      <Drawer open={open} onOpenChange={setOpen}>
+        <DrawerTrigger asChild>
+          <Button
+            variant="outline"
+            className="w-full justify-between border-2 border-black h-10"
+          >
+            <span>{selectedItem?.props.children || 'Select...'}</span>
+            <ChevronDown className="w-4 h-4" />
+          </Button>
+        </DrawerTrigger>
+        <DrawerContent className="border-t-4 border-black">
+          <div className="p-4 pb-8">
+            <div className="space-y-2">
+              {items.map((item) => {
+                const isSelected = item.props.value === value;
+                return (
+                  <button
+                    key={item.props.value}
+                    onClick={() => {
+                      onValueChange(item.props.value);
+                      setOpen(false);
+                    }}
+                    className={cn(
+                      "w-full flex items-center justify-between p-4 border-2 border-black transition-colors",
+                      isSelected 
+                        ? "bg-[#2E0854] text-white" 
+                        : "bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100"
+                    )}
+                  >
+                    <span className="font-medium">{item.props.children}</span>
+                    {isSelected && <Check className="w-5 h-5" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  }
+
+  return (
+    <Select value={value} onValueChange={onValueChange} {...props}>
+      {children}
+    </Select>
+  );
+}
 
 const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Trigger

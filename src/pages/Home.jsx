@@ -217,14 +217,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-sky-100 dark:bg-slate-900">
-      {isRefreshing && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-white dark:bg-slate-800 border-2 border-black px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-            <span className="text-sm font-bold text-slate-800 dark:text-slate-100">Refreshing...</span>
-          </div>
-        </div>
-      )}
       <OfflineIndicator />
       <PWAInstallPrompt />
 

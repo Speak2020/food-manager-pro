@@ -198,14 +198,15 @@ export default function TempChecker() {
   const ResultCard = ({ result, icon: Icon }) => {
     if (!result) return null;
 
-    const bgColor = result.status === 'HAZARDOUS' || result.status === 'UNSAFE' 
-      ? 'bg-white' 
+    const isDangerous = result.status === 'HAZARDOUS' || result.status === 'UNSAFE';
+    const bgColor = isDangerous
+      ? 'bg-white dark:bg-slate-700' 
       : result.zone === 'cold_safe' 
       ? 'bg-sky-400' 
       : 'bg-[#5B21B6]';
     
-    const textColor = result.status === 'HAZARDOUS' || result.status === 'UNSAFE'
-      ? 'text-black'
+    const textColor = isDangerous
+      ? 'text-black dark:text-white'
       : 'text-white';
 
     return (
@@ -215,8 +216,8 @@ export default function TempChecker() {
         className={`mt-6 p-6 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] ${bgColor} ${textColor}`}
       >
         <div className="flex items-start gap-4">
-          <div className={`w-12 h-12 flex items-center justify-center border-2 border-black ${result.status === 'HAZARDOUS' || result.status === 'UNSAFE' ? 'bg-white' : 'bg-white/20'}`}>
-            <Icon className={`w-6 h-6 ${result.status === 'HAZARDOUS' || result.status === 'UNSAFE' ? 'text-red-500' : textColor === 'text-white' ? 'text-black' : 'text-white'}`} />
+          <div className={`w-12 h-12 flex items-center justify-center border-2 border-black ${isDangerous ? 'bg-white dark:bg-slate-600' : 'bg-white/20'}`}>
+            <Icon className={`w-6 h-6 ${isDangerous ? 'text-red-500 dark:text-red-400' : textColor === 'text-white' ? 'text-black' : 'text-white'}`} />
           </div>
           <div className="flex-1">
             <div className={`text-lg font-bold mb-2 ${textColor}`}>
@@ -224,7 +225,7 @@ export default function TempChecker() {
             </div>
             <p className={`mb-3 ${textColor}`}>{result.message}</p>
             {result.recommendation && (
-              <p className={`text-sm ${textColor === 'text-white' ? 'text-white/80' : 'text-black/70'}`}>
+              <p className={`text-sm ${textColor === 'text-white' ? 'text-white/80' : isDangerous ? 'text-black/70 dark:text-white/70' : 'text-black/70'}`}>
                 💡 {result.recommendation}
               </p>
             )}
@@ -240,8 +241,8 @@ export default function TempChecker() {
   };
 
   return (
-    <div className="min-h-screen bg-sky-100">
-      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+    <div className="min-h-screen bg-sky-100 dark:bg-slate-900">
+      <header className="bg-white dark:bg-slate-800 border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <img 
             src="https://images.unsplash.com/photo-1556910096-6f5e72db6803?w=1600&q=80" 
@@ -252,7 +253,7 @@ export default function TempChecker() {
         <div className="max-w-4xl mx-auto px-4 py-4 relative z-10">
           <Link 
             to={createPageUrl('Home')}
-            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+            className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 mb-4"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Dashboard
@@ -263,8 +264,8 @@ export default function TempChecker() {
               <Calculator className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">Temperature Safety Checker</h1>
-              <p className="text-sm text-slate-500">Validate temperatures against food safety standards</p>
+              <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Temperature Safety Checker</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Validate temperatures against food safety standards</p>
             </div>
           </div>
         </div>
@@ -272,7 +273,7 @@ export default function TempChecker() {
 
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Tabs defaultValue="danger-zone">
-          <TabsList className="w-full justify-start mb-6 bg-white p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <TabsList className="w-full justify-start mb-6 bg-white dark:bg-slate-700 p-1 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <TabsTrigger value="danger-zone" className="data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold">
               <AlertTriangle className="w-4 h-4 mr-2" />
               Danger Zone
@@ -293,12 +294,12 @@ export default function TempChecker() {
 
           {/* Danger Zone Checker */}
           <TabsContent value="danger-zone">
-            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="flex items-center gap-3 mb-4">
-                <AlertTriangle className="w-6 h-6 text-red-500" />
-                <h2 className="text-xl font-bold">Temperature Danger Zone Checker</h2>
+                <AlertTriangle className="w-6 h-6 text-red-500 dark:text-red-400" />
+                <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">Temperature Danger Zone Checker</h2>
               </div>
-              <p className="text-slate-600 mb-6">
+              <p className="text-slate-600 dark:text-slate-300 mb-6">
                 The Temperature Danger Zone is 41°F to 135°F. Bacteria multiply rapidly in this range.
               </p>
 
@@ -329,12 +330,12 @@ export default function TempChecker() {
 
           {/* Cooking Temperature Checker */}
           <TabsContent value="cooking">
-            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="flex items-center gap-3 mb-4">
-                <Flame className="w-6 h-6 text-orange-500" />
-                <h2 className="text-xl font-bold">Cooking Temperature Validator</h2>
+                <Flame className="w-6 h-6 text-orange-500 dark:text-orange-400" />
+                <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">Cooking Temperature Validator</h2>
               </div>
-              <p className="text-slate-600 mb-6">
+              <p className="text-slate-600 dark:text-slate-300 mb-6">
                 Verify that food has reached the minimum safe internal cooking temperature.
               </p>
 
@@ -383,12 +384,12 @@ export default function TempChecker() {
           <TabsContent value="holding">
             <div className="space-y-4">
               {/* Cold Holding */}
-              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
                 <div className="flex items-center gap-3 mb-4">
-                  <Snowflake className="w-6 h-6 text-sky-500" />
-                  <h2 className="text-xl font-bold">Cold Holding (≤41°F)</h2>
+                  <Snowflake className="w-6 h-6 text-sky-500 dark:text-sky-400" />
+                  <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">Cold Holding (≤41°F)</h2>
                 </div>
-                <p className="text-slate-600 mb-6">
+                <p className="text-slate-600 dark:text-slate-300 mb-6">
                   Cold TCS foods must be held at 41°F or lower.
                 </p>
 
@@ -417,12 +418,12 @@ export default function TempChecker() {
               </div>
 
               {/* Hot Holding */}
-              <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+              <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
                 <div className="flex items-center gap-3 mb-4">
-                  <Flame className="w-6 h-6 text-orange-500" />
-                  <h2 className="text-xl font-bold">Hot Holding (≥135°F)</h2>
+                  <Flame className="w-6 h-6 text-orange-500 dark:text-orange-400" />
+                  <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">Hot Holding (≥135°F)</h2>
                 </div>
-                <p className="text-slate-600 mb-6">
+                <p className="text-slate-600 dark:text-slate-300 mb-6">
                   Hot TCS foods must be held at 135°F or higher.
                 </p>
 
@@ -454,18 +455,18 @@ export default function TempChecker() {
 
           {/* Cooling Process Checker */}
           <TabsContent value="cooling">
-            <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="flex items-center gap-3 mb-4">
-                <Snowflake className="w-6 h-6 text-sky-500" />
-                <h2 className="text-xl font-bold">Two-Stage Cooling Validator</h2>
+                <Snowflake className="w-6 h-6 text-sky-500 dark:text-sky-400" />
+                <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">Two-Stage Cooling Validator</h2>
               </div>
-              <p className="text-slate-600 mb-6">
+              <p className="text-slate-600 dark:text-slate-300 mb-6">
                 Stage 1: 135°F to 70°F in 2 hours. Stage 2: 70°F to 41°F in 4 hours.
               </p>
 
               <div className="space-y-6">
-                <div className="p-4 bg-sky-100 border-2 border-black">
-                  <h3 className="font-bold mb-3">Stage 1 (135°F → 70°F)</h3>
+                <div className="p-4 bg-sky-100 dark:bg-sky-900/30 border-2 border-black">
+                  <h3 className="font-bold mb-3 text-slate-800 dark:text-slate-100">Stage 1 (135°F → 70°F)</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <Label className="text-sm font-bold">Time (minutes)</Label>
@@ -490,8 +491,8 @@ export default function TempChecker() {
                   </div>
                 </div>
 
-                <div className="p-4 bg-purple-100 border-2 border-black">
-                  <h3 className="font-bold mb-3">Stage 2 (70°F → 41°F)</h3>
+                <div className="p-4 bg-purple-100 dark:bg-purple-900/30 border-2 border-black">
+                  <h3 className="font-bold mb-3 text-slate-800 dark:text-slate-100">Stage 2 (70°F → 41°F)</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <Label className="text-sm font-bold">Time (minutes)</Label>
@@ -528,21 +529,21 @@ export default function TempChecker() {
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className={`mt-6 p-6 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] ${coolingResult.isValid ? 'bg-sky-400' : 'bg-white'}`}
+                  className={`mt-6 p-6 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] ${coolingResult.isValid ? 'bg-sky-400' : 'bg-white dark:bg-slate-700'}`}
                 >
                   <div className="space-y-4">
-                    <div className={`text-lg font-bold ${coolingResult.isValid ? 'text-black' : 'text-black'}`}>
+                    <div className={`text-lg font-bold ${coolingResult.isValid ? 'text-black' : 'text-black dark:text-white'}`}>
                       {coolingResult.overallMessage}
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className={`p-4 border-2 border-black ${coolingResult.stage1.isValid ? 'bg-white/20' : 'bg-white'}`}>
-                        <p className={`font-medium ${coolingResult.isValid ? 'text-black' : 'text-black'}`}>
+                      <div className={`p-4 border-2 border-black ${coolingResult.stage1.isValid ? 'bg-white/20' : 'bg-white dark:bg-slate-600'}`}>
+                        <p className={`font-medium ${coolingResult.isValid ? 'text-black' : 'text-black dark:text-white'}`}>
                           {coolingResult.stage1.message}
                         </p>
                       </div>
-                      <div className={`p-4 border-2 border-black ${coolingResult.stage2.isValid ? 'bg-white/20' : 'bg-white'}`}>
-                        <p className={`font-medium ${coolingResult.isValid ? 'text-black' : 'text-black'}`}>
+                      <div className={`p-4 border-2 border-black ${coolingResult.stage2.isValid ? 'bg-white/20' : 'bg-white dark:bg-slate-600'}`}>
+                        <p className={`font-medium ${coolingResult.isValid ? 'text-black' : 'text-black dark:text-white'}`}>
                           {coolingResult.stage2.message}
                         </p>
                       </div>
@@ -555,40 +556,40 @@ export default function TempChecker() {
         </Tabs>
 
         {/* Quick Reference */}
-        <div className="mt-8 bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-          <h3 className="font-bold text-lg mb-4">Quick Reference: Critical Temperatures</h3>
+        <div className="mt-8 bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <h3 className="font-bold text-lg mb-4 text-slate-800 dark:text-slate-100">Quick Reference: Critical Temperatures</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Danger Zone</p>
-              <p className="text-sm">41°F - 135°F</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Danger Zone</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">41°F - 135°F</p>
             </div>
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Cold Holding</p>
-              <p className="text-sm">≤41°F</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Cold Holding</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">≤41°F</p>
             </div>
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Hot Holding</p>
-              <p className="text-sm">≥135°F</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Hot Holding</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">≥135°F</p>
             </div>
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Reheating</p>
-              <p className="text-sm">165°F within 2 hours</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Reheating</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">165°F within 2 hours</p>
             </div>
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Poultry</p>
-              <p className="text-sm">165°F</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Poultry</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">165°F</p>
             </div>
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Ground Meat</p>
-              <p className="text-sm">155°F</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Ground Meat</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">155°F</p>
             </div>
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Seafood/Whole Cuts</p>
-              <p className="text-sm">145°F</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Seafood/Whole Cuts</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">145°F</p>
             </div>
-            <div className="p-3 bg-gray-50 border-2 border-gray-300">
-              <p className="font-bold">Cooling Total Time</p>
-              <p className="text-sm">≤6 hours</p>
+            <div className="p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+              <p className="font-bold text-slate-800 dark:text-slate-100">Cooling Total Time</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300">≤6 hours</p>
             </div>
           </div>
         </div>

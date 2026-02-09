@@ -2,13 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import { Menu, BookOpen, Calendar, ChefHat, Target, UserX, Droplets, Refrigerator, ThermometerSun, Brain, Lightbulb, Users } from 'lucide-react';
+import { Menu, BookOpen, Calendar, ChefHat, Target, UserX, Droplets, Refrigerator, ThermometerSun, Brain, Lightbulb, Users, Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import BottomNav from '@/components/navigation/BottomNav';
 
 export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(null);
+  const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('darkMode') === 'true' || window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    return false;
+  });
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -21,6 +27,16 @@ export default function Layout({ children, currentPageName }) {
     };
     fetchUser();
   }, []);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('darkMode', 'true');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('darkMode', 'false');
+    }
+  }, [darkMode]);
   // SEO configuration per page
   const seoConfig = {
     Landing: {
@@ -83,9 +99,18 @@ export default function Layout({ children, currentPageName }) {
                 <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
                 <p className="text-xs text-slate-500">Food Safety Training</p>
               </div>
-            </Link>
+              </Link>
 
-            <DropdownMenu>
+              <Button
+              onClick={() => setDarkMode(!darkMode)}
+              variant="outline"
+              size="icon"
+              className="bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+              >
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </Button>
+
+              <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button className="bg-[#2E0854] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold p-2" size="sm">
                   <Menu className="w-5 h-5" />

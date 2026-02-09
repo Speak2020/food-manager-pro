@@ -4,10 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Menu, Lock, TrendingUp, Users } from 'lucide-react';
+import { BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import PointsDisplay from '@/components/gamification/PointsDisplay';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 import ContentCacher from '@/components/offline/ContentCacher';
 import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
@@ -24,7 +22,6 @@ import { DashboardSkeleton } from '@/components/ui/skeleton-screens';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
 import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
-import BottomNav from '@/components/navigation/BottomNav';
 
 export default function Home() {
   const [user, setUser] = useState(null);
@@ -394,18 +391,18 @@ export default function Home() {
         {/* Content Cacher */}
         <ContentCacher />
 
-        {/* Continue Card */}
-        <ContinueCard
-          studyProgress={studyProgress}
-          practiceExams={practiceExams}
-          overallProgress={overallProgress} />
+      {/* Continue Card */}
+      <ContinueCard
+        studyProgress={studyProgress}
+        practiceExams={practiceExams}
+        overallProgress={overallProgress}
+      />
 
-
-        {/* Welcome Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-4 sm:mb-6 md:mb-8">
+      {/* Welcome Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-4 sm:mb-6 md:mb-8">
 
           <div className="bg-white border-2 sm:border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
@@ -513,15 +510,15 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/30 to-transparent" />
               </div>
             </div>
-          </div>
-        </motion.div>
+        </div>
+      </motion.div>
 
-        {/* Quick Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-4 sm:mb-6 md:mb-8">
+      {/* Quick Stats */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="mb-4 sm:mb-6 md:mb-8">
 
           {overallProgress === 0 ?
           <div className="bg-sky-300 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -567,38 +564,38 @@ export default function Home() {
               </div>
             </div> :
 
-          <QuickStats stats={stats} />
-          }
-        </motion.div>
+        <QuickStats stats={stats} />
+        }
+      </motion.div>
 
-        {/* Exam Readiness Score */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.12 }}
-          className="mb-6 sm:mb-8">
+      {/* Exam Readiness Score */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.12 }}
+        className="mb-6 sm:mb-8">
 
-          <ExamReadinessScore
-            lessonsCompleted={completedLessons}
-            totalLessons={totalLessons}
-            cardsMastered={masteredCards}
-            totalCards={totalCards}
-            practiceExams={practiceExams}
-            currentStreak={currentStreak} />
+        <ExamReadinessScore
+          lessonsCompleted={completedLessons}
+          totalLessons={totalLessons}
+          cardsMastered={masteredCards}
+          totalCards={totalCards}
+          practiceExams={practiceExams}
+          currentStreak={currentStreak}
+        />
+      </motion.div>
 
-        </motion.div>
+      {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+        className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative">
 
-        {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative">
+        {/* Decorative corner accent */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 opacity-20 rounded-bl-full" />
 
-          {/* Decorative corner accent */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 opacity-20 rounded-bl-full" />
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-0">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-0">
             <div className="md:col-span-3 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
               <div className="inline-flex items-center gap-2 bg-black text-amber-400 border-4 border-black px-4 py-2 mb-4 sm:mb-6 w-fit shadow-[4px_4px_0px_0px_rgba(251,191,36,1)] animate-pulse">
                 <Trophy className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -657,27 +654,27 @@ export default function Home() {
                   ⭐ Achieve Your Professional Certification ⭐
                 </p>
               </div>
-            </div>
           </div>
-        </motion.div>
+        </div>
+      </motion.div>
 
-        {/* Gamification Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.18 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
+      {/* Gamification Row */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.18 }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
 
-          {/* Study Timer */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <StudyTimer
-              dailyGoal={user?.daily_study_goal_minutes || 15}
-              todayMinutes={todayMinutes} />
+        {/* Study Timer */}
+        <div className="sm:col-span-2 lg:col-span-1">
+          <StudyTimer
+            dailyGoal={user?.daily_study_goal_minutes || 15}
+            todayMinutes={todayMinutes}
+          />
+        </div>
 
-          </div>
-
-          {/* Streak Widget */}
-          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+        {/* Streak Widget */}
+        <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between mb-2 sm:mb-3">
               <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               <div className="text-right">
@@ -694,21 +691,21 @@ export default function Home() {
               "🔥 New record! Keep it up!" :
               `Best: ${longestStreak} days`}
             </p>
-            <div className="text-xs text-white/70">
-              {overallProgress === 0 ?
-              "Build consistency with daily study" :
-              "Study daily to maintain your streak"}
-            </div>
+          <div className="text-xs text-white/70">
+            {overallProgress === 0 ?
+            "Build consistency with daily study" :
+            "Study daily to maintain your streak"}
           </div>
+        </div>
 
-          {/* Recent Badges */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">
-                {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
-              </h3>
-            </div>
+        {/* Recent Badges */}
+        <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="flex items-center gap-2 mb-2 sm:mb-3">
+            <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
+            <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
+              {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
+            </h3>
+          </div>
             {recentBadges.length > 0 ?
             <div className="space-y-2">
                 {recentBadges.map((badge) => {
@@ -779,19 +776,19 @@ export default function Home() {
               }
               </div>
             }
-            <Link to={createPageUrl('Achievements')}>
-              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-                {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
-              </Button>
-            </Link>
-          </div>
+          <Link to={createPageUrl('Achievements')}>
+            <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+              {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
+            </Button>
+          </Link>
+        </div>
 
-          {/* Personal Progress */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
-            </div>
+        {/* Personal Progress */}
+        <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
+          <div className="flex items-center gap-2 mb-2 sm:mb-3">
+            <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
+            <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">My Progress</h3>
+          </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
                 <div className="flex items-center gap-2">
@@ -814,92 +811,92 @@ export default function Home() {
                 </div>
                 <span className="text-lg font-bold text-slate-700">{earnedBadges.length}</span>
               </div>
-            </div>
-            <Link to={createPageUrl('Achievements')}>
-              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-                View All Achievements
-              </Button>
-            </Link>
           </div>
-        </motion.div>
+          <Link to={createPageUrl('Achievements')}>
+            <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+              View All Achievements
+            </Button>
+          </Link>
+        </div>
+      </motion.div>
 
-        {/* Weekly Modules */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}>
+      {/* Weekly Modules */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}>
 
-          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+        <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+          </div>
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
+              {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              {overallProgress === 0 ?
+              'Begin with Week 1 to master food safety basics' :
+              overallProgress === 100 ?
+              'All weeks complete - review anytime' :
+              `Week ${stats.currentWeek} of 5 in progress`}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid gap-4">
+          {curriculumData.map((week, index) => {
+            const progress = getWeekProgress(week.week);
+            const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
+            const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
+
+            return (
+              <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
+                <WeekCard
+                  week={week}
+                  progress={progress}
+                  isUnlocked={isUnlocked}
+                  index={index}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </motion.div>
+
+      {/* Quick Actions */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+
+        <Link to={createPageUrl('Flashcards')}>
+          <div className="relative bg-white dark:bg-slate-800 border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+            <div className="relative h-32 sm:h-40 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
+                alt="Study flashcards"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
+                <div className="flex items-center gap-2 text-white">
+                  <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
+                </div>
+              </div>
             </div>
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-slate-800">
-                {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
-                {overallProgress === 0 ?
-                'Begin with Week 1 to master food safety basics' :
-                overallProgress === 100 ?
-                'All weeks complete - review anytime' :
-                `Week ${stats.currentWeek} of 5 in progress`}
+            <div className="p-3 sm:p-4 bg-[#2E0854] text-white">
+              <p className="text-xs sm:text-sm text-purple-100">
+                {totalCards} cards across 4 categories
               </p>
             </div>
           </div>
+        </Link>
 
-          <div className="grid gap-4">
-            {curriculumData.map((week, index) => {
-              const progress = getWeekProgress(week.week);
-              const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
-              const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
-
-              return (
-                <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
-                  <WeekCard
-                    week={week}
-                    progress={progress}
-                    isUnlocked={isUnlocked}
-                    index={index} />
-
-                </div>);
-
-            })}
-          </div>
-        </motion.div>
-
-        {/* Quick Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-
-          <Link to={createPageUrl('Flashcards')}>
-              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-              <div className="relative h-32 sm:h-40 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
-                  alt="Study flashcards"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
-                  <div className="flex items-center gap-2 text-white">
-                    <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 sm:p-4 bg-[#2E0854] text-white">
-                <p className="text-xs sm:text-sm text-purple-100">
-                  {totalCards} cards across 4 categories
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link to={createPageUrl('Resources')}>
-              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
+        <Link to={createPageUrl('Resources')}>
+          <div className="relative bg-white dark:bg-slate-800 border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
               <div className="relative h-32 sm:h-40 overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80"
@@ -920,16 +917,11 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            </Link>
-            </motion.div>
+          </Link>
+        </motion.div>
+        </main>
 
-            {/* Bottom Navigation */}
-            <div className="mt-8 mb-8">
-            <BottomNav />
-            </div>
-            </main>
-
-            {/* Footer with Branding */}
+        {/* Footer with Branding */}
         <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
           <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
             <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">

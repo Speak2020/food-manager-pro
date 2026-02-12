@@ -103,7 +103,7 @@ export default function Pricing() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-sky-100 flex items-center justify-center">
+      <div className="min-h-screen bg-sky-100 dark:bg-slate-900 flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-black border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -112,7 +112,7 @@ export default function Pricing() {
   return (
     <div className="min-h-screen bg-sky-100 dark:bg-slate-900">
       {/* Header */}
-      <header className="bg-white border-b-2 sm:border-b-4 border-black sticky top-0 z-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+      <header className="bg-white dark:bg-slate-800 border-b-2 sm:border-b-4 border-black sticky top-0 z-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
@@ -123,8 +123,8 @@ export default function Pricing() {
               />
             </div>
             <div>
-              <h1 className="font-bold text-sm sm:text-base text-slate-800">Food Manager Pro</h1>
-              <p className="text-xs text-slate-500 hidden xs:block">Food Safety Training</p>
+              <h1 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">Food Manager Pro</h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400 hidden xs:block">Food Safety Training</p>
             </div>
           </div>
           
@@ -158,14 +158,14 @@ export default function Pricing() {
           <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-red-600 border-2 border-black px-3 sm:px-4 py-1.5 sm:py-2 mb-3 sm:mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] animate-pulse">
             <span className="text-white font-bold text-xs sm:text-sm">⚡ LIMITED TIME: 45% OFF - Normally $49.99</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold text-slate-800 mb-3 sm:mb-4 leading-tight px-2">
+          <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold text-slate-800 dark:text-slate-100 mb-3 sm:mb-4 leading-tight px-2">
             Pass Your ServSafe Exam<br />
-            <span className="text-[#2E0854]">Now Just $27 <span className="text-slate-400 line-through text-2xl sm:text-3xl md:text-4xl">$49.99</span></span>
+            <span className="text-[#2E0854] dark:text-purple-400">Now Just $27 <span className="text-slate-400 dark:text-slate-500 line-through text-2xl sm:text-3xl md:text-4xl">$49.99</span></span>
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-2 px-4">
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-2 px-4">
             Everything you need to pass your ServSafe Manager certification
           </p>
-          <p className="text-sm sm:text-base md:text-lg text-slate-500 mb-6 sm:mb-8 px-4">
+          <p className="text-sm sm:text-base md:text-lg text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 px-4">
             One-time payment • Lifetime access • No subscriptions
           </p>
         </motion.div>
@@ -182,7 +182,7 @@ export default function Pricing() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] ${
+                className={`relative bg-white dark:bg-slate-800 border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] ${
                   plan.popular ? 'md:-mt-4 md:mb-4' : ''
                 }`}
               >
@@ -207,17 +207,17 @@ export default function Pricing() {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-2">{plan.name}</h3>
-                  <p className="text-sm sm:text-base text-slate-600 mb-4">{plan.description}</p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">{plan.name}</h3>
+                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4">{plan.description}</p>
                   
                   <div className="mb-6">
                     <div className="flex items-baseline gap-2 mb-1">
-                      <span className="text-3xl sm:text-4xl font-bold text-slate-800">{plan.price}</span>
-                      <span className="text-sm sm:text-base text-slate-600">{plan.period}</span>
+                      <span className="text-3xl sm:text-4xl font-bold text-slate-800 dark:text-slate-100">{plan.price}</span>
+                      <span className="text-sm sm:text-base text-slate-600 dark:text-slate-300">{plan.period}</span>
                     </div>
                     {plan.originalPrice && (
                       <div className="flex items-center gap-2">
-                        <span className="text-lg text-slate-400 line-through">{plan.originalPrice}</span>
+                        <span className="text-lg text-slate-400 dark:text-slate-500 line-through">{plan.originalPrice}</span>
                         <span className="bg-red-600 text-white px-2 py-0.5 text-xs font-bold border border-black">
                           SAVE $22.99
                         </span>
@@ -246,13 +246,13 @@ export default function Pricing() {
                       const featureText = typeof feature === 'object' ? feature.text : feature;
                       
                       return (
-                        <div key={idx} className={`flex items-start gap-2 ${isHighlight ? 'bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-300 p-2 -mx-2 rounded' : ''}`}>
+                        <div key={idx} className={`flex items-start gap-2 ${isHighlight ? 'bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 border-2 border-purple-300 dark:border-purple-700 p-2 -mx-2 rounded' : ''}`}>
                           {isHighlight ? (
-                            <Sparkles className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5 animate-pulse" />
+                            <Sparkles className="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0 mt-0.5 animate-pulse" />
                           ) : (
                             <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
                           )}
-                          <span className={`text-sm ${isHighlight ? 'font-bold text-purple-900' : 'text-slate-700'}`}>
+                          <span className={`text-sm ${isHighlight ? 'font-bold text-purple-900 dark:text-purple-200' : 'text-slate-700 dark:text-slate-300'}`}>
                             {featureText}
                           </span>
                         </div>
@@ -272,9 +272,9 @@ export default function Pricing() {
           transition={{ delay: 0.35 }}
           className="max-w-4xl mx-auto mb-12"
         >
-          <div className="bg-amber-50 border-4 border-amber-600 p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            <p className="text-sm text-slate-700 text-center leading-relaxed">
-              <strong className="text-amber-900">⚠️ Important Disclaimer:</strong> This platform is a study aid designed to help you prepare for the ServSafe Manager Certification Exam. While our training materials are comprehensive and have helped thousands of students succeed, <strong>we do not guarantee that you will pass the exam</strong>. Your success depends on your individual effort, study habits, and test-taking abilities. This is not an official ServSafe certification provider - you must register for and take the official exam separately.
+          <div className="bg-amber-50 dark:bg-amber-900/20 border-4 border-amber-600 dark:border-amber-700 p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <p className="text-sm text-slate-700 dark:text-slate-300 text-center leading-relaxed">
+              <strong className="text-amber-900 dark:text-amber-400">⚠️ Important Disclaimer:</strong> This platform is a study aid designed to help you prepare for the ServSafe Manager Certification Exam. While our training materials are comprehensive and have helped thousands of students succeed, <strong>we do not guarantee that you will pass the exam</strong>. Your success depends on your individual effort, study habits, and test-taking abilities. This is not an official ServSafe certification provider - you must register for and take the official exam separately.
             </p>
           </div>
         </motion.div>
@@ -286,101 +286,101 @@ export default function Pricing() {
           transition={{ delay: 0.35 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-slate-800 text-center mb-4">
+          <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 text-center mb-4">
             Why Not Just Use Free YouTube Videos?
           </h2>
-          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+          <p className="text-center text-slate-600 dark:text-slate-300 mb-12 max-w-2xl mx-auto">
             We get it - there are free resources out there. Here's what makes us different (and why our students pass 3x faster).
           </p>
 
-          <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+          <div className="bg-white dark:bg-slate-800 border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x-4 divide-black">
               {/* Free Resources Column */}
               <div className="p-6">
                 <div className="text-center mb-6">
-                  <div className="w-12 h-12 bg-slate-200 border-2 border-black mx-auto mb-3 flex items-center justify-center">
-                    <XCircle className="w-6 h-6 text-slate-600" />
+                  <div className="w-12 h-12 bg-slate-200 dark:bg-slate-700 border-2 border-black mx-auto mb-3 flex items-center justify-center">
+                    <XCircle className="w-6 h-6 text-slate-600 dark:text-slate-400" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-800">Free Resources</h3>
-                  <p className="text-sm text-slate-500">YouTube, PDFs, Blogs</p>
+                  <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Free Resources</h3>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">YouTube, PDFs, Blogs</p>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">12-16 weeks to certification</span>
+                    <span className="text-slate-600 dark:text-slate-300">12-16 weeks to certification</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">42% pass rate (national avg)</span>
+                    <span className="text-slate-600 dark:text-slate-300">42% pass rate (national avg)</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Fragmented, scattered content</span>
+                    <span className="text-slate-600 dark:text-slate-300">Fragmented, scattered content</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">No structured support</span>
+                    <span className="text-slate-600 dark:text-slate-300">No structured support</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Generic practice questions</span>
+                    <span className="text-slate-600 dark:text-slate-300">Generic practice questions</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Zero support when stuck</span>
+                    <span className="text-slate-600 dark:text-slate-300">Zero support when stuck</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">No emergency protocols</span>
+                    <span className="text-slate-600 dark:text-slate-300">No emergency protocols</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Can't study offline</span>
+                    <span className="text-slate-600 dark:text-slate-300">Can't study offline</span>
                   </div>
                 </div>
               </div>
 
               {/* Other Paid Courses Column */}
-              <div className="p-6 bg-slate-50">
+              <div className="p-6 bg-slate-50 dark:bg-slate-700/50">
                 <div className="text-center mb-6">
-                  <div className="w-12 h-12 bg-amber-100 border-2 border-black mx-auto mb-3 flex items-center justify-center">
-                    <AlertTriangle className="w-6 h-6 text-amber-600" />
+                  <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/50 border-2 border-black mx-auto mb-3 flex items-center justify-center">
+                    <AlertTriangle className="w-6 h-6 text-amber-600 dark:text-amber-400" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-800">Other Paid Courses</h3>
-                  <p className="text-sm text-slate-500">$200-500+</p>
+                  <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Other Paid Courses</h3>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">$200-500+</p>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">8-10 weeks to certification</span>
+                    <span className="text-slate-600 dark:text-slate-300">8-10 weeks to certification</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">~65% pass rate</span>
+                    <span className="text-slate-600 dark:text-slate-300">~65% pass rate</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Structured curriculum</span>
+                    <span className="text-slate-600 dark:text-slate-300">Structured curriculum</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Limited interactivity</span>
+                    <span className="text-slate-600 dark:text-slate-300">Limited interactivity</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Practice exams included</span>
+                    <span className="text-slate-600 dark:text-slate-300">Practice exams included</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Email support (slow response)</span>
+                    <span className="text-slate-600 dark:text-slate-300">Email support (slow response)</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">No emergency protocols</span>
+                    <span className="text-slate-600 dark:text-slate-300">No emergency protocols</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600">Online only</span>
+                    <span className="text-slate-600 dark:text-slate-300">Online only</span>
                   </div>
                 </div>
               </div>
@@ -471,15 +471,15 @@ export default function Pricing() {
           transition={{ delay: 0.5 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-slate-800 text-center mb-4">
+          <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 text-center mb-4">
             See The App In Action
           </h2>
-          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+          <p className="text-center text-slate-600 dark:text-slate-300 mb-12 max-w-2xl mx-auto">
             Beautiful, intuitive interface designed for real-world food safety managers
           </p>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="bg-[#2E0854] p-4 border-b-4 border-black">
                 <h3 className="text-white font-bold">📚 5-Week Structured Curriculum</h3>
               </div>
@@ -489,13 +489,13 @@ export default function Pricing() {
                 className="w-full h-64 object-cover"
               />
               <div className="p-4">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Complete your certification in 5 weeks with our proven curriculum
                 </p>
               </div>
             </div>
 
-            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="bg-sky-400 p-4 border-b-4 border-black">
                 <h3 className="text-black font-bold">🧠 Interactive Study Tools</h3>
               </div>
@@ -505,13 +505,13 @@ export default function Pricing() {
                 className="w-full h-64 object-cover"
               />
               <div className="p-4">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Master concepts with flashcards, quizzes, and gamified learning
                 </p>
               </div>
             </div>
 
-            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="bg-green-500 p-4 border-b-4 border-black">
                 <h3 className="text-black font-bold">🌡️ Smart Kitchen Tools</h3>
               </div>
@@ -521,13 +521,13 @@ export default function Pricing() {
                 className="w-full h-64 object-cover"
               />
               <div className="p-4">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Real-world tools: Temp checker, smart fridge, TCS tracker
                 </p>
               </div>
             </div>
 
-            <div className="bg-white border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <div className="bg-amber-400 p-4 border-b-4 border-black">
                 <h3 className="text-black font-bold">🏆 Track Your Progress</h3>
               </div>
@@ -537,7 +537,7 @@ export default function Pricing() {
                 className="w-full h-64 object-cover"
               />
               <div className="p-4">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Earn badges, track streaks, and compete on leaderboards
                 </p>
               </div>
@@ -552,25 +552,25 @@ export default function Pricing() {
           transition={{ delay: 0.6 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-slate-800 text-center mb-4">
+          <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 text-center mb-4">
             What Food Managers Are Saying
           </h2>
-          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+          <p className="text-center text-slate-600 dark:text-slate-300 mb-12 max-w-2xl mx-auto">
             Join thousands who've passed their ServSafe exam with our training
           </p>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <div className="flex gap-1 mb-3">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
               </div>
-              <p className="text-slate-700 mb-4 italic">
+              <p className="text-slate-700 dark:text-slate-300 mb-4 italic">
                 "Passed on my first try with 87%! The practice exams were almost identical to the real test. The gamification kept me motivated throughout."
               </p>
-              <p className="font-bold text-slate-800">— Sarah Martinez</p>
-              <p className="text-sm text-slate-500">Restaurant Manager, Miami</p>
+              <p className="font-bold text-slate-800 dark:text-slate-100">— Sarah Martinez</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Restaurant Manager, Miami</p>
             </div>
 
             <div className="bg-gradient-to-br from-[#2E0854] to-[#1e1b4b] border-4 border-black p-6 text-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
@@ -586,17 +586,17 @@ export default function Pricing() {
               <p className="text-sm text-purple-200">Kitchen Manager, Chicago</p>
             </div>
 
-            <div className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <div className="flex gap-1 mb-3">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
               </div>
-              <p className="text-slate-700 mb-4 italic">
+              <p className="text-slate-700 dark:text-slate-300 mb-4 italic">
                 "The offline mode was a lifesaver! Studied on my commute and got promoted within 2 months of certification. Best investment I made."
               </p>
-              <p className="font-bold text-slate-800">— David Chen</p>
-              <p className="text-sm text-slate-500">Sous Chef, Seattle</p>
+              <p className="font-bold text-slate-800 dark:text-slate-100">— David Chen</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Sous Chef, Seattle</p>
             </div>
           </div>
         </motion.div>
@@ -608,7 +608,7 @@ export default function Pricing() {
           transition={{ delay: 0.7 }}
           className="max-w-4xl mx-auto"
         >
-          <h2 className="text-3xl font-bold text-slate-800 text-center mb-8">
+          <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 text-center mb-8">
             Frequently Asked Questions
           </h2>
 
@@ -646,12 +646,12 @@ export default function Pricing() {
             ].map((faq, index) => (
               <div
                 key={index}
-                className="bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6"
+                className="bg-white dark:bg-slate-800 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6"
               >
-                <h3 className="text-lg font-bold text-slate-800 mb-2">
+                <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-2">
                   {faq.question}
                 </h3>
-                <p className="text-slate-600">
+                <p className="text-slate-600 dark:text-slate-300">
                   {faq.answer}
                 </p>
               </div>
@@ -663,22 +663,22 @@ export default function Pricing() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t-4 border-black py-6 mt-16">
+      <footer className="bg-white dark:bg-slate-800 border-t-4 border-black py-6 mt-16">
         <div className="max-w-6xl mx-auto px-4 text-center">
           <img 
             src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
             alt="Speak Life Learning Academy"
             className="h-8 w-auto mx-auto mb-2"
           />
-          <p className="text-sm text-slate-600 mb-2">
-            Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">
+            Powered by <span className="font-bold text-slate-800 dark:text-slate-100">Speak Life Learning Academy</span>
           </p>
-          <div className="flex items-center justify-center gap-4 text-xs text-slate-500">
-            <Link to={createPageUrl('PrivacyPolicy')} className="hover:text-slate-800 underline">
+          <div className="flex items-center justify-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <Link to={createPageUrl('PrivacyPolicy')} className="hover:text-slate-800 dark:hover:text-slate-200 underline">
               Privacy Policy
             </Link>
             <span>•</span>
-            <Link to={createPageUrl('TermsOfService')} className="hover:text-slate-800 underline">
+            <Link to={createPageUrl('TermsOfService')} className="hover:text-slate-800 dark:hover:text-slate-200 underline">
               Terms of Service
             </Link>
           </div>

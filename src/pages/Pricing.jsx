@@ -128,14 +128,7 @@ export default function Pricing() {
             </div>
           </div>
           
-          {user ? (
-            <Link to={createPageUrl('Home')}>
-              <Button variant="outline" size="sm" className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs sm:text-sm px-3 sm:px-4">
-                <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 rotate-180" />
-                <span className="hidden xs:inline">Back to </span>Dashboard
-              </Button>
-            </Link>
-          ) : (
+          {!user && (
             <Button 
               onClick={() => base44.auth.redirectToLogin(createPageUrl('Home'))}
               size="sm"

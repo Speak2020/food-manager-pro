@@ -110,7 +110,7 @@ export default function Pricing() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-sky-100 dark:bg-slate-900">
       {/* Header */}
       <header className="bg-white border-b-2 sm:border-b-4 border-black sticky top-0 z-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
@@ -447,19 +447,19 @@ export default function Pricing() {
           transition={{ delay: 0.4 }}
           className="text-center mb-16"
         >
-          <p className="text-sm text-slate-500 mb-4">Trusted by food service professionals nationwide</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Trusted by food service professionals nationwide</p>
           <div className="flex items-center justify-center gap-6 flex-wrap">
-            <div className="flex items-center gap-2 bg-white border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center gap-2 bg-white dark:bg-slate-800 border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <Check className="w-5 h-5 text-green-600" />
-              <span className="font-bold text-sm">Secure Payment</span>
+              <span className="font-bold text-sm text-slate-800 dark:text-slate-100">Secure Payment</span>
             </div>
-            <div className="flex items-center gap-2 bg-white border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center gap-2 bg-white dark:bg-slate-800 border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <Check className="w-5 h-5 text-green-600" />
-              <span className="font-bold text-sm">Money-Back Guarantee</span>
+              <span className="font-bold text-sm text-slate-800 dark:text-slate-100">Money-Back Guarantee</span>
             </div>
-            <div className="flex items-center gap-2 bg-white border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center gap-2 bg-white dark:bg-slate-800 border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <Check className="w-5 h-5 text-green-600" />
-              <span className="font-bold text-sm">Cancel Anytime</span>
+              <span className="font-bold text-sm text-slate-800 dark:text-slate-100">Cancel Anytime</span>
             </div>
           </div>
         </motion.div>

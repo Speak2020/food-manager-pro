@@ -17,7 +17,14 @@ export default function ExamSession({ questions, examType, domain, onComplete })
   const queryClient = useQueryClient();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
-  const [timeRemaining, setTimeRemaining] = useState(examType === 'full' ? 5400 : 900); // 90 or 15 min
+  // 90 min for full/simulation (40 questions), 2.5h for 80q, 4h for 290q+, 15 min for domain
+  const getInitialTime = () => {
+    if (examType !== 'full') return 900; // 15 min for domain
+    if (questions.length >= 200) return 14400; // 4 hours
+    if (questions.length >= 70) return 9000; // 2.5 hours
+    return 5400; // 90 min for 40-question exam
+  };
+  const [timeRemaining, setTimeRemaining] = useState(getInitialTime());
   const [showResults, setShowResults] = useState(false);
   const [showAnalysis, setShowAnalysis] = useState(false);
   const [examStartTime] = useState(Date.now());

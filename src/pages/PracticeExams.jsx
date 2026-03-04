@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ExamSession from '@/components/exams/ExamSession';
-import { getFullExam, getDomainExam, domains, examTypes, getExamByType } from '@/components/exams/examQuestionsExpanded';
+import { getDomainExam, domains, examTypes, getExamByType } from '@/components/exams/examConfig';
 import { PracticeExamSkeleton } from '@/components/ui/skeleton-screens';
 
 export default function PracticeExams() {
@@ -269,7 +269,8 @@ export default function PracticeExams() {
           {examTypes.map((type, index) => {
             const colorMap = {
               sky: { bg: 'from-sky-400 to-blue-500', button: 'bg-sky-400 hover:bg-sky-500' },
-              purple: { bg: 'from-purple-500 to-indigo-600', button: 'bg-purple-500 hover:bg-purple-600' },
+              purple: { bg: 'from-[#2E0854] to-[#5B21B6]', button: 'bg-[#5B21B6] hover:bg-[#4C1D95]' },
+              indigo: { bg: 'from-indigo-500 to-purple-600', button: 'bg-indigo-500 hover:bg-indigo-600' },
               green: { bg: 'from-green-500 to-emerald-600', button: 'bg-green-500 hover:bg-green-600' },
               amber: { bg: 'from-amber-400 to-orange-500', button: 'bg-amber-400 hover:bg-amber-500' }
             };
@@ -280,11 +281,18 @@ export default function PracticeExams() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * index }}
-                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all"
+                className={`bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all ${type.isSimulation ? 'md:col-span-2' : ''}`}
               >
-                <div className={`bg-gradient-to-r ${colorMap[type.color].bg} p-4 border-b-4 border-black`}>
-                  <h3 className="text-lg font-bold text-white mb-1">{type.name}</h3>
-                  <p className="text-sm text-white/90">{type.questionCount} Questions</p>
+                <div className={`bg-gradient-to-r ${colorMap[type.color].bg} p-4 border-b-4 border-black flex items-center justify-between`}>
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-1">{type.name}</h3>
+                    <p className="text-sm text-white/90">{type.questionCount} Questions</p>
+                  </div>
+                  {type.isSimulation && (
+                    <span className="bg-amber-400 text-black text-xs font-bold px-3 py-1 border-2 border-black animate-pulse">
+                      ⭐ MOST REALISTIC
+                    </span>
+                  )}
                 </div>
 
                 <div className="p-4">

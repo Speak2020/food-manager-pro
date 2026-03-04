@@ -108,12 +108,12 @@ export default function Flashcards() {
     const category = categories.find(c => c.id === selectedCategory);
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50">
-        <header className="bg-white border-b border-slate-100">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
+        <header className="bg-white dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
           <div className="max-w-4xl mx-auto px-4 py-4">
             <button 
               onClick={() => setSelectedCategory(null)}
-              className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+              className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white mb-4"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Categories
@@ -124,8 +124,8 @@ export default function Flashcards() {
                 <category.icon className={`w-6 h-6 ${colorStyles[category.color].text}`} />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-slate-800">{category.name}</h1>
-                <p className="text-sm text-slate-500">
+                <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">{category.name}</h1>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   {getMasteredCount(selectedCategory)} of {cards.length} mastered
                 </p>
               </div>
@@ -135,8 +135,8 @@ export default function Flashcards() {
 
         <main className="max-w-4xl mx-auto px-4 py-8">
           {/* Mastery Summary */}
-          <div className="mb-6 p-4 bg-white border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            <h3 className="text-sm font-bold text-slate-800 mb-3">Mastery Progress</h3>
+          <div className="mb-6 p-4 bg-white dark:bg-slate-800 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-3">Mastery Progress</h3>
             <div className="flex gap-4">
               {(() => {
                 const stats = getMasteryStats(selectedCategory);
@@ -144,15 +144,15 @@ export default function Flashcards() {
                   <>
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 bg-red-400 border-2 border-black" />
-                      <span className="text-sm"><span className="font-bold">{stats.needs_review}</span> Need Review</span>
+                      <span className="text-sm dark:text-slate-200"><span className="font-bold">{stats.needs_review}</span> Need Review</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 bg-amber-400 border-2 border-black" />
-                      <span className="text-sm"><span className="font-bold">{stats.learning}</span> Learning</span>
+                      <span className="text-sm dark:text-slate-200"><span className="font-bold">{stats.learning}</span> Learning</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 bg-green-400 border-2 border-black" />
-                      <span className="text-sm"><span className="font-bold">{stats.known}</span> Known</span>
+                      <span className="text-sm dark:text-slate-200"><span className="font-bold">{stats.known}</span> Known</span>
                     </div>
                   </>
                 );

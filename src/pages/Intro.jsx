@@ -40,16 +40,25 @@ export default function Intro() {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
 
+  const completeOnboarding = async () => {
+    try {
+      await base44.auth.updateMe({ onboarding_completed: true });
+    } catch (e) {
+      console.error('Failed to mark onboarding complete', e);
+    }
+    navigate(createPageUrl('Home'));
+  };
+
   const handleNext = () => {
     if (currentStep < TOUR_STEPS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      navigate(createPageUrl('Home'));
+      completeOnboarding();
     }
   };
 
   const handleSkip = () => {
-    navigate(createPageUrl('Home'));
+    completeOnboarding();
   };
 
   const step = TOUR_STEPS[currentStep];

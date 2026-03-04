@@ -65,10 +65,10 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="bg-white border-4 border-black overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+      className="bg-white dark:bg-slate-800 border-4 border-black overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
     >
       <div 
-        className="p-5 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition-colors"
+        className="p-5 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
         onClick={() => setShowContent(!showContent)}
       >
         <div className="flex items-center gap-4">
@@ -80,8 +80,8 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
             )}
           </div>
           <div>
-            <h3 className="font-semibold text-slate-800">{topic.title}</h3>
-            <p className="text-sm text-slate-500">{topic.description}</p>
+            <h3 className="font-semibold text-slate-800 dark:text-slate-100">{topic.title}</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{topic.description}</p>
           </div>
         </div>
         <ChevronRight className={`w-5 h-5 text-slate-400 transition-transform ${showContent ? 'rotate-90' : ''}`} />
@@ -94,7 +94,7 @@ export default function LessonContent({ topic, isCompleted, onComplete }) {
           className="border-t border-slate-100"
         >
           <div className="p-5">
-            <div className="prose prose-slate prose-sm max-w-none">
+            <div className="prose prose-slate prose-sm max-w-none dark:prose-invert">
               <ReactMarkdown>{topic.content}</ReactMarkdown>
             </div>
 

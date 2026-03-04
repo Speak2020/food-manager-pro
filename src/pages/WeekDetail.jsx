@@ -117,7 +117,7 @@ export default function WeekDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-sky-100">
+    <div className="min-h-screen bg-sky-100 dark:bg-slate-900">
       {/* Header */}
       <header className={`${colorStyles[weekData.color]} text-${weekData.color === 'blue' || weekData.color === 'orange' ? 'black' : 'white'} border-b-4 border-black relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-10">
@@ -153,12 +153,12 @@ export default function WeekDetail() {
 
       <main className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="w-full justify-start mb-4 sm:mb-6 bg-white p-1 border-2 sm:border-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex-wrap gap-1">
-            <TabsTrigger value="lessons" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2">
+          <TabsList className="w-full justify-start mb-4 sm:mb-6 bg-white dark:bg-slate-800 p-1 border-2 sm:border-4 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex-wrap gap-1">
+            <TabsTrigger value="lessons" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 dark:text-slate-200 dark:data-[state=inactive]:text-slate-300">
               <BookOpen className="w-3 h-3 sm:w-4 sm:h-4" />
               <span>Lessons</span>
             </TabsTrigger>
-            <TabsTrigger value="quiz" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2">
+            <TabsTrigger value="quiz" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-sky-400 data-[state=active]:text-black border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 dark:text-slate-200 dark:data-[state=inactive]:text-slate-300">
               <ClipboardList className="w-3 h-3 sm:w-4 sm:h-4" />
               <span>Quiz</span>
               {bestQuizScore !== null && (
@@ -167,7 +167,7 @@ export default function WeekDetail() {
                 </span>
               )}
             </TabsTrigger>
-            <TabsTrigger value="infographic" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2">
+            <TabsTrigger value="infographic" className="flex items-center gap-1.5 sm:gap-2 data-[state=active]:bg-[#5B21B6] data-[state=active]:text-white border-2 border-transparent data-[state=active]:border-black font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 dark:text-slate-200 dark:data-[state=inactive]:text-slate-300">
               <Image className="w-3 h-3 sm:w-4 sm:h-4" />
               <span className="hidden xs:inline">Infographic</span>
               <span className="xs:hidden">Visual</span>
@@ -210,7 +210,7 @@ export default function WeekDetail() {
           </TabsContent>
 
           <TabsContent value="quiz">
-            <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
               <QuizComponent
                 questions={weekData.quizQuestions}
                 weekNumber={weekNum}

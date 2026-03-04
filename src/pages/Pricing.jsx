@@ -16,8 +16,14 @@ export default function Pricing() {
       try {
         const userData = await base44.auth.me();
         setUser(userData);
+
+        // If user already has an active subscription, send them to the app
+        if (userData?.subscription_status === 'active') {
+          window.location.href = createPageUrl('Home');
+          return;
+        }
       } catch (e) {
-        console.error('Error fetching user:', e);
+        // Not authenticated - show pricing page
       } finally {
         setIsLoading(false);
       }

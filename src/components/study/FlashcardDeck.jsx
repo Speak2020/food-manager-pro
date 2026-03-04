@@ -172,7 +172,7 @@ Provide a helpful memory tip or mnemonic (2-3 sentences) to help them remember t
           <div
             key={idx}
             className={`w-2 h-2 rounded-full transition-all ${
-              idx === currentIndex ? 'w-6 bg-slate-800' : 'bg-slate-300'
+              idx === currentIndex ? 'w-6 bg-slate-800 dark:bg-slate-200' : 'bg-slate-300 dark:bg-slate-600'
             }`}
           />
         ))}
@@ -211,10 +211,10 @@ Provide a helpful memory tip or mnemonic (2-3 sentences) to help them remember t
 
           {/* Back */}
           <div 
-            className="absolute inset-0 bg-white p-6 flex flex-col items-center justify-center border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+            className="absolute inset-0 bg-white dark:bg-slate-800 p-6 flex flex-col items-center justify-center border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
-            <p className="text-slate-600 text-center leading-relaxed">{currentCard?.back}</p>
+            <p className="text-slate-600 dark:text-slate-200 text-center leading-relaxed">{currentCard?.back}</p>
           </div>
         </motion.div>
       </div>
@@ -249,8 +249,8 @@ Provide a helpful memory tip or mnemonic (2-3 sentences) to help them remember t
       </AnimatePresence>
 
       {/* Mastery Level Indicator */}
-      <div className="w-full max-w-md mt-4 p-3 bg-slate-100 border-2 border-slate-300 flex items-center justify-between">
-        <span className="text-xs font-bold text-slate-600 uppercase">Current Status:</span>
+      <div className="w-full max-w-md mt-4 p-3 bg-slate-100 dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 flex items-center justify-between">
+        <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase">Current Status:</span>
         <div className={`px-3 py-1 border-2 border-black text-xs font-bold ${
           currentMasteryLevel === 'known' ? 'bg-green-400' :
           currentMasteryLevel === 'learning' ? 'bg-amber-400' :
@@ -322,7 +322,7 @@ Provide a helpful memory tip or mnemonic (2-3 sentences) to help them remember t
         </Button>
       </div>
 
-      <p className="text-sm text-slate-500 mt-2">
+      <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
         Card {currentIndex + 1} of {shuffledCards.length}
       </p>
     </div>

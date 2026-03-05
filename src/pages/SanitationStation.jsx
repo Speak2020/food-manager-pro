@@ -187,7 +187,7 @@ export default function SanitationStation() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
                 className={`border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] cursor-pointer hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all ${
-                  isCompleted ? 'bg-green-100' : 'bg-white'
+                  isCompleted ? 'bg-green-100 dark:bg-green-900/40' : 'bg-white dark:bg-slate-800'
                 }`}
                 onClick={() => toggleStep(step.id)}
               >

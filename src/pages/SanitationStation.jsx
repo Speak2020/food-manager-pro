@@ -200,8 +200,8 @@ export default function SanitationStation() {
                     <div className="flex-1">
                       <div className="flex items-start justify-between mb-2">
                         <div>
-                          <h3 className="text-xl font-bold mb-1">{step.title}</h3>
-                          <p className="text-slate-600">{step.description}</p>
+                          <h3 className="text-xl font-bold dark:text-slate-100 mb-1">{step.title}</h3>
+                          <p className="text-slate-600 dark:text-slate-300">{step.description}</p>
                         </div>
                         
                         <div className={`w-8 h-8 border-2 border-black flex items-center justify-center ${

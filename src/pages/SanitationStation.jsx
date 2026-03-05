@@ -215,8 +215,8 @@ export default function SanitationStation() {
                         </div>
                       </div>
                       
-                      <div className="mt-3 p-3 bg-gray-50 border-2 border-gray-300">
-                        <p className="text-sm text-slate-700">{step.details}</p>
+                      <div className="mt-3 p-3 bg-gray-50 dark:bg-slate-700 border-2 border-gray-300 dark:border-slate-600">
+                        <p className="text-sm text-slate-700 dark:text-slate-200">{step.details}</p>
                       </div>
                     </div>
                   </div>

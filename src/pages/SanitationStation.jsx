@@ -227,10 +227,10 @@ export default function SanitationStation() {
         </div>
 
         {/* Sanitizer Reference Table */}
-        <div className="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+        <div className="bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex items-center gap-3 mb-6">
             <Beaker className="w-6 h-6 text-[#5B21B6]" />
-            <h2 className="text-xl font-bold">Chemical Sanitizer Reference</h2>
+            <h2 className="text-xl font-bold dark:text-slate-100">Chemical Sanitizer Reference</h2>
           </div>
 
           <div className="space-y-4">
@@ -240,29 +240,29 @@ export default function SanitationStation() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="border-4 border-black p-5 bg-sky-50"
+                className="border-4 border-black p-5 bg-sky-50 dark:bg-slate-700"
               >
-                <h3 className="text-lg font-bold mb-3">{sanitizer.name}</h3>
+                <h3 className="text-lg font-bold mb-3 dark:text-slate-100">{sanitizer.name}</h3>
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
-                  <div className="p-3 bg-white border-2 border-black">
-                    <p className="text-xs text-slate-500 mb-1">Concentration</p>
-                    <p className="font-bold text-[#5B21B6]">{sanitizer.concentration}</p>
+                  <div className="p-3 bg-white dark:bg-slate-600 border-2 border-black">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">Concentration</p>
+                    <p className="font-bold text-[#5B21B6] dark:text-purple-400">{sanitizer.concentration}</p>
                   </div>
                   
-                  <div className="p-3 bg-white border-2 border-black">
-                    <p className="text-xs text-slate-500 mb-1">Water Temperature</p>
-                    <p className="font-bold text-[#5B21B6]">{sanitizer.waterTemp}</p>
+                  <div className="p-3 bg-white dark:bg-slate-600 border-2 border-black">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">Water Temperature</p>
+                    <p className="font-bold text-[#5B21B6] dark:text-purple-400">{sanitizer.waterTemp}</p>
                   </div>
                   
-                  <div className="p-3 bg-white border-2 border-black">
-                    <p className="text-xs text-slate-500 mb-1">Contact Time</p>
-                    <p className="font-bold text-[#5B21B6]">{sanitizer.contactTime}</p>
+                  <div className="p-3 bg-white dark:bg-slate-600 border-2 border-black">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">Contact Time</p>
+                    <p className="font-bold text-[#5B21B6] dark:text-purple-400">{sanitizer.contactTime}</p>
                   </div>
                 </div>
                 
-                <div className="bg-amber-50 border-2 border-amber-300 p-3">
-                  <p className="text-sm text-amber-900">
+                <div className="bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 dark:border-amber-700 p-3">
+                  <p className="text-sm text-amber-900 dark:text-amber-200">
                     <strong>Note:</strong> {sanitizer.notes}
                   </p>
                 </div>
@@ -272,9 +272,9 @@ export default function SanitationStation() {
         </div>
 
         {/* Critical Reminders */}
-        <div className="mt-8 bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-          <h3 className="font-bold text-lg mb-4">⚠️ Critical Reminders</h3>
-          <ul className="space-y-2 text-sm text-slate-700">
+        <div className="mt-8 bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <h3 className="font-bold text-lg mb-4 dark:text-slate-100">⚠️ Critical Reminders</h3>
+          <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
             <li className="flex items-start gap-2">
               <span className="font-bold text-[#5B21B6]">•</span>
               <span><strong>Always test sanitizer concentration</strong> with test strips before each use</span>

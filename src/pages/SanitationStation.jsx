@@ -127,11 +127,11 @@ export default function SanitationStation() {
 
       <main className="max-w-4xl mx-auto px-4 py-8 relative z-10">
         {/* Progress Banner */}
-        <div className="mb-6 bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+        <div className="mb-6 bg-white dark:bg-slate-800 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-xl font-bold">Dishwashing Progress</h2>
-              <p className="text-slate-600 text-sm">Complete all 5 steps for proper sanitation</p>
+              <h2 className="text-xl font-bold dark:text-slate-100">Dishwashing Progress</h2>
+              <p className="text-slate-600 dark:text-slate-400 text-sm">Complete all 5 steps for proper sanitation</p>
             </div>
             <div className="text-right">
               <div className="text-3xl font-bold text-[#5B21B6]">{completedSteps.length}/5</div>

@@ -93,7 +93,7 @@ export default function SanitationStation() {
   const isAllComplete = completedSteps.length === WASHING_STEPS.length;
 
   return (
-    <div className="min-h-screen bg-sky-100 relative">
+    <div className="min-h-screen bg-sky-100 dark:bg-slate-900 relative">
       {/* Kitchen Background */}
       <div className="fixed inset-0 opacity-5 pointer-events-none">
         <img 

@@ -39,17 +39,6 @@ export default function Home() {
     // Initialize offline sync
     initOfflineSync();
 
-    // Handle post-payment verification
-    const urlParams = new URLSearchParams(window.location.search);
-    const paymentStatus = urlParams.get('payment');
-    const sessionId = urlParams.get('session_id');
-
-    if (paymentStatus === 'success' && sessionId) {
-      base44.functions.invoke('verifyPayment', { session_id: sessionId }).catch(console.error);
-      // Clean up URL
-      window.history.replaceState({}, '', window.location.pathname);
-    }
-
     const fetchUser = async () => {
       try {
         const userData = await base44.auth.me();
@@ -712,10 +701,10 @@ export default function Home() {
           </div>
 
           {/* Recent Badges */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">
+              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
+              <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                 {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
               </h3>
             </div>
@@ -725,12 +714,12 @@ export default function Home() {
                 const badgeConfig = BADGES.find((b) => b.id === badge.badge_id);
                 const Icon = badgeConfig ? iconMap[badgeConfig.icon] || Award : Award;
                 return (
-                  <div key={badge.id} className="flex items-center gap-2 p-2 bg-amber-50 border-2 border-amber-200">
+                  <div key={badge.id} className="flex items-center gap-2 p-2 bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-200 dark:border-amber-700">
                       <div className="w-8 h-8 bg-amber-400 border-2 border-black flex items-center justify-center">
                         <Icon className="w-4 h-4 text-black" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-bold text-slate-800 truncate">{badge.badge_name}</p>
+                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{badge.badge_name}</p>
                       </div>
                     </div>);
 
@@ -738,59 +727,57 @@ export default function Home() {
               </div> :
 
             <div className="space-y-2">
-                <p className="text-xs text-slate-600 mb-3">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
                   {overallProgress === 0 ?
                 "🏆 Start earning badges now!" :
                 "Keep going to unlock more badges!"}
                 </p>
                 {/* Preview Badges */}
-                <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
+                <div className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 relative">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center relative">
-                      <BookOpen className="w-4 h-4 text-slate-600" />
+                    <div className="w-8 h-8 bg-slate-300 dark:bg-slate-600 border-2 border-black flex items-center justify-center relative">
+                      <BookOpen className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                       <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
                         <Lock className="w-3 h-3 text-white" />
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-slate-700">First Steps</p>
-                      <p className="text-xs text-slate-500">{completedLessons}/1 lessons</p>
+                      <p className="text-xs font-bold text-slate-700 dark:text-slate-200">First Steps</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{completedLessons}/1 lessons</p>
                     </div>
                   </div>
-                  <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">
+                  <div className="w-12 h-1.5 bg-slate-200 dark:bg-slate-600 border border-black overflow-hidden">
                     <div
                     className="h-full bg-slate-400 transition-all"
                     style={{ width: `${Math.min(completedLessons / 1 * 100, 100)}%` }} />
-
                   </div>
                 </div>
 
                 {completedLessons < 5 &&
-              <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
+              <div className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 relative">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center relative">
-                        <Zap className="w-4 h-4 text-slate-600" />
+                      <div className="w-8 h-8 bg-slate-300 dark:bg-slate-600 border-2 border-black flex items-center justify-center relative">
+                        <Zap className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                         <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
                           <Lock className="w-3 h-3 text-white" />
                         </div>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-bold text-slate-700">Getting Started</p>
-                        <p className="text-xs text-slate-500">{completedLessons}/5 lessons</p>
+                        <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Getting Started</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{completedLessons}/5 lessons</p>
                       </div>
                     </div>
-                    <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">
+                    <div className="w-12 h-1.5 bg-slate-200 dark:bg-slate-600 border border-black overflow-hidden">
                       <div
                     className="h-full bg-slate-400 transition-all"
                     style={{ width: `${Math.min(completedLessons / 5 * 100, 100)}%` }} />
-
                     </div>
                   </div>
               }
               </div>
             }
             <Link to={createPageUrl('Achievements')}>
-              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
+              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs dark:text-slate-200 dark:border-slate-500">
                 {overallProgress === 0 ? 'See All Badges' : `View All (${earnedBadges.length})`}
               </Button>
             </Link>

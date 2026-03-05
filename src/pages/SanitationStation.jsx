@@ -103,11 +103,11 @@ export default function SanitationStation() {
         />
       </div>
       
-      <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative z-10">
+      <header className="bg-white dark:bg-slate-800 border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative z-10">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <Link 
             to={createPageUrl('Home')}
-            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
+            className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 mb-4"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Dashboard
@@ -118,8 +118,8 @@ export default function SanitationStation() {
               <Droplets className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">Sanitation Station</h1>
-              <p className="text-sm text-slate-500">3-Compartment Sink Guide</p>
+              <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Sanitation Station</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">3-Compartment Sink Guide</p>
             </div>
           </div>
         </div>

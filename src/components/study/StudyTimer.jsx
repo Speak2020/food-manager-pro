@@ -107,11 +107,11 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
   };
 
   return (
-    <div className="bg-white p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+    <div className="bg-slate-200 dark:bg-slate-700 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
       <div className="flex items-center justify-between mb-4">
-      <div className="flex items-center gap-2">
-        <Clock className="w-5 h-5 text-[#5956E9]" />
-          <h3 className="font-bold text-lg text-slate-800">Daily Study Goal</h3>
+        <div className="flex items-center gap-2">
+          <Clock className="w-5 h-5 text-slate-700 dark:text-slate-200" />
+          <h3 className="font-bold text-lg text-slate-800 dark:text-slate-100">Daily Study Goal</h3>
         </div>
         {goalMet &&
         <div className="bg-green-400 border-2 border-black px-2 py-1">
@@ -159,7 +159,7 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
         </div>
         <div className="h-2 bg-slate-200 border-2 border-black overflow-hidden mb-3">
           <motion.div
-            className="h-full bg-[#7C9FF5]"
+            className="h-full bg-sky-400"
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(progress, 100)}%` }}
             transition={{ duration: 0.3 }} />
@@ -184,7 +184,7 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
         {!isRunning ?
         <Button
           onClick={handleStart}
-          className="flex-1 bg-gradient-to-r from-[#221638] to-[#5956E9] text-white hover:opacity-90 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          className="flex-1 bg-[#2E0854] text-white hover:bg-[#4C1D95] border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
 
             <Play className="w-4 h-4 mr-2" />
             {timeLeft === dailyGoal * 60 ? 'Start' : 'Resume'}

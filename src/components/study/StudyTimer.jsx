@@ -125,7 +125,7 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </div>
         <div className="flex items-center justify-center gap-2 text-sm">
-          <span className={goalMet ? 'text-green-700 font-bold' : 'text-slate-600'}>
+          <span className={goalMet ? 'text-green-700 dark:text-green-400 font-bold' : 'text-slate-600 dark:text-slate-300'}>
             {totalToday}/{validGoal} min today
           </span>
         </div>

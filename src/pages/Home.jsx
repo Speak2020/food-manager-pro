@@ -924,7 +924,7 @@ export default function Home() {
         </main>
 
         {/* Footer with Branding */}
-        <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
+        <footer className="bg-white dark:bg-slate-800 border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
           <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
             <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
               <img
@@ -932,8 +932,8 @@ export default function Home() {
               alt="Speak Life Learning Academy"
               className="h-6 sm:h-8 w-auto" />
 
-              <p className="text-xs sm:text-sm text-slate-600">
-                Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Powered by <span className="font-bold text-slate-800 dark:text-slate-200">Speak Life Learning Academy</span>
               </p>
             </div>
           </div>

@@ -85,7 +85,7 @@ export default function Layout({ children, currentPageName }) {
   };
 
   // Don't show nav on Landing, Pricing, or Intro pages
-  const hideNav = ['Landing', 'Pricing', 'Intro'].includes(currentPageName);
+  const hideNav = ['Landing', 'Pricing', 'Intro', 'Home'].includes(currentPageName);
   
   // Root pages for bottom nav tabs
   const rootPages = ['Home', 'PracticeExams', 'Flashcards', 'Resources'];

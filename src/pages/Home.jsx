@@ -701,10 +701,10 @@ export default function Home() {
           </div>
 
           {/* Recent Badges */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">
+              <Medal className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
+              <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                 {overallProgress === 0 ? 'Unlock Badges' : 'Recent Badges'}
               </h3>
             </div>

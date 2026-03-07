@@ -14,7 +14,9 @@ export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('darkMode') === 'true' || window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const saved = localStorage.getItem('darkMode');
+      // Only use dark if user has explicitly set it; default to light
+      return saved === 'true';
     }
     return false;
   });

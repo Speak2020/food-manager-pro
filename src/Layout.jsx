@@ -255,7 +255,7 @@ export default function Layout({ children, currentPageName }) {
           {children}
         </div>
       </RouteTransition>
-      {!hideNav && user && <BottomNav />}
+      {!hideNav && currentPageName !== 'Home' && user && <BottomNav />}
     </>
   );
 }

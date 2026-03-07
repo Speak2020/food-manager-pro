@@ -160,7 +160,7 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
           <span>Daily Goal Progress</span>
           <span>{Math.round(progressPercent)}%</span>
         </div>
-        <div className="h-3 bg-slate-200 border-2 border-black overflow-hidden">
+        <div className="h-3 bg-slate-300 dark:bg-slate-600 border-2 border-black overflow-hidden">
           <motion.div
             className={`h-full ${goalMet ? 'bg-green-500' : 'bg-amber-400'}`}
             initial={{ width: 0 }}

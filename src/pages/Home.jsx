@@ -746,7 +746,7 @@ export default function Home() {
                       <p className="text-xs text-slate-500 dark:text-slate-400">{completedLessons}/1 lessons</p>
                     </div>
                   </div>
-                  <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">
+                  <div className="w-12 h-1.5 bg-slate-200 dark:bg-slate-600 border border-black overflow-hidden">
                     <div
                     className="h-full bg-slate-400 transition-all"
                     style={{ width: `${Math.min(completedLessons / 1 * 100, 100)}%` }} />

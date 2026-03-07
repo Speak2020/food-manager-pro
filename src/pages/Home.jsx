@@ -786,32 +786,32 @@ export default function Home() {
           </div>
 
           {/* Personal Progress */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
+          <div className="bg-white dark:bg-slate-800 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-300" />
+              <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">My Progress</h3>
             </div>
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-slate-700" />
-                  <span className="text-sm font-medium">Lessons</span>
+                  <BookOpen className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                  <span className="text-sm font-medium dark:text-slate-200">Lessons</span>
                 </div>
-                <span className="text-lg font-bold text-slate-700">{completedLessons}</span>
+                <span className="text-lg font-bold text-slate-700 dark:text-slate-200">{completedLessons}</span>
               </div>
-              <div className="flex items-center justify-between p-3 bg-amber-50 border-2 border-amber-200">
+              <div className="flex items-center justify-between p-3 bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-200 dark:border-amber-700">
                 <div className="flex items-center gap-2">
                   <Flame className="w-4 h-4 text-amber-600" />
-                  <span className="text-sm font-medium">Streak</span>
+                  <span className="text-sm font-medium dark:text-slate-200">Streak</span>
                 </div>
                 <span className="text-lg font-bold text-amber-600">{currentStreak} days</span>
               </div>
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600">
                 <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-slate-700" />
-                  <span className="text-sm font-medium">Badges</span>
+                  <Award className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                  <span className="text-sm font-medium dark:text-slate-200">Badges</span>
                 </div>
-                <span className="text-lg font-bold text-slate-700">{earnedBadges.length}</span>
+                <span className="text-lg font-bold text-slate-700 dark:text-slate-200">{earnedBadges.length}</span>
               </div>
             </div>
             <Link to={createPageUrl('Achievements')}>

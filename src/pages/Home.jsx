@@ -727,23 +727,23 @@ export default function Home() {
               </div> :
 
             <div className="space-y-2">
-                <p className="text-xs text-slate-600 mb-3">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
                   {overallProgress === 0 ?
                 "🏆 Start earning badges now!" :
                 "Keep going to unlock more badges!"}
                 </p>
                 {/* Preview Badges */}
-                <div className="flex items-center justify-between p-2 bg-slate-50 border-2 border-slate-300 relative">
+                <div className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 relative">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-slate-300 border-2 border-black flex items-center justify-center relative">
-                      <BookOpen className="w-4 h-4 text-slate-600" />
+                    <div className="w-8 h-8 bg-slate-300 dark:bg-slate-600 border-2 border-black flex items-center justify-center relative">
+                      <BookOpen className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                       <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
                         <Lock className="w-3 h-3 text-white" />
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-slate-700">First Steps</p>
-                      <p className="text-xs text-slate-500">{completedLessons}/1 lessons</p>
+                      <p className="text-xs font-bold text-slate-700 dark:text-slate-200">First Steps</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{completedLessons}/1 lessons</p>
                     </div>
                   </div>
                   <div className="w-12 h-1.5 bg-slate-200 border border-black overflow-hidden">

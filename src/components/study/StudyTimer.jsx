@@ -121,7 +121,7 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
       </div>
 
       <div className="text-center mb-4">
-        <div className="text-5xl font-bold text-slate-800 mb-2">
+        <div className="text-5xl font-bold text-slate-800 dark:text-slate-100 mb-2">
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </div>
         <div className="flex items-center justify-center gap-2 text-sm">

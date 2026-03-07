@@ -155,7 +155,16 @@ export default function StudyTimer({ dailyGoal = 15, todayMinutes = 0 }) {
       <div className="mb-4">
         <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
           <span>Session Progress</span>
-...
+          <span>{Math.round(progress)}%</span>
+        </div>
+        <div className="h-2 bg-slate-300 dark:bg-slate-600 border-2 border-black overflow-hidden mb-3">
+          <motion.div
+            className="h-full bg-sky-400"
+            initial={{ width: 0 }}
+            animate={{ width: `${Math.min(progress, 100)}%` }}
+            transition={{ duration: 0.3 }} />
+        </div>
+        
         <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
           <span>Daily Goal Progress</span>
           <span>{Math.round(progressPercent)}%</span>

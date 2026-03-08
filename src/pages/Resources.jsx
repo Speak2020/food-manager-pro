@@ -1214,46 +1214,6 @@ export default function Resources() {
 
           <TabsContent value="video-content">
             <div className="space-y-6">
-              {/* ServSafe Full Course */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
-              >
-                <div className="bg-gradient-to-r from-[#2E0854] to-[#1e1b4b] text-white px-6 py-4 border-b-4 border-black">
-                  <div className="flex items-center gap-3">
-                    <Video className="w-6 h-6" />
-                    <div>
-                      <h3 className="font-bold">ServSafe Manager Full Course (Chapters 1 & 2)</h3>
-                      <p className="text-sm text-purple-200">Complete training video series</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <div className="aspect-video w-full mb-4">
-                    <iframe
-                      src="https://www.youtube.com/embed/fxtSPcPuqvk"
-                      title="ServSafe Manager Certification Ch 1 & 2"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full border-4 border-black"
-                    ></iframe>
-                  </div>
-                  <p className="text-sm text-slate-700 mb-2">
-                    Comprehensive training covering foodborne illness, contaminants, and managerial responsibilities from the official ServSafe coursebook.
-                  </p>
-                  <a
-                    href="https://www.youtube.com/watch?v=fxtSPcPuqvk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs"
-                  >
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.048 6.007c-.272-.942-.962-1.72-1.895-1.992-1.631-.472-8.12-.472-8.12-.472s-6.49 0-8.12.472c-.933.272-1.623 1.05-1.895 1.992-.472 1.63-.472 5.074-.472 5.074s0 3.444.472 5.074c.272.942.962 1.72 1.895 1.992 1.63.472 8.12.472 8.12.472s6.49 0 8.12-.472c.933-.272 1.623-1.05 1.895-1.992.472-1.63.472-5.074.472-5.074s0-3.444-.472-5.074zM9.545 15.405V8.595l6.072 3.405-6.072 3.405z"/></svg>
-                    Watch on YouTube
-                  </a>
-                </div>
-              </motion.div>
-
               {/* ServSafe Practice Test 2026 */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

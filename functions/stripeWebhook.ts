@@ -31,27 +31,38 @@ Deno.serve(async (req) => {
         const userId = session.metadata.user_id;
         const plan = session.metadata.plan;
 
+        // Check if user exists, if not create them
+        let userExists = false;
+        try {
+          const existingUser = await base44.asServiceRole.entities.User.get(userId);
+          userExists = !!existingUser;
+        } catch (error) {
+          userExists = false;
+        }
+
+        const updateData = {
+          subscription_status: 'active',
+          stripe_customer_id: session.customer
+        };
+
         if (plan === 'lifetime') {
-          // One-time payment completed - lifetime premium
-          await base44.asServiceRole.entities.User.update(userId, {
-            subscription_status: 'active',
-            subscription_plan: 'lifetime',
-            stripe_customer_id: session.customer
-          });
+          updateData.subscription_plan = 'lifetime';
         } else if (plan === 'lifetime_basic') {
-          // One-time payment completed - lifetime basic
-          await base44.asServiceRole.entities.User.update(userId, {
-            subscription_status: 'active',
-            subscription_plan: 'lifetime_basic',
-            stripe_customer_id: session.customer
-          });
+          updateData.subscription_plan = 'lifetime_basic';
         } else if (plan === 'monthly') {
-          // Monthly subscription started
-          await base44.asServiceRole.entities.User.update(userId, {
-            subscription_status: 'active',
-            subscription_plan: 'monthly',
-            stripe_customer_id: session.customer,
-            stripe_subscription_id: session.subscription
+          updateData.subscription_plan = 'monthly';
+          updateData.stripe_subscription_id = session.subscription;
+        }
+
+        if (userExists) {
+          await base44.asServiceRole.entities.User.update(userId, updateData);
+        } else {
+          // Auto-register new user with payment data
+          await base44.asServiceRole.entities.User.create({
+            id: userId,
+            email: session.customer_details?.email || session.customer_email,
+            role: 'user',
+            ...updateData
           });
         }
         break;

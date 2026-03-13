@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import ExamSession from '@/components/exams/ExamSession';
 import { getDomainExam, domains, examTypes, getExamByType } from '@/components/exams/examConfig';
 import { PracticeExamSkeleton } from '@/components/ui/skeleton-screens';
+import { generateAdaptiveExam, getWeakAreasSummary } from '@/components/exams/AdaptiveExamGenerator';
 
 export default function PracticeExams() {
   const [activeExam, setActiveExam] = useState(null);
@@ -44,6 +45,13 @@ export default function PracticeExams() {
     queryFn: () => base44.entities.PracticeExam.list('-created_date', 10)
   });
 
+  const { data: quizScores = [] } = useQuery({
+    queryKey: ['quizScores'],
+    queryFn: () => base44.entities.QuizScore.list()
+  });
+
+  const weakAreasSummary = getWeakAreasSummary(quizScores);
+
   const fullExamHistory = examHistory.filter(e => e.exam_type === 'full');
   const bestScore = fullExamHistory.length > 0 
     ? Math.max(...fullExamHistory.map(e => e.score))
@@ -60,6 +68,9 @@ export default function PracticeExams() {
     if (type === 'full') {
       testType = testTypeOrDomain || 'standard';
       questions = getExamByType(testType);
+    } else if (type === 'adaptive') {
+      testType = 'adaptive';
+      questions = generateAdaptiveExam(quizScores);
     } else {
       domain = testTypeOrDomain;
       questions = getDomainExam(domain);
@@ -256,11 +267,52 @@ export default function PracticeExams() {
         )}
 
 
+        {/* Adaptive Exam - Personalized */}
+        {weakAreasSummary.hasData && weakAreasSummary.weakAreas.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-8 bg-gradient-to-br from-amber-50 to-orange-50 border-4 border-amber-500 p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]"
+          >
+            <div className="flex items-start gap-3 mb-4">
+              <div className="w-12 h-12 bg-amber-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                <Target className="w-6 h-6 text-black" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-xl font-bold text-amber-900 mb-1">📊 Personalized Practice Exam</h2>
+                <p className="text-sm text-amber-800">
+                  {weakAreasSummary.message} - 60% questions from your weak domains, 40% comprehensive coverage
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border-2 border-black p-4 mb-4">
+              <p className="text-sm font-bold text-slate-800 mb-2">Focusing on your weak areas:</p>
+              <div className="flex flex-wrap gap-2">
+                {weakAreasSummary.weakAreas.map((area, idx) => (
+                  <div key={idx} className="bg-red-100 border-2 border-red-300 px-3 py-1 text-sm">
+                    <span className="font-bold">{area.domain}</span>
+                    <span className="text-red-600 ml-2">({area.score}%)</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Button
+              onClick={() => handleStartExam('adaptive')}
+              className="w-full bg-amber-400 hover:bg-amber-500 text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold text-lg py-6"
+            >
+              <Play className="w-5 h-5 mr-2" />
+              Start Personalized Exam (40 Questions)
+            </Button>
+          </motion.div>
+        )}
+
         {/* Practice Exam Options */}
         <div className="flex items-start gap-2 sm:gap-3 mb-4 sm:mb-6">
           <Award className="w-5 h-5 sm:w-6 sm:h-6 text-[#5B21B6] flex-shrink-0 mt-1" />
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-800">Practice Exams</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-800">Standard Practice Exams</h2>
             <p className="text-xs sm:text-sm text-slate-500">Choose your test format - 200+ total questions available</p>
           </div>
         </div>

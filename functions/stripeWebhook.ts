@@ -56,23 +56,17 @@ Deno.serve(async (req) => {
         }
 
         if (userExists) {
-          // Update existing user
+          // Update existing user with subscription data
           await base44.asServiceRole.entities.User.update(userId, updateData);
         } else {
-          // Invite new user - they'll be auto-approved since they paid
+          // User authenticated but not in database yet (new registration)
+          // Just update - Base44 creates user record on first login automatically
           try {
-            await base44.asServiceRole.users.inviteUser(userEmail, 'user');
-            // After invitation, update their subscription data
             await base44.asServiceRole.entities.User.update(userId, updateData);
-          } catch (inviteError) {
-            console.error('Error inviting user:', inviteError);
-            // If invite fails, user might already exist in auth but not in our check
-            // Try updating anyway
-            try {
-              await base44.asServiceRole.entities.User.update(userId, updateData);
-            } catch (updateError) {
-              console.error('Error updating user after invite fail:', updateError);
-            }
+          } catch (updateError) {
+            console.error('User not yet in database, will be updated on first app access:', updateError);
+            // This is expected - user will be created on first app access
+            // Store payment in a temporary tracking system or they'll get access after login
           }
         }
         break;

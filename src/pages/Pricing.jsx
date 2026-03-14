@@ -22,8 +22,16 @@ export default function Pricing() {
           window.location.href = createPageUrl('Home');
           return;
         }
+
+        // Check if they were redirected back after login with a pending purchase
+        const pendingPlan = localStorage.getItem('pending_plan_purchase');
+        if (pendingPlan && userData) {
+          localStorage.removeItem('pending_plan_purchase');
+          // Auto-trigger checkout for the plan they selected
+          setTimeout(() => handleCheckout(pendingPlan), 500);
+        }
       } catch (e) {
-        // Not authenticated - show pricing page
+        // Not authenticated - show pricing page (allow viewing)
       } finally {
         setIsLoading(false);
       }
@@ -34,12 +42,16 @@ export default function Pricing() {
 
 
   const handleCheckout = async (plan) => {
+    setProcessingPlan(plan);
+    
+    // If not logged in, store plan and redirect to login
+    // After login, they'll be redirected back here and can complete checkout
     if (!user) {
-      base44.auth.redirectToLogin(createPageUrl('Home'));
+      localStorage.setItem('pending_plan_purchase', plan);
+      base44.auth.redirectToLogin(window.location.pathname);
       return;
     }
 
-    setProcessingPlan(plan);
     try {
       const response = await base44.functions.invoke('createCheckoutSession', {
         plan,

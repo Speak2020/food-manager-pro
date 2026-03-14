@@ -30,8 +30,9 @@ Deno.serve(async (req) => {
         const session = event.data.object;
         const userId = session.metadata.user_id;
         const plan = session.metadata.plan;
+        const userEmail = session.customer_details?.email || session.customer_email;
 
-        // Check if user exists, if not create them
+        // Check if user exists
         let userExists = false;
         try {
           const existingUser = await base44.asServiceRole.entities.User.get(userId);
@@ -55,15 +56,24 @@ Deno.serve(async (req) => {
         }
 
         if (userExists) {
+          // Update existing user
           await base44.asServiceRole.entities.User.update(userId, updateData);
         } else {
-          // Auto-register new user with payment data
-          await base44.asServiceRole.entities.User.create({
-            id: userId,
-            email: session.customer_details?.email || session.customer_email,
-            role: 'user',
-            ...updateData
-          });
+          // Invite new user - they'll be auto-approved since they paid
+          try {
+            await base44.asServiceRole.users.inviteUser(userEmail, 'user');
+            // After invitation, update their subscription data
+            await base44.asServiceRole.entities.User.update(userId, updateData);
+          } catch (inviteError) {
+            console.error('Error inviting user:', inviteError);
+            // If invite fails, user might already exist in auth but not in our check
+            // Try updating anyway
+            try {
+              await base44.asServiceRole.entities.User.update(userId, updateData);
+            } catch (updateError) {
+              console.error('Error updating user after invite fail:', updateError);
+            }
+          }
         }
         break;
       }

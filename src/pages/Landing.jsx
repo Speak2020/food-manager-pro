@@ -20,26 +20,16 @@ export default function Landing() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        // Allow viewing landing page with ?preview=true
-        const urlParams = new URLSearchParams(window.location.search);
-        const isPreview = urlParams.get('preview') === 'true';
-        
-        if (isPreview) {
-          setIsLoading(false);
-          return;
-        }
-        
         const user = await base44.auth.me();
         if (user) {
+          // Authenticated users go to dashboard
           navigate(createPageUrl('Home'));
         } else {
-          // Redirect non-authenticated users to Pricing page
-          navigate(createPageUrl('Pricing'));
+          // Not authenticated - show landing page
+          setIsLoading(false);
         }
       } catch (e) {
-        // User not authenticated, redirect to Pricing
-        navigate(createPageUrl('Pricing'));
-      } finally {
+        // Not authenticated - show landing page
         setIsLoading(false);
       }
     };

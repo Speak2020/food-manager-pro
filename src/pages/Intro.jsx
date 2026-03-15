@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
+import { base44 } from '@/api/base44Client';
 import {
   ChefHat, BookOpen, Brain, Trophy, ThermometerSun,
   Zap, Calendar, Users, ArrowRight, CheckCircle } from
@@ -39,15 +40,27 @@ export default function Intro() {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentStep < TOUR_STEPS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
+      // Mark onboarding as complete before redirecting to Home
+      try {
+        await base44.auth.updateMe({ onboarding_completed: true });
+      } catch (error) {
+        console.error('Failed to update onboarding status:', error);
+      }
       navigate(createPageUrl('Home'));
     }
   };
 
-  const handleSkip = () => {
+  const handleSkip = async () => {
+    // Mark onboarding as complete before redirecting to Home
+    try {
+      await base44.auth.updateMe({ onboarding_completed: true });
+    } catch (error) {
+      console.error('Failed to update onboarding status:', error);
+    }
     navigate(createPageUrl('Home'));
   };
 

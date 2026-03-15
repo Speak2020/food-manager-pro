@@ -13,25 +13,25 @@ const TOUR_STEPS = [
   icon: BookOpen,
   title: "5-Week Curriculum",
   description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
+  image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&q=80"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
+  image: "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1200&q=80"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?w=1200&q=80"
 }];
 
 
@@ -39,27 +39,16 @@ export default function Intro() {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
 
-  const handleNext = async () => {
+  const handleNext = () => {
     if (currentStep < TOUR_STEPS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      await completeOnboarding();
+      navigate(createPageUrl('Home'));
     }
   };
 
-  const handleSkip = async () => {
-    await completeOnboarding();
-  };
-
-  const completeOnboarding = async () => {
-    try {
-      const { base44 } = await import('@/api/base44Client');
-      await base44.auth.updateMe({ onboarding_completed: true });
-      navigate(createPageUrl('Home'));
-    } catch (error) {
-      console.error('Error completing onboarding:', error);
-      navigate(createPageUrl('Home'));
-    }
+  const handleSkip = () => {
+    navigate(createPageUrl('Home'));
   };
 
   const step = TOUR_STEPS[currentStep];

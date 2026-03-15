@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -20,19 +19,19 @@ const TOUR_STEPS = [
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/663c735fe_blue.png"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/af7cae1d4_kichen.jpg"
 }];
 
 
@@ -40,25 +39,16 @@ export default function Intro() {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
 
-  const completeOnboarding = async () => {
-    try {
-      await base44.auth.updateMe({ onboarding_completed: true });
-    } catch (e) {
-      console.error('Failed to mark onboarding complete', e);
-    }
-    navigate(createPageUrl('Home'));
-  };
-
   const handleNext = () => {
     if (currentStep < TOUR_STEPS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      completeOnboarding();
+      navigate(createPageUrl('Home'));
     }
   };
 
   const handleSkip = () => {
-    completeOnboarding();
+    navigate(createPageUrl('Home'));
   };
 
   const step = TOUR_STEPS[currentStep];

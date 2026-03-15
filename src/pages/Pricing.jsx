@@ -142,7 +142,7 @@ export default function Pricing() {
           
           {!user && (
             <Button 
-              onClick={() => base44.auth.redirectToLogin(createPageUrl('Home'))}
+              onClick={() => base44.auth.redirectToLogin(createPageUrl('Pricing'))}
               size="sm"
               className="bg-[#2E0854] hover:bg-[#1e1b4b] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] font-bold text-xs sm:text-sm px-3 sm:px-4"
             >

@@ -43,7 +43,8 @@ Deno.serve(async (req) => {
 
         const updateData = {
           subscription_status: 'active',
-          stripe_customer_id: session.customer
+          stripe_customer_id: session.customer,
+          onboarding_completed: false
         };
 
         if (plan === 'lifetime') {

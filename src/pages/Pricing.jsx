@@ -17,9 +17,15 @@ export default function Pricing() {
         const userData = await base44.auth.me();
         setUser(userData);
 
-        // If user already has an active subscription, send them to the app
-        if (userData?.subscription_status === 'active') {
+        // If user has active subscription and completed onboarding, send to Home
+        if (userData?.subscription_status === 'active' && userData?.onboarding_completed) {
           window.location.href = createPageUrl('Home');
+          return;
+        }
+
+        // If user has active subscription but hasn't completed onboarding, send to Intro
+        if (userData?.subscription_status === 'active' && !userData?.onboarding_completed) {
+          window.location.href = createPageUrl('Intro');
           return;
         }
 

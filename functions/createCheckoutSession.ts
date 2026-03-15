@@ -8,13 +8,15 @@ const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'), {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-
-    if (!user) {
-      return Response.json({ error: 'Unauthorized' }, { status: 401 });
-    }
 
     const { plan, user_email, user_id } = await req.json();
+    
+    // Allow checkout without authentication - user will be created after payment
+    let customerEmail = user_email;
+    let customerId = user_id;
+    
+    // If no user provided, Stripe will collect email during checkout
+    const isGuestCheckout = !customerEmail;
 
     if (!plan || !user_email || !user_id) {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });

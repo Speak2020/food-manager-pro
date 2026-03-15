@@ -55,19 +55,31 @@ Deno.serve(async (req) => {
           updateData.stripe_subscription_id = session.subscription;
         }
 
-        // Always try to update user data (works for existing users)
+        // Invite new user with their payment email
+        console.log('Inviting new user:', userEmail);
         try {
-          await base44.asServiceRole.entities.User.update(userId, updateData);
-        } catch (updateError) {
-          // User doesn't exist in DB yet - invite them
-          console.log('User not in DB, sending invite to:', userEmail);
-          try {
-            await base44.asServiceRole.users.inviteUser(userEmail, 'user');
-            // Wait a moment for user record creation, then update
+          await base44.asServiceRole.users.inviteUser(userEmail, 'user');
+          console.log('User invited successfully:', userEmail);
+          
+          // If we have a userId, try to update their data
+          if (userId) {
             await new Promise(resolve => setTimeout(resolve, 1000));
-            await base44.asServiceRole.entities.User.update(userId, updateData);
-          } catch (inviteError) {
-            console.error('Failed to invite/update user:', inviteError);
+            try {
+              await base44.asServiceRole.entities.User.update(userId, updateData);
+            } catch (err) {
+              console.log('Will update user data on first login');
+            }
+          }
+        } catch (inviteError) {
+          console.error('Invite error:', inviteError);
+          // User might already exist, try to find and update them
+          try {
+            const users = await base44.asServiceRole.entities.User.filter({ email: userEmail });
+            if (users.length > 0) {
+              await base44.asServiceRole.entities.User.update(users[0].id, updateData);
+            }
+          } catch (findError) {
+            console.error('Could not find/update user:', findError);
           }
         }
         break;

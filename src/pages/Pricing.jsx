@@ -43,20 +43,14 @@ export default function Pricing() {
 
   const handleCheckout = async (plan) => {
     setProcessingPlan(plan);
-    
-    // If not logged in, store plan and redirect to login
-    // After login, they'll be redirected back here and can complete checkout
-    if (!user) {
-      localStorage.setItem('pending_plan_purchase', plan);
-      base44.auth.redirectToLogin(window.location.pathname);
-      return;
-    }
 
     try {
+      // Create checkout session without requiring login
+      // User will be created after successful payment via webhook
       const response = await base44.functions.invoke('createCheckoutSession', {
         plan,
-        user_email: user.email,
-        user_id: user.id
+        user_email: user?.email || null,
+        user_id: user?.id || null
       });
 
       if (response.data.url) {

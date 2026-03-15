@@ -1,13 +1,25 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
+import { base44 } from '@/api/base44Client';
 
 export default function Landing() {
   const navigate = useNavigate();
+  const [isChecking, setIsChecking] = useState(true);
   
   useEffect(() => {
-    // Redirect to Pricing page
-    navigate(createPageUrl('Pricing'), { replace: true });
+    const checkAuth = async () => {
+      try {
+        const user = await base44.auth.me();
+        // User is authenticated, redirect to Home
+        navigate(createPageUrl('Home'), { replace: true });
+      } catch (error) {
+        // Not authenticated, go to Pricing
+        navigate(createPageUrl('Pricing'), { replace: true });
+      }
+    };
+    
+    checkAuth();
   }, [navigate]);
   
   return (

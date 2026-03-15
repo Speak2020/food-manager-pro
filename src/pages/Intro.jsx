@@ -2,37 +2,37 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { base44 } from '@/api/base44Client';
 import {
   ChefHat, BookOpen, Brain, Trophy, ThermometerSun,
   Zap, Calendar, Users, ArrowRight, CheckCircle } from
 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { base44 } from '@/api/base44Client';
 
 const TOUR_STEPS = [
 {
   icon: BookOpen,
   title: "5-Week Curriculum",
   description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
-  image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?w=1200&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 
@@ -44,23 +44,15 @@ export default function Intro() {
     if (currentStep < TOUR_STEPS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      // Mark onboarding as complete before redirecting to Home
-      try {
-        await base44.auth.updateMe({ onboarding_completed: true });
-      } catch (error) {
-        console.error('Failed to update onboarding status:', error);
-      }
+      // Mark onboarding as complete before going to Home
+      await base44.auth.updateMe({ onboarding_completed: true });
       navigate(createPageUrl('Home'));
     }
   };
 
   const handleSkip = async () => {
-    // Mark onboarding as complete before redirecting to Home
-    try {
-      await base44.auth.updateMe({ onboarding_completed: true });
-    } catch (error) {
-      console.error('Failed to update onboarding status:', error);
-    }
+    // Mark onboarding as complete before going to Home
+    await base44.auth.updateMe({ onboarding_completed: true });
     navigate(createPageUrl('Home'));
   };
 

@@ -12,34 +12,7 @@ Deno.serve(async (req) => {
     const { plan, user_email, user_id } = await req.json();
     
     // Allow checkout without authentication - user will be created after payment
-    let customerEmail = user_email;
-    let customerId = user_id;
-    
-    // If no user provided, Stripe will collect email during checkout
-    const isGuestCheckout = !customerEmail;
-
-    if (!plan || !user_email || !user_id) {
-      return Response.json({ error: 'Missing required fields' }, { status: 400 });
-    }
-
-    // Get or create Stripe customer
-    let customer;
-    if (user.stripe_customer_id) {
-      customer = await stripe.customers.retrieve(user.stripe_customer_id);
-    } else {
-      customer = await stripe.customers.create({
-        email: user_email,
-        metadata: {
-          user_id: user_id,
-          base44_app_id: Deno.env.get('BASE44_APP_ID')
-        }
-      });
-
-      // Save customer ID to user profile
-      await base44.auth.updateMe({
-        stripe_customer_id: customer.id
-      });
-    }
+    const isGuestCheckout = !user_email || !user_id;
 
     // Determine price ID based on plan
     let priceId;
@@ -60,9 +33,8 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Price ID not configured' }, { status: 500 });
     }
 
-    // Create checkout session
+    // Build session config
     const sessionConfig = {
-      customer: customer.id,
       line_items: [{
         price: priceId,
         quantity: 1
@@ -71,11 +43,45 @@ Deno.serve(async (req) => {
       success_url: `${req.headers.get('origin')}/Home?payment=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${req.headers.get('origin')}/Pricing?payment=cancelled`,
       metadata: {
-        user_id: user_id,
+        user_id: user_id || 'guest',
         plan: plan,
         base44_app_id: Deno.env.get('BASE44_APP_ID')
       }
     };
+
+    // Handle customer for authenticated or guest users
+    if (!isGuestCheckout) {
+      // Try to get existing user's Stripe customer
+      try {
+        const userData = await base44.auth.me();
+        
+        if (userData?.stripe_customer_id) {
+          sessionConfig.customer = userData.stripe_customer_id;
+        } else {
+          // Create new customer for authenticated user
+          const customer = await stripe.customers.create({
+            email: user_email,
+            metadata: {
+              user_id: user_id,
+              base44_app_id: Deno.env.get('BASE44_APP_ID')
+            }
+          });
+          
+          sessionConfig.customer = customer.id;
+          
+          // Save customer ID to user profile
+          await base44.auth.updateMe({
+            stripe_customer_id: customer.id
+          });
+        }
+      } catch (authError) {
+        // Not authenticated, use email
+        sessionConfig.customer_email = user_email;
+      }
+    } else {
+      // Guest checkout - Stripe will collect email
+      sessionConfig.customer_creation = 'always';
+    }
 
     const session = await stripe.checkout.sessions.create(sessionConfig);
 

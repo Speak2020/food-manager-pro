@@ -53,7 +53,19 @@ export default function WeekDetail() {
       const { createWithOfflineSupport } = await import('@/components/utils/offlineSync');
       return createWithOfflineSupport('StudyProgress', data);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['studyProgress'] })
+    onMutate: async (newData) => {
+      await queryClient.cancelQueries({ queryKey: ['studyProgress'] });
+      const previous = queryClient.getQueryData(['studyProgress']);
+      queryClient.setQueryData(['studyProgress'], (old = []) => [
+        ...old,
+        { ...newData, id: `optimistic-${Date.now()}` }
+      ]);
+      return { previous };
+    },
+    onError: (_err, _data, context) => {
+      if (context?.previous) queryClient.setQueryData(['studyProgress'], context.previous);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['studyProgress'] })
   });
 
   const createQuizScoreMutation = useMutation({

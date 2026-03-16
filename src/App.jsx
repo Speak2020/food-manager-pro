@@ -59,6 +59,7 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      <Route path="/PostPayment" element={<PostPayment />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

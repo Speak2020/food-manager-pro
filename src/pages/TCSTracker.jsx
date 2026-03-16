@@ -35,16 +35,21 @@ export default function TCSTracker() {
       const { createWithOfflineSupport } = await import('@/components/utils/offlineSync');
       return createWithOfflineSupport('TCSFood', data);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['tcsItems'] });
+    onMutate: async (newItem) => {
+      await queryClient.cancelQueries({ queryKey: ['tcsItems'] });
+      const previous = queryClient.getQueryData(['tcsItems']);
+      queryClient.setQueryData(['tcsItems'], (old = []) => [
+        { ...newItem, id: `optimistic-${Date.now()}` },
+        ...old
+      ]);
       setShowForm(false);
-      setFormData({
-        item_name: '',
-        prep_date: format(new Date(), 'yyyy-MM-dd'),
-        storage_location: '',
-        category: 'prepared'
-      });
-    }
+      setFormData({ item_name: '', prep_date: format(new Date(), 'yyyy-MM-dd'), storage_location: '', category: 'prepared' });
+      return { previous };
+    },
+    onError: (_err, _data, context) => {
+      if (context?.previous) queryClient.setQueryData(['tcsItems'], context.previous);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['tcsItems'] })
   });
 
   const deleteItemMutation = useMutation({
@@ -120,6 +125,10 @@ export default function TCSTracker() {
     return status.status === 'WARNING' || status.status === 'TODAY';
   });
 
+  const handleRefresh = async () => {
+    await queryClient.invalidateQueries({ queryKey: ['tcsItems'] });
+  };
+
   return (
     <div className="min-h-screen bg-sky-100">
       <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
@@ -161,6 +170,7 @@ export default function TCSTracker() {
         </div>
       </header>
 
+      <PullToRefresh onRefresh={handleRefresh}>
       <main className="max-w-4xl mx-auto px-4 py-8">
         {/* Critical Alerts */}
         {expiredItems.length > 0 && (
@@ -387,6 +397,7 @@ export default function TCSTracker() {
           </div>
         </div>
       </main>
+      </PullToRefresh>
     </div>
   );
 }

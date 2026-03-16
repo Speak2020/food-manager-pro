@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
         quantity: 1
       }],
       mode: mode,
-      success_url: `${req.headers.get('origin')}/Intro?payment=success&session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${req.headers.get('origin')}/PostPayment?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${req.headers.get('origin')}/Pricing?payment=cancelled`,
       metadata: {
         user_id: user_id || 'guest',

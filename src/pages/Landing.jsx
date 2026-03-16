@@ -11,8 +11,12 @@ export default function Landing() {
     const checkAuth = async () => {
       try {
         const user = await base44.auth.me();
-        // User is authenticated, redirect to Home
-        navigate(createPageUrl('Home'), { replace: true });
+        // User is authenticated — send to Intro if not onboarded, else Home
+        if (user.onboarding_completed) {
+          navigate(createPageUrl('Home'), { replace: true });
+        } else {
+          navigate(createPageUrl('Intro'), { replace: true });
+        }
       } catch (error) {
         // Not authenticated, go to Pricing
         navigate(createPageUrl('Pricing'), { replace: true });

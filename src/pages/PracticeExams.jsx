@@ -16,6 +16,7 @@ import { PracticeExamSkeleton } from '@/components/ui/skeleton-screens';
 import { generateAdaptiveExam, getWeakAreasSummary } from '@/components/exams/AdaptiveExamGenerator';
 
 export default function PracticeExams() {
+  const queryClient = useQueryClient();
   const [activeExam, setActiveExam] = useState(null);
   const [examType, setExamType] = useState(null);
   const [examTestType, setExamTestType] = useState('standard');
@@ -223,6 +224,7 @@ export default function PracticeExams() {
         </div>
       </header>
 
+      <PullToRefresh onRefresh={() => queryClient.invalidateQueries({ queryKey: ['practiceExams'] })}>
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
         {/* Stats */}
         {fullExamHistory.length > 0 && (
@@ -460,6 +462,7 @@ export default function PracticeExams() {
           </motion.div>
         )}
       </main>
+      </PullToRefresh>
     </div>
   );
 }

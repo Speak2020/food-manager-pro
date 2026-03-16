@@ -27,6 +27,7 @@ import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
 
 export default function Home() {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [currentStreak, setCurrentStreak] = useState(0);

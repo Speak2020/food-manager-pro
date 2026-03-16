@@ -13,6 +13,7 @@ import ContentCacher from '@/components/offline/ContentCacher';
 import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
 import { initOfflineSync } from '@/components/utils/offlineSync';
 
+import PullToRefresh from '@/components/mobile/PullToRefresh';
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
@@ -56,8 +57,8 @@ export default function Home() {
         setCurrentStreak(streak);
         setLongestStreak(longest);
       } catch (e) {
-        // Redirect to login if not authenticated
-        base44.auth.redirectToLogin(createPageUrl('Home'));
+        // Redirect to landing if not authenticated
+        window.location.href = createPageUrl('Landing');
       } finally {
         setIsLoading(false);
       }
@@ -389,6 +390,7 @@ export default function Home() {
         </div>
       </header>
 
+      <PullToRefresh onRefresh={() => queryClient.invalidateQueries()}>
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
         {/* Content Cacher */}
         <ContentCacher />
@@ -923,6 +925,7 @@ export default function Home() {
         </motion.div>
         </main>
 
+      </PullToRefresh>
         {/* Footer with Branding */}
         <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
           <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">

@@ -67,16 +67,16 @@ export default function PostPayment() {
             <div className="flex items-start gap-4 p-4 bg-amber-50 border-2 border-amber-400">
               <div className="w-8 h-8 bg-amber-400 border-2 border-black flex items-center justify-center font-bold text-black flex-shrink-0">1</div>
               <div>
-                <p className="font-bold text-slate-800">Check your email</p>
-                <p className="text-sm text-slate-600">We sent a confirmation to the email you used at checkout. Click the link to activate your account.</p>
+                <p className="font-bold text-slate-800">Click "Sign In" below</p>
+                <p className="text-sm text-slate-600">Click the button below and enter the email you used at checkout. We'll send you a one-time code to sign in.</p>
               </div>
             </div>
 
             <div className="flex items-start gap-4 p-4 bg-sky-50 border-2 border-sky-400">
               <div className="w-8 h-8 bg-sky-400 border-2 border-black flex items-center justify-center font-bold text-black flex-shrink-0">2</div>
               <div>
-                <p className="font-bold text-slate-800">Sign in to your new account</p>
-                <p className="text-sm text-slate-600">After activating, click the button below to sign in and start your training.</p>
+                <p className="font-bold text-slate-800">Enter the code from your email</p>
+                <p className="text-sm text-slate-600">Check your inbox for a sign-in code and enter it on the login screen to access your account.</p>
               </div>
             </div>
 

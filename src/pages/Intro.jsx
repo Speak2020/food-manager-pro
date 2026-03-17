@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
+import { base44 } from '@/api/base44Client';
 import {
   ChefHat, BookOpen, Brain, Trophy, ThermometerSun,
   Zap, Calendar, Users, ArrowRight, CheckCircle } from
@@ -13,25 +14,25 @@ const TOUR_STEPS = [
   icon: BookOpen,
   title: "5-Week Curriculum",
   description: "Structured learning path covering all ServSafe Manager certification topics, from pathogens to pest control.",
-  image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Brain,
   title: "Interactive Learning",
   description: "Practice with flashcards, quizzes, and full 40-question mock exams. Track your progress every step of the way.",
-  image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 },
 {
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
 },
 {
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://images.unsplash.com/photo-1551818255-e6e10975bc17?w=800&q=80"
+  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
 }];
 
 

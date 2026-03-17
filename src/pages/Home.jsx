@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -13,7 +13,6 @@ import ContentCacher from '@/components/offline/ContentCacher';
 import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
 import { initOfflineSync } from '@/components/utils/offlineSync';
 
-import PullToRefresh from '@/components/mobile/PullToRefresh';
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
@@ -27,7 +26,6 @@ import { BADGES } from '@/components/gamification/pointsConfig';
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
 
 export default function Home() {
-  const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [currentStreak, setCurrentStreak] = useState(0);
@@ -47,7 +45,8 @@ export default function Home() {
         setUser(userData);
 
         // Check if user needs onboarding
-        if (!userData.onboarding_completed && !userData.data?.onboarding_completed) {
+        const isOnboarded = userData.onboarding_completed === true || userData.data?.onboarding_completed === true;
+        if (!isOnboarded) {
           window.location.href = createPageUrl('Intro');
           return;
         }
@@ -391,7 +390,6 @@ export default function Home() {
         </div>
       </header>
 
-      <PullToRefresh onRefresh={() => queryClient.invalidateQueries()}>
       <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8">
         {/* Content Cacher */}
         <ContentCacher />
@@ -926,7 +924,6 @@ export default function Home() {
         </motion.div>
         </main>
 
-      </PullToRefresh>
         {/* Footer with Branding */}
         <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
           <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">

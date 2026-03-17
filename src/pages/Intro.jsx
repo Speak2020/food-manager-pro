@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { base44 } from '@/api/base44Client';
 import {
   ChefHat, BookOpen, Brain, Trophy, ThermometerSun,
   Zap, Calendar, Users, ArrowRight, CheckCircle } from
@@ -26,7 +25,7 @@ const TOUR_STEPS = [
   icon: ThermometerSun,
   title: "Daily Kitchen Tools",
   description: "Real-world tools for temperature checking, TCS tracking, smart fridge organization, and staff health decisions.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/6d2fba3f9_IMG_2446.jpg"
+  image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80"
 },
 {
   icon: Trophy,
@@ -40,25 +39,16 @@ export default function Intro() {
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(0);
 
-  const completeOnboarding = async () => {
-    try {
-      await base44.auth.updateMe({ onboarding_completed: true });
-    } catch (e) {
-      // Continue even if update fails
-    }
-    navigate(createPageUrl('Home'));
-  };
-
   const handleNext = () => {
     if (currentStep < TOUR_STEPS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      completeOnboarding();
+      navigate(createPageUrl('Home'));
     }
   };
 
   const handleSkip = () => {
-    completeOnboarding();
+    navigate(createPageUrl('Home'));
   };
 
   const step = TOUR_STEPS[currentStep];

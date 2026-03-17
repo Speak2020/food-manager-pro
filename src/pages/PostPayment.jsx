@@ -32,9 +32,8 @@ export default function PostPayment() {
   }, []);
 
   const handleLogin = () => {
-    // Store flag so after login we redirect to Intro
-    localStorage.setItem('post_payment_login', 'true');
-    base44.auth.redirectToLogin(createPageUrl('Intro'));
+    // After login, come back to PostPayment so the auth check redirects them correctly
+    base44.auth.redirectToLogin(createPageUrl('PostPayment'));
   };
 
   if (isCheckingAuth) {

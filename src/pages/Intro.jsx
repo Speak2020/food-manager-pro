@@ -31,7 +31,7 @@ const TOUR_STEPS = [
   icon: Trophy,
   title: "Gamification & Achievements",
   description: "Earn points, unlock badges, maintain streaks, and compete on leaderboards. Make studying engaging and fun.",
-  image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/cb27d845d_IMG_2445.jpeg"
+  image: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80"
 }];
 
 

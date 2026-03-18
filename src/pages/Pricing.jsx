@@ -455,11 +455,6 @@ export default function Pricing() {
               <Check className="w-5 h-5 text-green-600" />
               <span className="font-bold text-sm text-slate-800 dark:text-slate-100">Secure Payment</span>
             </div>
-
-            <div className="flex items-center gap-2 bg-white dark:bg-slate-800 border-2 border-black px-4 py-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <Check className="w-5 h-5 text-green-600" />
-              <span className="font-bold text-sm text-slate-800 dark:text-slate-100">Cancel Anytime</span>
-            </div>
           </div>
         </motion.div>
 
@@ -629,11 +624,6 @@ export default function Pricing() {
               {
                 question: "What's included in the training?",
                 answer: "Our comprehensive 5-week curriculum covers time and temperature control, preventing foodborne illness, cross-contamination, the Big 6 pathogens, managerial responsibilities, regulatory compliance, and much more. You'll get interactive flashcards, practice exams, and real-world tools."
-              },
-
-              {
-                question: "Why choose lifetime access over monthly?",
-                answer: "At just $27 one-time (less than 3 months of subscription), lifetime access gives you permanent, unlimited access to all current and future content updates. It's the best value if you're serious about passing your exam and want ongoing reference materials."
               },
               {
                 question: "Is my payment information secure?",

@@ -1,0 +1,42 @@
+{
+  "name": "StudySession",
+  "type": "object",
+  "properties": {
+    "duration_minutes": {
+      "type": "number",
+      "description": "Duration of study session in minutes"
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the study session"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": true
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional notes or description for this study session"
+    }
+  },
+  "required": [
+    "duration_minutes",
+    "session_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

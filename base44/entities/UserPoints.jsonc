@@ -1,0 +1,56 @@
+{
+  "name": "UserPoints",
+  "type": "object",
+  "properties": {
+    "action_type": {
+      "type": "string",
+      "enum": [
+        "lesson_complete",
+        "flashcard_mastered",
+        "quiz_passed",
+        "exam_passed",
+        "week_complete"
+      ],
+      "description": "Type of action that earned points"
+    },
+    "points_earned": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Number of points earned (must be non-negative)"
+    },
+    "related_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ID of related item (lesson, card, etc.) - required for deduplication"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional notes or description for this points entry"
+    }
+  },
+  "required": [
+    "action_type",
+    "points_earned",
+    "related_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

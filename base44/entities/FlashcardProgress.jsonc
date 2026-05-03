@@ -1,0 +1,93 @@
+{
+  "name": "FlashcardProgress",
+  "type": "object",
+  "properties": {
+    "card_id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "pathogens",
+        "temperatures",
+        "procedures",
+        "definitions"
+      ]
+    },
+    "mastery_level": {
+      "type": "string",
+      "enum": [
+        "needs_review",
+        "learning",
+        "known"
+      ],
+      "default": "needs_review",
+      "description": "Current mastery level of the card"
+    },
+    "mastered": {
+      "type": "boolean",
+      "default": false,
+      "description": "Deprecated: Use mastery_level instead"
+    },
+    "times_reviewed": {
+      "type": "number",
+      "default": 0
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "next_review_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this card should be reviewed next (SRS)"
+    },
+    "ease_factor": {
+      "type": "number",
+      "default": 2.5,
+      "description": "Difficulty multiplier for scheduling (2.5 = default, higher = easier)"
+    },
+    "interval_days": {
+      "type": "number",
+      "default": 0,
+      "description": "Current interval in days between reviews"
+    },
+    "consecutive_correct": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of consecutive correct answers"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional notes or description for this flashcard progress entry"
+    }
+  },
+  "required": [
+    "card_id",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

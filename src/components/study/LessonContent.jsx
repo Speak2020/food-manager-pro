@@ -8,6 +8,7 @@ import { awardPointsSafely } from '@/components/gamification/pointsService';
 import { createWithOfflineSupport } from '@/components/utils/offlineSync';
 import { recordStudyActivity } from '@/components/gamification/streakService';
 import AITutorButton from './AITutorButton';
+import { POINTS } from '@/components/gamification/pointsConfig';
 import InteractiveLearning from '@/components/interactive/InteractiveLearning';
 
 export default function LessonContent({ topic, isCompleted, onComplete }) {

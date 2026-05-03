@@ -1,0 +1,55 @@
+{
+  "name": "QuizScore",
+  "type": "object",
+  "properties": {
+    "week_number": {
+      "type": "number"
+    },
+    "quiz_type": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "practice",
+        "final"
+      ]
+    },
+    "score": {
+      "type": "number",
+      "description": "Percentage score 0-100"
+    },
+    "total_questions": {
+      "type": "number"
+    },
+    "correct_answers": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional notes or description for this quiz score entry"
+    }
+  },
+  "required": [
+    "week_number",
+    "quiz_type",
+    "score"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -7,17 +7,24 @@ import { createPageUrl } from '@/utils';
 import { format, addDays, differenceInDays, parseISO } from 'date-fns';
 import { 
   ArrowLeft, Calendar, AlertTriangle, Clock, 
-  Plus, Trash2, CheckCircle, XCircle
+  Plus, Trash2, CheckCircle, XCircle, Wifi, WifiOff
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import PullToRefresh from '@/components/mobile/PullToRefresh';
+import { 
+  useTCSSync, 
+  saveTCSBackup, 
+  queueTCSOperation, 
+  restoreTCSFromBackup 
+} from '@/components/utils/tcsTrackerSync';
 
 export default function TCSTracker() {
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [formData, setFormData] = useState({
     item_name: '',
     prep_date: format(new Date(), 'yyyy-MM-dd'),
@@ -25,15 +32,44 @@ export default function TCSTracker() {
     category: 'prepared'
   });
 
-  const { data: tcsItems = [] } = useQuery({
+  const { data: tcsItems = [], isLoading } = useQuery({
     queryKey: ['tcsItems'],
-    queryFn: () => base44.entities.TCSFood.list('-prep_date')
+    queryFn: async () => {
+      try {
+        return await base44.entities.TCSFood.list('-prep_date');
+      } catch (err) {
+        // Fall back to local backup if fetch fails
+        console.warn('Failed to fetch TCS items, using backup:', err);
+        return restoreTCSFromBackup();
+      }
+    }
   });
+
+  // Enable offline sync
+  useTCSSync(tcsItems);
+
+  // Track online status
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   const createItemMutation = useMutation({
     mutationFn: async (data) => {
-      const { createWithOfflineSupport } = await import('@/components/utils/offlineSync');
-      return createWithOfflineSupport('TCSFood', data);
+      if (!navigator.onLine) {
+        // Queue offline operation
+        queueTCSOperation({ type: 'create', data });
+        return { ...data, id: `optimistic-${Date.now()}`, offline: true };
+      }
+      return base44.entities.TCSFood.create(data);
     },
     onMutate: async (newItem) => {
       await queryClient.cancelQueries({ queryKey: ['tcsItems'] });
@@ -41,6 +77,11 @@ export default function TCSTracker() {
       queryClient.setQueryData(['tcsItems'], (old = []) => [
         { ...newItem, id: `optimistic-${Date.now()}` },
         ...old
+      ]);
+      // Save backup immediately
+      saveTCSBackup([
+        { ...newItem, id: `optimistic-${Date.now()}` },
+        ...(previous || [])
       ]);
       setShowForm(false);
       setFormData({ item_name: '', prep_date: format(new Date(), 'yyyy-MM-dd'), storage_location: '', category: 'prepared' });
@@ -54,14 +95,25 @@ export default function TCSTracker() {
 
   const deleteItemMutation = useMutation({
     mutationFn: async (id) => {
-      const { queueMutation } = await import('@/components/utils/offlineSync');
       if (!navigator.onLine) {
-        queueMutation('TCSFood', 'delete', { id });
+        queueTCSOperation({ type: 'delete', id });
         return { id };
       }
       return base44.entities.TCSFood.delete(id);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['tcsItems'] })
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: ['tcsItems'] });
+      const previous = queryClient.getQueryData(['tcsItems']);
+      const updated = previous?.filter(item => item.id !== id) || [];
+      queryClient.setQueryData(['tcsItems'], updated);
+      // Backup after deletion
+      saveTCSBackup(updated);
+      return { previous };
+    },
+    onError: (_err, _data, context) => {
+      if (context?.previous) queryClient.setQueryData(['tcsItems'], context.previous);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['tcsItems'] })
   });
 
   const handleSubmit = (e) => {
@@ -153,9 +205,24 @@ export default function TCSTracker() {
               <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                 <Calendar className="w-6 h-6 text-white" />
               </div>
-              <div>
+              <div className="flex-1">
                 <h1 className="text-xl font-bold text-slate-800">TCS Food Tracker</h1>
-                <p className="text-sm text-slate-500">7-Day Rule Date Mark Calculator</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-sm text-slate-500">7-Day Rule Date Mark Calculator</p>
+                  <div className={`flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold ${isOnline ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
+                    {isOnline ? (
+                      <>
+                        <Wifi className="w-3 h-3" />
+                        Online
+                      </>
+                    ) : (
+                      <>
+                        <WifiOff className="w-3 h-3" />
+                        Offline (Auto-saving)
+                      </>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
             

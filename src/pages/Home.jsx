@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { ChefHat, BookOpen, Brain, Lightbulb, ArrowRight, GraduationCap, ThermometerSun, Refrigerator, UserX, Calendar, AlertTriangle, Droplets, Trophy, Zap, Award, Flame, Medal, Download, CheckCircle, Target, Menu, TrendingUp, Users } from 'lucide-react';
+import { ChefHat, Menu, Users, BookOpen, Brain, Calendar, Target, UserX, Droplets, Refrigerator, ThermometerSun, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import PointsDisplay from '@/components/gamification/PointsDisplay';
@@ -13,17 +13,18 @@ import ContentCacher from '@/components/offline/ContentCacher';
 import { registerServiceWorker, requestPersistentStorage } from '@/components/utils/pwaRegister';
 import { initOfflineSync } from '@/components/utils/offlineSync';
 
-import ProgressRing from '@/components/dashboard/ProgressRing';
-import WeekCard from '@/components/dashboard/WeekCard';
 import QuickStats from '@/components/dashboard/QuickStats';
 import ExamReadinessScore from '@/components/dashboard/ExamReadinessScore';
 import ContinueCard from '@/components/dashboard/ContinueCard';
-import BadgeUnlocker from '@/components/dashboard/BadgeUnlocker';
+import WelcomeHero from '@/components/dashboard/WelcomeHero';
+import GoalBanner from '@/components/dashboard/GoalBanner';
+import GamificationRow from '@/components/dashboard/GamificationRow';
+import WeeklySection from '@/components/dashboard/WeeklySection';
+import QuickActionsGrid from '@/components/dashboard/QuickActionsGrid';
 import OfflineIndicator from '@/components/OfflineIndicator';
-import StudyTimer from '@/components/study/StudyTimer';
 import WeekCompletionCelebration from '@/components/gamification/WeekCompletionCelebration';
 import { DashboardSkeleton } from '@/components/ui/skeleton-screens';
-import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
+import { flashcards, curriculumData } from '@/components/curriculum/curriculumData';
 
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
 
@@ -133,51 +134,14 @@ export default function Home() {
 
 
 
-  // Certificate download handler
-  const [isDownloadingCert, setIsDownloadingCert] = useState(false);
-  const handleDownloadCertificate = async () => {
-    setIsDownloadingCert(true);
-    try {
-      const response = await base44.functions.invoke('generateCertificate');
-      const blob = new Blob([response.data], { type: 'application/pdf' });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ServSafe-Certificate-${user?.full_name?.replace(/\s+/g, '-') || 'User'}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      a.remove();
-    } catch (error) {
-      alert(error.response?.data?.message || 'Failed to generate certificate. Please try again.');
-    } finally {
-      setIsDownloadingCert(false);
-    }
-  };
+
 
   // Calculate overall progress
   const totalLessons = curriculumData.reduce((acc, week) => acc + week.topics.length, 0);
   const completedLessons = studyProgress.filter((p) => p.completed).length;
   const overallProgress = totalLessons > 0 ? completedLessons / totalLessons * 100 : 0;
 
-  // Calculate week progress
-  const getWeekProgress = (weekNum) => {
-    const weekData = curriculumData.find((w) => w.week === weekNum);
-    if (!weekData) return 0;
-    const weekLessons = weekData.topics.map((t) => t.id);
-    const completedWeekLessons = studyProgress.filter(
-      (p) => weekLessons.includes(p.lesson_id) && p.completed
-    ).length;
-    return weekData.topics.length > 0 ? completedWeekLessons / weekData.topics.length * 100 : 0;
-  };
 
-  // Find current week
-  const getCurrentWeek = () => {
-    for (let i = 1; i <= 5; i++) {
-      if (getWeekProgress(i) < 100) return i;
-    }
-    return 5;
-  };
 
   // Stats
   const totalCards = Object.values(flashcards).flat().length;
@@ -204,8 +168,7 @@ export default function Home() {
     totalLessons,
     cardsMastered: masteredCards,
     totalCards,
-    bestScore,
-    currentWeek: getCurrentWeek()
+    bestScore
   };
 
   const handleLogout = () => {
@@ -407,119 +370,11 @@ export default function Home() {
 
 
         {/* Welcome Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-4 sm:mb-6 md:mb-8">
-
-          <div className="bg-white border-2 sm:border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-              {/* Content Side */}
-              <div className="relative bg-cover bg-center p-4 sm:p-6 md:p-8 text-white flex flex-col justify-center order-2 md:order-1" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80)' }}>
-                <div className="absolute inset-0 bg-gradient-to-br from-[#2E0854]/95 to-[#1e1b4b]/95" />
-                <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-4 sm:mb-6">
-                  <ProgressRing progress={overallProgress} size={80} strokeWidth={6} color="teal" className="sm:w-[100px]" />
-                  <div className="text-center sm:text-left flex-1">
-                    <p className="text-purple-200 text-sm sm:text-base mb-2">Welcome back,</p>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-white">
-                      {user?.full_name || 'Manager'}
-                    </h2>
-                    {overallProgress === 0 ?
-                    <div className="bg-sky-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                        <p className="text-black font-bold text-sm">🚀 Ready to begin? Start with Week 1, Lesson 1</p>
-                      </div> :
-                    overallProgress === 100 ?
-                    <div className="bg-green-400 border-2 border-black px-4 py-2 inline-block shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                        <p className="text-black font-bold text-sm">🎉 Curriculum complete! Ready for practice exams?</p>
-                      </div> :
-
-                    <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-purple-100">
-                          <div className="w-2 h-2 bg-sky-400 rounded-full animate-pulse" />
-                          <p className="text-sm">
-                            Your next step: <span className="font-bold text-sky-300">
-                              {(() => {
-                              const currentWeek = getCurrentWeek();
-                              const weekData = curriculumData.find((w) => w.week === currentWeek);
-                              if (!weekData) return "Continue your journey";
-                              const incompleteLessons = weekData.topics.filter(
-                                (topic) => !studyProgress.find((p) => p.lesson_id === topic.id && p.completed)
-                              );
-                              if (incompleteLessons.length > 0) {
-                                return `Week ${currentWeek}, ${incompleteLessons[0].title}`;
-                              }
-                              return `Start Week ${currentWeek + 1}`;
-                            })()}
-                            </span>
-                          </p>
-                        </div>
-                        <p className="text-purple-200 text-xs">
-                          {Math.round(overallProgress)}% complete • {completedLessons} of {totalLessons} lessons done
-                        </p>
-                      </div>
-                    }
-                  </div>
-                </div>
-                
-                <p className="relative z-10 text-purple-100 text-sm sm:text-base mb-4 sm:mb-6 text-center sm:text-left">
-                  {overallProgress === 0 ?
-                  "Your complete ServSafe Manager certification training starts here. Let's master food safety together, one lesson at a time." :
-                  overallProgress === 100 ?
-                  "Outstanding! All curriculum complete. Now solidify your knowledge with practice exams before the real test." :
-                  "Keep up the great work! You're making excellent progress towards ServSafe Manager certification."}
-                </p>
-
-                <div className="relative z-10 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 items-center sm:items-start">
-                  {overallProgress === 100 ?
-                  <>
-                      <Link to={createPageUrl('PracticeExams')} className="w-full sm:w-auto">
-                        <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
-                          Take Practice Exam
-                          <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
-                        </Button>
-                      </Link>
-                      <Button
-                      onClick={handleDownloadCertificate}
-                      disabled={isDownloadingCert}
-                      className="bg-amber-400 text-black hover:bg-amber-500 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full sm:w-auto min-h-11"
-                      size="sm">
-
-                        {isDownloadingCert ?
-                      <>
-                            <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2" />
-                            Generating...
-                          </> :
-
-                      <>
-                            <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-                            Download Certificate
-                          </>
-                      }
-                      </Button>
-                    </> :
-
-                  <Link to={createPageUrl(`WeekDetail?week=${getCurrentWeek()}`)} className="w-full sm:w-auto">
-                      <Button className="bg-[#2E0854] text-white hover:bg-[#1e1b4b] border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-sm w-full min-h-11" size="sm">
-                        {overallProgress === 0 ? 'Start Learning' : 'Continue Learning'}
-                        <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
-                      </Button>
-                    </Link>
-                  }
-                </div>
-              </div>
-
-              {/* Image Side */}
-              <div className="relative h-64 md:h-auto order-1 md:order-2">
-                <img
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/663c735fe_blue.png"
-                  alt="Professional chef in commercial kitchen"
-                  className="w-full h-full object-cover" />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2E0854]/30 to-transparent" />
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        <WelcomeHero
+          user={user}
+          overallProgress={overallProgress}
+          completedLessons={completedLessons}
+          totalLessons={totalLessons} />
 
         {/* Quick Stats */}
         <motion.div
@@ -594,264 +449,25 @@ export default function Home() {
         </motion.div>
 
         {/* Your Goal Banner - PRIMARY VISUAL ANCHOR - Hidden after Lesson 1 */}
-        {completedLessons === 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="mb-6 sm:mb-8 md:mb-12 bg-gradient-to-br from-amber-50 via-amber-100 to-yellow-50 border-4 sm:border-[6px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sm:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative">
-
-          {/* Decorative corner accent */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400 opacity-20 rounded-bl-full" />
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-0">
-            <div className="md:col-span-3 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
-              <div className="inline-flex items-center gap-2 bg-black text-amber-400 border-4 border-black px-4 py-2 mb-4 sm:mb-6 w-fit shadow-[4px_4px_0px_0px_rgba(251,191,36,1)] animate-pulse">
-                <Trophy className="w-5 h-5 sm:w-6 sm:h-6" />
-                <span className="text-sm sm:text-base font-bold tracking-wide">YOUR ULTIMATE GOAL</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-3 sm:mb-4 leading-tight">
-                ServSafe Manager<br />Certification
-              </h2>
-              <p className="text-base sm:text-lg md:text-xl text-slate-700 mb-4 sm:mb-6 leading-relaxed font-medium">
-                Complete the 5-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. <span className="text-amber-700 font-bold">This is what you're working towards!</span>
-              </p>
-              <div className="space-y-3 mb-6">
-                <div className="flex items-center gap-3 text-sm sm:text-base">
-                  <div className="w-8 h-8 bg-green-500 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    <CheckCircle className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-slate-800 font-semibold">Nationally recognized credential</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm sm:text-base">
-                  <div className="w-8 h-8 bg-amber-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    <Award className="w-5 h-5 text-black" />
-                  </div>
-                  <span className="text-slate-800 font-semibold">Open doors to management positions</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm sm:text-base">
-                  <div className="w-8 h-8 bg-sky-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    <Target className="w-5 h-5 text-black" />
-                  </div>
-                  <span className="text-slate-800 font-semibold">Prove your food safety expertise</span>
-                </div>
-              </div>
-              {overallProgress > 0 && overallProgress < 100 &&
-              <div className="bg-white border-3 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-bold text-slate-700">Your Progress to Certification</span>
-                    <span className="text-2xl font-bold text-amber-600">{Math.round(overallProgress)}%</span>
-                  </div>
-                  <div className="w-full h-3 bg-slate-200 border-2 border-black">
-                    <div
-                    className="h-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-500"
-                    style={{ width: `${overallProgress}%` }} />
-
-                  </div>
-                </div>
-              }
-            </div>
-            <div className="md:col-span-2 relative h-64 md:h-auto">
-              <img
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg"
-                alt="ServSafe Manager Certification"
-                className="w-full h-full object-cover" />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-amber-900/40 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 bg-black/80 border-2 border-amber-400 p-3 backdrop-blur-sm">
-                <p className="text-amber-400 font-bold text-sm text-center">
-                  ⭐ Achieve Your Professional Certification ⭐
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-        )}
+        <GoalBanner completedLessons={completedLessons} overallProgress={overallProgress} />
 
         {/* Gamification Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.18 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
-
-          {/* Study Timer */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <StudyTimer
-              dailyGoal={user?.daily_study_goal_minutes || 15}
-              todayMinutes={todayMinutes} />
-
-          </div>
-
-          {/* Streak Widget */}
-          <div className="bg-gradient-to-br from-amber-400 to-orange-500 border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-            <div className="flex items-center justify-between mb-2 sm:mb-3">
-              <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
-              <div className="text-right">
-                <div className="text-2xl sm:text-3xl font-bold text-white">{currentStreak}</div>
-                <div className="text-xs text-white/80">day streak</div>
-              </div>
-            </div>
-            <p className="text-xs sm:text-sm text-white/90 mb-1 sm:mb-2">
-              {overallProgress === 0 ?
-              "🌟 Complete your first lesson to start!" :
-              currentStreak === 0 ?
-              "Start your streak today!" :
-              currentStreak >= longestStreak ?
-              "🔥 New record! Keep it up!" :
-              `Best: ${longestStreak} days`}
-            </p>
-            <div className="text-xs text-white/70">
-              {overallProgress === 0 ?
-              "Build consistency with daily study" :
-              "Study daily to maintain your streak"}
-            </div>
-          </div>
-
-          {/* Recent Badges */}
-          <BadgeUnlocker
-            recentBadges={recentBadges}
-            earnedBadges={earnedBadges}
-            completedLessons={completedLessons}
-            overallProgress={overallProgress}
-          />
-
-          {/* Personal Progress */}
-          <div className="bg-white border-2 sm:border-4 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-2 sm:mb-3">
-              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-              <h3 className="font-bold text-sm sm:text-base text-slate-800">My Progress</h3>
-            </div>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-slate-700" />
-                  <span className="text-sm font-medium">Lessons</span>
-                </div>
-                <span className="text-lg font-bold text-slate-700">{completedLessons}</span>
-              </div>
-              <div className="flex items-center justify-between p-3 bg-amber-50 border-2 border-amber-200">
-                <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-amber-600" />
-                  <span className="text-sm font-medium">Streak</span>
-                </div>
-                <span className="text-lg font-bold text-amber-600">{currentStreak} days</span>
-              </div>
-              <div className="flex items-center justify-between p-3 bg-slate-50 border-2 border-slate-200">
-                <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-slate-700" />
-                  <span className="text-sm font-medium">Badges</span>
-                </div>
-                <span className="text-lg font-bold text-slate-700">{earnedBadges.length}</span>
-              </div>
-            </div>
-            <Link to={createPageUrl('Achievements')}>
-              <Button variant="outline" size="sm" className="w-full mt-3 border-2 border-black text-xs">
-                View All Achievements
-              </Button>
-            </Link>
-          </div>
-        </motion.div>
+        <GamificationRow
+          todayMinutes={todayMinutes}
+          dailyGoal={user?.daily_study_goal_minutes || 15}
+          currentStreak={currentStreak}
+          longestStreak={longestStreak}
+          earnedBadges={earnedBadges}
+          recentBadges={recentBadges}
+          completedLessons={completedLessons}
+          overallProgress={overallProgress}
+        />
 
         {/* Weekly Modules */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}>
-
-          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-700 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-            </div>
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-slate-800">
-                {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
-                {overallProgress === 0 ?
-                'Begin with Week 1 to master food safety basics' :
-                overallProgress === 100 ?
-                'All weeks complete - review anytime' :
-                `Week ${stats.currentWeek} of 5 in progress`}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-4">
-            {curriculumData.map((week, index) => {
-              const progress = getWeekProgress(week.week);
-              const previousWeekProgress = week.week > 1 ? getWeekProgress(week.week - 1) : 100;
-              const isUnlocked = previousWeekProgress >= 50 || week.week === 1;
-
-              return (
-                <div key={week.week} className={index === 0 ? 'week-card-0' : ''}>
-                  <WeekCard
-                    week={week}
-                    progress={progress}
-                    isUnlocked={isUnlocked}
-                    index={index} />
-
-                </div>);
-
-            })}
-          </div>
-        </motion.div>
+        <WeeklySection studyProgress={studyProgress} overallProgress={overallProgress} />
 
         {/* Quick Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-4 sm:mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-
-          <Link to={createPageUrl('Flashcards')}>
-              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-              <div className="relative h-32 sm:h-40 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80"
-                  alt="Study flashcards"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
-                  <div className="flex items-center gap-2 text-white">
-                    <Brain className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <h3 className="text-base sm:text-lg font-bold">Practice Flashcards</h3>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 sm:p-4 bg-[#2E0854] text-white">
-                <p className="text-xs sm:text-sm text-purple-100">
-                  {totalCards} cards across 4 categories
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link to={createPageUrl('Resources')}>
-              <div className="relative bg-white border-2 sm:border-4 border-black hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden group">
-              <div className="relative h-32 sm:h-40 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80"
-                  alt="Note taking and studying"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
-                  <div className="flex items-center gap-2 text-white">
-                    <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6" />
-                    <h3 className="text-base sm:text-lg font-bold">Study Resources</h3>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 sm:p-4 bg-sky-400 text-black">
-                <p className="text-xs sm:text-sm text-black/80">
-                  Infographics, checklists, and quick references
-                </p>
-              </div>
-            </div>
-          </Link>
-        </motion.div>
+        <QuickActionsGrid totalCards={totalCards} />
         </main>
 
         </div>);

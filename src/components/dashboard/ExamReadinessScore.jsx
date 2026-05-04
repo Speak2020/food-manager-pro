@@ -15,7 +15,10 @@ export default function ExamReadinessScore({
 }) {
   // Calculate component scores (0-100)
   const curriculumScore = totalLessons > 0 ? lessonsCompleted / totalLessons * 100 : 0;
-  const flashcardScore = totalCards > 0 ? cardsMastered / totalCards * 100 : 0;
+  const baseFlashcardScore = totalCards > 0 ? cardsMastered / totalCards * 100 : 0;
+  // Add +1% for every 10 cards mastered (bonus incentive)
+  const flashcardBonus = Math.floor(cardsMastered / 10);
+  const flashcardScore = Math.min(baseFlashcardScore + flashcardBonus, 100);
 
   // Practice exam score - average of passing exams, or 0 if none passed
   const passingExams = practiceExams.filter((e) => e.passed && e.exam_type === 'full');
@@ -71,7 +74,7 @@ export default function ExamReadinessScore({
     label: 'Flashcard Mastery',
     score: Math.round(flashcardScore),
     weight: '15%',
-    detail: `${cardsMastered}/${totalCards} cards`
+    detail: `${cardsMastered}/${totalCards} cards${flashcardBonus > 0 ? ` (+${flashcardBonus}% bonus)` : ''}`
   },
   {
     label: 'Study Consistency',

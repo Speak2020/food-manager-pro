@@ -5,12 +5,14 @@ import { createPageUrl } from '@/utils';
 import { 
   ArrowLeft, Lightbulb, ThermometerSun, Refrigerator, 
   Droplets, Sparkles, AlertOctagon, FileText, Download, BookOpen,
-  Calendar, CheckCircle, AlertTriangle, UserX, Wifi, Video
+  Calendar, CheckCircle, AlertTriangle, UserX, Wifi, Video, Zap, Trophy
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
+import { toast } from 'sonner';
 import OfflineDownloadManager from '@/components/offline/OfflineDownloadManager';
+import HazardSpottingGame from '@/components/interactive/HazardSpottingGame';
 
 function DownloadFormButton({ formType, fileName }) {
   const [loading, setLoading] = useState(false);
@@ -193,8 +195,12 @@ export default function Resources() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <Tabs defaultValue="emergency">
+        <Tabs defaultValue="games">
           <TabsList className="mb-6 flex-wrap h-auto gap-2">
+            <TabsTrigger value="games">
+              <Zap className="w-4 h-4 mr-2" />
+              Games & Challenges
+            </TabsTrigger>
             <TabsTrigger value="emergency">
               <AlertTriangle className="w-4 h-4 mr-2" />
               Emergency
@@ -218,6 +224,67 @@ export default function Resources() {
             <TabsTrigger value="practice-test">Practice Tests</TabsTrigger>
             <TabsTrigger value="food-code">FDA Food Code 2022</TabsTrigger>
           </TabsList>
+
+          {/* Games & Challenges */}
+          <TabsContent value="games">
+            <div className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-gradient-to-br from-red-500 to-orange-600 border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] text-white"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <AlertTriangle className="w-8 h-8" />
+                  <h2 className="text-2xl font-bold">Interactive Challenges</h2>
+                </div>
+                <p className="text-orange-100">
+                  Master real-world food safety scenarios with hands-on, interactive mini-games designed to prepare you for the exam.
+                </p>
+              </motion.div>
+
+              <HazardSpottingGame onComplete={() => {
+                toast.success('Great job! Continue to the next challenge.');
+              }} />
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="bg-white border-4 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+              >
+                <h3 className="font-bold text-lg text-slate-800 mb-4">Why Interactive Games?</h3>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-green-500 border-2 border-black flex items-center justify-center flex-shrink-0">
+                      <CheckCircle className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-slate-800">Scenario-Based Learning</p>
+                      <p className="text-sm text-slate-600">The actual ServSafe exam includes scenario questions. Practice spotting hazards in real kitchen situations.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-green-500 border-2 border-black flex items-center justify-center flex-shrink-0">
+                      <Zap className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-slate-800">Fast Response Training</p>
+                      <p className="text-sm text-slate-600">5-second challenges train you to identify violations quickly—just like real kitchen emergencies.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-green-500 border-2 border-black flex items-center justify-center flex-shrink-0">
+                      <Trophy className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-slate-800">Earn Points & Badges</p>
+                      <p className="text-sm text-slate-600">Complete challenges to earn bonus points that boost your Exam Readiness Score.</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </TabsContent>
 
           {/* Emergency Response Guide */}
           <TabsContent value="emergency">

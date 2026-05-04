@@ -594,7 +594,8 @@ export default function Home() {
 
         </motion.div>
 
-        {/* Your Goal Banner - PRIMARY VISUAL ANCHOR */}
+        {/* Your Goal Banner - PRIMARY VISUAL ANCHOR - Hidden after Lesson 1 */}
+        {completedLessons === 0 && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -666,6 +667,7 @@ export default function Home() {
             </div>
           </div>
         </motion.div>
+        )}
 
         {/* Gamification Row */}
         <motion.div
@@ -930,21 +932,6 @@ export default function Home() {
         </motion.div>
         </main>
 
-        {/* Footer with Branding */}
-        <footer className="bg-white border-t-2 sm:border-t-4 border-black py-3 sm:py-4 mt-8 sm:mt-12">
-          <div className="max-w-6xl mx-auto px-3 sm:px-4 flex items-center justify-center">
-            <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
-              <img
-              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/de2948ad7_IMG_2060.jpeg"
-              alt="Speak Life Learning Academy"
-              className="h-6 sm:h-8 w-auto" />
-
-              <p className="text-xs sm:text-sm text-slate-600">
-                Powered by <span className="font-bold text-slate-800">Speak Life Learning Academy</span>
-              </p>
-            </div>
-          </div>
-        </footer>
         </div>);
 
 }

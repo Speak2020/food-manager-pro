@@ -20,6 +20,7 @@ import ExamReadinessScore from '@/components/dashboard/ExamReadinessScore';
 import ContinueCard from '@/components/dashboard/ContinueCard';
 import OfflineIndicator from '@/components/OfflineIndicator';
 import StudyTimer from '@/components/study/StudyTimer';
+import WeekCompletionCelebration from '@/components/gamification/WeekCompletionCelebration';
 import { DashboardSkeleton } from '@/components/ui/skeleton-screens';
 import { curriculumData, flashcards } from '@/components/curriculum/curriculumData';
 import { BADGES } from '@/components/gamification/pointsConfig';
@@ -220,6 +221,11 @@ export default function Home() {
     <div className="min-h-screen bg-sky-100">
       <OfflineIndicator />
       <PWAInstallPrompt />
+      <WeekCompletionCelebration 
+        studyProgress={studyProgress} 
+        earnedBadges={earnedBadges} 
+        currentStreak={currentStreak} 
+      />
       
       {/* Header */}
       <header className="bg-white border-b-4 border-black sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">

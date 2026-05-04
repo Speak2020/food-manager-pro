@@ -64,12 +64,16 @@ export default function TCSTracker() {
 
   const createItemMutation = useMutation({
     mutationFn: async (data) => {
+      const itemData = {
+        ...data,
+        last_updated_at: new Date().toISOString()
+      };
       if (!navigator.onLine) {
         // Queue offline operation
-        queueTCSOperation({ type: 'create', data });
-        return { ...data, id: `optimistic-${Date.now()}`, offline: true };
+        queueTCSOperation({ type: 'create', data: itemData });
+        return { ...itemData, id: `optimistic-${Date.now()}`, offline: true };
       }
-      return base44.entities.TCSFood.create(data);
+      return base44.entities.TCSFood.create(itemData);
     },
     onMutate: async (newItem) => {
       await queryClient.cancelQueries({ queryKey: ['tcsItems'] });
@@ -120,10 +124,11 @@ export default function TCSTracker() {
     e.preventDefault();
     const prepDate = parseISO(formData.prep_date);
     const discardDate = addDays(prepDate, 7);
-    
+
     createItemMutation.mutate({
       ...formData,
-      discard_date: format(discardDate, 'yyyy-MM-dd')
+      discard_date: format(discardDate, 'yyyy-MM-dd'),
+      last_updated_at: new Date().toISOString()
     });
   };
 

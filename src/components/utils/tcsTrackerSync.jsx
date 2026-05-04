@@ -74,7 +74,8 @@ export const clearPendingTCSOperations = () => {
 };
 
 /**
- * Sync pending operations to the database
+ * Sync pending operations to the database with Last-Write-Wins collision detection
+ * Only syncs local data if its last_updated_at timestamp is newer than server version
  */
 export const syncPendingTCSOperations = async () => {
   if (!navigator.onLine) return { synced: 0, failed: 0 };
@@ -88,8 +89,51 @@ export const syncPendingTCSOperations = async () => {
   for (const op of pending) {
     try {
       if (op.type === 'create') {
-        await base44.entities.TCSFood.create(op.data);
+        await base44.entities.TCSFood.create({
+          ...op.data,
+          last_updated_at: new Date().toISOString()
+        });
         synced++;
+      } else if (op.type === 'update') {
+        // Fetch server version to detect collisions
+        try {
+          const serverItems = await base44.entities.TCSFood.filter({ id: op.id });
+          const serverItem = serverItems[0];
+
+          // LWW: Compare timestamps - only push if local is newer
+          if (serverItem && op.data.last_updated_at) {
+            const localTime = new Date(op.data.last_updated_at).getTime();
+            const serverTime = new Date(serverItem.last_updated_at || 0).getTime();
+
+            if (localTime > serverTime) {
+              // Local is newer, push the update
+              await base44.entities.TCSFood.update(op.id, {
+                ...op.data,
+                last_updated_at: new Date().toISOString()
+              });
+              synced++;
+            } else {
+              // Server is newer, skip this update (server wins)
+              console.warn(`Collision detected for TCSFood ${op.id}: server version is newer, skipping update`);
+              synced++; // Count as handled to clear queue
+            }
+          } else {
+            // No server item or missing timestamp, proceed with update
+            await base44.entities.TCSFood.update(op.id, {
+              ...op.data,
+              last_updated_at: new Date().toISOString()
+            });
+            synced++;
+          }
+        } catch (fetchErr) {
+          // If fetch fails, attempt update with fresh timestamp
+          console.warn('Could not fetch server version, proceeding with update:', fetchErr);
+          await base44.entities.TCSFood.update(op.id, {
+            ...op.data,
+            last_updated_at: new Date().toISOString()
+          });
+          synced++;
+        }
       } else if (op.type === 'delete') {
         await base44.entities.TCSFood.delete(op.id);
         synced++;

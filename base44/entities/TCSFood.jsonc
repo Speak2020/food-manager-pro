@@ -1,0 +1,57 @@
+{
+  "name": "TCSFood",
+  "type": "object",
+  "properties": {
+    "item_name": {
+      "type": "string",
+      "description": "Name of the TCS food item"
+    },
+    "prep_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the food was prepared or opened"
+    },
+    "discard_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Calculated date to discard (prep_date + 7 days)"
+    },
+    "storage_location": {
+      "type": "string",
+      "description": "Where the item is stored (e.g., Walk-in cooler, Reach-in fridge)"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "prepared",
+        "opened",
+        "cooked"
+      ],
+      "description": "Type of TCS food"
+    },
+    "last_updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of last update for collision detection"
+    }
+  },
+  "required": [
+    "item_name",
+    "prep_date",
+    "discard_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

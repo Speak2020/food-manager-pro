@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -142,8 +142,25 @@ const quickReferences = [
   }
 ];
 
+const GAME_IMAGE_URLS = [
+  'https://images.unsplash.com/photo-1556910103-2b02b40a8c37?w=600&q=80',
+  'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80',
+  'https://images.unsplash.com/photo-1556742409-a57eea69581c?w=600&q=80'
+];
+
+const prefetchGameAssets = () => {
+  GAME_IMAGE_URLS.forEach(url => {
+    const img = new Image();
+    img.src = url;
+  });
+};
+
 export default function Resources() {
   const [selectedInfographic, setSelectedInfographic] = useState(null);
+
+  useEffect(() => {
+    prefetchGameAssets();
+  }, []);
 
   if (selectedInfographic) {
     const infographic = infographics.find(i => i.id === selectedInfographic);

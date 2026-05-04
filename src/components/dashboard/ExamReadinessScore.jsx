@@ -30,12 +30,13 @@ export default function ExamReadinessScore({
   const streakScore = Math.min(currentStreak / 7 * 100, 100);
 
   // Weighted overall readiness (40% curriculum, 35% exams, 15% flashcards, 10% consistency)
-  const overallReadiness = Math.round(
+  // Cap at 100% and round to avoid floating-point precision errors (e.g., 84.999999%)
+  const overallReadiness = Math.min(100, Math.round(
     curriculumScore * 0.4 +
     examScore * 0.35 +
     flashcardScore * 0.15 +
     streakScore * 0.1
-  );
+  ));
 
   // Determine readiness level
   const getReadinessLevel = (score) => {

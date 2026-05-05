@@ -20,27 +20,6 @@ export default function PracticeExams() {
   const [activeExam, setActiveExam] = useState(null);
   const [examType, setExamType] = useState(null);
   const [examTestType, setExamTestType] = useState('standard');
-  const [hasAccess, setHasAccess] = useState(true);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const checkAccess = async () => {
-      try {
-        const user = await base44.auth.me();
-        const status = user?.subscription_status || user?.data?.subscription_status;
-        const plan = user?.subscription_plan || user?.data?.subscription_plan;
-        const isPaid = status === 'active' && (plan === 'lifetime' || plan === 'lifetime_basic' || plan === 'monthly');
-        
-        // Grant full access to admins and paid users
-        setHasAccess(isPaid || user?.role === 'admin');
-      } catch {
-        setHasAccess(false);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    checkAccess();
-  }, []);
 
   const { data: examHistory = [] } = useQuery({
     queryKey: ['practiceExams'],
@@ -99,99 +78,7 @@ export default function PracticeExams() {
     );
   }
 
-  if (isLoading) {
-    return <PracticeExamSkeleton />;
-  }
 
-  if (!hasAccess) {
-    return (
-      <div className="min-h-screen bg-sky-100">
-        <header className="bg-white border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          <div className="max-w-6xl mx-auto px-4 py-4">
-            <Link 
-              to={createPageUrl('Home')}
-              className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-800 mb-4"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Dashboard
-            </Link>
-            
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-[#5B21B6] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <ClipboardList className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-slate-800">Practice Exams</h1>
-                <p className="text-sm text-slate-500">Mock ServSafe certification tests</p>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <main className="max-w-4xl mx-auto px-4 py-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-amber-50 border-4 border-amber-600 p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
-          >
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-16 h-16 bg-amber-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <Lock className="w-8 h-8 text-black" />
-              </div>
-              <div className="flex-1">
-                <h2 className="text-2xl font-bold text-amber-900 mb-2">Practice Exams - Premium Feature</h2>
-                <p className="text-amber-800 leading-relaxed">
-                  Access full 40-question practice exams and domain-specific tests that mirror the real ServSafe Manager certification exam. Track your scores, identify weak areas, and build confidence before test day.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white border-4 border-black p-6 mb-6">
-              <h3 className="font-bold text-slate-800 mb-4">What You'll Get:</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Full 40-question practice exams</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Domain-specific practice tests</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Instant feedback & explanations</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Unlimited practice attempts</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Score tracking & analytics</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>2022 FDA Code aligned</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="text-center">
-              <p className="text-amber-900 font-bold mb-4">
-                Get lifetime access for just $27!
-              </p>
-              <Link to={createPageUrl('Pricing')}>
-                <Button className="bg-[#5B21B6] hover:bg-[#4C1D95] text-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold text-lg px-8 py-6">
-                  Get Access Now
-                  <ArrowLeft className="w-5 h-5 ml-2 rotate-180" />
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        </main>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-[hsl(var(--celestial-gray))]">

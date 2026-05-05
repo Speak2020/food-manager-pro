@@ -18,8 +18,8 @@ export default function Landing() {
           navigate(createPageUrl('Intro'), { replace: true });
         }
       } catch (error) {
-        // Not authenticated, go to Pricing
-        navigate(createPageUrl('Pricing'), { replace: true });
+        // Not authenticated, redirect to login
+        navigate(createPageUrl('Home'), { replace: true });
       }
     };
     

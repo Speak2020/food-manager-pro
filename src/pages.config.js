@@ -59,7 +59,6 @@ import Intro from './pages/Intro';
 import Landing from './pages/Landing';
 import ModuleDetail from './pages/ModuleDetail';
 import PracticeExams from './pages/PracticeExams';
-import Pricing from './pages/Pricing';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Profile from './pages/Profile';
 import Resources from './pages/Resources';
@@ -94,7 +93,6 @@ export const PAGES = {
     "Landing": Landing,
     "ModuleDetail": ModuleDetail,
     "PracticeExams": PracticeExams,
-    "Pricing": Pricing,
     "PrivacyPolicy": PrivacyPolicy,
     "Profile": Profile,
     "Resources": Resources,
@@ -116,7 +114,7 @@ export const PAGES = {
 }
 
 export const pagesConfig = {
-    mainPage: "Pricing",
+    mainPage: "Landing",
     Pages: PAGES,
     Layout: __Layout,
 };

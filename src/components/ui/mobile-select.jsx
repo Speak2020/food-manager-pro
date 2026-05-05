@@ -1,86 +1,78 @@
-import * as React from "react";
-import { Check } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
-import { Button } from "@/components/ui/button";
+import React, { useState, useEffect } from 'react';
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { ChevronDown } from 'lucide-react';
 
-export function MobileSelect({ 
-  value, 
-  onValueChange, 
-  children, 
-  placeholder = "Select...",
-  triggerClassName 
+export function MobileAwareSelect({
+  value,
+  onValueChange,
+  children,
+  placeholder = 'Select an option...',
+  triggerClassName = '',
+  disabled = false,
+  isMobile = typeof window !== 'undefined' && window.innerWidth < 768
 }) {
-  const [open, setOpen] = React.useState(false);
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const [open, setOpen] = useState(false);
+  const [selectedLabel, setSelectedLabel] = useState(placeholder);
 
-  // Extract options from children
-  const options = React.Children.toArray(children).filter(
-    child => child.type?.displayName === 'SelectItem'
-  );
-
-  const selectedOption = options.find(opt => opt.props.value === value);
-  const selectedLabel = selectedOption?.props.children || placeholder;
+  useEffect(() => {
+    // Extract label from children to show selected value
+    if (value && children) {
+      const options = React.Children.toArray(children).find(
+        child => child.type?.name === 'SelectItem' || (child.props?.value === value)
+      );
+      if (options) {
+        setSelectedLabel(options.props?.children || placeholder);
+      }
+    } else if (!value) {
+      setSelectedLabel(placeholder);
+    }
+  }, [value, children, placeholder]);
 
   if (!isMobile) {
-    // Return regular Select for desktop
-    return children;
+    return null;
   }
 
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>
         <Button
+          disabled={disabled}
           variant="outline"
           className={cn(
-            "w-full justify-between border-2 border-black",
+            'w-full justify-between border-2 border-black bg-white hover:bg-gray-50',
             triggerClassName
           )}
         >
-          <span>{selectedLabel}</span>
-          <svg
-            className="w-4 h-4 opacity-50"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
+          <span className="text-left truncate">{selectedLabel}</span>
+          <ChevronDown className="h-4 w-4 opacity-50" />
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="border-t-4 border-black">
-        <div className="p-4 pb-8">
-          <h3 className="font-bold text-lg mb-4 text-slate-800 dark:text-slate-100">
-            {placeholder}
-          </h3>
-          <div className="space-y-2">
-            {options.map((option) => {
-              const isSelected = option.props.value === value;
-              return (
-                <button
-                  key={option.props.value}
-                  onClick={() => {
-                    onValueChange(option.props.value);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    "w-full flex items-center justify-between p-4 border-2 border-black transition-colors",
-                    isSelected 
-                      ? "bg-[#2E0854] text-white" 
-                      : "bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-600"
-                  )}
-                >
-                  <span className="font-medium">{option.props.children}</span>
-                  {isSelected && <Check className="w-5 h-5" />}
-                </button>
-              );
-            })}
-          </div>
+      <DrawerContent className="border-4 border-black">
+        <DrawerHeader className="border-b-4 border-black">
+          <DrawerTitle>Choose an option</DrawerTitle>
+        </DrawerHeader>
+        <div className="p-4 space-y-2 max-h-96 overflow-y-auto">
+          {Array.isArray(children) ? children.map((child, idx) => (
+            <button
+              key={idx}
+              onClick={() => {
+                onValueChange(child.props?.value || child.props?.['data-value']);
+                setSelectedLabel(child.props?.children);
+                setOpen(false);
+              }}
+              className={cn(
+                'w-full p-4 text-left border-2 border-black rounded font-medium transition-colors',
+                value === (child.props?.value || child.props?.['data-value'])
+                  ? 'bg-[#5B21B6] text-white'
+                  : 'bg-white hover:bg-sky-100'
+              )}
+            >
+              {child.props?.children || child}
+            </button>
+          ))
+          : null}
         </div>
       </DrawerContent>
     </Drawer>

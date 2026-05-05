@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -9,6 +9,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { MobileAwareSelect } from '@/components/ui/mobile-select';
 
 const SYMPTOMS = [
   { id: 'vomiting', label: 'Vomiting', action: 'EXCLUDE', icon: XCircle },
@@ -65,6 +66,13 @@ const DECISIONS = {
 export default function StaffHealth() {
   const [selectedSymptom, setSelectedSymptom] = useState('');
   const [decision, setDecision] = useState(null);
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleSymptomSelect = (symptomId) => {
     setSelectedSymptom(symptomId);
@@ -137,18 +145,32 @@ export default function StaffHealth() {
           <div className="space-y-4">
             <div>
               <Label className="font-bold mb-2 block">What symptom does the employee have?</Label>
-              <Select value={selectedSymptom} onValueChange={handleSymptomSelect}>
-                <SelectTrigger className="border-2 border-black">
-                  <SelectValue placeholder="Select a symptom..." />
-                </SelectTrigger>
-                <SelectContent>
+              {isMobile ? (
+                <MobileAwareSelect 
+                  value={selectedSymptom} 
+                  onValueChange={handleSymptomSelect}
+                  placeholder="Select a symptom..."
+                >
                   {SYMPTOMS.map(symptom => (
-                    <SelectItem key={symptom.id} value={symptom.id}>
+                    <div key={symptom.id} data-value={symptom.id}>
                       {symptom.label}
-                    </SelectItem>
+                    </div>
                   ))}
-                </SelectContent>
-              </Select>
+                </MobileAwareSelect>
+              ) : (
+                <Select value={selectedSymptom} onValueChange={handleSymptomSelect}>
+                  <SelectTrigger className="border-2 border-black">
+                    <SelectValue placeholder="Select a symptom..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SYMPTOMS.map(symptom => (
+                      <SelectItem key={symptom.id} value={symptom.id}>
+                        {symptom.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
             </div>
 
             {selectedSymptom && (

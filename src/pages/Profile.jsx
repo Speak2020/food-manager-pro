@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ChefHat, Upload, Check, ArrowLeft, User, Clock, AlertTriangle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -79,7 +79,7 @@ export default function Profile() {
         setSelectedAvatar(userData.avatar || null);
         setDailyGoal(userData.daily_study_goal_minutes || 15);
       } catch (e) {
-        navigate(createPageUrl('Landing'));
+        navigate(createPageUrl('Landing'), { replace: true });
       } finally {
         setIsLoading(false);
       }

@@ -43,11 +43,11 @@ export default function Intro() {
     setIsSaving(true);
     try {
       await base44.auth.updateMe({ onboarding_completed: true });
+      navigate(createPageUrl('Home'));
     } catch (e) {
       console.error('Failed to save onboarding status:', e);
+      setIsSaving(false);
     }
-    // Use window.location to force a full reload so Home re-fetches the updated user
-    window.location.href = createPageUrl('Home');
   };
 
   const handleNext = () => {

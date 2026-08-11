@@ -45,19 +45,21 @@ export default function PracticeExams() {
     let questions;
     let domain = null;
     let testType = 'standard';
+    let durationSeconds = null;
     
     if (type === 'full') {
       testType = testTypeOrDomain || 'standard';
       questions = getExamByType(testType);
+      durationSeconds = examTypes.find(t => t.id === testType)?.durationSeconds || null;
     } else if (type === 'adaptive') {
       testType = 'adaptive';
-      questions = generateAdaptiveExam(quizScores);
+      questions = generateAdaptiveExam(quizScores, examHistory);
     } else {
       domain = testTypeOrDomain;
       questions = getDomainExam(domain);
     }
     
-    setActiveExam({ questions, type, domain });
+    setActiveExam({ questions, type, domain, durationSeconds });
     setExamType(type);
     setExamTestType(testType);
   };
@@ -73,6 +75,7 @@ export default function PracticeExams() {
         questions={activeExam.questions}
         examType={activeExam.type}
         domain={activeExam.domain}
+        durationSeconds={activeExam.durationSeconds}
         onComplete={handleExamComplete}
       />
     );
@@ -210,6 +213,7 @@ export default function PracticeExams() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
           {examTypes.map((type, index) => {
             const colorMap = {
+              red: { bg: 'from-red-500 to-rose-600', button: 'bg-red-500 hover:bg-red-600' },
               sky: { bg: 'from-sky-400 to-blue-500', button: 'bg-sky-400 hover:bg-sky-500' },
               purple: { bg: 'from-[#2E0854] to-[#5B21B6]', button: 'bg-[#5B21B6] hover:bg-[#4C1D95]' },
               indigo: { bg: 'from-indigo-500 to-purple-600', button: 'bg-indigo-500 hover:bg-indigo-600' },
@@ -242,7 +246,7 @@ export default function PracticeExams() {
                   
                   <div className="flex items-center gap-2 mb-4 text-xs text-slate-600">
                     <Clock className="w-4 h-4" />
-                    <span>{type.questionCount === 40 ? '90 min' : type.questionCount === 80 ? '2.5 hours' : '4 hours'}</span>
+                    <span>{type.duration}</span>
                     <span>•</span>
                     <Target className="w-4 h-4" />
                     <span>75% to pass</span>

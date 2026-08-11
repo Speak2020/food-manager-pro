@@ -44,15 +44,36 @@ export const analyzeWeakDomains = (quizScores) => {
 };
 
 /**
+ * Analyzes practice exam history to find domains with the most missed questions.
+ * Exam metadata stores weak_domains keyed by the actual question domain names.
+ * @param {Array} practiceExams - Array of PracticeExam entities
+ * @returns {Array} - Array of {domain, misses} sorted by most misses
+ */
+export const analyzeExamWeakDomains = (practiceExams = []) => {
+  const domainMisses = {};
+  practiceExams.forEach(exam => {
+    const weakDomains = exam.metadata?.weak_domains || {};
+    Object.entries(weakDomains).forEach(([domain, count]) => {
+      domainMisses[domain] = (domainMisses[domain] || 0) + count;
+    });
+  });
+  return Object.entries(domainMisses)
+    .sort((a, b) => b[1] - a[1])
+    .map(([domain, misses]) => ({ domain, misses }));
+};
+
+/**
  * Generates a 40-question adaptive exam
  * @param {Array} quizScores - User's quiz history
+ * @param {Array} practiceExams - User's practice exam history (per-domain misses)
  * @returns {Array} - 40 selected questions weighted toward weak areas
  */
-export const generateAdaptiveExam = (quizScores) => {
+export const generateAdaptiveExam = (quizScores, practiceExams = []) => {
   const weakDomains = analyzeWeakDomains(quizScores);
+  const examWeakDomains = analyzeExamWeakDomains(practiceExams);
   
-  // If no quiz history, return random 40 questions
-  if (weakDomains.length === 0) {
+  // If no performance history at all, return random 40 questions
+  if (weakDomains.length === 0 && examWeakDomains.length === 0) {
     return shuffleArray([...allExamQuestions]).slice(0, 40);
   }
 
@@ -60,10 +81,13 @@ export const generateAdaptiveExam = (quizScores) => {
   const weakQuestionCount = 24; // 60% of 40
   const comprehensiveCount = 16; // 40% of 40
 
-  // Get domains user struggled with (below 80%)
-  const strugglingDomains = weakDomains
-    .filter(d => d.avgScore < 80)
-    .map(d => d.domain);
+  // Get domains user struggled with: quiz scores below 80% + domains missed on practice exams
+  const strugglingDomains = [
+    ...new Set([
+      ...weakDomains.filter(d => d.avgScore < 80).map(d => d.domain),
+      ...examWeakDomains.map(d => d.domain)
+    ])
+  ];
 
   // Get questions from weak domains
   const weakQuestions = allExamQuestions.filter(q => 

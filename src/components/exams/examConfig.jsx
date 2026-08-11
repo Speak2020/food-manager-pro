@@ -41,6 +41,9 @@ export const domains = [
 // Get questions by test type
 export const getExamByType = (testType) => {
   switch(testType) {
+    case 'official':
+      // 90 questions from the full bank — mirrors the real ServSafe Manager exam
+      return [...allExamQuestions].sort(() => 0.5 - Math.random()).slice(0, 90);
     case 'simulation':
       // Randomly pick 40 from the FULL combined bank for maximum variety
       return [...allExamQuestions].sort(() => 0.5 - Math.random()).slice(0, 40);
@@ -60,18 +63,31 @@ export const getExamByType = (testType) => {
 // Exam type configurations
 export const examTypes = [
   {
+    id: 'official',
+    name: '🏆 Official Exam Simulator',
+    description: 'The real deal — 90 questions, 2-hour timer, exactly like the actual ServSafe Manager certification exam',
+    questionCount: 90,
+    durationSeconds: 7200,
+    duration: '2 hours',
+    color: 'red',
+    isSimulation: true
+  },
+  {
     id: 'simulation',
     name: '🎓 Certification Simulation',
-    description: 'Randomly selects 40 questions from the full question bank — mirrors a real ServSafe exam with a 90-minute timer',
+    description: 'Randomly selects 40 questions from the full question bank — quick simulation with a 90-minute timer',
     questionCount: 40,
-    color: 'purple',
-    isSimulation: true
+    durationSeconds: 5400,
+    duration: '90 min',
+    color: 'purple'
   },
   {
     id: 'standard',
     name: 'Standard Practice Exam',
     description: '40 core questions - realistic ServSafe format',
     questionCount: 40,
+    durationSeconds: 5400,
+    duration: '90 min',
     color: 'sky'
   },
   {
@@ -79,6 +95,8 @@ export const examTypes = [
     name: 'ServSafe Diagnostic Test',
     description: 'Official 80-question diagnostic (7th Edition)',
     questionCount: 80,
+    durationSeconds: 9000,
+    duration: '2.5 hours',
     color: 'indigo'
   },
   {
@@ -86,6 +104,8 @@ export const examTypes = [
     name: '360 Training Practice Exam',
     description: '80-question comprehensive food handler exam',
     questionCount: 80,
+    durationSeconds: 9000,
+    duration: '2.5 hours',
     color: 'green'
   },
   {
@@ -93,6 +113,8 @@ export const examTypes = [
     name: 'Mega Practice Exam',
     description: 'All 290+ questions - ultimate challenge',
     questionCount: 292,
+    durationSeconds: 14400,
+    duration: '4 hours',
     color: 'amber'
   }
 ];

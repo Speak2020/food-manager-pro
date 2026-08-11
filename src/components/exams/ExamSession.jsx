@@ -13,12 +13,13 @@ import { Button } from '@/components/ui/button';
 import confetti from 'canvas-confetti';
 import ExamAnalysis from './ExamAnalysis';
 
-export default function ExamSession({ questions, examType, domain, onComplete }) {
+export default function ExamSession({ questions, examType, domain, onComplete, durationSeconds }) {
   const queryClient = useQueryClient();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
-  // 90 min for full/simulation (40 questions), 2.5h for 80q, 4h for 290q+, 15 min for domain
+  // Use explicit duration when provided; otherwise fall back based on size
   const getInitialTime = () => {
+    if (durationSeconds) return durationSeconds;
     if (examType !== 'full') return 900; // 15 min for domain
     if (questions.length >= 200) return 14400; // 4 hours
     if (questions.length >= 70) return 9000; // 2.5 hours

@@ -1,0 +1,55 @@
+{
+  "name": "TrainingModule",
+  "type": "object",
+  "properties": {
+    "module_id": {
+      "type": "string",
+      "enum": [
+        "haccp",
+        "temperature_control",
+        "cross_contamination"
+      ],
+      "description": "Unique identifier for the training module"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the module has been completed"
+    },
+    "quiz_score": {
+      "type": "number",
+      "description": "Final quiz score (0-100)"
+    },
+    "completion_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date the module was completed"
+    },
+    "certificate_url": {
+      "type": "string",
+      "description": "URL to the generated certificate"
+    },
+    "time_spent_minutes": {
+      "type": "number",
+      "default": 0,
+      "description": "Total time spent on the module"
+    }
+  },
+  "required": [
+    "module_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

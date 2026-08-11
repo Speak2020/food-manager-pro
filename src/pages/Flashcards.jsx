@@ -14,6 +14,8 @@ import { Badge } from '@/components/ui/badge';
 import FlashcardDeck from '@/components/study/FlashcardDeck';
 import { flashcards } from '@/components/curriculum/curriculumData';
 import { FlashcardsSkeleton } from '@/components/ui/skeleton-screens';
+import { calculateNextReview, masteryLevelToQuality, computeMasteryLevel } from '@/components/study/srsAlgorithm';
+import { recordStudyActivity } from '@/components/gamification/streakService';
 
 const categories = [
   { id: 'pathogens', name: 'Big 6 Pathogens', icon: Bug, color: 'red' },
@@ -43,26 +45,48 @@ export default function Flashcards() {
       const { createWithOfflineSupport, updateWithOfflineSupport } = await import('@/components/utils/offlineSync');
       const existing = flashcardProgress.find(p => p.card_id === cardId);
       const mastered = masteryLevel === 'known'; // Keep mastered field in sync
-      
+
+      // Compute SM-2 spaced-repetition scheduling fields so cards resurface for review
+      const quality = masteryLevelToQuality(masteryLevel);
+      const srs = calculateNextReview(
+        quality,
+        existing?.interval_days || 0,
+        existing?.ease_factor || 2.5,
+        existing?.consecutive_correct || 0
+      );
+      const finalMastery = computeMasteryLevel(quality, srs.consecutive_correct);
+
       if (existing) {
         return updateWithOfflineSupport('FlashcardProgress', existing.id, {
-          mastery_level: masteryLevel,
-          mastered,
+          mastery_level: finalMastery,
+          mastered: finalMastery === 'known',
           times_reviewed: (existing.times_reviewed || 0) + 1,
-          last_reviewed: new Date().toISOString()
+          last_reviewed: new Date().toISOString(),
+          ease_factor: srs.ease_factor,
+          interval_days: srs.interval_days,
+          consecutive_correct: srs.consecutive_correct,
+          next_review_date: srs.next_review_date
         });
       } else {
         return createWithOfflineSupport('FlashcardProgress', {
           card_id: cardId,
           category: selectedCategory,
-          mastery_level: masteryLevel,
-          mastered,
+          mastery_level: finalMastery,
+          mastered: finalMastery === 'known',
           times_reviewed: 1,
-          last_reviewed: new Date().toISOString()
+          last_reviewed: new Date().toISOString(),
+          ease_factor: srs.ease_factor,
+          interval_days: srs.interval_days,
+          consecutive_correct: srs.consecutive_correct,
+          next_review_date: srs.next_review_date
         });
       }
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['flashcardProgress'] })
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['flashcardProgress'] });
+      // Record study activity so streak tracking activates when flashcards are reviewed
+      recordStudyActivity().catch(e => console.error('Failed to record streak activity:', e));
+    }
   });
 
   const handleMastered = (cardId, masteryLevel) => {

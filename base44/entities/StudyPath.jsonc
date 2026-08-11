@@ -1,0 +1,67 @@
+{
+  "name": "StudyPath",
+  "type": "object",
+  "properties": {
+    "recommended_week": {
+      "type": "number",
+      "description": "Week number recommended to focus on"
+    },
+    "recommended_lessons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lesson IDs to prioritize"
+    },
+    "weak_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Topics identified as needing improvement"
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Topics user has mastered"
+    },
+    "study_pace": {
+      "type": "string",
+      "enum": [
+        "slow",
+        "moderate",
+        "fast",
+        "advanced"
+      ],
+      "default": "moderate",
+      "description": "Identified learning pace"
+    },
+    "next_milestone": {
+      "type": "string",
+      "description": "Next achievement goal"
+    },
+    "estimated_days_to_ready": {
+      "type": "number",
+      "description": "Estimated days until exam-ready"
+    }
+  },
+  "required": [
+    "study_pace"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

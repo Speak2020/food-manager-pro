@@ -1,0 +1,53 @@
+{
+  "name": "FridgeItem",
+  "type": "object",
+  "properties": {
+    "item_name": {
+      "type": "string",
+      "description": "Name of the food item stored"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "ready_to_eat",
+        "seafood",
+        "whole_cuts",
+        "ground_meat",
+        "poultry"
+      ],
+      "description": "Storage category of the item"
+    },
+    "shelf_position": {
+      "type": "number",
+      "description": "Position in the cooler (1=top, 5=bottom)"
+    },
+    "temperature": {
+      "type": "number",
+      "description": "Current storage temperature in Fahrenheit"
+    },
+    "date_stored": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the item was stored"
+    }
+  },
+  "required": [
+    "item_name",
+    "category",
+    "shelf_position"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "PracticeExam",
+  "type": "object",
+  "properties": {
+    "exam_type": {
+      "type": "string",
+      "enum": [
+        "full",
+        "domain_specific"
+      ],
+      "description": "Type of practice exam"
+    },
+    "domain": {
+      "type": "string",
+      "description": "Specific domain if domain_specific exam"
+    },
+    "score": {
+      "type": "number",
+      "description": "Percentage score 0-100"
+    },
+    "total_questions": {
+      "type": "number",
+      "description": "Total number of questions"
+    },
+    "correct_answers": {
+      "type": "number",
+      "description": "Number of correct answers"
+    },
+    "time_taken_seconds": {
+      "type": "number",
+      "description": "Time taken to complete exam in seconds"
+    },
+    "passed": {
+      "type": "boolean",
+      "description": "Whether score meets 75% passing threshold"
+    }
+  },
+  "required": [
+    "exam_type",
+    "score",
+    "total_questions",
+    "correct_answers"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -15,9 +15,11 @@ import PersonalizedRecommendations from '@/components/study/PersonalizedRecommen
 
 export default function StudyPath() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [analysis, setAnalysis] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const hasPersistedRef = useRef(false);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -190,8 +192,36 @@ export default function StudyPath() {
       };
     };
 
-    setAnalysis(analyzePerformance());
-  }, [studyProgress, quizScores, practiceExams]);
+    const result = analyzePerformance();
+    setAnalysis(result);
+
+    // Persist the generated study path to the StudyPath entity (upsert)
+    if (result && !hasPersistedRef.current) {
+      hasPersistedRef.current = true;
+      (async () => {
+        try {
+          const existing = await base44.entities.StudyPath.list();
+          const payload = {
+            study_pace: result.studyPace,
+            recommended_week: result.recommendedWeek,
+            recommended_lessons: result.nextLesson ? [result.nextLesson.id] : [],
+            weak_areas: result.weakAreas,
+            strengths: result.strengths,
+            next_milestone: result.nextMilestone,
+            estimated_days_to_ready: result.estimatedDays
+          };
+          if (existing.length > 0) {
+            await base44.entities.StudyPath.update(existing[0].id, payload);
+          } else {
+            await base44.entities.StudyPath.create(payload);
+          }
+          queryClient.invalidateQueries({ queryKey: ['studyPath'] });
+        } catch (e) {
+          console.error('Failed to persist study path:', e);
+        }
+      })();
+    }
+  }, [studyProgress, quizScores, practiceExams, queryClient]);
 
   const paceConfig = {
     slow: {

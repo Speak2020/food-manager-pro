@@ -1,0 +1,58 @@
+{
+  "name": "FoodSafetyLimit",
+  "type": "object",
+  "properties": {
+    "food_category": {
+      "type": "string",
+      "enum": [
+        "poultry",
+        "ground_meat",
+        "seafood",
+        "whole_cuts_beef_pork",
+        "hot_held_items",
+        "cold_held_items",
+        "reheated_items"
+      ],
+      "description": "Category of food item"
+    },
+    "minimum_temp_fahrenheit": {
+      "type": "number",
+      "description": "Minimum safe internal temperature in Fahrenheit"
+    },
+    "hold_time_seconds": {
+      "type": "number",
+      "description": "Required hold time at temperature in seconds",
+      "default": 1
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the food category"
+    },
+    "examples": {
+      "type": "string",
+      "description": "Examples of foods in this category"
+    }
+  },
+  "required": [
+    "food_category",
+    "minimum_temp_fahrenheit"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

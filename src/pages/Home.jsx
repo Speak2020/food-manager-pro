@@ -27,6 +27,7 @@ import { DashboardSkeleton } from '@/components/ui/skeleton-screens';
 import { flashcards, curriculumData } from '@/components/curriculum/curriculumData';
 
 import { calculateCurrentStreak, getLongestStreak } from '@/components/gamification/streakService';
+import { useGamificationSync } from '@/components/gamification/useGamificationSync';
 
 export default function Home() {
   const [user, setUser] = useState(null);
@@ -131,6 +132,9 @@ export default function Home() {
     queryKey: ['userBadges'],
     queryFn: () => base44.entities.UserBadge.list()
   });
+
+  // Wire up gamification: record study activity (streaks), check & award badges
+  useGamificationSync();
 
 
 

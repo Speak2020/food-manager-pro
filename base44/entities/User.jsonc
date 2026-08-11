@@ -1,0 +1,61 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "avatar": {
+      "type": "string",
+      "description": "User avatar URL or emoji identifier"
+    },
+    "daily_study_goal_minutes": {
+      "type": "number",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 120,
+      "description": "Daily study goal in minutes"
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether user has completed onboarding tour"
+    },
+    "subscription_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "cancelled",
+        "expired"
+      ],
+      "description": "Current subscription status"
+    },
+    "subscription_plan": {
+      "type": "string",
+      "enum": [
+        "lifetime",
+        "lifetime_basic",
+        "monthly"
+      ],
+      "description": "Subscription plan type"
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "description": "Stripe customer ID"
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "description": "Stripe subscription ID for monthly plans"
+    },
+    "subscription_end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When subscription ends (for cancelled subscriptions)"
+    }
+  },
+  "required": [
+    "avatar",
+    "subscription_status",
+    "subscription_plan",
+    "stripe_customer_id",
+    "stripe_subscription_id",
+    "subscription_end_date"
+  ]
+}

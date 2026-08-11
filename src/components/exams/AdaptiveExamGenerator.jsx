@@ -15,7 +15,12 @@ export const analyzeWeakDomains = (quizScores) => {
     2: ['Personal Hygiene', 'Bare-Hand Contact'],
     3: ['Receiving', 'Storage', 'Flow of Food'],
     4: ['Cooking', 'Cooling', 'Reheating', 'Holding', 'Time/Temperature Control', 'Temperature Danger Zone'],
-    5: ['Sanitation', 'Pest Control', 'Facility']
+    5: ['Sanitation', 'Pest Control', 'Facility', 'Facilities, Cleaning & Sanitizing'],
+    6: ['Management & Training', 'HACCP', 'Active Managerial Control'],
+    7: ['Management & Training', 'Food Defense', 'Crisis Management'],
+    8: ['Management & Training', 'Regulatory Compliance', 'Inspections'],
+    9: ['Management & Training', 'Staff Training', 'Food Safety Culture'],
+    10: ['Management & Training', 'Foodborne Microorganisms & Allergens', 'Preparation, Cooking & Serving']
   };
 
   // Calculate average score per week

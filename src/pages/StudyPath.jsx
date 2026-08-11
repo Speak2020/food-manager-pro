@@ -157,20 +157,15 @@ export default function StudyPath() {
       const remainingLessons = totalLessons - completedLessons;
       const estimatedDays = Math.ceil(remainingLessons / Math.max(lessonsPerDay, 0.5));
 
-      // Determine next milestone
-      let nextMilestone = 'Complete Week 1';
+      // Determine next milestone from the first week with incomplete lessons
+      let nextMilestone;
+      const nextIncompleteWeek = curriculumData.find((w) =>
+        w.topics.some((t) => !completedLessonIds.includes(t.id))
+      );
       if (overallProgress === 0) {
         nextMilestone = 'Start your first lesson';
-      } else if (overallProgress < 20) {
-        nextMilestone = 'Complete Week 1';
-      } else if (overallProgress < 40) {
-        nextMilestone = 'Master Week 2 Hygiene Standards';
-      } else if (overallProgress < 60) {
-        nextMilestone = 'Complete Week 3 Flow of Food';
-      } else if (overallProgress < 80) {
-        nextMilestone = 'Finish Week 4 Cooking Temps';
-      } else if (overallProgress < 100) {
-        nextMilestone = 'Complete Week 5 Operations';
+      } else if (nextIncompleteWeek) {
+        nextMilestone = `Complete Week ${nextIncompleteWeek.week}: ${nextIncompleteWeek.title}`;
       } else if (examAnalysis.bestScore < 75) {
         nextMilestone = 'Pass a practice exam (75%+)';
       } else {

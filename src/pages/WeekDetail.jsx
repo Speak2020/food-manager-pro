@@ -256,7 +256,7 @@ export default function WeekDetail() {
           
           <div className="flex-1" />
           
-          {weekNum < 5 && (
+          {weekNum < curriculumData.length && (
             <Link to={createPageUrl(`WeekDetail?week=${weekNum + 1}`)}>
               <Button size="sm" className={`${colorStyles[weekData.color]} ${weekData.color === 'blue' || weekData.color === 'orange' ? 'text-black' : 'text-white'} border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] font-bold text-xs sm:text-sm`}>
                 <span className="hidden xs:inline">Week </span>{weekNum + 1}

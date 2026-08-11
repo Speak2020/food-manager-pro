@@ -1,4 +1,6 @@
-export const curriculumData = [
+import { advancedWeeks } from './advancedWeeks';
+
+const coreWeeks = [
   {
     week: 1,
     title: "Foundations & The 'Why' of Food Safety",
@@ -379,6 +381,8 @@ export const curriculumData = [
     ]
   }
 ];
+
+export const curriculumData = [...coreWeeks, ...advancedWeeks];
 
 export const flashcards = {
   pathogens: [

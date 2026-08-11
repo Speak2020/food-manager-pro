@@ -26,14 +26,14 @@ export default function WeeklySection({ studyProgress, overallProgress }) {
         </div>
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-slate-800">
-            {overallProgress === 0 ? 'Start Your 5-Week Journey' : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
+            {overallProgress === 0 ? `Start Your ${curriculumData.length}-Week Journey` : overallProgress === 100 ? 'Completed Curriculum' : 'Weekly Modules'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
             {overallProgress === 0
               ? 'Begin with Week 1 to master food safety basics'
               : overallProgress === 100
               ? 'All weeks complete - review anytime'
-              : `Week ${curriculumData.findIndex((w) => getWeekProgress(w.week) < 100) + 1} of 5 in progress`}
+              : `Week ${curriculumData.findIndex((w) => getWeekProgress(w.week) < 100) + 1} of ${curriculumData.length} in progress`}
           </p>
         </div>
       </div>

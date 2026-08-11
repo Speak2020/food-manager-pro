@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Trophy, CheckCircle, Award, Target } from 'lucide-react';
+import { curriculumData } from '@/components/curriculum/curriculumData';
 
 export default function GoalBanner({ completedLessons, overallProgress }) {
   if (completedLessons > 0) return null;
@@ -23,7 +24,7 @@ export default function GoalBanner({ completedLessons, overallProgress }) {
             ServSafe Manager<br />Certification
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-slate-700 mb-4 sm:mb-6 leading-relaxed font-medium">
-            Complete the 5-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. <span className="text-amber-700 font-bold">This is what you're working towards!</span>
+            Complete the {curriculumData.length}-week curriculum, pass your practice exams, and earn your official ServSafe Manager Certification. <span className="text-amber-700 font-bold">This is what you're working towards!</span>
           </p>
           <div className="space-y-3 mb-6">
             <div className="flex items-center gap-3 text-sm sm:text-base">

@@ -391,7 +391,7 @@ export default function Home() {
           <div className="bg-sky-300 p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-xl font-bold text-slate-800 mb-3">🚀 Ready to Start Your Journey?</h3>
               <p className="text-slate-600 mb-4">
-                You're about to begin a 5-week program that will prepare you for ServSafe Manager certification. Here's what to expect:
+                You're about to begin a {curriculumData.length}-week program that will prepare you for ServSafe Manager certification. Here's what to expect:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex items-center gap-3 p-3 bg-slate-50 border-2 border-slate-200">

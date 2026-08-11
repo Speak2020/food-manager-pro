@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Shield, Hand, Truck, Flame, SprayCan, ChevronRight, CheckCircle, Lock } from 'lucide-react';
+import { Shield, Hand, Truck, Flame, SprayCan, ClipboardCheck, ShieldAlert, FileCheck, Users, GraduationCap, ChevronRight, CheckCircle, Lock } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const iconMap = {
@@ -10,7 +10,12 @@ const iconMap = {
   Hand,
   Truck,
   Flame,
-  SprayCan
+  SprayCan,
+  ClipboardCheck,
+  ShieldAlert,
+  FileCheck,
+  Users,
+  GraduationCap
 };
 
 const colorStyles = {
@@ -56,7 +61,12 @@ const weekImages = {
   2: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80",
   3: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80",
   4: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&q=80",
-  5: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg"
+  5: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695cded23a519b78c3dfd462/3f2220af3_IMG_2448.jpeg",
+  6: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80",
+  7: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&q=80",
+  8: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&q=80",
+  9: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&q=80",
+  10: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80"
 };
 
 export default function WeekCard({ week, progress, isUnlocked = true, index }) {

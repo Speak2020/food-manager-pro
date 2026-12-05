@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import { Menu, BookOpen, Calendar, ChefHat, Target, UserX, Droplets, Refrigerator, ThermometerSun, Brain, Lightbulb, Users, Moon, Sun, ArrowLeft } from 'lucide-react';
+import { Menu, BookOpen, Calendar, ChefHat, Target, UserX, Droplets, Refrigerator, ThermometerSun, Brain, Lightbulb, Users, Moon, Sun, ArrowLeft, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import BottomNav from '@/components/navigation/BottomNav';
@@ -225,6 +225,12 @@ export default function Layout({ children, currentPageName }) {
                   <Link to={createPageUrl('Resources')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
                     <Lightbulb className="w-4 h-4" />
                     Resources
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to={createPageUrl('Documentation')} className="flex items-center gap-2 cursor-pointer text-slate-800 dark:text-slate-100">
+                    <FileText className="w-4 h-4" />
+                    Documentation
                   </Link>
                 </DropdownMenuItem>
                 {user?.role === 'admin' && (

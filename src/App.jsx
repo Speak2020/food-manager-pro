@@ -8,6 +8,7 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import Documentation from '@/pages/Documentation';
 
 const PageFallback = () => (
   <div className="fixed inset-0 flex items-center justify-center">
@@ -53,6 +54,11 @@ const AuthenticatedApp = () => {
         <Route path="/" element={
           <LayoutWrapper currentPageName={mainPageKey}>
             <MainPage />
+          </LayoutWrapper>
+        } />
+        <Route path="/Documentation" element={
+          <LayoutWrapper currentPageName="Documentation">
+            <Documentation />
           </LayoutWrapper>
         } />
         {Object.entries(Pages).map(([path, Page]) => (
